@@ -10,7 +10,6 @@
  *   <1>     -/--/--     LRH    Created
  */
 
-
 #ifndef STUFF_H
 #define STUFF_H
 
@@ -18,10 +17,10 @@
 
 char *const make_time_string(time_t abs_time, char *const buff, int buff_size);
 
-void set_redraw_status( unsigned long flags );
+void set_redraw_status(unsigned long flags);
 
-void tag_followers( void );
-void untag_followers( void );
+void tag_followers(void);
+void untag_followers(void);
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
@@ -29,40 +28,34 @@ void untag_followers( void );
  * *********************************************************************** */
 void cf_setseed(void);
 
-
 /* ***********************************************************************
  * called from: xxx
  * *********************************************************************** */
 bool coinflip(void);
-
 
 /* ***********************************************************************
  * called from: xxx
  * *********************************************************************** */
 bool one_chance_in(int a_million);
 
-
 /* ***********************************************************************
  * called from: xxx
  * *********************************************************************** */
 int random2(int randmax);
 
-
 /* ***********************************************************************
  * called from: xxx
  * *********************************************************************** */
-int random2avg( int max, int rolls );
+int random2avg(int max, int rolls);
 
-int roll_dice( int num, int size );
-int roll_dice( const struct dice_def &dice );
-
+int roll_dice(int num, int size);
+int roll_dice(const struct dice_def &dice);
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
  * called from: beam - fight - misc
  * *********************************************************************** */
 int random2limit(int max, int limit);
-
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
@@ -71,13 +64,12 @@ int random2limit(int max, int limit);
  * *********************************************************************** */
 bool see_grid(unsigned char grx, unsigned char gry);
 
-
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
  * called from: spells2
  * *********************************************************************** */
-int stepdown_value(int base_value, int stepping, int first_step, int last_step, int ceiling_value);
-
+int stepdown_value(int base_value, int stepping, int first_step, int last_step,
+                   int ceiling_value);
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
@@ -87,13 +79,11 @@ int stepdown_value(int base_value, int stepping, int first_step, int last_step, 
  * *********************************************************************** */
 unsigned char get_ch(void);
 
-
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
  * called from: files - newgame - ouch
  * *********************************************************************** */
 void end(int end_arg);
-
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
@@ -101,14 +91,12 @@ void end(int end_arg);
  * *********************************************************************** */
 void modify_all_stats(int STmod, int IQmod, int DXmod);
 
-
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
  * called from: ability - acr - command - direct - invent - item_use -
  *              religion - shopping - spell - spl-book - spells3
  * *********************************************************************** */
 void redraw_screen(void);
-
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
@@ -119,23 +107,20 @@ void redraw_screen(void);
  * *********************************************************************** */
 void canned_msg(unsigned char which_message);
 
-
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
  * called from: ability - acr - command - it_use3 - item_use - items -
  *              misc - ouch - religion - spl-book - spells4
  * *********************************************************************** */
-bool yesno( const char * str, bool safe = true, bool clear_after = true );
-
+bool yesno(const char *str, bool safe = true, bool clear_after = true);
 
 // last updated 21may2000 {dlb}
 /* ***********************************************************************
  * called from: fight - monstuff - spells4 - view
  * *********************************************************************** */
-int grid_distance( int x, int y, int x2, int y2 );
-int distance( int x, int y, int x2, int y2);
-bool adjacent( int x, int y, int x2, int y2 );
-
+int grid_distance(int x, int y, int x2, int y2);
+int distance(int x, int y, int x2, int y2);
+bool adjacent(int x, int y, int x2, int y2);
 
 // last updated 21may2000 {dlb}
 /* ***********************************************************************
@@ -145,13 +130,11 @@ bool adjacent( int x, int y, int x2, int y2 );
  * *********************************************************************** */
 bool silenced(char x, char y);
 
-
 // last updated XXmay2000 {dlb}
 /* ***********************************************************************
  * called from: xxx
  * *********************************************************************** */
 bool player_can_hear(char x, char y);
-
 
 // last updated 27may2000 {dlb}
 /* ***********************************************************************
@@ -160,14 +143,12 @@ bool player_can_hear(char x, char y);
  * *********************************************************************** */
 unsigned char random_colour(void);
 
-
 // last updated 08jun2000 {dlb}
 /* ***********************************************************************
  * called from: ability - chardump - command - files - invent - item_use -
  *              items - newgame - spl-book - spells0 - spells1
  * *********************************************************************** */
-char index_to_letter (int the_index);
-
+char index_to_letter(int the_index);
 
 // last updated 08jun2000 {dlb}
 /* ***********************************************************************
@@ -175,7 +156,6 @@ char index_to_letter (int the_index);
  *              spell - spl-book - spells1 - spells3
  * *********************************************************************** */
 int letter_to_index(int the_letter);
-
 
 // last updated 16mar2001 {dlb}
 /* ***********************************************************************
@@ -188,10 +168,8 @@ int near_stairs(int px, int py, int max_dist, unsigned char &stair_gfx);
  * called from: fight
  * *********************************************************************** */
 // just want to do this in a consistent fashion
-inline bool testbits(unsigned int flags, unsigned int test)
-{
-    return ((flags & test) == test);
+inline bool testbits(unsigned int flags, unsigned int test) {
+  return ((flags & test) == test);
 }
 
 #endif
-

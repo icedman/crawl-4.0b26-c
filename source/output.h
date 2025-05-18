@@ -8,7 +8,6 @@
  *               <1>     -/--/--        LRH             Created
  */
 
-
 #ifndef OUTPUT_H
 #define OUTPUT_H
 
@@ -17,6 +16,5 @@
  * called from: acr - player - stuff
  * *********************************************************************** */
 void print_stats(void);
-
 
 #endif

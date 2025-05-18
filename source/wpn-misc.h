@@ -8,17 +8,15 @@
  *                                                                   *
  *  <00>     12jun2000     dlb     created after little thought      *
  *********************************************************************
-*/
-
+ */
 
 #ifndef WPNMISC_H
 #define WPNMISC_H
 
 #include "externs.h"
 
-
 /* ***********************************************************************
- * called from: food.h 
+ * called from: food.h
  * *********************************************************************** */
 bool can_cut_meat(unsigned char wclass, unsigned char wtype);
 
@@ -27,13 +25,11 @@ bool can_cut_meat(unsigned char wclass, unsigned char wtype);
  * *********************************************************************** */
 char damage_type(unsigned char wclass, unsigned char wtype);
 
-
 // last updated: 10jun2000 {dlb}
 /* ***********************************************************************
  * called from: describe - fight - item_use
  * *********************************************************************** */
 int hands_reqd_for_weapon(unsigned char wclass, unsigned char wtype);
-
 
 // last updated: 10jun2000 {dlb}
 /* ***********************************************************************
@@ -41,27 +37,23 @@ int hands_reqd_for_weapon(unsigned char wclass, unsigned char wtype);
  * *********************************************************************** */
 bool is_demonic(unsigned char weapon_subtype);
 
-
 // last updated: 10jun2000 {dlb}
 /* ***********************************************************************
  * called from: dungeon - item_use - mstuff2
  * *********************************************************************** */
 unsigned char launched_by(unsigned char weapon_subtype);
 
-
 // last updated: 10jun2000 {dlb}
 /* ***********************************************************************
  * called from: describe - dungeon - fight - item_use - mstuff2 - randart -
  *              spells2 - spells3
  * *********************************************************************** */
-bool launches_things( unsigned char weapon_subtype );
-
+bool launches_things(unsigned char weapon_subtype);
 
 // last updated: 10jun2000 {dlb}
 /* ***********************************************************************
  * called from: describe - fight - files - it_use3 - newgame - spells1
  * *********************************************************************** */
 char weapon_skill(unsigned char wclass, unsigned char wtype);
-
 
 #endif

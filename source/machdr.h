@@ -3,9 +3,9 @@
  *  Summary:    OS specific stuff for inclusion into AppHdr.h.
  *  Written by: Jesse Jones
  *
- *  Copyright © 1999 Jesse Jones. 
+ *  Copyright © 1999 Jesse Jones.
  *
- *  Change History (most recent first): 
+ *  Change History (most recent first):
  *
  *               <1>     5/30/99        JDJ             Created.
  */
@@ -14,14 +14,13 @@
 
 #pragma check_header_flags on
 
-
 // ===================================================================================
 //      MSL Defines
 // ===================================================================================
 #include <ansi_parms.h>
 
 #ifndef __dest_os
-#define __dest_os                       __mac_os
+#define __dest_os __mac_os
 #endif
 
 #ifndef __MSL_LONGLONG_SUPPORT__
@@ -29,27 +28,26 @@
 #endif
 
 #ifndef MSIPL_DEF_EXPLICIT
-#define MSIPL_DEF_EXPLICIT      // prevent explicit from being defined away
+#define MSIPL_DEF_EXPLICIT // prevent explicit from being defined away
 #endif
 
 #if __MWERKS__ >= 0x2000
-#define MSIPL_TEMPL_NEWSPEC     1       // enable null_template
+#define MSIPL_TEMPL_NEWSPEC 1 // enable null_template
 #endif
-
 
 // ===================================================================================
 //      Universal headers
 // ===================================================================================
-#define OLDROUTINENAMES                                 0
-#define OLDROUTINELOCATIONS                             0
+#define OLDROUTINENAMES 0
+#define OLDROUTINELOCATIONS 0
 
-#define STRICT_WINDOWS                                  0
-#define STRICT_CONTROLS                                 0
-#define STRICT_LISTS                                    0
-#define STRICT_MENUS                                    0
+#define STRICT_WINDOWS 0
+#define STRICT_CONTROLS 0
+#define STRICT_LISTS 0
+#define STRICT_MENUS 0
 
-#define USE_OLD_INPUT_SPROCKET_LABELS   0
-#define USE_OLD_ISPNEED_STRUCT                  0
+#define USE_OLD_INPUT_SPROCKET_LABELS 0
+#define USE_OLD_ISPNEED_STRUCT 0
 
 #if 1
 //      #include <ADSP.h>

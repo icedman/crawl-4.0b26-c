@@ -1,7 +1,6 @@
 #ifndef LIBLINUX_H
 #define LIBLINUX_H
 
-
 // Some replacement routines missing in gcc
 
 #define _NORMALCURSOR 1
@@ -11,9 +10,8 @@
 char *strlwr(char *str);
 char getche(void);
 
-
 int clrscr(void);
-int cprintf(const char *format,...);
+int cprintf(const char *format, ...);
 int gotoxy(int x, int y);
 int itoa(int value, char *strptr, int radix);
 int kbhit(void);
@@ -28,7 +26,7 @@ void update_screen(void);
 void clear_to_end_of_line(void);
 void clear_to_end_of_screen(void);
 int get_number_of_lines_from_curses(void);
-void get_input_line_from_curses( char *const buff, int len );
+void get_input_line_from_curses(char *const buff, int len);
 
 void _setcursortype(int curstype);
 void delay(unsigned long time);
@@ -40,14 +38,12 @@ void textcolor(int col);
 
 #ifndef _LIBLINUX_IMPLEMENTATION
 /* Some stuff from curses, to remove compiling warnings.. */
-extern "C"
-{
-    int getstr(char *);
-    int getch(void);
-    int noecho(void);
-    int echo(void);
+extern "C" {
+int getstr(char *);
+int getch(void);
+int noecho(void);
+int echo(void);
 }
 #endif
-
 
 #endif

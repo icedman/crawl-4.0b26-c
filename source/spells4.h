@@ -8,7 +8,6 @@
  * <1> 07jan2000  jmf  Created
  */
 
-
 #ifndef SPELLS4_H
 #define SPELLS4_H
 
@@ -56,6 +55,5 @@ void cast_shuggoth_seed(int powc);
 void make_shuggoth(int x, int y, int hp);
 
 void cast_semi_controlled_blink(int pow);
-
 
 #endif

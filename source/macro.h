@@ -21,10 +21,10 @@
 
 #endif
 
-int getchm(void);       // keymaps applied (ie for prompts)
-int getch_with_command_macros(void);  // keymaps and macros (ie for commands)
+int getchm(void);                    // keymaps applied (ie for prompts)
+int getch_with_command_macros(void); // keymaps and macros (ie for commands)
 
-void flush_input_buffer( int reason );
+void flush_input_buffer(int reason);
 
 void macro_add_query(void);
 int macro_init(void);
@@ -32,9 +32,11 @@ void macro_save(void);
 
 #endif
 
-#else 
+#else
 
-#define getch_with_command_macros()     getch()
-#define flush_input_buffer(XXX)         {}
+#define getch_with_command_macros() getch()
+#define flush_input_buffer(XXX)                                                \
+  {                                                                            \
+  }
 
 #endif

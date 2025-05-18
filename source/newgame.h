@@ -8,10 +8,8 @@
  *               <1>     -/--/--        LRH             Created
  */
 
-
 #ifndef NEWGAME_H
 #define NEWGAME_H
-
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************

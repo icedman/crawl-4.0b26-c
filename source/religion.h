@@ -8,7 +8,6 @@
  *               <1>     -/--/--        LRH             Created
  */
 
-
 #ifndef RELIGION_H
 #define RELIGION_H
 
@@ -18,15 +17,13 @@
 /* ***********************************************************************
  * called from: ouch - religion
  * *********************************************************************** */
-void simple_god_message( const char *event, int which_deity = GOD_NO_GOD );
-
+void simple_god_message(const char *event, int which_deity = GOD_NO_GOD);
 
 // last updated 11jan2001 {mv}
 /* ***********************************************************************
  * called from: chardump - overmap - religion
  * *********************************************************************** */
-char *god_name(int which_god,bool long_name=false); //mv
-
+char *god_name(int which_god, bool long_name = false); // mv
 
 // last updated 24may2000 {dlb}
 /* ***********************************************************************
@@ -34,13 +31,11 @@ char *god_name(int which_god,bool long_name=false); //mv
  * *********************************************************************** */
 void dec_penance(int val);
 
-
 // last updated 24may2000 {dlb}
 /* ***********************************************************************
  * called from: acr - decks - fight - player - religion - spell
  * *********************************************************************** */
 void Xom_acts(bool niceness, int sever, bool force_sever);
-
 
 // last updated 24may2000 {dlb}
 /* ***********************************************************************
@@ -48,13 +43,11 @@ void Xom_acts(bool niceness, int sever, bool force_sever);
  * *********************************************************************** */
 void done_good(char thing_done, int pgain);
 
-
 // last updated 24may2000 {dlb}
 /* ***********************************************************************
  * called from: ability - religion
  * *********************************************************************** */
 void excommunication(void);
-
 
 // last updated 24may2000 {dlb}
 /* ***********************************************************************
@@ -62,20 +55,17 @@ void excommunication(void);
  * *********************************************************************** */
 void gain_piety(char pgn);
 
-
 // last updated 24may2000 {dlb}
 /* ***********************************************************************
  * called from: spell - religion
  * *********************************************************************** */
-void god_speaks( int god, const char *mesg );
-
+void god_speaks(int god, const char *mesg);
 
 // last updated 24may2000 {dlb}
 /* ***********************************************************************
  * called from: ability - religion
  * *********************************************************************** */
 void lose_piety(char pgn);
-
 
 // last updated 24may2000 {dlb}
 /* ***********************************************************************
@@ -84,20 +74,17 @@ void lose_piety(char pgn);
  * *********************************************************************** */
 void naughty(char type_naughty, int naughtiness);
 
-
 // last updated 24may2000 {dlb}
 /* ***********************************************************************
  * called from: food
  * *********************************************************************** */
 void offer_corpse(int corpse);
 
-
 // last updated 24may2000 {dlb}
 /* ***********************************************************************
  * called from: acr
  * *********************************************************************** */
 void pray(void);
-
 
 // last updated 24may2000 {dlb}
 /* ***********************************************************************

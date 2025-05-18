@@ -8,21 +8,17 @@
  *               <1>     -/--/--        LRH             Created
  */
 
-
 #ifndef SPELLS1_H
 #define SPELLS1_H
 
-
-#include "externs.h"
 #include "direct.h"
-
+#include "externs.h"
 
 // last updated 24may2000 {dlb}
 /* ***********************************************************************
  * called from: spell
  * *********************************************************************** */
 bool cast_sure_blade(int power);
-
 
 #if 0
 // last updated 24may2000 {dlb}
@@ -44,7 +40,7 @@ char cast_greatest_healing(void);
  * called from: ability - spell
  * *********************************************************************** */
 char cast_lesser_healing(void);
-#endif 
+#endif
 
 // last updated 24may2000 {dlb}
 /* ***********************************************************************
@@ -58,13 +54,11 @@ char cast_healing(int power);
  * *********************************************************************** */
 void big_cloud(char clouds, char cl_x, char cl_y, int pow, int size);
 
-
 // last updated 24may2000 {dlb}
 /* ***********************************************************************
  * called from: acr (WIZARD only) - item_use - spell
  * *********************************************************************** */
 void blink(void);
-
 
 /* ***********************************************************************
  * called from: spell
@@ -72,7 +66,7 @@ void blink(void);
 void cast_big_c(int pow, char cty);
 void cast_confusing_touch(int power);
 void cast_cure_poison(int mabil);
-int  allowed_deaths_door_hp(void);
+int allowed_deaths_door_hp(void);
 void cast_deaths_door(int pow);
 void cast_fire_storm(int powc);
 bool cast_revivification(int power);
@@ -89,7 +83,6 @@ void abjuration(int pow);
  * called from: ability - spell - spells1
  * *********************************************************************** */
 void cast_fly(int power);
-
 
 // last updated 24may2000 {dlb}
 /* ***********************************************************************
@@ -117,13 +110,11 @@ void antimagic(void);
  * *********************************************************************** */
 void identify(int power);
 
-
 // last updated 24may2000 {dlb}
 /* ***********************************************************************
  * called from: acr - spells1
  * *********************************************************************** */
 void manage_fire_shield(void);
-
 
 // last updated 24may2000 {dlb}
 /* ***********************************************************************
@@ -131,12 +122,10 @@ void manage_fire_shield(void);
  * *********************************************************************** */
 void purification(void);
 
-
 // last updated 24may2000 {dlb}
 /* ***********************************************************************
  * called from: ability - decks - fight - spell - spells - spells1
  * *********************************************************************** */
 void random_blink(bool);
-
 
 #endif

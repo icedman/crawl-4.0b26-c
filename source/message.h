@@ -5,8 +5,8 @@
  *
  *  Change History (most recent first):
  *
- *               <2>     5/08/99        JDJ             mpr takes a const char* instead of a char array.
- *               <1>     -/--/--        LRH             Created
+ *               <2>     5/08/99        JDJ             mpr takes a const char*
+ * instead of a char array. <1>     -/--/--        LRH             Created
  */
 
 #ifndef MESSAGE_H
@@ -17,12 +17,11 @@
 #include "externs.h"
 
 struct message_item {
-    int                 channel;        // message channel
-    int                 param;          // param for channel (god, enchantment)
-    // std::string         text;           // text of message
-    char *text;
+  int channel; // message channel
+  int param;   // param for channel (god, enchantment)
+  // std::string         text;           // text of message
+  char *text;
 };
-
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
@@ -30,8 +29,7 @@ struct message_item {
  *              misc - player - spell - spl-book - spells1 - spells2 -
  *              spells3
  * *********************************************************************** */
-void mesclr( bool force = false );
-
+void mesclr(bool force = false);
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
@@ -40,7 +38,6 @@ void mesclr( bool force = false );
  *              religion - spell - spells - spells2 - spells3
  * *********************************************************************** */
 void more(void);
-
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
@@ -54,20 +51,17 @@ void more(void);
  * *********************************************************************** */
 void mpr(const char *inf, int channel = MSGCH_PLAIN, int param = 0);
 
-
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
  * called from: acr
  * *********************************************************************** */
 void replay_messages(void);
 
-
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
  * called from: acr - it_use3 - items - religion
  * *********************************************************************** */
 void set_colour(char set_message_colour);
-
 
 // last updated 18mar2001 {dlb}
 /* ***********************************************************************

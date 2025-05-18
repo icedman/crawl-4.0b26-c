@@ -8,10 +8,8 @@
  *               <1>     -/--/--        LRH             Created
  */
 
-
 #ifndef FOOD_H
 #define FOOD_H
-
 
 // last updated 19jun2000 {dlb}
 /* ***********************************************************************
@@ -19,13 +17,11 @@
  * *********************************************************************** */
 bool butchery(void);
 
-
 // last updated 19jun2000 {dlb}
 /* ***********************************************************************
  * called from: acr
  * *********************************************************************** */
 void eat_food(void);
-
 
 // last updated 19jun2000 {dlb}
 /* ***********************************************************************
@@ -33,13 +29,11 @@ void eat_food(void);
  * *********************************************************************** */
 void make_hungry(int hunger_amount, bool suppress_msg);
 
-
 // last updated 19jun2000 {dlb}
 /* ***********************************************************************
  * called from: acr - fight - food - it_use2 - item_use
  * *********************************************************************** */
 void lessen_hunger(int statiated_amount, bool suppress_msg);
-
 
 // last updated 19jun2000 {dlb}
 /* ***********************************************************************
@@ -47,11 +41,10 @@ void lessen_hunger(int statiated_amount, bool suppress_msg);
  * *********************************************************************** */
 void set_hunger(int new_hunger_level, bool suppress_msg);
 
-
 // last updated 10sept2000 {bwr}
 /* ***********************************************************************
  * called from: delay.cc
  * *********************************************************************** */
-void weapon_switch( int targ );
+void weapon_switch(int targ);
 
 #endif

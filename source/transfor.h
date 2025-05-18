@@ -8,12 +8,10 @@
  *               <1>     -/--/--        LRH             Created
  */
 
-
 #ifndef TRANSFOR_H
 #define TRANSFOR_H
 
 #include "FixVec.h"
-
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
@@ -21,13 +19,11 @@
  * *********************************************************************** */
 void untransform(void);
 
-
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
  * called from: item_use
  * *********************************************************************** */
 bool can_equip(char use_which);
-
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
@@ -35,13 +31,11 @@ bool can_equip(char use_which);
  * *********************************************************************** */
 bool transform(int pow, char which_trans);
 
-
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
  * called from: mutation - transfor
  * *********************************************************************** */
 // bool remove_equipment( FixedVector<char, 8>& remove_stuff );
-bool remove_equipment( char remove_stuff[8] );
-
+bool remove_equipment(char remove_stuff[8]);
 
 #endif

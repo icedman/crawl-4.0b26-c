@@ -8,10 +8,8 @@
  *               <1>     -/--/--        LRH             Created
  */
 
-
 #ifndef FIGHT_H
 #define FIGHT_H
-
 
 #include "externs.h"
 
@@ -19,14 +17,13 @@
 /* ***********************************************************************
  * called from: item_use.cc
  * *********************************************************************** */
-int effective_stat_bonus( int wepType = -1 );
+int effective_stat_bonus(int wepType = -1);
 
 // added Sept 18, 2000 -- bwr
 /* ***********************************************************************
  * called from: describe.cc
  * *********************************************************************** */
-int weapon_str_weight( int wpn_class, int wpn_type );
-
+int weapon_str_weight(int wpn_class, int wpn_type);
 
 // last updated: 08jun2000 {dlb}
 /* ***********************************************************************
@@ -34,19 +31,16 @@ int weapon_str_weight( int wpn_class, int wpn_type );
  * *********************************************************************** */
 void you_attack(int monster_attacked, bool unarmed_attacks);
 
-
 // last updated: 08jun2000 {dlb}
 /* ***********************************************************************
  * called from: monstuff
  * *********************************************************************** */
 void monster_attack(int monster_attacking);
 
-
 // last updated: 08jun2000 {dlb}
 /* ***********************************************************************
  * called from: monstuff
  * *********************************************************************** */
 bool monsters_fight(int monster_attacking, int monster_attacked);
-
 
 #endif

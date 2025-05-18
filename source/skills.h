@@ -8,12 +8,11 @@
  *               <1>     -/--/--        LRH             Created
  */
 
-
 #ifndef SKILLS_H
 #define SKILLS_H
 
-int skill_cost_needed( int level );
-void calc_total_skill_points( void );
+int skill_cost_needed(int level);
+void calc_total_skill_points(void);
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
@@ -21,6 +20,5 @@ void calc_total_skill_points( void );
  *              items - misc - spell
  * *********************************************************************** */
 void exercise(char exsk, int deg);
-
 
 #endif

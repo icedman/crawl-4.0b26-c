@@ -3,9 +3,9 @@
  *  Summary:    Fixed size 2D vector class that asserts if you do something bad.
  *  Written by: Jesse Jones
  *
- *  Change History (most recent first):    
+ *  Change History (most recent first):
  *
- *         <1>     6/16/00    JDJ        Created 
+ *         <1>     6/16/00    JDJ        Created
  */
 
 #ifndef FIXARY_H
@@ -72,4 +72,4 @@ protected:
 
 #endif
 
-#endif    // FIXARY_H
+#endif // FIXARY_H

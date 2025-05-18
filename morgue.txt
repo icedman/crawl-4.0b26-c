@@ -1,38 +1,45 @@
  Dungeon Crawl version 4.0.0 beta 26 character file.
 
-a the Shield-Bearer (Human)
-(Level 1 Fighter)
+Q the Digger (Ogre-Mage)
+(Level 1 Earth Elementalist)
 
-Play time: 00:00:12       Number of turns: 0
+Play time: 00:00:04       Number of turns: 0
 
 Experience : 1/0
-Strength 19     Dexterity 10     Intelligence 7
-Hit Points : 15          Magic Points : 0
-AC : 5          Evasion : 8          Shield : 5
-GP : 28
+Strength 11     Dexterity 11     Intelligence 15
+Hit Points : 12          Magic Points : 3
+AC : 1          Evasion : 10          Shield : 0
+GP : 37
 
 You are on level 1.
 You are not hungry.
 
   Inventory:
 Hand weapons
- a - a +0 short sword (weapon)
+ a - a +0 quarterstaff (weapon)
+Missiles
+ d - 14 +0 stones
 Armour
- b - a +0 scale mail (worn)
- c - a +0 shield (worn)
+ b - a +0 robe (worn)
 Comestibles
- d - a bread ration
+ e - a bread ration
+Books
+ c - a book of Geomancy
 
 
  You have 25 experience left.
 
    Skills:
- + Level 3 Fighting
- + Level 2 Short Blades
- + Level 2 Throwing
- + Level 2 Armour
- + Level 3 Shields
+ + Level 1 Staves
+ + Level 1 Dodging
+ + Level 1 Stealth
+ + Level 1 Spellcasting
+ + Level 1 Transmigration
+ + Level 3 Earth Magic
 
 
-You cannot memorise any spells.
-You don't know any spells.
+You have one spell level left.
+You know the following spells:
+
+  Your Spells                       Type                  Success   Level
+ a - Sandblast                    Earth/Transmigration    Very Good   1

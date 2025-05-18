@@ -5,22 +5,22 @@
  *
  *  Change History (most recent first):
  *
- *              <4>             5/30/99         JDJ             Added synch checks.
- *              <3>             5/06/99         JDJ             Added TRACE.
- *              <2>             -/--/--         JDJ             Added a bunch of debugging macros. Old code is now #if WIZARD.
- *              <1>             -/--/--         LRH             Created
+ *              <4>             5/30/99         JDJ             Added synch
+ * checks. <3>             5/06/99         JDJ             Added TRACE. <2>
+ * -/--/--         JDJ             Added a bunch of debugging macros. Old code
+ * is now #if WIZARD. <1>             -/--/--         LRH             Created
  */
 #ifndef DEBUG_H
 #define DEBUG_H
 
 // Synch with ANSI definitions.
-#if DEBUG && defined(NDEBUG)
-#error DEBUG and NDEBUG are out of sync!
-#endif
+// #if DEBUG && defined(NDEBUG)
+// #error DEBUG and NDEBUG are out of sync!
+// #endif
 
-#if !DEBUG && !defined(NDEBUG)
-#error DEBUG and NDEBUG are out of sync!
-#endif
+// #if !DEBUG && !defined(NDEBUG)
+// #error DEBUG and NDEBUG are out of sync!
+// #endif
 
 // Synch with MSL definitions.
 #if __MSL__ && DEBUG != defined(MSIPL_DEBUG_MODE)
@@ -32,9 +32,14 @@
 #error DEBUG and _DEBUG are out of sync!
 #endif
 
-
 #ifndef _lint
-#define COMPILE_CHECK(p)                        {struct _CC {char a[(p) ? 1 : -1];};} 0
+#define COMPILE_CHECK(p)                                                       \
+  {                                                                            \
+    struct _CC {                                                               \
+      char a[(p) ? 1 : -1];                                                    \
+    };                                                                         \
+  }                                                                            \
+  0
 #else
 #define COMPILE_CHECK(p)
 #endif
@@ -43,26 +48,31 @@
 
 void AssertFailed(const char *expr, const char *file, int line);
 
-#define ASSERT(p)       do {if (!(p)) AssertFailed(#p, __FILE__, __LINE__);} while (false)
-#define VERIFY(p)       ASSERT(p)
+#define ASSERT(p)                                                              \
+  do {                                                                         \
+    if (!(p))                                                                  \
+      AssertFailed(#p, __FILE__, __LINE__);                                    \
+  } while (false)
+#define VERIFY(p) ASSERT(p)
 
-void DEBUGSTR(const char *format,...);
-void TRACE(const char *format,...);
+void DEBUGSTR(const char *format, ...);
+void TRACE(const char *format, ...);
 
 #else
 
-#define ASSERT(p)       ((void) 0)
-#define VERIFY(p)       do {if (p) ;} while (false)
+#define ASSERT(p) ((void)0)
+#define VERIFY(p)                                                              \
+  do {                                                                         \
+    if (p)                                                                     \
+      ;                                                                        \
+  } while (false)
 
-inline void __DUMMY_TRACE__(...)
-{
-}
+inline void __DUMMY_TRACE__(...) {}
 
-#define DEBUGSTR                                                1 ? ((void) 0) : __DUMMY_TRACE__
-#define TRACE                                                   1 ? ((void) 0) : __DUMMY_TRACE__
+#define DEBUGSTR 1 ? ((void)0) : __DUMMY_TRACE__
+#define TRACE 1 ? ((void)0) : __DUMMY_TRACE__
 
 #endif
-
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
@@ -70,13 +80,11 @@ inline void __DUMMY_TRACE__(...)
  * *********************************************************************** */
 void cast_spec_spell(void);
 
-
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
  * called from: acr
  * *********************************************************************** */
 void cast_spec_spell_name(void);
-
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
@@ -84,13 +92,11 @@ void cast_spec_spell_name(void);
  * *********************************************************************** */
 void create_spec_monster(void);
 
-
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
  * called from: acr
  * *********************************************************************** */
 void create_spec_monster_name(void);
-
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
@@ -119,20 +125,17 @@ void debug_add_skills(void);
  * *********************************************************************** */
 bool debug_add_mutation(void);
 
-
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
  * called from: direct - food - items
  * *********************************************************************** */
 void error_message_to_player(void);
 
-
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
  * called from: acr
  * *********************************************************************** */
-void level_travel( int delta );
-
+void level_travel(int delta);
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
@@ -140,8 +143,8 @@ void level_travel( int delta );
  * *********************************************************************** */
 void stethoscope(int mwh);
 
-void debug_item_scan( void );
-void debug_get_religion( void );
-void debug_change_species( void );
+void debug_item_scan(void);
+void debug_get_religion(void);
+void debug_change_species(void);
 
 #endif

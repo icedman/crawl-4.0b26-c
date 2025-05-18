@@ -12,13 +12,10 @@
  *     <1>     -/--/--     LRH     Created
  */
 
-
 #ifndef OUCH_H
 #define OUCH_H
 
-
 #define DEATH_NAME_LENGTH 10
-
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
@@ -26,20 +23,17 @@
  * *********************************************************************** */
 int check_your_resists(int hurted, int flavour);
 
-
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
  * called from: fight
  * *********************************************************************** */
 void splash_with_acid(char acid_strength);
 
-
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
  * called from: fight
  * *********************************************************************** */
 void weapon_acid(char acid_strength);
-
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
@@ -48,14 +42,12 @@ void weapon_acid(char acid_strength);
  * *********************************************************************** */
 void scrolls_burn(char burn_strength, char target_class);
 
-
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
  * called from: acr - bang - beam - command - effects - fight - misc -
  *              ouch - output - religion - spells - spells2 - spells4
  * *********************************************************************** */
-void ouch(int dam, int death_source, char death_type, const char *aux = NULL);
-
+void ouch(int dam, int death_source, char death_type, const char *aux = 0);
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
@@ -63,12 +55,10 @@ void ouch(int dam, int death_source, char death_type, const char *aux = NULL);
  * *********************************************************************** */
 void lose_level(void);
 
-
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
  * called from: decks - fight - item_use - ouch - religion - spells
  * *********************************************************************** */
 void drain_exp(void);
-
 
 #endif

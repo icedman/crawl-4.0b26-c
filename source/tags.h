@@ -11,22 +11,20 @@
 #ifndef TAGS_H
 #define TAGS_H
 
-#include <stdio.h>
 #include "externs.h"
+#include <stdio.h>
 
 // last updated 22jan2001 {gdl}
 /* ***********************************************************************
  * called from: files tags
  * *********************************************************************** */
-int write2(FILE * file, char *buffer, unsigned int count);
-
+int write2(FILE *file, char *buffer, unsigned int count);
 
 // last updated 22jan2001 {gdl}
 /* ***********************************************************************
  * called from: files tags
  * *********************************************************************** */
-int read2(FILE * file, char *buffer, unsigned int count);
-
+int read2(FILE *file, char *buffer, unsigned int count);
 
 // last updated 22jan2001 {gdl}
 /* ***********************************************************************
@@ -50,8 +48,8 @@ float unmarshallFloat(struct tagHeader &th);
 bool unmarshallBoolean(struct tagHeader &th);
 void unmarshallString(struct tagHeader &th, char *data, int maxSize);
 
-void make_date_string( time_t in_date, char buff[20] );
-time_t parse_date_string( char[20] );
+void make_date_string(time_t in_date, char buff[20]);
+time_t parse_date_string(char[20]);
 
 // last updated 22jan2001 {gdl}
 /* ***********************************************************************
@@ -59,13 +57,11 @@ time_t parse_date_string( char[20] );
  * *********************************************************************** */
 void tag_init(long largest_tag = 50000);
 
-
 // last updated 22jan2001 {gdl}
 /* ***********************************************************************
  * called from: files
  * *********************************************************************** */
 void tag_construct(struct tagHeader &th, int i);
-
 
 // last updated 22jan2001 {gdl}
 /* ***********************************************************************
@@ -73,20 +69,17 @@ void tag_construct(struct tagHeader &th, int i);
  * *********************************************************************** */
 void tag_write(struct tagHeader &th, FILE *saveFile);
 
-
 // last updated 22jan2001 {gdl}
 /* ***********************************************************************
  * called from: files
  * *********************************************************************** */
 void tag_set_expected(char tags[], int fileType);
 
-
 // last updated 22jan2001 {gdl}
 /* ***********************************************************************
  * called from: files
  * *********************************************************************** */
 void tag_missing(int tag, char minorVersion);
-
 
 // last updated 22jan2001 {gdl}
 /* ***********************************************************************
