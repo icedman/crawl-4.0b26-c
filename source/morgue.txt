@@ -1,0 +1,39 @@
+ Dungeon Crawl version 4.0.0 beta 26 character file.
+
+s the Skirmisher (Human)
+(Level 1 Fighter)
+
+Play time: 00:00:03       Number of turns: 0
+
+Experience : 1/0
+Strength 16     Dexterity 10     Intelligence 10
+Hit Points : 15          Magic Points : 0
+AC : 5          Evasion : 8          Shield : 5
+GP : 20
+
+You are on level 1.
+You are not hungry.
+
+  Inventory:
+Hand weapons
+ a - a +0 short sword (weapon)
+Armour
+ b - a +0 scale mail (worn)
+ c - a +0 shield (worn)
+Comestibles
+ d - a bread ration
+
+
+ You have 25 experience left.
+
+   Skills:
+ + Level 3 Fighting
+ + Level 2 Short Blades
+ + Level 2 Throwing
+ + Level 2 Armour
+ + Level 1 Stabbing
+ + Level 2 Shields
+
+
+You cannot memorise any spells.
+You don't know any spells.

@@ -1,0 +1,7 @@
+# WARNING: This file is entirely auto-generated.
+
+# Key Mappings:
+K:\\015
+A:.\\4
+
+# Command Macros:
