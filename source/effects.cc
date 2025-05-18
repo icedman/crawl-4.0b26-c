@@ -448,7 +448,8 @@ bool acquirement(unsigned char force_class)
     unsigned char acqc = 0;
 
     const int max_has_value = 100;
-    FixedVector< int, max_has_value > already_has;
+    // FixedVector< int, max_has_value > already_has;
+    int already_has[max_has_value];
 
     char best_spell = 99;
     char best_any = 99;

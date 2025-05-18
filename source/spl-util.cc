@@ -333,7 +333,8 @@ int apply_random_around_square( int (*func) (int, int, int, int),
         return (apply_area_around_square( func, targ_x, targ_y, power ));
     }
 
-    FixedVector< coord_def, 8 > targs;
+    // FixedVector< coord_def, 8 > targs;
+    coord_def targs[8];
     int count = 0;
 
     for (int x = targ_x - 1; x <= targ_x + 1; x++)

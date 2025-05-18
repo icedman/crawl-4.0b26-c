@@ -651,7 +651,8 @@ static struct unrandart_entry unranddata[] = {
 };
 
 char *art_n;
-static FixedVector < char, NO_UNRANDARTS > unrandart_exist;
+// static FixedVector < char, NO_UNRANDARTS > unrandart_exist;
+static char unrandart_exist[NO_UNRANDARTS];
 
 static int random5( int randmax );
 static struct unrandart_entry *seekunrandart( const item_def &item );

@@ -38,9 +38,7 @@
 #include "spells4.h"
 #include "view.h"
 
-#ifdef USE_MACROS
 #include "macro.h"
-#endif
 
 // x and y offsets in the following order:
 // SW, S, SE, W, E, NW, N, NE
@@ -372,8 +370,9 @@ void look_around(struct dist &moves, bool justLooking, int first_move, int mode)
                         break;
 
                     case '-':
-                        if (mons_find( cx, cy, monsfind_pos, -1, mode ) == 0)
+                        if (mons_find( cx, cy, monsfind_pos, -1, mode ) == 0) {
                             flush_input_buffer( FLUSH_ON_FAILURE );
+                        }
                         else
                         {
                             newcx = monsfind_pos[0];
@@ -384,8 +383,9 @@ void look_around(struct dist &moves, bool justLooking, int first_move, int mode)
 
                     case '+':
                     case '=':
-                        if (mons_find( cx, cy, monsfind_pos, 1, mode ) == 0)
+                        if (mons_find( cx, cy, monsfind_pos, 1, mode ) == 0) {
                             flush_input_buffer( FLUSH_ON_FAILURE );
+                        }
                         else
                         {
                             newcx = monsfind_pos[0];

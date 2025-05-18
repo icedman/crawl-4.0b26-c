@@ -31,7 +31,8 @@ extern unsigned char your_colour;       // defined in view.cc
 void drop_everything(void);
 void extra_hp(int amount_extra);
 
-bool remove_equipment(FixedVector < char, 8 > &remove_stuff)
+// bool remove_equipment(FixedVector < char, 8 > &remove_stuff)
+bool remove_equipment(char remove_stuff[8])
 {
     char str_pass[ ITEMNAME_SIZE ];
 
@@ -70,7 +71,8 @@ bool remove_equipment(FixedVector < char, 8 > &remove_stuff)
 
 // Returns true if any piece of equipment that has to be removed is cursed.
 // Useful for keeping low level transformations from being too useful.
-static bool check_for_cursed_equipment( FixedVector < char, 8 > &remove_stuff )
+// static bool check_for_cursed_equipment( FixedVector < char, 8 > &remove_stuff )
+static bool check_for_cursed_equipment( char remove_stuff[8] )
 {
     for (int i = EQ_WEAPON; i < EQ_LEFT_RING; i++)
     {
@@ -136,7 +138,8 @@ bool transform(int pow, char which_trans)
     //jmf: silently discard this enchantment
     you.duration[DUR_STONESKIN] = 0;
 
-    FixedVector < char, 8 > rem_stuff;
+    // FixedVector < char, 8 > rem_stuff;
+    char rem_stuff[8];
 
     for (int i = EQ_WEAPON; i < EQ_RIGHT_RING; i++)
         rem_stuff[i] = 1;
@@ -345,7 +348,8 @@ bool transform(int pow, char which_trans)
 
 void untransform(void)
 {
-    FixedVector < char, 8 > rem_stuff;
+    // FixedVector < char, 8 > rem_stuff;
+    char rem_stuff[8];
 
     for (int i = EQ_WEAPON; i < EQ_RIGHT_RING; i++)
         rem_stuff[i] = 0;

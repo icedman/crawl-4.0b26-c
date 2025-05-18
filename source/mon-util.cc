@@ -35,10 +35,12 @@
 #include "view.h"
 
 //jmf: moved from inside function
-static FixedVector < int, NUM_MONSTERS > mon_entry;
+// static FixedVector < int, NUM_MONSTERS > mon_entry;
+static int mon_entry[NUM_MONSTERS];
 
 // really important extern -- screen redraws suck w/o it {dlb}
-FixedVector < unsigned short, 1000 > mcolour;
+// FixedVector < unsigned short, 1000 > mcolour;
+unsigned short mcolour[1000];
 
 static struct monsterentry mondata[] = {
 #include "mon-data.h"
@@ -115,7 +117,8 @@ static monsterentry *seekmonster(int *p_monsterid);
 #define smc seekmonster(&mc)
 
 /* ******************** BEGIN PUBLIC FUNCTIONS ******************** */
-void mons_init(FixedVector < unsigned short, 1000 > &colour)
+// void mons_init(FixedVector < unsigned short, 1000 > &colour)
+void mons_init(unsigned short colour[1000])
 {
     unsigned int x;             // must be unsigned to match size_t {dlb}
 

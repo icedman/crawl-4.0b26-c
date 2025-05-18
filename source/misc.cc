@@ -340,7 +340,8 @@ void in_a_cloud(void)
 
 void merfolk_start_swimming(void)
 {
-    FixedVector < char, 8 > removed;
+    // FixedVector < char, 8 > removed;
+    char removed[8];
 
     if (you.attribute[ATTR_TRANSFORMATION] != TRAN_NONE)
         untransform();
@@ -1484,7 +1485,8 @@ void weird_writing(char stringy[40])
 void fall_into_a_pool(bool place, unsigned char terrain)
 {
     bool escape = false;
-    FixedVector< char, 2 > empty;
+    // FixedVector< char, 2 > empty;
+    char empty[2];
 
     if (you.species == SP_MERFOLK && terrain == DNGN_DEEP_WATER)
     {

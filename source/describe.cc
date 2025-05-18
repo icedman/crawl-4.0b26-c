@@ -44,6 +44,7 @@
 #include "wpn-misc.h"
 #include "spl-util.h"
 
+static char describe_text[1024];
 
 // ========================================================================
 //      Internal Functions
@@ -676,6 +677,14 @@ static std::string describe_demon(void)
     return description;
 }                               // end describe_demon()
 
+#define APPEND_DESCRIPTION(str) do {                          \
+    size_t _slen = strlen(str);                                    \
+    if ((ret_len ) + _slen < sizeof(describe_text)) {                          \
+        memcpy((describe_text) + (ret_len ), (str), _slen);                    \
+        (ret_len ) += _slen;                                            \
+        (describe_text)[(ret_len )] = '\0';                                    \
+    }                                                              \
+} while (0)
 
 //---------------------------------------------------------------
 //
@@ -685,576 +694,543 @@ static std::string describe_demon(void)
 static std::string describe_weapon( const item_def &item, char verbose)
 {
     std::string description;
+    describe_text[0] = '\0';
+    int ret_len = 0;
 
-    description.reserve(200);
+    // description.reserve(200);
+    // description = "";
 
-    description = "";
+    // APPEND_DESCRIPTION("$%");
+    // APPEND_DESCRIPTION("0\n");
+    // APPEND_DESCRIPTION("heya\n");
 
-    if (is_fixed_artefact( item ))
+if (is_fixed_artefact(item)) {
+    if (item_ident(item, ISFLAG_KNOW_PROPERTIES)) {
+        APPEND_DESCRIPTION("$");
+
+        switch (item.special) {
+        case SPWPN_SINGING_SWORD:
+            APPEND_DESCRIPTION("This blessed weapon loves nothing more "
+                "than to sing to its owner, whether they want it to or not. ");
+            break;
+        case SPWPN_WRATH_OF_TROG:
+            APPEND_DESCRIPTION("This was the favourite weapon of "
+                "the old god Trog, before he lost it one day. "
+                "It induces a bloodthirsty berserker rage in "
+                "anyone who uses it to strike another. ");
+            break;
+        case SPWPN_SCYTHE_OF_CURSES:
+            APPEND_DESCRIPTION("This weapon carries a "
+                "terrible and highly irritating curse. ");
+            break;
+        case SPWPN_MACE_OF_VARIABILITY:
+            APPEND_DESCRIPTION("It is rather unreliable. ");
+            break;
+        case SPWPN_GLAIVE_OF_PRUNE:
+            APPEND_DESCRIPTION("It is the creation of a mad god, and "
+                "carries a curse which transforms anyone "
+                "possessing it into a prune. Fortunately, "
+                "the curse works very slowly, and one can "
+                "use it briefly with no consequences "
+                "worse than slightly purple skin and a few wrinkles. ");
+            break;
+        case SPWPN_SCEPTRE_OF_TORMENT:
+            APPEND_DESCRIPTION("This truly accursed weapon is "
+                "an instrument of Hell. ");
+            break;
+        case SPWPN_SWORD_OF_ZONGULDROK:
+            APPEND_DESCRIPTION("This dreadful weapon is used "
+                "at the user's peril. ");
+            break;
+        case SPWPN_SWORD_OF_CEREBOV:
+            APPEND_DESCRIPTION("Eerie flames cover its twisted blade. ");
+            break;
+        case SPWPN_STAFF_OF_DISPATER:
+            APPEND_DESCRIPTION("This legendary item can unleash "
+                "the fury of Hell. ");
+            break;
+        case SPWPN_SCEPTRE_OF_ASMODEUS:
+            APPEND_DESCRIPTION("It carries some of the powers of "
+                "the arch-fiend Asmodeus. ");
+            break;
+        case SPWPN_SWORD_OF_POWER:
+            APPEND_DESCRIPTION("It rewards the powerful with power "
+                "and the meek with weakness. ");
+            break;
+        case SPWPN_KNIFE_OF_ACCURACY:
+            APPEND_DESCRIPTION("It is almost unerringly accurate. ");
+            break;
+        case SPWPN_STAFF_OF_OLGREB:
+            APPEND_DESCRIPTION("It was the magical weapon wielded by the "
+                "mighty wizard Olgreb before he met his fate somewhere "
+                "within these dungeons. It grants its wielder resistance "
+                "to the effects of poison and increases their ability to "
+                "use venomous magic, and carries magical powers which can be evoked. ");
+            break;
+        case SPWPN_VAMPIRES_TOOTH:
+            APPEND_DESCRIPTION("It is lethally vampiric. ");
+            break;
+        case SPWPN_STAFF_OF_WUCAD_MU:
+            APPEND_DESCRIPTION("Its power varies in proportion to "
+                "its wielder's intelligence. Using it can be a bit risky. ");
+            break;
+        }
+
+        APPEND_DESCRIPTION("$");
+    } else if (item_ident(item, ISFLAG_KNOW_TYPE)) {
+        APPEND_DESCRIPTION("$This weapon may have some hidden properties.$");
+    }
+}
+else if (is_unrandom_artefact(item)
+         && strlen(unrandart_descrip(1, item)) != 0)
+{
+    APPEND_DESCRIPTION(unrandart_descrip(1, item));
+    APPEND_DESCRIPTION("$");
+}
+else
+{
+    if (verbose == 1)
     {
-        if (item_ident( item, ISFLAG_KNOW_PROPERTIES ))
+        switch (item.sub_type)
         {
-            description += "$";
+        case WPN_CLUB:
+            APPEND_DESCRIPTION("A heavy piece of wood. ");
+            break;
 
-            switch (item.special)
+        case WPN_MACE:
+            APPEND_DESCRIPTION("A long handle with a heavy lump on one end. ");
+            break;
+
+        case WPN_FLAIL:
+            APPEND_DESCRIPTION("Like a mace, but with a length of chain between the handle and the lump of metal. ");
+            break;
+
+        case WPN_DAGGER:
+            APPEND_DESCRIPTION("A long knife or a very short sword, which can be held or thrown. ");
+            break;
+
+        case WPN_KNIFE:
+            APPEND_DESCRIPTION("A simple survival knife. Designed more for utility than combat, it looks quite capable of butchering a corpse. ");
+            break;
+
+        case WPN_MORNINGSTAR:
+            APPEND_DESCRIPTION("A mace covered in spikes. ");
+            break;
+
+        case WPN_SHORT_SWORD:
+            APPEND_DESCRIPTION("A sword with a short, slashing blade. ");
+            break;
+
+        case WPN_LONG_SWORD:
+            APPEND_DESCRIPTION("A sword with a long, slashing blade. ");
+            break;
+
+        case WPN_GREAT_SWORD:
+            APPEND_DESCRIPTION("A sword with a very long, heavy blade and a long handle. ");
+            break;
+
+        case WPN_SCIMITAR:
+            APPEND_DESCRIPTION("A long sword with a curved blade. ");
+            break;
+
+        case WPN_HAND_AXE:
+            APPEND_DESCRIPTION("An small axe designed for either hand combat or throwing. ");
+            break;
+
+        case WPN_BATTLEAXE:
+            APPEND_DESCRIPTION("A large axe with a double-headed blade. ");
+            break;
+
+        case WPN_SPEAR:
+            APPEND_DESCRIPTION("A long stick with a pointy blade on one end, to be held or thrown. ");
+            break;
+
+        case WPN_TRIDENT:
+            APPEND_DESCRIPTION("A hafted weapon with three points at one end. ");
+            break;
+
+        case WPN_HALBERD:
+            APPEND_DESCRIPTION("A long pole with a spiked axe head on one end. ");
+            break;
+
+        case WPN_SLING:
+            APPEND_DESCRIPTION("A piece of cloth and leather for launching stones, which do a small amount of damage on impact. ");
+            break;
+
+        case WPN_BOW:
+            APPEND_DESCRIPTION("A curved piece of wood and string, for shooting arrows. It does good damage in combat, and a skilled user can use it to great effect. ");
+            break;
+
+        case WPN_BLOWGUN:
+            APPEND_DESCRIPTION("A long, light tube, open at both ends.  Doing very little damage,  its main use is to fire poisoned needles from afar.  It makes very little noise. ");
+            break;
+
+        case WPN_CROSSBOW:
+            APPEND_DESCRIPTION("A piece of machinery used for firing bolts, which takes some time to load and fire. It does very good damage in combat. ");
+            break;
+
+        case WPN_HAND_CROSSBOW:
+            APPEND_DESCRIPTION("A small crossbow, for firing darts. ");
+            break;
+
+        case WPN_GLAIVE:
+            APPEND_DESCRIPTION("A pole with a large, heavy blade on one end. ");
+            break;
+
+        case WPN_QUARTERSTAFF:
+            APPEND_DESCRIPTION("A sturdy wooden pole. ");
+            break;
+
+        case WPN_SCYTHE:
+            APPEND_DESCRIPTION("A farm implement, usually unsuited to combat. ");
+            break;
+
+        case WPN_GIANT_CLUB:
+            APPEND_DESCRIPTION("A giant lump of wood, shaped for an ogre's hands. ");
+            break;
+
+        case WPN_GIANT_SPIKED_CLUB:
+            APPEND_DESCRIPTION("A giant lump of wood with sharp spikes at one end. ");
+            break;
+
+        case WPN_EVENINGSTAR:
+            APPEND_DESCRIPTION("The opposite of a morningstar. ");
+            break;
+
+        case WPN_QUICK_BLADE:
+            APPEND_DESCRIPTION("A small and magically quick sword. ");
+            break;
+
+        case WPN_KATANA:
+            APPEND_DESCRIPTION("A very rare and extremely effective imported weapon, featuring a long single-edged blade. ");
+            break;
+
+        case WPN_EXECUTIONERS_AXE:
+            APPEND_DESCRIPTION("A huge axe. ");
+            break;
+
+        case WPN_DOUBLE_SWORD:
+            APPEND_DESCRIPTION("A magical weapon with two razor-sharp blades. ");
+            break;
+
+        case WPN_TRIPLE_SWORD:
+            APPEND_DESCRIPTION("A magical weapon with three great razor-sharp blades. ");
+            break;
+
+        case WPN_HAMMER:
+            APPEND_DESCRIPTION("The kind of thing you hit nails with, adapted for battle. ");
+            break;
+
+        case WPN_ANCUS:
+            APPEND_DESCRIPTION("A large and vicious toothed club. ");
+            break;
+
+        case WPN_WHIP:
+            APPEND_DESCRIPTION("A whip. ");
+            break;
+
+        case WPN_SABRE:
+            APPEND_DESCRIPTION("A sword with a medium length slashing blade. ");
+            break;
+
+        case WPN_DEMON_BLADE:
+            APPEND_DESCRIPTION("A terrible weapon, forged in the fires of Hell. ");
+            break;
+
+        case WPN_DEMON_WHIP:
+            APPEND_DESCRIPTION("A terrible weapon, woven in the depths of the inferno. ");
+            break;
+
+        case WPN_DEMON_TRIDENT:
+            APPEND_DESCRIPTION("A terrible weapon, molded by fire and brimstone. ");
+            break;
+
+        case WPN_BROAD_AXE:
+            APPEND_DESCRIPTION("An axe with a large blade. ");
+            break;
+
+        case WPN_WAR_AXE:
+            APPEND_DESCRIPTION("An axe intended for hand to hand combat. ");
+            break;
+
+        case WPN_SPIKED_FLAIL:
+            APPEND_DESCRIPTION("A flail with large spikes on the metal lump. ");
+            break;
+
+        case WPN_GREAT_MACE:
+            APPEND_DESCRIPTION("A large and heavy mace. ");
+            break;
+
+        case WPN_GREAT_FLAIL:
+            APPEND_DESCRIPTION("A large and heavy flail. ");
+            break;
+
+        case WPN_FALCHION:
+            APPEND_DESCRIPTION("A sword with a broad slashing blade. ");
+            break;
+
+        default:
+            DEBUGSTR("Unknown weapon");
+        }
+
+        APPEND_DESCRIPTION("$");
+    }
+}
+
+#define APPEND_DESCRIPTION(text) description += text
+
+if (verbose == 1 && !launches_things(item.sub_type))
+{
+    APPEND_DESCRIPTION("$Damage rating: ");
+    append_value(description, property(item, PWPN_DAMAGE), false);
+
+    APPEND_DESCRIPTION("$Accuracy rating: ");
+    append_value(description, property(item, PWPN_HIT), true);
+
+    APPEND_DESCRIPTION("$Base attack delay: ");
+    append_value(description, property(item, PWPN_SPEED) * 10, false);
+    APPEND_DESCRIPTION("%%");
+}
+APPEND_DESCRIPTION("$");
+
+if (!is_fixed_artefact(item))
+{
+    int spec_ench = get_weapon_brand(item);
+
+    if (!is_random_artefact(item) && verbose == 0)
+        spec_ench = SPWPN_NORMAL;
+
+    // special weapon descrip
+    if (spec_ench != SPWPN_NORMAL && item_ident(item, ISFLAG_KNOW_TYPE))
+    {
+        APPEND_DESCRIPTION("$");
+
+        switch (spec_ench)
+        {
+        case SPWPN_FLAMING:
+            APPEND_DESCRIPTION("It emits flame when wielded, "
+                               "causing extra injury to most foes "
+                               "and up to double damage against "
+                               "particularly susceptible opponents. ");
+            break;
+        case SPWPN_FREEZING:
+            APPEND_DESCRIPTION("It has been specially enchanted to "
+                               "freeze those struck by it, causing "
+                               "extra injury to most foes and "
+                               "up to double damage against "
+                               "particularly susceptible opponents. ");
+            break;
+        case SPWPN_HOLY_WRATH:
+            APPEND_DESCRIPTION("It has been blessed by the Shining One "
+                               "to harm undead and cause great damage to "
+                               "the unholy creatures of Hell or Pandemonium. ");
+            break;
+        case SPWPN_ELECTROCUTION:
+            APPEND_DESCRIPTION("Occasionally upon striking a foe "
+                               "it will discharge some electrical energy "
+                               "and cause terrible harm. ");
+            break;
+        case SPWPN_ORC_SLAYING:
+            APPEND_DESCRIPTION("It is especially effective against "
+                               "all of orcish descent. ");
+            break;
+        case SPWPN_VENOM:
+            if (launches_things(item.sub_type))
+                APPEND_DESCRIPTION("It poisons the unbranded ammo it fires. ");
+            else
+                APPEND_DESCRIPTION("It poisons the flesh of those it strikes. ");
+            break;
+        case SPWPN_PROTECTION:
+            APPEND_DESCRIPTION("It protects the one who wields it against "
+                               "injury (+5 to AC). ");
+            break;
+        case SPWPN_DRAINING:
+            APPEND_DESCRIPTION("A truly terrible weapon, "
+                               "it drains the life of those it strikes. ");
+            break;
+        case SPWPN_SPEED:
+            if (launches_things(item.sub_type))
             {
-            case SPWPN_SINGING_SWORD:
-                description += "This blessed weapon loves nothing more "
-                    "than to sing to its owner, "
-                    "whether they want it to or not. ";
-                break;
-            case SPWPN_WRATH_OF_TROG:
-                description += "This was the favourite weapon of "
-                    "the old god Trog, before he lost it one day. "
-                    "It induces a bloodthirsty berserker rage in "
-                    "anyone who uses it to strike another. ";
-                break;
-            case SPWPN_SCYTHE_OF_CURSES:
-                description += "This weapon carries a "
-                    "terrible and highly irritating curse. ";
-                break;
-            case SPWPN_MACE_OF_VARIABILITY:
-                description += "It is rather unreliable. ";
-                break;
-            case SPWPN_GLAIVE_OF_PRUNE:
-                description += "It is the creation of a mad god, and "
-                    "carries a curse which transforms anyone "
-                    "possessing it into a prune. Fortunately, "
-                    "the curse works very slowly, and one can "
-                    "use it briefly with no consequences "
-                    "worse than slightly purple skin and a few wrinkles. ";
-                break;
-            case SPWPN_SCEPTRE_OF_TORMENT:
-                description += "This truly accursed weapon is "
-                    "an instrument of Hell. ";
-                break;
-            case SPWPN_SWORD_OF_ZONGULDROK:
-                description += "This dreadful weapon is used "
-                    "at the user's peril. ";
-                break;
-            case SPWPN_SWORD_OF_CEREBOV:
-                description += "Eerie flames cover its twisted blade. ";
-                break;
-            case SPWPN_STAFF_OF_DISPATER:
-                description += "This legendary item can unleash "
-                    "the fury of Hell. ";
-                break;
-            case SPWPN_SCEPTRE_OF_ASMODEUS:
-                description += "It carries some of the powers of "
-                    "the arch-fiend Asmodeus. ";
-                break;
-            case SPWPN_SWORD_OF_POWER:
-                description += "It rewards the powerful with power "
-                    "and the meek with weakness. ";
-                break;
-            case SPWPN_KNIFE_OF_ACCURACY:
-                description += "It is almost unerringly accurate. ";
-                break;
-            case SPWPN_STAFF_OF_OLGREB:
-                description += "It was the magical weapon wielded by the "
-                    "mighty wizard Olgreb before he met his "
-                    "fate somewhere within these dungeons. It "
-                    "grants its wielder resistance to the "
-                    "effects of poison and increases their "
-                    "ability to use venomous magic, and "
-                    "carries magical powers which can be evoked. ";
-                break;
-            case SPWPN_VAMPIRES_TOOTH:
-                description += "It is lethally vampiric. ";
-                break;
-            case SPWPN_STAFF_OF_WUCAD_MU:
-                description += "Its power varies in proportion to "
-                    "its wielder's intelligence. "
-                    "Using it can be a bit risky. ";
-                break;
+                APPEND_DESCRIPTION("It allows its wielder to fire twice when "
+                                   "they would otherwise have fired only once. ");
             }
-
-            description += "$";
-        }
-        else if (item_ident( item, ISFLAG_KNOW_TYPE ))
-        {
-            // We know it's an artefact type weapon, but not what it does.
-            description += "$This weapon may have some hidden properties.$";
-        }
-    }
-    else if (is_unrandom_artefact( item )
-        && strlen(unrandart_descrip(1, item)) != 0)
-    {
-        description += unrandart_descrip(1, item);
-        description += "$";
-    }
-    else
-    {
-        if (verbose == 1)
-        {
-            switch (item.sub_type)
+            else
             {
-            case WPN_CLUB:
-                description += "A heavy piece of wood. ";
-                break;
-
-            case WPN_MACE:
-                description += "A long handle "
-                    "with a heavy lump on one end. ";
-                break;
-
-            case WPN_FLAIL:
-                description += "Like a mace, but with a length of chain "
-                    "between the handle and the lump of metal. ";
-                break;
-
-            case WPN_DAGGER:
-                description += "A long knife or a very short sword, "
-                    "which can be held or thrown. ";
-                break;
-
-            case WPN_KNIFE:
-                description += "A simple survival knife. "
-                    "Designed more for utility than combat, "
-                    "it looks quite capable of butchering a corpse. ";
-                break;
-
-            case WPN_MORNINGSTAR:
-                description += "A mace covered in spikes. ";
-                break;
-
-            case WPN_SHORT_SWORD:
-                description += "A sword with a short, slashing blade. ";
-                break;
-
-            case WPN_LONG_SWORD:
-                description += "A sword with a long, slashing blade. ";
-                break;
-
-            case WPN_GREAT_SWORD:
-                description += "A sword with a very long, heavy blade "
-                    "and a long handle. ";
-                break;
-
-            case WPN_SCIMITAR:
-                description += "A long sword with a curved blade. ";
-                break;
-
-            case WPN_HAND_AXE:
-                description += "An small axe designed for either hand combat "
-                               "or throwing. ";
-                               // "It might also make a good tool.";
-                break;
-
-            case WPN_BATTLEAXE:
-                description += "A large axe with a double-headed blade. ";
-                break;
-
-            case WPN_SPEAR:
-                description += "A long stick with a pointy blade on one end, "
-                    "to be held or thrown. ";
-                break;
-
-            case WPN_TRIDENT:
-                description +=
-                    "A hafted weapon with three points at one end. ";
-                break;
-
-            case WPN_HALBERD:
-                description +=
-                    "A long pole with a spiked axe head on one end. ";
-                break;
-
-            case WPN_SLING:
-                description +=
-                    "A piece of cloth and leather for launching stones, "
-                    "which do a small amount of damage on impact. ";
-                break;
-
-            case WPN_BOW:
-                description += "A curved piece of wood and string, "
-                    "for shooting arrows. It does good damage in combat, "
-                    "and a skilled user can use it to great effect. ";
-                break;
-
-            case WPN_BLOWGUN:
-                description += "A long, light tube, open at both ends.  Doing "
-                    "very little damage,  its main use is to fire poisoned "
-                    "needles from afar.  It makes very little noise. ";
-                break;
-
-            case WPN_CROSSBOW:
-                description += "A piece of machinery used for firing bolts, "
-                    "which takes some time to load and fire. "
-                    "It does very good damage in combat. ";
-                break;
-
-            case WPN_HAND_CROSSBOW:
-                description += "A small crossbow, for firing darts. ";
-                break;
-
-            case WPN_GLAIVE:
-                description +=
-                    "A pole with a large, heavy blade on one end. ";
-                break;
-
-            case WPN_QUARTERSTAFF:
-                description += "A sturdy wooden pole. ";
-                break;
-
-            case WPN_SCYTHE:
-                description +=
-                    "A farm implement, usually unsuited to combat. ";
-                break;
-
-            case WPN_GIANT_CLUB:
-                description += "A giant lump of wood, "
-                    "shaped for an ogre's hands. ";
-                break;
-
-            case WPN_GIANT_SPIKED_CLUB:
-                description +=
-                    "A giant lump of wood with sharp spikes at one end. ";
-                break;
-
-            case WPN_EVENINGSTAR:
-                description += "The opposite of a morningstar. ";
-                break;
-
-            case WPN_QUICK_BLADE:
-                description += "A small and magically quick sword. ";
-                break;
-
-            case WPN_KATANA:
-                description += "A very rare and extremely effective "
-                    "imported weapon, featuring a long "
-                    "single-edged blade. ";
-                break;
-
-            case WPN_EXECUTIONERS_AXE:
-                description += "A huge axe. ";
-                break;
-
-            case WPN_DOUBLE_SWORD:
-                description +=
-                    "A magical weapon with two razor-sharp blades. ";
-                break;
-
-            case WPN_TRIPLE_SWORD:
-                description += "A magical weapon with three "
-                    "great razor-sharp blades. ";
-                break;
-
-            case WPN_HAMMER:
-                description += "The kind of thing you hit nails with, "
-                    "adapted for battle. ";
-                break;
-
-            case WPN_ANCUS:
-                description += "A large and vicious toothed club. ";
-                break;
-
-            case WPN_WHIP:
-                description += "A whip. ";
-                break;
-
-            case WPN_SABRE:
-                description += "A sword with a medium length slashing blade. ";
-                break;
-
-            case WPN_DEMON_BLADE:
-                description +=
-                    "A terrible weapon, forged in the fires of Hell. ";
-                break;
-
-            case WPN_DEMON_WHIP:
-                description += "A terrible weapon, woven "
-                    "in the depths of the inferno. ";
-                break;
-
-            case WPN_DEMON_TRIDENT:
-                description +=
-                    "A terrible weapon, molded by fire and brimstone. ";
-                break;
-
-            case WPN_BROAD_AXE:
-                description += "An axe with a large blade. ";
-                break;
-
-            case WPN_WAR_AXE:
-                description += "An axe intended for hand to hand combat. ";
-                break;
-
-            case WPN_SPIKED_FLAIL:
-                description +=
-                    "A flail with large spikes on the metal lump. ";
-                break;
-
-            case WPN_GREAT_MACE:
-                description += "A large and heavy mace. ";
-                break;
-
-            case WPN_GREAT_FLAIL:
-                description += "A large and heavy flail. ";
-                break;
-
-            case WPN_FALCHION:
-                description += "A sword with a broad slashing blade. ";
-                break;
-
-            default:
-                DEBUGSTR("Unknown weapon");
+                APPEND_DESCRIPTION("It allows its wielder to attack twice when "
+                                   "they would otherwise have struck only once. ");
             }
-
-            description += "$";
+            break;
+        case SPWPN_VORPAL:
+            APPEND_DESCRIPTION("It inflicts extra damage upon your enemies. ");
+            break;
+        case SPWPN_FLAME:
+            APPEND_DESCRIPTION("It turns projectiles fired from it into "
+                               "bolts of fire. ");
+            break;
+        case SPWPN_FROST:
+            APPEND_DESCRIPTION("It turns projectiles fired from it into "
+                               "bolts of frost. ");
+            break;
+        case SPWPN_VAMPIRICISM:
+            APPEND_DESCRIPTION("It inflicts no extra harm, "
+                               "but heals its wielder somewhat when "
+                               "he or she strikes a living foe. ");
+            break;
+        case SPWPN_DISRUPTION:
+            APPEND_DESCRIPTION("It is a weapon blessed by Zin, "
+                               "and can inflict up to fourfold damage "
+                               "when used against the undead. ");
+            break;
+        case SPWPN_PAIN:
+            APPEND_DESCRIPTION("In the hands of one skilled in "
+                               "necromantic magic it inflicts "
+                               "extra damage on living creatures. ");
+            break;
+        case SPWPN_DISTORTION:
+            APPEND_DESCRIPTION("It warps and distorts space around it. ");
+            break;
+        case SPWPN_REACHING:
+            APPEND_DESCRIPTION("It can be evoked to extend its reach. ");
+            break;
         }
     }
 
-    if (verbose == 1 && !launches_things( item.sub_type ))
+    if (is_random_artefact(item))
     {
-        description += "$Damage rating: ";
-        append_value(description, property( item, PWPN_DAMAGE ), false);
-
-        description += "$Accuracy rating: ";
-        append_value(description, property( item, PWPN_HIT ), true);
-
-        description += "$Base attack delay: ";
-        append_value(description, property( item, PWPN_SPEED ) * 10, false);
-        description += "%%";
-    }
-    description += "$";
-
-    if (!is_fixed_artefact( item ))
-    {
-        int spec_ench = get_weapon_brand( item );
-
-        if (!is_random_artefact( item ) && verbose == 0)
-            spec_ench = SPWPN_NORMAL;
-
-        // special weapon descrip
-        if (spec_ench != SPWPN_NORMAL && item_ident( item, ISFLAG_KNOW_TYPE ))
+        if (item_ident(item, ISFLAG_KNOW_PROPERTIES))
         {
-            description += "$";
+            unsigned int old_length = description.length();
+            randart_descpr(description, item);
 
-            switch (spec_ench)
-            {
-            case SPWPN_FLAMING:
-                description += "It emits flame when wielded, "
-                    "causing extra injury to most foes "
-                    "and up to double damage against "
-                    "particularly susceptible opponents. ";
-                break;
-            case SPWPN_FREEZING:
-                description += "It has been specially enchanted to "
-                    "freeze those struck by it, causing "
-                    "extra injury to most foes and "
-                    "up to double damage against "
-                    "particularly susceptible opponents. ";
-                break;
-            case SPWPN_HOLY_WRATH:
-                description += "It has been blessed by the Shining One "
-                    "to harm undead and cause great damage to "
-                    "the unholy creatures of Hell or Pandemonium. ";
-                break;
-            case SPWPN_ELECTROCUTION:
-                description += "Occasionally upon striking a foe "
-                    "it will discharge some electrical energy "
-                    "and cause terrible harm. ";
-                break;
-            case SPWPN_ORC_SLAYING:
-                description += "It is especially effective against "
-                    "all of orcish descent. ";
-                break;
-            case SPWPN_VENOM:
-                if (launches_things( item.sub_type ))
-                    description += "It poisons the unbranded ammo it fires. ";
-                else
-                    description += "It poisons the flesh of those it strikes. ";
-                break;
-            case SPWPN_PROTECTION:
-                description += "It protects the one who wields it against "
-                    "injury (+5 to AC). ";
-                break;
-            case SPWPN_DRAINING:
-                description += "A truly terrible weapon, "
-                    "it drains the life of those it strikes. ";
-                break;
-            case SPWPN_SPEED:
-                if (launches_things( item.sub_type ))
-                {
-                    description += "It allows its wielder to fire twice when "
-                           "they would otherwise have fired only once. ";
-                }
-                else
-                {
-                    description += "It allows its wielder to attack twice when "
-                           "they would otherwise have struck only once. ";
-                }
-                break;
-            case SPWPN_VORPAL:
-                description += "It inflicts extra damage upon your enemies. ";
-                break;
-            case SPWPN_FLAME:
-                description += "It turns projectiles fired from it into "
-                    "bolts of fire. ";
-                break;
-            case SPWPN_FROST:
-                description += "It turns projectiles fired from it into "
-                    "bolts of frost. ";
-                break;
-            case SPWPN_VAMPIRICISM:
-                description += "It inflicts no extra harm, "
-                    "but heals its wielder somewhat when "
-                    "he or she strikes a living foe. ";
-                break;
-            case SPWPN_DISRUPTION:
-                description += "It is a weapon blessed by Zin, "
-                    "and can inflict up to fourfold damage "
-                    "when used against the undead. ";
-                break;
-            case SPWPN_PAIN:
-                description += "In the hands of one skilled in "
-                    "necromantic magic it inflicts "
-                    "extra damage on living creatures. ";
-                break;
-            case SPWPN_DISTORTION:
-                description += "It warps and distorts space around it. ";
-                break;
-            case SPWPN_REACHING:
-                description += "It can be evoked to extend its reach. ";
-                break;
-            }
+            if (description.length() == old_length)
+                APPEND_DESCRIPTION("$");
         }
-
-        if (is_random_artefact( item ))
+        else if (item_ident(item, ISFLAG_KNOW_TYPE))
         {
-            if (item_ident( item, ISFLAG_KNOW_PROPERTIES ))
-            {
-                unsigned int old_length = description.length();
-                randart_descpr( description, item );
-
-                if (description.length() == old_length)
-                    description += "$";
-            }
-            else if (item_ident( item, ISFLAG_KNOW_TYPE ))
-            {
-                description += "$This weapon may have some hidden properties.$";
-            }
-        }
-        else if (spec_ench != SPWPN_NORMAL && item_ident( item, ISFLAG_KNOW_TYPE ))
-        {
-            description += "$";
+            APPEND_DESCRIPTION("$This weapon may have some hidden properties.$");
         }
     }
-
-    if (item_known_cursed( item ))
+    else if (spec_ench != SPWPN_NORMAL && item_ident(item, ISFLAG_KNOW_TYPE))
     {
-        description += "$It has a curse placed upon it.";
+        APPEND_DESCRIPTION("$");
     }
+}
 
-    if (verbose == 1 && !launches_things( item.sub_type ))
-    {
+if (item_known_cursed(item))
+{
+    APPEND_DESCRIPTION("$It has a curse placed upon it.");
+}
+
+if (verbose == 1 && !launches_things( item.sub_type ))
+{
 #ifdef USE_NEW_COMBAT_STATS
-        const int str_weight = weapon_str_weight( item.base_type, item.sub_type );
+    const int str_weight = weapon_str_weight( item.base_type, item.sub_type );
 
-        if (str_weight >= 8)
-            description += "$This weapon is best used by the strong.";
-        else if (str_weight > 5)
-            description += "$This weapon is better for the strong.";
-        else if (str_weight <= 2)
-            description += "$This weapon is best used by the dexterous.";
-        else if (str_weight < 5)
-            description += "$This weapon is better for the dexterous.";
+    if (str_weight >= 8)
+        APPEND_DESCRIPTION("$This weapon is best used by the strong.");
+    else if (str_weight > 5)
+        APPEND_DESCRIPTION("$This weapon is better for the strong.");
+    else if (str_weight <= 2)
+        APPEND_DESCRIPTION("$This weapon is best used by the dexterous.");
+    else if (str_weight < 5)
+        APPEND_DESCRIPTION("$This weapon is better for the dexterous.");
 #endif
 
-        switch (hands_reqd_for_weapon(item.base_type, item.sub_type))
-        {
-        case HANDS_ONE_HANDED:
-            description += "$It is a one handed weapon.";
-            break;
-        case HANDS_ONE_OR_TWO_HANDED:
-            description += "$It can be used with one hand, or more "
-                    "effectively with two (i.e. when not using a shield).";
-            break;
-        case HANDS_TWO_HANDED:
-            description += "$It is a two handed weapon.";
-            break;
-        }
+    switch (hands_reqd_for_weapon(item.base_type, item.sub_type))
+    {
+    case HANDS_ONE_HANDED:
+        APPEND_DESCRIPTION("$It is a one handed weapon.");
+        break;
+    case HANDS_ONE_OR_TWO_HANDED:
+        APPEND_DESCRIPTION("$It can be used with one hand, or more "
+                                        "effectively with two (i.e. when not using a shield).");
+        break;
+    case HANDS_TWO_HANDED:
+        APPEND_DESCRIPTION("$It is a two handed weapon.");
+        break;
+    }
+}
+
+if (!is_random_artefact( item ))
+{
+    switch (get_equip_race( item ))
+    {
+    case ISFLAG_DWARVEN:
+        APPEND_DESCRIPTION("$It is well-crafted and very durable.");
+        break;
     }
 
-    if (!is_random_artefact( item ))
+    if (launches_things( item.sub_type ))
     {
         switch (get_equip_race( item ))
         {
         case ISFLAG_DWARVEN:
-            description += "$It is well-crafted and very durable.";
+            APPEND_DESCRIPTION("$It is most deadly when used with "
+                                            "dwarven ammunition.");
             break;
-        }
-
-        if (launches_things( item.sub_type ))
-        {
-            switch (get_equip_race( item ))
-            {
-            case ISFLAG_DWARVEN:
-                description += "$It is most deadly when used with "
-                    "dwarven ammunition.";
-                break;
-            case ISFLAG_ELVEN:
-                description += "$It is most deadly when used with "
-                    "elven ammunition.";
-                break;
-            case ISFLAG_ORCISH:
-                description += "$It is most deadly when used with "
-                    "orcish ammunition.";
-                break;
-            }
+        case ISFLAG_ELVEN:
+            APPEND_DESCRIPTION("$It is most deadly when used with "
+                                            "elven ammunition.");
+            break;
+        case ISFLAG_ORCISH:
+            APPEND_DESCRIPTION("$It is most deadly when used with "
+                                            "orcish ammunition.");
+            break;
         }
     }
+}
 
-    if (verbose == 1)
+if (verbose == 1)
+{
+    APPEND_DESCRIPTION("$It falls into the");
+
+    switch (item.sub_type)
     {
-        description += "$It falls into the";
-
-        switch (item.sub_type)
+    case WPN_SLING:
+        APPEND_DESCRIPTION(" 'slings' category. ");
+        break;
+    case WPN_BOW:
+        APPEND_DESCRIPTION(" 'bows' category. ");
+        break;
+    case WPN_HAND_CROSSBOW:
+    case WPN_CROSSBOW:
+        APPEND_DESCRIPTION(" 'crossbows' category. ");
+        break;
+    case WPN_BLOWGUN:
+        APPEND_DESCRIPTION(" 'darts' category. ");
+        break;
+    default:
+        // Melee weapons
+        switch (weapon_skill(item.base_type, item.sub_type))
         {
-        case WPN_SLING:
-            description += " 'slings' category. ";
+        case SK_SHORT_BLADES:
+            APPEND_DESCRIPTION(" 'short blades' category. ");
             break;
-        case WPN_BOW:
-            description += " 'bows' category. ";
+        case SK_LONG_SWORDS:
+            APPEND_DESCRIPTION(" 'long swords' category. ");
             break;
-        case WPN_HAND_CROSSBOW:
-        case WPN_CROSSBOW:
-            description += " 'crossbows' category. ";
+        case SK_AXES:
+            APPEND_DESCRIPTION(" 'axes' category. ");
             break;
-        case WPN_BLOWGUN:
-            description += " 'darts' category. ";
+        case SK_MACES_FLAILS:
+            APPEND_DESCRIPTION(" 'maces and flails' category. ");
+            break;
+        case SK_POLEARMS:
+            APPEND_DESCRIPTION(" 'pole-arms' category. ");
+            break;
+        case SK_STAVES:
+            APPEND_DESCRIPTION(" 'staves' category. ");
             break;
         default:
-            // Melee weapons
-            switch (weapon_skill(item.base_type, item.sub_type))
-            {
-            case SK_SHORT_BLADES:
-                description += " 'short blades' category. ";
-                break;
-            case SK_LONG_SWORDS:
-                description += " 'long swords' category. ";
-                break;
-            case SK_AXES:
-                description += " 'axes' category. ";
-                break;
-            case SK_MACES_FLAILS:
-                description += " 'maces and flails' category. ";
-                break;
-            case SK_POLEARMS:
-                description += " 'pole-arms' category. ";
-                break;
-            case SK_STAVES:
-                description += " 'staves' category. ";
-                break;
-            default:
-                description += " 'bug' category. ";
-                DEBUGSTR("Unknown weapon type");
-                break;
-            }
+            APPEND_DESCRIPTION(" 'bug' category. ");
+            DEBUGSTR("Unknown weapon type");
+            break;
         }
     }
+}
 
+
+    description = describe_text;
     return (description);
 }
 

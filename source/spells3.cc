@@ -712,7 +712,8 @@ bool entomb(void)
     char srx = 0, sry = 0;
     char number_built = 0;
 
-    FixedVector < unsigned char, 7 > safe_to_overwrite;
+    // FixedVector < unsigned char, 7 > safe_to_overwrite;
+    unsigned char safe_to_overwrite[7];
 
     // hack - passing chars through '...' promotes them to ints, which
     // barfs under gcc in fixvec.h.  So don't.
@@ -902,7 +903,8 @@ bool recall(char type_recalled)
     int start_count = 0;
     int step_value = 1;
     int end_count = (MAX_MONSTERS - 1);
-    FixedVector < char, 2 > empty;
+    // FixedVector < char, 2 > empty;
+    char empty[2];
     struct monsters *monster = 0;       // NULL {dlb}
 
     empty[0] = empty[1] = 0;

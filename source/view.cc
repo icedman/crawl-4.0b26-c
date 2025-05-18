@@ -47,11 +47,13 @@
 unsigned char your_sign;        // accessed as extern in transfor.cc and acr.cc
 unsigned char your_colour;      // accessed as extern in transfor.cc and acr.cc
 
-FixedArray < unsigned int, 20, 19 > show_backup;
+// FixedArray < unsigned int, 20, 19 > show_backup;
+unsigned int show_backup[20][19];
 
 unsigned char show_green;
 extern int stealth;             // defined in acr.cc
-extern FixedVector<char, 10>  Visible_Statue;        // defined in acr.cc
+// extern FixedVector<char, 10>  Visible_Statue;        // defined in acr.cc
+extern char Visible_Statue[10];
 
 // char colour_code_map(unsigned char map_value);
 char colour_code_map( int x, int y );
@@ -566,9 +568,11 @@ void viewwindow2(char draw_it, bool do_updates)
 #ifdef DOS_TERM
     // DOS functions like gettext() and puttext() can only
     // work with arrays of characters, not shorts.
-    FixedVector < unsigned char, BUFFER_SIZE > buffy;   //[800]; //392];
+    // FixedVector < unsigned char, BUFFER_SIZE > buffy;   //[800]; //392];
+    unsigned char buffy[BUFFER_SIZE];   //[800]; //392];
 #else
-    FixedVector < unsigned short, BUFFER_SIZE > buffy;   //[800]; //392];
+    // FixedVector < unsigned short, BUFFER_SIZE > buffy;   //[800]; //392];
+    unsigned short buffy[BUFFER_SIZE];   //[800]; //392];
 #endif
 
     unsigned short ch, color;
@@ -1435,11 +1439,13 @@ bool Cell::reachedUpper()
 }
 
 // the cell array
-static FixedVector < Cell, MAX_LIGHT_RADIUS + 1 > cells;
+// static FixedVector < Cell, MAX_LIGHT_RADIUS + 1 > cells;
+static Cell cells[MAX_LIGHT_RADIUS + 1];
 
 // the 'circle' array.  For any given row,  we won't check higher than
 // this given cell.
-static FixedVector < int, MAX_LIGHT_RADIUS + 1 > circle;
+// static FixedVector < int, MAX_LIGHT_RADIUS + 1 > circle;
+static int circle[MAX_LIGHT_RADIUS + 1];
 
 // current light radius
 static int LR = 0;
@@ -1515,8 +1521,11 @@ static int xycomp[8] = { 0, 1, -1, 0, 0, -1, 1, 0 };
 static int yxcomp[8] = { 0, 1, 1, 0, 0, -1, -1, 0 };
 static int yycomp[8] = { 1, 0, 0, 1, -1, 0, 0, -1 };
 
-static void los_octant(int o, FixedArray < unsigned int, 19, 19 > &sh,
-                       FixedArray < unsigned char, 80, 70 > &gr, int x_p,
+// static void los_octant(int o, FixedArray < unsigned int, 19, 19 > &sh,
+//                        FixedArray < unsigned char, 80, 70 > &gr, int x_p,
+//                        int y_p)
+static void los_octant(int o, unsigned int sh[19][19],
+                       unsigned char gr[80][70], int x_p,
                        int y_p)
 {
     int row, cell, top, south;
@@ -1707,8 +1716,10 @@ static void los_octant(int o, FixedArray < unsigned int, 19, 19 > &sh,
     }                           // end for - rows
 }
 
-void losight(FixedArray < unsigned int, 19, 19 > &sh,
-             FixedArray < unsigned char, 80, 70 > &gr, int x_p, int y_p)
+// void losight(FixedArray < unsigned int, 19, 19 > &sh,
+//              FixedArray < unsigned char, 80, 70 > &gr, int x_p, int y_p)
+void losight(unsigned int sh[19][19],
+             unsigned char gr[80][70], int x_p, int y_p)
 {
     int o;
 
@@ -3001,7 +3012,8 @@ static void get_non_ibm_symbol(unsigned int object, unsigned short *ch,
 void viewwindow3(char draw_it, bool do_updates)
 {
     int bufcount = 0;
-    FixedVector < unsigned short, 1500 > buffy;  //[800]; //392];
+    // FixedVector < unsigned short, 1500 > buffy;  //[800]; //392];
+    unsigned short buffy[1500];
 
     unsigned short ch, color;
 

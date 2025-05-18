@@ -47,9 +47,13 @@ enum
 // 100 == more than one altar; or
 //   # == which god for remaining numbers.
 
-FixedArray<unsigned char, MAX_LEVELS, MAX_BRANCHES> altars_present;
-FixedVector<char, MAX_BRANCHES> stair_level;
-FixedArray<unsigned char, MAX_LEVELS, MAX_BRANCHES> feature;
+// FixedArray<unsigned char, MAX_LEVELS, MAX_BRANCHES> altars_present;
+// FixedVector<char, MAX_BRANCHES> stair_level;
+// FixedArray<unsigned char, MAX_LEVELS, MAX_BRANCHES> feature;
+
+unsigned char altars_present[MAX_LEVELS][MAX_BRANCHES];
+char stair_level[MAX_BRANCHES];
+unsigned char feature[MAX_LEVELS][MAX_BRANCHES];
 
 int map_lines = 0; //mv: number of lines already printed on "over-map" screen
 

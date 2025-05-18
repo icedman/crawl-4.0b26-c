@@ -2247,7 +2247,8 @@ static bool handle_special_ability(struct monsters *monster, bolt & beem)
 {
     bool used = false;
 
-    FixedArray < unsigned int, 19, 19 > show;
+    // FixedArray < unsigned int, 19, 19 > show;
+    unsigned int show[19][19];
 
     if (!mons_near( monster )
         || monster->behaviour == BEH_SLEEP
@@ -3355,7 +3356,8 @@ void handle_monsters(void)
     struct bolt beem;
     int         i;
 
-    FixedArray < unsigned int, 19, 19 > show;
+    // FixedArray < unsigned int, 19, 19 > show;
+    unsigned int show[19][19];
 
 //    losight(show, grd, you.x_pos, you.y_pos);
 
@@ -4031,7 +4033,8 @@ static bool handle_pickup(struct monsters *monster)
 
 static void monster_move(struct monsters *monster)
 {
-    FixedArray < bool, 3, 3 > good_move;
+    // FixedArray < bool, 3, 3 > good_move;
+    bool good_move[3][3];
     int count_x, count_y, count;
     int okmove = DNGN_SHALLOW_WATER;
 
@@ -4853,7 +4856,9 @@ bool message_current_target(void)
 // aaah, the simple joys of pointer arithmetic! {dlb}:
 unsigned int monster_index(struct monsters *monster)
 {
-    return (monster - menv.buffer());
+    // todo!
+    return monster - menv;
+    // return (monster - menv.buffer());
 }                               // end monster_index()
 
 bool hurt_monster(struct monsters * victim, int damage_dealt)

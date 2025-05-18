@@ -34,7 +34,8 @@ extern char info[INFO_SIZE];         // defined in acr.cc {dlb}
 extern unsigned char show_green;     // defined in view.cc {dlb}
 
 // defined in mon-util.cc -- w/o this screen redraws *really* slow {dlb}
-extern FixedVector<unsigned short, 1000> mcolour;  
+// extern FixedVector<unsigned short, 1000> mcolour;  
+extern unsigned short mcolour[1000];  
 
 #ifdef SHORT_FILE_NAMES
     const int kNameLen = 30;
@@ -190,7 +191,8 @@ struct player
 
   char run_x;
   char run_y;
-  FixedVector< run_check_dir, 3 > run_check; // array of grids to check
+  // FixedVector< run_check_dir, 3 > run_check; // array of grids to check
+  run_check_dir run_check[3];
   char running;
 
   char special_wield;
@@ -209,7 +211,8 @@ struct player
   int y_pos;
 
   int hunger;
-  FixedVector<char, NUM_EQUIP> equip;
+  // FixedVector<char, NUM_EQUIP> equip;
+  char equip[NUM_EQUIP];
 
   int hp;
   int hp_max;
@@ -257,11 +260,14 @@ struct player
 
   char shield_blocks;         // number of shield blocks since last action
 
-  FixedVector< item_def, ENDOFPACK > inv;
+  // FixedVector< item_def, ENDOFPACK > inv;
+  item_def inv[ENDOFPACK];
 
   int burden;
   char burden_state;
-  FixedVector<unsigned char, 25> spells;
+  // FixedVector<unsigned char, 25> spells;
+  unsigned char spells[25];
+
   char spell_no;
   unsigned char char_direction;          //
 
@@ -271,7 +277,8 @@ struct player
 
   // durational things. Why didn't I do this for haste etc 
   // right from the start? Oh well.
-  FixedVector<int, NUM_DURATIONS> duration; 
+  // FixedVector<int, NUM_DURATIONS> duration; 
+  int duration[NUM_DURATIONS]; 
 
   int invis;
   int conf;
@@ -289,45 +296,65 @@ struct player
 
   int berserk_penalty;                // pelnalty for moving while berserk
 
-  FixedVector<unsigned char, 30> attribute;        // see ATTRIBUTES in enum.h
+  // FixedVector<unsigned char, 30> attribute;        // see ATTRIBUTES in enum.h
+  unsigned char attribute[30];        // see ATTRIBUTES in enum.h
 
   char is_undead;                     // see UNDEAD_STATES in enum.h
 
   // std::queue< delay_queue_item >  delay_queue;  // pending actions
   delay_queue_t delay_queue;
 
-  FixedVector<unsigned char, 50>  skills;
-  FixedVector<unsigned char, 50>  practise_skill;
-  FixedVector<unsigned int, 50>   skill_points;
-  FixedVector<unsigned char, 50>  skill_order;
+  // FixedVector<unsigned char, 50>  skills;
+  // FixedVector<unsigned char, 50>  practise_skill;
+  // FixedVector<unsigned int, 50>   skill_points;
+  // FixedVector<unsigned char, 50>  skill_order;
+
+  unsigned char skills[50];
+  unsigned char practise_skill[50];
+  unsigned int skill_points[50];
+  unsigned char skill_order[50];
+
   int  skill_cost_level;
   int  total_skill_points;
   int  exp_available;
 
-  FixedArray<unsigned char, 5, 50> item_description;
-  FixedVector<unsigned char, 50> unique_items;
-  FixedVector<unsigned char, 50> unique_creatures;
+  // FixedArray<unsigned char, 5, 50> item_description;
+  // FixedVector<unsigned char, 50> unique_items;
+  // FixedVector<unsigned char, 50> unique_creatures;
+
+  unsigned char item_description[5][50];
+  unsigned char unique_items[50];
+  unsigned char unique_creatures[50];
+
+
   char level_type;
 
   char where_are_you;
 
-  FixedVector<unsigned char, 30> branch_stairs;
+  // FixedVector<unsigned char, 30> branch_stairs;
+  unsigned char branch_stairs[30];
 
   char religion;
   unsigned char piety;
   unsigned char gift_timeout;
-  FixedVector<unsigned char, MAX_NUM_GODS>  penance;
-  FixedVector<unsigned char, MAX_NUM_GODS>  worshipped;
+  // FixedVector<unsigned char, MAX_NUM_GODS>  penance;
+  // FixedVector<unsigned char, MAX_NUM_GODS>  worshipped;
+  unsigned char penance[MAX_NUM_GODS];
+  unsigned char worshipped[MAX_NUM_GODS];
 
 
-  FixedVector<unsigned char, 100> mutation;
-  FixedVector<unsigned char, 100> demon_pow;
+  // FixedVector<unsigned char, 100> mutation;
+  // FixedVector<unsigned char, 100> demon_pow;
+  unsigned char mutation[100];
+  unsigned char demon_pow[100];
+
   unsigned char magic_contamination;
 
   char confusing_touch;
   char sure_blade;
 
-  FixedVector<unsigned char, 50> had_book;
+  // FixedVector<unsigned char, 50> had_book;
+  unsigned char had_book[50];
 
   unsigned char betrayal;
   unsigned char normal_vision;        // how far the species gets to see
@@ -353,8 +380,10 @@ struct player
   //
   // In other words, the spell table contains hard links and the ability
   // table contains soft links.
-  FixedVector<int, 52>  spell_letter_table;   // ref to spell by slot
-  FixedVector<int, 52>  ability_letter_table; // ref to ability by enum
+  // FixedVector<int, 52>  spell_letter_table;   // ref to spell by slot
+  // FixedVector<int, 52>  ability_letter_table; // ref to ability by enum
+    int spell_letter_table[50];
+    int ability_letter_table[50];
 };
 
 extern struct player you;
@@ -373,11 +402,13 @@ struct monsters
     unsigned char y;
     unsigned char target_x;
     unsigned char target_y;
-    FixedVector<int, 8> inv;
+    // FixedVector<int, 8> inv;
+    int inv[8];
     unsigned char attitude;            // from MONS_ATTITUDE
     unsigned int behaviour;
     unsigned int foe;
-    FixedVector<unsigned int, NUM_MON_ENCHANTS> enchantment;
+    // FixedVector<unsigned int, NUM_MON_ENCHANTS> enchantment;
+    unsigned int enchantment[NUM_MON_ENCHANTS];
     unsigned char flags;               // bitfield of boolean flags
     unsigned int number;               // #heads (hydra), etc.
     int foe_memory;                    // how long to 'remember' foe x,y
@@ -400,7 +431,8 @@ struct shop_struct
     unsigned char       type;
     unsigned char       level;
 
-    FixedVector<unsigned char, 3> keeper_name;
+    // FixedVector<unsigned char, 3> keeper_name;
+    unsigned char keeper_name[3];
 };
 
 struct trap_struct
@@ -415,26 +447,52 @@ struct crawl_environment
     unsigned char rock_colour;
     unsigned char floor_colour;
 
-    FixedVector< item_def, MAX_ITEMS >       item;  // item list
-    FixedVector< monsters, MAX_MONSTERS >    mons;  // monster list
+    // FixedVector< item_def, MAX_ITEMS >       item;  // item list
+    // FixedVector< monsters, MAX_MONSTERS >    mons;  // monster list
 
-    FixedArray< unsigned char, GXM, GYM >    grid;  // terrain grid
-    FixedArray< unsigned char, GXM, GYM >    mgrid; // monster grid
-    FixedArray< int, GXM, GYM >              igrid; // item grid
-    FixedArray< unsigned char, GXM, GYM >    cgrid; // cloud grid
+    // FixedArray< unsigned char, GXM, GYM >    grid;  // terrain grid
+    // FixedArray< unsigned char, GXM, GYM >    mgrid; // monster grid
+    // FixedArray< int, GXM, GYM >              igrid; // item grid
+    // FixedArray< unsigned char, GXM, GYM >    cgrid; // cloud grid
 
-    FixedArray< unsigned char, GXM, GYM >    map;   // discovered terrain
+    // FixedArray< unsigned char, GXM, GYM >    map;   // discovered terrain
 
-    FixedArray< unsigned int, 19, 19>        show;      // view window char 
-    FixedArray< unsigned short, 19, 19>      show_col;  // view window colour
+    // FixedArray< unsigned int, 19, 19>        show;      // view window char 
+    // FixedArray< unsigned short, 19, 19>      show_col;  // view window colour
 
-    FixedVector< cloud_struct, MAX_CLOUDS >  cloud; // cloud list
+    // FixedVector< cloud_struct, MAX_CLOUDS >  cloud; // cloud list
+    // unsigned char cloud_no;
+
+    // FixedVector< shop_struct, MAX_SHOPS >    shop;  // shop list
+    // FixedVector< trap_struct, MAX_TRAPS >    trap;  // trap list
+
+    // FixedVector< int, 20 >   mons_alloc;
+
+    // Item and monster lists
+    item_def  item[MAX_ITEMS];
+    monsters  mons[MAX_MONSTERS];
+
+    // Terrain and grids
+    unsigned char grid[GXM][GYM];   // terrain grid
+    unsigned char mgrid[GXM][GYM];  // monster grid
+    int          igrid[GXM][GYM];   // item grid
+    unsigned char cgrid[GXM][GYM];  // cloud grid
+    unsigned char map[GXM][GYM];    // discovered terrain
+
+    // View window
+    unsigned int    show[19][19];       // view window characters
+    unsigned short  show_col[19][19];   // view window colors
+
+    // Cloud and others
+    cloud_struct cloud[MAX_CLOUDS];
     unsigned char cloud_no;
 
-    FixedVector< shop_struct, MAX_SHOPS >    shop;  // shop list
-    FixedVector< trap_struct, MAX_TRAPS >    trap;  // trap list
+    shop_struct shop[MAX_SHOPS];
+    trap_struct trap[MAX_TRAPS];
 
-    FixedVector< int, 20 >   mons_alloc;
+    // Optional: allocate tracker for monster allocation
+    int mons_alloc[20];
+
     int                      trap_known;
     double                   elapsed_time; // used during level load
 };
@@ -445,7 +503,9 @@ extern struct crawl_environment env;
 struct ghost_struct
 {
     char name[20];
-    FixedVector< short, NUM_GHOST_VALUES > values;
+    // FixedVector< short, NUM_GHOST_VALUES > values;
+    // short values[NUM_GHOST_VALUES];
+    short values[NUM_GHOST_VALUES];
 };
 
 
@@ -498,7 +558,8 @@ struct game_options
     bool        no_dark_brand;  // Attribute for branding friendly monsters
 
     int         fire_items_start; // index of first item for fire command
-    FixedVector<int, NUM_FIRE_TYPES>  fire_order; // order for 'f' command
+    // FixedVector<int, NUM_FIRE_TYPES>  fire_order; // order for 'f' command
+    int fire_order[NUM_FIRE_TYPES]; // order for 'f' command
 
     bool        auto_list;      // automatically jump to appropriate item lists
 

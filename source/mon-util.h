@@ -159,7 +159,8 @@ struct monsterentry
 /* ***********************************************************************
  * called from: acr
  * *********************************************************************** */
-void mons_init( FixedVector<unsigned short, 1000>& colour );
+// void mons_init( FixedVector<unsigned short, 1000>& colour );
+void mons_init(unsigned short colour[1000]);
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************

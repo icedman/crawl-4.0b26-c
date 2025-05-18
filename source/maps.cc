@@ -21,98 +21,98 @@
 #include "stuff.h"
 
 
-static char vault_1(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char vault_2(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char vault_3(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char vault_4(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char vault_5(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char vault_6(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char vault_7(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char vault_8(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char vault_9(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char vault_10(char vgrid[81][81], FixedVector<int, 7>& mons_array);
+static char vault_1(char vgrid[81][81], int mons_array[7]);
+static char vault_2(char vgrid[81][81], int mons_array[7]);
+static char vault_3(char vgrid[81][81], int mons_array[7]);
+static char vault_4(char vgrid[81][81], int mons_array[7]);
+static char vault_5(char vgrid[81][81], int mons_array[7]);
+static char vault_6(char vgrid[81][81], int mons_array[7]);
+static char vault_7(char vgrid[81][81], int mons_array[7]);
+static char vault_8(char vgrid[81][81], int mons_array[7]);
+static char vault_9(char vgrid[81][81], int mons_array[7]);
+static char vault_10(char vgrid[81][81], int mons_array[7]);
 
 
-static char antaeus(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char asmodeus(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char beehive(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char box_level(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char castle_dis(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char elf_hall(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char ereshkigal(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char farm_and_country(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char fort_yaktaur(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char hall_of_Zot(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char hall_of_blades(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char gloorx_vloq(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-//static char mollusc(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char my_map(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char mnoleg(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char cerebov(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char orc_temple(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char lom_lobon(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char slime_pit(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char snake_pit(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char swamp(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char temple(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char tomb_1(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char tomb_2(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char tomb_3(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char vaults_vault(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char vestibule_map(char vgrid[81][81], FixedVector<int, 7>& mons_array);
+static char antaeus(char vgrid[81][81], int mons_array[7]);
+static char asmodeus(char vgrid[81][81], int mons_array[7]);
+static char beehive(char vgrid[81][81], int mons_array[7]);
+static char box_level(char vgrid[81][81], int mons_array[7]);
+static char castle_dis(char vgrid[81][81], int mons_array[7]);
+static char elf_hall(char vgrid[81][81], int mons_array[7]);
+static char ereshkigal(char vgrid[81][81], int mons_array[7]);
+static char farm_and_country(char vgrid[81][81], int mons_array[7]);
+static char fort_yaktaur(char vgrid[81][81], int mons_array[7]);
+static char hall_of_Zot(char vgrid[81][81], int mons_array[7]);
+static char hall_of_blades(char vgrid[81][81], int mons_array[7]);
+static char gloorx_vloq(char vgrid[81][81], int mons_array[7]);
+//static char mollusc(char vgrid[81][81], int mons_array[7]);
+static char my_map(char vgrid[81][81], int mons_array[7]);
+static char mnoleg(char vgrid[81][81], int mons_array[7]);
+static char cerebov(char vgrid[81][81], int mons_array[7]);
+static char orc_temple(char vgrid[81][81], int mons_array[7]);
+static char lom_lobon(char vgrid[81][81], int mons_array[7]);
+static char slime_pit(char vgrid[81][81], int mons_array[7]);
+static char snake_pit(char vgrid[81][81], int mons_array[7]);
+static char swamp(char vgrid[81][81], int mons_array[7]);
+static char temple(char vgrid[81][81], int mons_array[7]);
+static char tomb_1(char vgrid[81][81], int mons_array[7]);
+static char tomb_2(char vgrid[81][81], int mons_array[7]);
+static char tomb_3(char vgrid[81][81], int mons_array[7]);
+static char vaults_vault(char vgrid[81][81], int mons_array[7]);
+static char vestibule_map(char vgrid[81][81], int mons_array[7]);
 
 
-static char minivault_1(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_2(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_3(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_4(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_5(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_6(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_7(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_8(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_9(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_10(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_11(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_12(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_13(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_14(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_15(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_16(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_17(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_18(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_19(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_20(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_21(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_22(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_23(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_24(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_25(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_26(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_27(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_28(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_29(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_30(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_31(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_32(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_33(char vgrid[81][81], FixedVector<int, 7>& mons_array);
+static char minivault_1(char vgrid[81][81], int mons_array[7]);
+static char minivault_2(char vgrid[81][81], int mons_array[7]);
+static char minivault_3(char vgrid[81][81], int mons_array[7]);
+static char minivault_4(char vgrid[81][81], int mons_array[7]);
+static char minivault_5(char vgrid[81][81], int mons_array[7]);
+static char minivault_6(char vgrid[81][81], int mons_array[7]);
+static char minivault_7(char vgrid[81][81], int mons_array[7]);
+static char minivault_8(char vgrid[81][81], int mons_array[7]);
+static char minivault_9(char vgrid[81][81], int mons_array[7]);
+static char minivault_10(char vgrid[81][81], int mons_array[7]);
+static char minivault_11(char vgrid[81][81], int mons_array[7]);
+static char minivault_12(char vgrid[81][81], int mons_array[7]);
+static char minivault_13(char vgrid[81][81], int mons_array[7]);
+static char minivault_14(char vgrid[81][81], int mons_array[7]);
+static char minivault_15(char vgrid[81][81], int mons_array[7]);
+static char minivault_16(char vgrid[81][81], int mons_array[7]);
+static char minivault_17(char vgrid[81][81], int mons_array[7]);
+static char minivault_18(char vgrid[81][81], int mons_array[7]);
+static char minivault_19(char vgrid[81][81], int mons_array[7]);
+static char minivault_20(char vgrid[81][81], int mons_array[7]);
+static char minivault_21(char vgrid[81][81], int mons_array[7]);
+static char minivault_22(char vgrid[81][81], int mons_array[7]);
+static char minivault_23(char vgrid[81][81], int mons_array[7]);
+static char minivault_24(char vgrid[81][81], int mons_array[7]);
+static char minivault_25(char vgrid[81][81], int mons_array[7]);
+static char minivault_26(char vgrid[81][81], int mons_array[7]);
+static char minivault_27(char vgrid[81][81], int mons_array[7]);
+static char minivault_28(char vgrid[81][81], int mons_array[7]);
+static char minivault_29(char vgrid[81][81], int mons_array[7]);
+static char minivault_30(char vgrid[81][81], int mons_array[7]);
+static char minivault_31(char vgrid[81][81], int mons_array[7]);
+static char minivault_32(char vgrid[81][81], int mons_array[7]);
+static char minivault_33(char vgrid[81][81], int mons_array[7]);
 
 //jmf: originals and slim wrappers to fit into don's non-switch
-static char minivault_34(char vgrid[81][81], FixedVector<int, 7>& mons_array, bool orientation);
-static char minivault_35(char vgrid[81][81], FixedVector<int, 7>& mons_array, bool orientation);
-static char minivault_34_a(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_34_b(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_35_a(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char minivault_35_b(char vgrid[81][81], FixedVector<int, 7>& mons_array);
+static char minivault_34(char vgrid[81][81], int mons_array[7], bool orientation);
+static char minivault_35(char vgrid[81][81], int mons_array[7], bool orientation);
+static char minivault_34_a(char vgrid[81][81], int mons_array[7]);
+static char minivault_34_b(char vgrid[81][81], int mons_array[7]);
+static char minivault_35_a(char vgrid[81][81], int mons_array[7]);
+static char minivault_35_b(char vgrid[81][81], int mons_array[7]);
 
-static char rand_demon_1(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char rand_demon_2(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char rand_demon_3(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char rand_demon_4(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char rand_demon_5(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char rand_demon_6(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char rand_demon_7(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char rand_demon_8(char vgrid[81][81], FixedVector<int, 7>& mons_array);
-static char rand_demon_9(char vgrid[81][81], FixedVector<int, 7>& mons_array);
+static char rand_demon_1(char vgrid[81][81], int mons_array[7]);
+static char rand_demon_2(char vgrid[81][81], int mons_array[7]);
+static char rand_demon_3(char vgrid[81][81], int mons_array[7]);
+static char rand_demon_4(char vgrid[81][81], int mons_array[7]);
+static char rand_demon_5(char vgrid[81][81], int mons_array[7]);
+static char rand_demon_6(char vgrid[81][81], int mons_array[7]);
+static char rand_demon_7(char vgrid[81][81], int mons_array[7]);
+static char rand_demon_8(char vgrid[81][81], int mons_array[7]);
+static char rand_demon_9(char vgrid[81][81], int mons_array[7]);
 
 
 
@@ -127,7 +127,7 @@ static char rand_demon_9(char vgrid[81][81], FixedVector<int, 7>& mons_array);
 
 // make sure that vault_n, where n is a number, is a vault which can be put
 // anywhere, while other vault names are for specific level ranges, etc.
-// char vault_main( char vgrid[81][81], FixedVector<int, 7>& mons_array, int vault_force, int many_many )
+// char vault_main( char vgrid[81][81], int mons_array[7], int vault_force, int many_many )
 char vault_main( char vgrid[81][81], int mons_array[7], int vault_force, int many_many )
 {
 
@@ -342,7 +342,7 @@ char vault_main( char vgrid[81][81], int mons_array[7], int vault_force, int man
         on each map (it is 1-7, not 0-6) {dlb}
  */
 
-static char vault_1(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char vault_1(char vgrid[81][81], int mons_array[7])
 {     // my first vault
     strcpy(vgrid[0], "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
     strcpy(vgrid[1], "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
@@ -389,7 +389,7 @@ static char vault_1(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char vault_2(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char vault_2(char vgrid[81][81], int mons_array[7])
 {     // cell vault
     UNUSED( mons_array );
 
@@ -434,7 +434,7 @@ static char vault_2(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char vault_3(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char vault_3(char vgrid[81][81], int mons_array[7])
 {     // little maze vault
     UNUSED( mons_array );
 
@@ -482,7 +482,7 @@ static char vault_3(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char vault_4(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char vault_4(char vgrid[81][81], int mons_array[7])
 {     // thingy vault
     UNUSED( mons_array );
 
@@ -527,7 +527,7 @@ static char vault_4(char vgrid[81][81], FixedVector<int, 7>& mons_array)
     return MAP_SOUTHWEST;
 }
 
-static char vault_5(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char vault_5(char vgrid[81][81], int mons_array[7])
 {     // hourglass vault
     UNUSED( mons_array );
 
@@ -573,7 +573,7 @@ static char vault_5(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char vault_6(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char vault_6(char vgrid[81][81], int mons_array[7])
 {     // a more Angbandy vault
     UNUSED( mons_array );
 
@@ -620,7 +620,7 @@ static char vault_6(char vgrid[81][81], FixedVector<int, 7>& mons_array)
     return MAP_NORTHEAST;
 }
 
-static char vault_7(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char vault_7(char vgrid[81][81], int mons_array[7])
 {     // four-leaf vault
     UNUSED( mons_array );
 
@@ -664,7 +664,7 @@ static char vault_7(char vgrid[81][81], FixedVector<int, 7>& mons_array)
     return MAP_NORTHWEST;
 }
 
-static char vault_8(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char vault_8(char vgrid[81][81], int mons_array[7])
 {     // cross vault
     UNUSED( mons_array );
 
@@ -709,7 +709,7 @@ static char vault_8(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char vault_9(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char vault_9(char vgrid[81][81], int mons_array[7])
 {     // another thingy vault 
     UNUSED( mons_array );
 
@@ -755,7 +755,7 @@ static char vault_9(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char vault_10(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char vault_10(char vgrid[81][81], int mons_array[7])
 {    // impenetrable vault
     UNUSED( mons_array );
 
@@ -801,7 +801,7 @@ static char vault_10(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char orc_temple(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char orc_temple(char vgrid[81][81], int mons_array[7])
 {
     for (unsigned char i = 0; i < 81; i++)
         strcpy(vgrid[i], "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
@@ -852,7 +852,7 @@ static char orc_temple(char vgrid[81][81], FixedVector<int, 7>& mons_array)
     return MAP_SOUTHWEST;
 }
 
-static char my_map(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char my_map(char vgrid[81][81], int mons_array[7])
 {     // by Matthew Ludivico
 
     for (unsigned char i = 0; i < 81; i++)
@@ -904,7 +904,7 @@ static char my_map(char vgrid[81][81], FixedVector<int, 7>& mons_array)
     return MAP_SOUTHWEST;
 }
 
-static char farm_and_country(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char farm_and_country(char vgrid[81][81], int mons_array[7])
 {     // by Matthew Ludivico (mll6@lehigh.edu)
 
     for (unsigned char i = 0; i < 81; i++)
@@ -993,7 +993,7 @@ static char farm_and_country(char vgrid[81][81], FixedVector<int, 7>& mons_array
 }
 
 
-static char fort_yaktaur(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char fort_yaktaur(char vgrid[81][81], int mons_array[7])
 {     // by Matthew Ludivico (mll6@lehigh.edu)
 
     for (unsigned char i = 0; i < 81; i++)
@@ -1046,7 +1046,7 @@ static char fort_yaktaur(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char box_level(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char box_level(char vgrid[81][81], int mons_array[7])
 {     // by John Savard
     UNUSED( mons_array );
 
@@ -1125,7 +1125,7 @@ static char box_level(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char vestibule_map(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char vestibule_map(char vgrid[81][81], int mons_array[7])
 {     // this is the vestibule
 
     strcpy(vgrid[0], "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
@@ -1211,7 +1211,7 @@ static char vestibule_map(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char castle_dis(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char castle_dis(char vgrid[81][81], int mons_array[7])
 {     // Dispater's castle - rest of level filled up with plan_4 (irregular city)
 
     strcpy(vgrid[0], "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
@@ -1263,7 +1263,7 @@ static char castle_dis(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char asmodeus(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char asmodeus(char vgrid[81][81], int mons_array[7])
 {
 
     strcpy(vgrid[0], "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
@@ -1348,7 +1348,7 @@ static char asmodeus(char vgrid[81][81], FixedVector<int, 7>& mons_array)
     return MAP_ENCOMPASS;
 }
 
-static char antaeus(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char antaeus(char vgrid[81][81], int mons_array[7])
 {     // bottom of Cocytus. This needs work
 
     strcpy(vgrid[0], "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
@@ -1434,7 +1434,7 @@ static char antaeus(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char ereshkigal(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char ereshkigal(char vgrid[81][81], int mons_array[7])
 {     // Tartarus
       // note that the tomb on the right isn't supposed to have any doors
 
@@ -1521,7 +1521,7 @@ static char ereshkigal(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char mnoleg(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char mnoleg(char vgrid[81][81], int mons_array[7])
 {
 
     for (unsigned char i = 0; i < 81; i++)
@@ -1576,7 +1576,7 @@ static char mnoleg(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char lom_lobon(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char lom_lobon(char vgrid[81][81], int mons_array[7])
 {
 
     strcpy(vgrid[0], "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
@@ -1628,7 +1628,7 @@ static char lom_lobon(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char cerebov(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char cerebov(char vgrid[81][81], int mons_array[7])
 {     // you might not want to teleport too much on this level -
       // unless you can reliably teleport away again.
 
@@ -1684,7 +1684,7 @@ static char cerebov(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char gloorx_vloq(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char gloorx_vloq(char vgrid[81][81], int mons_array[7])
 {
 
     for (unsigned char i = 0; i < 81; i++)
@@ -1737,7 +1737,7 @@ static char gloorx_vloq(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char beehive(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char beehive(char vgrid[81][81], int mons_array[7])
 {
 
     strcpy(vgrid[0], "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
@@ -1823,7 +1823,7 @@ static char beehive(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char vaults_vault(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char vaults_vault(char vgrid[81][81], int mons_array[7])
 {     // last level of the vaults -- dungeon.cc will change all these 'x's
 
     strcpy(vgrid[0], "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
@@ -1909,7 +1909,7 @@ static char vaults_vault(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char snake_pit(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char snake_pit(char vgrid[81][81], int mons_array[7])
 {     // Hey, this looks a bit like a face ...
 
     for (unsigned char i = 0; i < 81; i++)
@@ -1962,7 +1962,7 @@ static char snake_pit(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char elf_hall(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char elf_hall(char vgrid[81][81], int mons_array[7])
 {
 
     strcpy(vgrid[0],  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
@@ -2016,7 +2016,7 @@ static char elf_hall(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 
 // Slime pit take is reduced pending an increase in difficulty 
 // of this subdungeon. -- bwr
-static char slime_pit(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char slime_pit(char vgrid[81][81], int mons_array[7])
 {
 
     strcpy(vgrid[0], "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
@@ -2103,7 +2103,7 @@ static char slime_pit(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char hall_of_blades(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char hall_of_blades(char vgrid[81][81], int mons_array[7])
 {
 
     strcpy(vgrid[0], "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
@@ -2155,7 +2155,7 @@ static char hall_of_blades(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char hall_of_Zot(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char hall_of_Zot(char vgrid[81][81], int mons_array[7])
 {
 
     strcpy(vgrid[0],  "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
@@ -2207,7 +2207,7 @@ static char hall_of_Zot(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char temple(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char temple(char vgrid[81][81], int mons_array[7])
 {     // this is the ecumenical temple level
     UNUSED( mons_array );
 
@@ -2286,7 +2286,7 @@ static char temple(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char tomb_1(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char tomb_1(char vgrid[81][81], int mons_array[7])
 {
 
     strcpy(vgrid[0], "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
@@ -2372,7 +2372,7 @@ static char tomb_1(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char tomb_2(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char tomb_2(char vgrid[81][81], int mons_array[7])
 {
 
     strcpy(vgrid[0], "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
@@ -2458,7 +2458,7 @@ static char tomb_2(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char tomb_3(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char tomb_3(char vgrid[81][81], int mons_array[7])
 {
 
     strcpy(vgrid[0], "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");
@@ -2545,7 +2545,7 @@ static char tomb_3(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 
 
 
-static char swamp(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char swamp(char vgrid[81][81], int mons_array[7])
 {     // NB - most of the 'x's here will be set to water in dungeon.cc
 
     for (unsigned char i = 0; i < 81; i++)
@@ -2605,7 +2605,7 @@ static char swamp(char vgrid[81][81], FixedVector<int, 7>& mons_array)
    Remember, minivaults are always sidewards
 */
 
-static char minivault_1(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_1(char vgrid[81][81], int mons_array[7])
 {
     UNUSED( mons_array );
 
@@ -2626,7 +2626,7 @@ static char minivault_1(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_2(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_2(char vgrid[81][81], int mons_array[7])
 {
     UNUSED( mons_array );
 
@@ -2647,7 +2647,7 @@ static char minivault_2(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_3(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_3(char vgrid[81][81], int mons_array[7])
 {
     UNUSED( mons_array );
 
@@ -2668,7 +2668,7 @@ static char minivault_3(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_4(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_4(char vgrid[81][81], int mons_array[7])
 {
     UNUSED( mons_array );
 
@@ -2689,7 +2689,7 @@ static char minivault_4(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_5(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_5(char vgrid[81][81], int mons_array[7])
 {
     UNUSED( mons_array );
 
@@ -2710,7 +2710,7 @@ static char minivault_5(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_6(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_6(char vgrid[81][81], int mons_array[7])
 {     // Wizard's laboratory
 
     strcpy(vgrid[0], "............");
@@ -2735,7 +2735,7 @@ static char minivault_6(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_7(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_7(char vgrid[81][81], int mons_array[7])
 {     // beehive minivault
 
     strcpy(vgrid[0], "............");
@@ -2759,7 +2759,7 @@ static char minivault_7(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_8(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_8(char vgrid[81][81], int mons_array[7])
 {     // lava pond
 
     strcpy(vgrid[0], "x.x.x.x.x.x.");
@@ -2781,7 +2781,7 @@ static char minivault_8(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_9(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_9(char vgrid[81][81], int mons_array[7])
 {     // evil zoo
     UNUSED( mons_array );
 
@@ -2803,7 +2803,7 @@ static char minivault_9(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_10(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_10(char vgrid[81][81], int mons_array[7])
 {
     UNUSED( mons_array );
 
@@ -2824,7 +2824,7 @@ static char minivault_10(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_11(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_11(char vgrid[81][81], int mons_array[7])
 {     // multicoloured onion
     UNUSED( mons_array );
 
@@ -2845,7 +2845,7 @@ static char minivault_11(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_12(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_12(char vgrid[81][81], int mons_array[7])
 {     // closed box minivault
     UNUSED( mons_array );
 
@@ -2866,7 +2866,7 @@ static char minivault_12(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_13(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_13(char vgrid[81][81], int mons_array[7])
 {     // little trap spiral
     UNUSED( mons_array );
 
@@ -2887,7 +2887,7 @@ static char minivault_13(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_14(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_14(char vgrid[81][81], int mons_array[7])
 {     // water cross
     UNUSED( mons_array );
 
@@ -2907,7 +2907,7 @@ static char minivault_14(char vgrid[81][81], FixedVector<int, 7>& mons_array)
     return MAP_NORTH;
 }
 
-static char minivault_15(char vgrid[81][81], FixedVector<int, 7>& mons_array) /* lava pond */
+static char minivault_15(char vgrid[81][81], int mons_array[7]) /* lava pond */
 {
     UNUSED( mons_array );
 
@@ -2928,7 +2928,7 @@ static char minivault_15(char vgrid[81][81], FixedVector<int, 7>& mons_array) /*
 }
 
 
-static char minivault_16(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_16(char vgrid[81][81], int mons_array[7])
 {     // lava pond
     UNUSED( mons_array );
 
@@ -2949,7 +2949,7 @@ static char minivault_16(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_17(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_17(char vgrid[81][81], int mons_array[7])
 {     // lava pond
     UNUSED( mons_array );
 
@@ -2970,7 +2970,7 @@ static char minivault_17(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_18(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_18(char vgrid[81][81], int mons_array[7])
 {     // lava pond
     UNUSED( mons_array );
 
@@ -2991,7 +2991,7 @@ static char minivault_18(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_19(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_19(char vgrid[81][81], int mons_array[7])
 {
     UNUSED( mons_array );
 
@@ -3012,7 +3012,7 @@ static char minivault_19(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_20(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_20(char vgrid[81][81], int mons_array[7])
 {     // lava pond
     UNUSED( mons_array );
 
@@ -3033,7 +3033,7 @@ static char minivault_20(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_21(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_21(char vgrid[81][81], int mons_array[7])
 {
     UNUSED( mons_array );
 
@@ -3055,7 +3055,7 @@ static char minivault_21(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_22(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_22(char vgrid[81][81], int mons_array[7])
 {
     UNUSED( mons_array );
 
@@ -3077,7 +3077,7 @@ static char minivault_22(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_23(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_23(char vgrid[81][81], int mons_array[7])
 {
     UNUSED( mons_array );
 
@@ -3099,7 +3099,7 @@ static char minivault_23(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_24(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_24(char vgrid[81][81], int mons_array[7])
 {
     UNUSED( mons_array );
 
@@ -3121,7 +3121,7 @@ static char minivault_24(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_25(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_25(char vgrid[81][81], int mons_array[7])
 {
     UNUSED( mons_array );
 
@@ -3143,7 +3143,7 @@ static char minivault_25(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_26(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_26(char vgrid[81][81], int mons_array[7])
 {
     UNUSED( mons_array );
 
@@ -3165,7 +3165,7 @@ static char minivault_26(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_27(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_27(char vgrid[81][81], int mons_array[7])
 {
     UNUSED( mons_array );
 
@@ -3187,7 +3187,7 @@ static char minivault_27(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_28(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_28(char vgrid[81][81], int mons_array[7])
 {
     UNUSED( mons_array );
 
@@ -3209,7 +3209,7 @@ static char minivault_28(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_29(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_29(char vgrid[81][81], int mons_array[7])
 {
 
     strcpy(vgrid[0], ".3......3...");
@@ -3235,7 +3235,7 @@ static char minivault_29(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_30(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_30(char vgrid[81][81], int mons_array[7])
 {     // lava pond
     UNUSED( mons_array );
 
@@ -3257,7 +3257,7 @@ static char minivault_30(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_31(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_31(char vgrid[81][81], int mons_array[7])
 {     // lava pond
     UNUSED( mons_array );
 
@@ -3279,7 +3279,7 @@ static char minivault_31(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_32(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_32(char vgrid[81][81], int mons_array[7])
 {     // lava pond
     UNUSED( mons_array );
 
@@ -3301,7 +3301,7 @@ static char minivault_32(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char minivault_33(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_33(char vgrid[81][81], int mons_array[7])
 {     // lava pond
     UNUSED( mons_array );
 
@@ -3322,7 +3322,7 @@ static char minivault_33(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 
 }
 
-static char minivault_34(char vgrid[81][81], FixedVector<int, 7>& mons_array, bool orientation)
+static char minivault_34(char vgrid[81][81], int mons_array[7], bool orientation)
 { 
     //jmf: multi-god temple thing
     UNUSED( mons_array );
@@ -3358,17 +3358,17 @@ static char minivault_34(char vgrid[81][81], FixedVector<int, 7>& mons_array, bo
     return MAP_NORTH;
 }
 
-static char minivault_34_a(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_34_a(char vgrid[81][81], int mons_array[7])
 { 
     return minivault_34(vgrid, mons_array, true); 
 }
 
-static char minivault_34_b(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_34_b(char vgrid[81][81], int mons_array[7])
 { 
     return minivault_34(vgrid, mons_array, false); 
 }
 
-static char minivault_35(char vgrid[81][81], FixedVector<int, 7>& mons_array, bool orientation)
+static char minivault_35(char vgrid[81][81], int mons_array[7], bool orientation)
 { 
     UNUSED( mons_array );
     //jmf: another multi-god temple thing
@@ -3404,18 +3404,18 @@ static char minivault_35(char vgrid[81][81], FixedVector<int, 7>& mons_array, bo
     return MAP_NORTH;
 }
 
-static char minivault_35_a(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_35_a(char vgrid[81][81], int mons_array[7])
 { 
     return minivault_35(vgrid, mons_array, true); 
 }
 
-static char minivault_35_b(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char minivault_35_b(char vgrid[81][81], int mons_array[7])
 { 
     return minivault_35(vgrid, mons_array, false); 
 }
 
 
-static char rand_demon_1(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char rand_demon_1(char vgrid[81][81], int mons_array[7])
 {
 
     strcpy(vgrid[0], "............");
@@ -3442,7 +3442,7 @@ static char rand_demon_1(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char rand_demon_2(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char rand_demon_2(char vgrid[81][81], int mons_array[7])
 {
 
     strcpy(vgrid[0], "............");
@@ -3469,7 +3469,7 @@ static char rand_demon_2(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char rand_demon_3(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char rand_demon_3(char vgrid[81][81], int mons_array[7])
 {
 
     strcpy(vgrid[0], "............");
@@ -3493,7 +3493,7 @@ static char rand_demon_3(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char rand_demon_4(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char rand_demon_4(char vgrid[81][81], int mons_array[7])
 {
   //jmf: all 3s below were 1s -- may have been bug
     strcpy(vgrid[0], "............");
@@ -3518,7 +3518,7 @@ static char rand_demon_4(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char rand_demon_5(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char rand_demon_5(char vgrid[81][81], int mons_array[7])
 {     // obviously possible to get stuck - too bad (should've come prepared)
 
     strcpy(vgrid[0], "............");
@@ -3543,7 +3543,7 @@ static char rand_demon_5(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char rand_demon_6(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char rand_demon_6(char vgrid[81][81], int mons_array[7])
 {
 
     strcpy(vgrid[0], "............");
@@ -3568,7 +3568,7 @@ static char rand_demon_6(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char rand_demon_7(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char rand_demon_7(char vgrid[81][81], int mons_array[7])
 {
 
     strcpy(vgrid[0], "............");
@@ -3593,7 +3593,7 @@ static char rand_demon_7(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char rand_demon_8(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char rand_demon_8(char vgrid[81][81], int mons_array[7])
 {
 
     strcpy(vgrid[0], "............");
@@ -3618,7 +3618,7 @@ static char rand_demon_8(char vgrid[81][81], FixedVector<int, 7>& mons_array)
 }
 
 
-static char rand_demon_9(char vgrid[81][81], FixedVector<int, 7>& mons_array)
+static char rand_demon_9(char vgrid[81][81], int mons_array[7])
 {
 
     strcpy(vgrid[0], "............");

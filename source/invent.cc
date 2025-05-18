@@ -59,7 +59,9 @@ unsigned char invent( int item_class_inv, bool show_price )
 
     const int num_lines = get_number_of_lines();
 
-    FixedVector< int, NUM_OBJECT_CLASSES >  inv_class2;
+    // FixedVector< int, NUM_OBJECT_CLASSES >  inv_class2;
+    int inv_class2[NUM_OBJECT_CLASSES];
+    
     int inv_count = 0;
     unsigned char ki = 0;
 

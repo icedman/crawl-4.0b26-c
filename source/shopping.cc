@@ -37,19 +37,26 @@
 static char in_a_shop(char shoppy, char id[4][50]);
 static char more3(void);
 static void purchase( int shop, int item_got, int cost );
-static void shop_init_id(int i, FixedArray < int, 4, 50 > &shop_id);
+// static void shop_init_id(int i, FixedArray < int, 4, 50 > &shop_id);
+static void shop_init_id(int i, int shop_id[4][50]);
 static void shop_print(const char *shoppy, char sh_line);
-static void shop_set_ident_type(int i, FixedArray < int, 4, 50 > &shop_id,
+// static void shop_set_ident_type(int i, FixedArray < int, 4, 50 > &shop_id,
+//                                 unsigned char base_type, unsigned char sub_type);
+static void shop_set_ident_type(int i, int shop_id[4][50],
                                 unsigned char base_type, unsigned char sub_type);
-static void shop_uninit_id(int i, FixedArray < int, 4, 50 > &shop_id);
+// static void shop_uninit_id(int i, FixedArray < int, 4, 50 > &shop_id);
+static void shop_uninit_id(int i, int shop_id[4][50]);
 
 char in_a_shop( char shoppy, char id[4][50] )
 {
     // easier to work with {dlb}
     unsigned int greedy = env.shop[shoppy].greed;
 
-    FixedArray < int, 4, 50 > shop_id;
-    FixedVector < int, 20 > shop_items;
+    // FixedArray < int, 4, 50 > shop_id;
+    // FixedVector < int, 20 > shop_items;
+
+    int shop_id[4][50];
+    int shop_items[20];
 
     char st_pass[ ITEMNAME_SIZE ] = "";
     unsigned int gp_value = 0;
@@ -248,7 +255,8 @@ char in_a_shop( char shoppy, char id[4][50] )
     return 0;
 }
 
-void shop_init_id(int i, FixedArray < int, 4, 50 > &shop_id)
+// void shop_init_id(int i, FixedArray < int, 4, 50 > &shop_id)
+void shop_init_id(int i, int shop_id[4][50])
 {
     unsigned char j = 0;
 
@@ -273,7 +281,8 @@ void shop_init_id(int i, FixedArray < int, 4, 50 > &shop_id)
     }
 }
 
-void shop_uninit_id(int i, FixedArray < int, 4, 50 > &shop_id)
+// void shop_uninit_id(int i, FixedArray < int, 4, 50 > &shop_id)
+void shop_uninit_id(int i, int shop_id[4][50])
 {
     unsigned char j = 0;
 
@@ -291,7 +300,9 @@ void shop_uninit_id(int i, FixedArray < int, 4, 50 > &shop_id)
     }
 }
 
-void shop_set_ident_type( int i, FixedArray < int, 4, 50 > &shop_id,
+// void shop_set_ident_type( int i, FixedArray < int, 4, 50 > &shop_id,
+//                           unsigned char base_type, unsigned char sub_type )
+void shop_set_ident_type( int i, int shop_id[4][50],
                           unsigned char base_type, unsigned char sub_type )
 {
     if (env.shop[i].type != SHOP_WEAPON_ANTIQUE

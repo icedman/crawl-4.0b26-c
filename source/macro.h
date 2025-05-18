@@ -35,6 +35,6 @@ void macro_save(void);
 #else 
 
 #define getch_with_command_macros()     getch()
-#define flush_input_buffer(XXX)         ;
+#define flush_input_buffer(XXX)         {}
 
 #endif

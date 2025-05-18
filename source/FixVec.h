@@ -12,9 +12,12 @@
 #ifndef FIXVEC_H
 #define FIXVEC_H
 
+#include "debug.h"
+
+#if 0
+
 #include <stdarg.h>
 
-#include "debug.h"
 
 
 // ==========================================================================
@@ -129,5 +132,7 @@ FixedVector<TYPE, SIZE>::FixedVector(TYPE value0, TYPE value1, ...)
 
         va_end(ap);
 }
+
+#endif
 
 #endif    // FIXVEC_H

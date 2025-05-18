@@ -739,8 +739,10 @@ static int spellbook_template_array[NUMBER_SPELLBOOKS][SPELLBOOK_SIZE] =
      },
 };
 
+// static void spellbook_template( int sbook_type,
+//                          FixedVector < int, SPELLBOOK_SIZE > &sbtemplate_pass )
 static void spellbook_template( int sbook_type,
-                         FixedVector < int, SPELLBOOK_SIZE > &sbtemplate_pass )
+                         int sbtemplate_pass[SPELLBOOK_SIZE] )
 {
     ASSERT( sbook_type >= 0 );
     ASSERT( sbook_type < NUMBER_SPELLBOOKS );
@@ -757,7 +759,8 @@ static void spellbook_template( int sbook_type,
 
 int which_spell_in_book(int sbook_type, int spl)
 {
-    FixedVector < int, SPELLBOOK_SIZE > wsib_pass;      // was 10 {dlb}
+    // FixedVector < int, SPELLBOOK_SIZE > wsib_pass;      // was 10 {dlb}
+    int wsib_pass[SPELLBOOK_SIZE];      // was 10 {dlb}
 
     spellbook_template(sbook_type, wsib_pass);
 
@@ -766,7 +769,8 @@ int which_spell_in_book(int sbook_type, int spl)
 
 static unsigned char spellbook_contents( item_def &book, int action )
 {
-    FixedVector<int, SPELLBOOK_SIZE> spell_types;    // was 10 {dlb}
+    // FixedVector<int, SPELLBOOK_SIZE> spell_types;    // was 10 {dlb}
+    int spell_types[SPELLBOOK_SIZE];    // was 10 {dlb}
     int spelcount = 0;
     int i, j;
 
@@ -1019,7 +1023,8 @@ char book_rarity(unsigned char which_book)
 
 bool is_valid_spell_in_book( unsigned int splbook, int spell )
 {
-    FixedVector< int, SPELLBOOK_SIZE >  spells;
+    // FixedVector< int, SPELLBOOK_SIZE >  spells;
+    int spells[SPELLBOOK_SIZE];
 
     spellbook_template( you.inv[ splbook ].sub_type, spells );
 
@@ -1420,7 +1425,8 @@ int staff_spell( int staff )
     int spell;
     unsigned char specspell;
     int mana, diff;
-    FixedVector< int, SPELLBOOK_SIZE >  spell_list;
+    // FixedVector< int, SPELLBOOK_SIZE >  spell_list;
+    int spell_list[SPELLBOOK_SIZE];
 
     // converting sub_type into book index type
     const int type = you.inv[staff].sub_type + 40;

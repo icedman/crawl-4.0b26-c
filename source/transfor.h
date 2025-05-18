@@ -40,7 +40,8 @@ bool transform(int pow, char which_trans);
 /* ***********************************************************************
  * called from: mutation - transfor
  * *********************************************************************** */
-bool remove_equipment( FixedVector<char, 8>& remove_stuff );
+// bool remove_equipment( FixedVector<char, 8>& remove_stuff );
+bool remove_equipment( char remove_stuff[8] );
 
 
 #endif

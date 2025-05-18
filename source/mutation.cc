@@ -1434,7 +1434,8 @@ bool mutate(int which_mutation, bool failMsg)
         mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION);
         if (you.equip[EQ_BOOTS] != -1)
         {
-            FixedVector < char, 8 > removed;
+            // FixedVector < char, 8 > removed;
+            char removed[8];
 
             for (int i = EQ_WEAPON; i < EQ_RIGHT_RING; i++)
             {
@@ -1452,7 +1453,8 @@ bool mutate(int which_mutation, bool failMsg)
         // gloves aren't prevented until level three
         if (you.mutation[ mutat ] >= 3 && you.equip[ EQ_GLOVES ] != -1)
         {
-            FixedVector < char, 8 > removed;
+            // FixedVector < char, 8 > removed;
+            char removed[8];
 
             for (int i = EQ_WEAPON; i < EQ_RIGHT_RING; i++)
             {
@@ -1474,7 +1476,8 @@ bool mutate(int which_mutation, bool failMsg)
                 break;          // horns don't push caps/wizard hats off
             }
 
-            FixedVector < char, 8 > removed;
+            // FixedVector < char, 8 > removed;
+            char removed[8];
 
             for (int i = EQ_WEAPON; i < EQ_RIGHT_RING; i++)
             {

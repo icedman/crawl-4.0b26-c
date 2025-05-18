@@ -52,8 +52,11 @@ int create_monster( int cls, int dur, int beha, int cr_x, int cr_y,
 /* ***********************************************************************
  * called from: misc - monplace - spells3
  * *********************************************************************** */
+// bool empty_surrounds( int emx, int emy, unsigned char spc_wanted, 
+//                       bool allow_centre, FixedVector<char, 2>& empty );
+
 bool empty_surrounds( int emx, int emy, unsigned char spc_wanted, 
-                      bool allow_centre, FixedVector<char, 2>& empty );
+                      bool allow_centre, char empty[2]);
 
 
 // last updated 12may2000 {dlb}

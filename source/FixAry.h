@@ -13,6 +13,7 @@
 
 #include "FixVec.h"
 
+#if 0
 
 // ==========================================================================
 //    class FixedArray
@@ -69,5 +70,6 @@ protected:
     FixedVector<Column, WIDTH>    mData;
 };
 
+#endif
 
 #endif    // FIXARY_H

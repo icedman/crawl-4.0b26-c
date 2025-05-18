@@ -1108,7 +1108,8 @@ int create_monster( int cls, int dur, int beha, int cr_x, int cr_y,
                     int hitting, int zsec )
 {
     int summd = -1;
-    FixedVector < char, 2 > empty;
+    // FixedVector < char, 2 > empty;
+    char empty[2];
 
     unsigned char spcw = ((cls == RANDOM_MONSTER) ? DNGN_FLOOR 
                                                   : monster_habitat( cls ));
@@ -1170,8 +1171,10 @@ int create_monster( int cls, int dur, int beha, int cr_x, int cr_y,
 }                               // end create_monster()
 
 
+// bool empty_surrounds(int emx, int emy, unsigned char spc_wanted,
+//                      bool allow_centre, FixedVector < char, 2 > &empty)
 bool empty_surrounds(int emx, int emy, unsigned char spc_wanted,
-                     bool allow_centre, FixedVector < char, 2 > &empty)
+                     bool allow_centre, char empty[2])
 {
     bool success;
     // assume all player summoning originates from player x,y

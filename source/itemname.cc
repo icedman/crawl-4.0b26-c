@@ -36,7 +36,8 @@
 
 char id[4][50];
 int  prop[4][50][3];
-FixedArray < int, 20, 50 > mss;
+// FixedArray < int, 20, 50 > mss;
+int mss[20][50];
 
 static bool is_random_name_vowel(unsigned char let);
 static char item_name_2( const item_def &item, char buff[ ITEMNAME_SIZE ], bool terse );
@@ -2870,7 +2871,8 @@ void make_name(unsigned char var1, unsigned char var2, unsigned char var3,
                char ncase, char buff[ITEMNAME_SIZE])
 {
     char name[ ITEMNAME_SIZE ] = "";
-    FixedVector < unsigned char, 15 > numb;
+    // FixedVector < unsigned char, 15 > numb;
+    unsigned char numb[15];
     char len;
     char i = 0;
     char nexty = 0;

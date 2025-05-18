@@ -174,8 +174,9 @@ static unsigned int str_to_fire_types( const std::string &str )
     return (FIRE_NONE);
 }
 
-static void str_to_fire_order( const std::string &str, 
-                               FixedVector< int, NUM_FIRE_TYPES > &list )
+// static void str_to_fire_order( const std::string &str, 
+//                                FixedVector< int, NUM_FIRE_TYPES > &list )
+static void str_to_fire_order( const std::string &str, int list[NUM_FIRE_TYPES] )
 {
     int i;
     size_t pos = 0;

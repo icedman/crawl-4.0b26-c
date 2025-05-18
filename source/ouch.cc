@@ -675,7 +675,8 @@ void ouch( int dam, int death_source, char death_type, const char *aux )
     se.uid = 0;
 #endif
 
-    FixedVector< int, NUM_RUNE_TYPES >  rune_array;
+    // FixedVector< int, NUM_RUNE_TYPES >  rune_array;
+    int rune_array[NUM_RUNE_TYPES];
 
     se.num_runes = 0;
     se.num_diff_runes = 0;

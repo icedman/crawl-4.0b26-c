@@ -22,7 +22,9 @@
 
 
 // referenced in files - newgame - ouch:
-extern FixedArray<bool, MAX_LEVELS, MAX_BRANCHES> tmp_file_pairs;
+// extern FixedArray<bool, MAX_LEVELS, MAX_BRANCHES> tmp_file_pairs;
+extern bool tmp_file_pairs[MAX_LEVELS][MAX_BRANCHES];
+
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************

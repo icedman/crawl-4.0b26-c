@@ -435,7 +435,9 @@ int items( int allow_uniques,       // not just true-false,
 
     int quant = 0;
 
-    FixedVector < int, SPELLBOOK_SIZE > fpass;
+    // FixedVector < int, SPELLBOOK_SIZE > fpass;
+    int fpass[SPELLBOOK_SIZE];
+
     int icky = 0;
     int p = 0;
 
@@ -4766,7 +4768,8 @@ static void special_room(int level_number, spec_room &sr)
     unsigned char i;        // general purpose loop variable {dlb}
     int temp_rand = 0;          // probability determination {dlb}
 
-    FixedVector < int, 10 > mons_alloc; // was [20] {dlb}
+    // FixedVector < int, 10 > mons_alloc; // was [20] {dlb}
+    int mons_alloc[20];
 
     char lordx = 0, lordy = 0;
 
@@ -5134,11 +5137,14 @@ static void build_vaults(int level_number, int force_vault)
     // isn't generated.
     int i,j;                // general loop variables
     int altar_count = 0;
-    FixedVector < char, 10 > stair_exist;
+    // FixedVector < char, 10 > stair_exist;
+    char stair_exist[10];
     char stx, sty;
     int initial_x=0, initial_y=0;
 
-    FixedVector < char, 7 > acq_item_class;
+    // FixedVector < char, 7 > acq_item_class;
+    char acq_item_class[7];
+
     // hack - passing chars through '...' promotes them to ints, which
     // barfs under gcc in fixvec.h.  So don't. -- GDL
     acq_item_class[0] = OBJ_WEAPONS;
@@ -5149,13 +5155,21 @@ static void build_vaults(int level_number, int force_vault)
     acq_item_class[5] = OBJ_STAVES;
     acq_item_class[6] = OBJ_MISCELLANY;
 
-    FixedVector < int, 7 > mons_array(RANDOM_MONSTER,
-                                      RANDOM_MONSTER,
-                                      RANDOM_MONSTER,
-                                      RANDOM_MONSTER,
-                                      RANDOM_MONSTER,
-                                      RANDOM_MONSTER,
-                                      RANDOM_MONSTER);
+    // FixedVector < int, 7 > mons_array(RANDOM_MONSTER,
+    //                                   RANDOM_MONSTER,
+    //                                   RANDOM_MONSTER,
+    //                                   RANDOM_MONSTER,
+    //                                   RANDOM_MONSTER,
+    //                                   RANDOM_MONSTER,
+    //                                   RANDOM_MONSTER);
+    int mons_array[7] = { RANDOM_MONSTER,
+                          RANDOM_MONSTER,
+                          RANDOM_MONSTER,
+                          RANDOM_MONSTER,
+                          RANDOM_MONSTER,
+                          RANDOM_MONSTER,
+                          RANDOM_MONSTER};
+    
 
     char roomsss = 10 + random2(90);
     char which_room = 0;
@@ -5398,9 +5412,14 @@ static void build_vaults(int level_number, int force_vault)
 // returns altar_count - seems rather odd to me to force such a return
 // when I believe the value is only used in the case of the ecumenical
 // temple - oh, well... {dlb}
+// static int vault_grid( int level_number, int vx, int vy, int altar_count,
+//                        FixedVector < char, 7 > &acq_item_class, 
+//                        FixedVector < int, 7 > &mons_array,
+//                        char vgrid, int &initial_x, int &initial_y, 
+//                        int force_vault, int &num_runes)
 static int vault_grid( int level_number, int vx, int vy, int altar_count,
-                       FixedVector < char, 7 > &acq_item_class, 
-                       FixedVector < int, 7 > &mons_array,
+                       char acq_item_class[7], 
+                       int mons_array[7],
                        char vgrid, int &initial_x, int &initial_y, 
                        int force_vault, int &num_runes)
 {
@@ -7928,10 +7947,15 @@ static void roguey_level(int level_number, spec_room &sr)
     int cn = 0;
     int i;
 
-    FixedVector < unsigned char, 30 > rox1;
-    FixedVector < unsigned char, 30 > rox2;
-    FixedVector < unsigned char, 30 > roy1;
-    FixedVector < unsigned char, 30 > roy2;
+    // FixedVector < unsigned char, 30 > rox1;
+    // FixedVector < unsigned char, 30 > rox2;
+    // FixedVector < unsigned char, 30 > roy1;
+    // FixedVector < unsigned char, 30 > roy2;
+
+    unsigned char rox1[30];
+    unsigned char rox2[30];
+    unsigned char roy1[30];
+    unsigned char roy2[30];
 
     for (bcount_y = 0; bcount_y < 5; bcount_y++)
     {
@@ -7986,8 +8010,10 @@ static void roguey_level(int level_number, spec_room &sr)
     }                           // end "for i"
 
     // Now, join them together:
-    FixedVector < char, 2 > pos;
-    FixedVector < char, 2 > jpos;
+    // FixedVector < char, 2 > pos;
+    // FixedVector < char, 2 > jpos;
+    char pos[2];
+    char jpos[2];
 
     char doing = 0;
 
