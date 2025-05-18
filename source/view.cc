@@ -970,7 +970,8 @@ void monster_grid(bool do_updates) {
                                              : mcolour[monster->type]);
 #ifdef USE_COLOUR_OPTS
       // if (mons_friendly(monster)) {
-      //   env.show_col[monster->x - you.x_pos + 9][monster->y - you.y_pos + 9] |= COLFLAG_FRIENDLY_MONSTER;
+      //   env.show_col[monster->x - you.x_pos + 9][monster->y - you.y_pos + 9]
+      //   |= COLFLAG_FRIENDLY_MONSTER;
       // }
 #endif
     } // end "if (monster->type != -1 && mons_ner)"

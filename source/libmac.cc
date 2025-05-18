@@ -1539,16 +1539,16 @@ pascal OSStatus CApplication::DoWindowEvent(EventHandlerCallRef handler,
       //			case kEventWindowGetMaximumSize:
       //				{
       //				::Point maxSize =
-      //thisPtr->OnGetMaxSize(); 				SetEventParameter(event, kEventParamDimensions,
-      //&maxSize);
+      // thisPtr->OnGetMaxSize();
+      // SetEventParameter(event, kEventParamDimensions, &maxSize);
       //				}
       //				break;
 
       //			case kEventWindowGetMinimumSize:
       //				{
       //				::Point minSize =
-      //thisPtr->OnGetMinSize(); 				SetEventParameter(event, kEventParamDimensions,
-      //&minSize);
+      // thisPtr->OnGetMinSize();
+      // SetEventParameter(event, kEventParamDimensions, &minSize);
       //				}
       //				break;
 

@@ -19,10 +19,9 @@
 #include "describe.h"
 #include "AppHdr.h"
 
-#include <cstring>
 #include <stdio.h>
 #include <stdlib.h>
-#include <string>
+#include <string.h>
 
 #ifdef DOS
 #include <conio.h>
@@ -44,18 +43,8 @@
 #include "stuff.h"
 #include "wpn-misc.h"
 
-static char describe_text[2048];
-static int description_len;
-
-#define APPEND_DESCRIPTION(str)                                                \
-  do {                                                                         \
-    size_t _slen = strlen(str);                                                \
-    if ((description_len) + _slen < sizeof(describe_text)) {                   \
-      memcpy((describe_text) + (description_len), (str), _slen);               \
-      (description_len) += _slen;                                              \
-      (describe_text)[(description_len)] = '\0';                               \
-    }                                                                          \
-  } while (0)
+char describe_text[MAX_DESCRIBE_TEXT_LEN];
+int describe_len;
 
 // ========================================================================
 //      Internal Functions
@@ -69,7 +58,7 @@ static int description_len;
 // positive values (itoa always adds - to -ve ones).
 //
 //---------------------------------------------------------------
-static void append_value(std::string &description, int valu, bool plussed) {
+static void append_value(int valu, bool plussed) {
   if (valu >= 0 && plussed == 1)
     APPEND_DESCRIPTION("+");
 
@@ -90,7 +79,30 @@ static void append_value(std::string &description, int valu, bool plussed) {
 // word and such. The character $ is interpreted as a CR.
 //
 //---------------------------------------------------------------
-static void print_description(const std::string &d) {
+
+static void print_description(char *description /* unused */) {
+#ifdef DOS
+  const unsigned int lineWidth = 52;
+#else
+  const unsigned int lineWidth = 70;
+#endif
+
+  for (int k = 0; k < describe_len; k++) {
+    char c = describe_text[k];
+    if (c == '\n' || c == '$') {
+      gotoxy(1, wherey() + 1);
+      continue;
+    }
+    putch(c);
+
+    if (wherex() > lineWidth) {
+      gotoxy(1, wherey() + 1);
+    }
+  }
+}
+
+#if 0
+static void _print_description(const std::string d) {
   unsigned int nextLine = std::string::npos;
   unsigned int currentPos = 0;
 
@@ -153,6 +165,7 @@ static void print_description(const std::string &d) {
     currentPos = nextLine;
   }
 }
+#endif
 
 //---------------------------------------------------------------
 //
@@ -162,8 +175,8 @@ static void print_description(const std::string &d) {
 // string.
 //
 //---------------------------------------------------------------
-static void randart_descpr(std::string &description, const item_def &item) {
-  unsigned int old_length = description.length();
+static void randart_descpr(const item_def &item) {
+  unsigned int old_length = describe_len;
 
   // FixedVector< char, RA_PROPERTIES > proprt;
   char proprt[RA_PROPERTIES];
@@ -172,43 +185,43 @@ static void randart_descpr(std::string &description, const item_def &item) {
 
   if (proprt[RAP_AC]) {
     APPEND_DESCRIPTION("$It affects your AC (");
-    append_value(description, proprt[RAP_AC], true);
+    append_value(proprt[RAP_AC], true);
     APPEND_DESCRIPTION(").");
   }
 
   if (proprt[RAP_EVASION]) {
     APPEND_DESCRIPTION("$It affects your evasion (");
-    append_value(description, proprt[RAP_EVASION], true);
+    append_value(proprt[RAP_EVASION], true);
     APPEND_DESCRIPTION(").");
   }
 
   if (proprt[RAP_STRENGTH]) {
     APPEND_DESCRIPTION("$It affects your strength (");
-    append_value(description, proprt[RAP_STRENGTH], true);
+    append_value(proprt[RAP_STRENGTH], true);
     APPEND_DESCRIPTION(").");
   }
 
   if (proprt[RAP_INTELLIGENCE]) {
     APPEND_DESCRIPTION("$It affects your intelligence (");
-    append_value(description, proprt[RAP_INTELLIGENCE], true);
+    append_value(proprt[RAP_INTELLIGENCE], true);
     APPEND_DESCRIPTION(").");
   }
 
   if (proprt[RAP_DEXTERITY]) {
     APPEND_DESCRIPTION("$It affects your dexterity (");
-    append_value(description, proprt[RAP_DEXTERITY], true);
+    append_value(proprt[RAP_DEXTERITY], true);
     APPEND_DESCRIPTION(").");
   }
 
   if (proprt[RAP_ACCURACY]) {
     APPEND_DESCRIPTION("$It affects your accuracy (");
-    append_value(description, proprt[RAP_ACCURACY], true);
+    append_value(proprt[RAP_ACCURACY], true);
     APPEND_DESCRIPTION(").");
   }
 
   if (proprt[RAP_DAMAGE]) {
     APPEND_DESCRIPTION("$It affects your damage-dealing abilities (");
-    append_value(description, proprt[RAP_DAMAGE], true);
+    append_value(proprt[RAP_DAMAGE], true);
     APPEND_DESCRIPTION(").");
   }
 
@@ -312,7 +325,7 @@ static void randart_descpr(std::string &description, const item_def &item) {
   else if (proprt[RAP_MUTAGENIC])
     APPEND_DESCRIPTION("$It emits mutagenic radiations.");
 
-  if (old_length != description.length())
+  if (old_length != describe_len)
     APPEND_DESCRIPTION("$");
 
   if (is_unrandom_artefact(item)) {
@@ -332,7 +345,7 @@ static void randart_descpr(std::string &description, const item_def &item) {
 // Describes the random demons you find in Pandemonium.
 //
 //---------------------------------------------------------------
-static std::string describe_demon(void) {
+static char *describe_demon(void) {
   long globby = 0;
 
   for (unsigned int i = 0; i < strlen(ghost.name); i++)
@@ -342,9 +355,8 @@ static std::string describe_demon(void) {
 
   srand(globby);
 
-  std::string description;
-  describe_text[0] = '\0';
-  description_len = 0;
+  // describe_text[0] = '\0';
+  // describe_len = 0;
 
   APPEND_DESCRIPTION("A powerful demon, ");
   APPEND_DESCRIPTION(ghost.name);
@@ -660,8 +672,7 @@ static std::string describe_demon(void) {
     break;
   }
 
-  description = describe_text;
-  return description;
+  return describe_text;
 } // end describe_demon()
 
 //---------------------------------------------------------------
@@ -669,18 +680,7 @@ static std::string describe_demon(void) {
 // describe_weapon
 //
 //---------------------------------------------------------------
-static std::string describe_weapon(const item_def &item, char verbose) {
-  std::string description;
-  // describe_text[0] = '\0';
-  // description_len = 0;
-
-  // description.reserve(200);
-  // description = "";
-
-  // APPEND_DESCRIPTION("$%");
-  // APPEND_DESCRIPTION("0\n");
-  // APPEND_DESCRIPTION("heya\n");
-
+static char *describe_weapon(const item_def &item, char verbose) {
   if (is_fixed_artefact(item)) {
     if (item_ident(item, ISFLAG_KNOW_PROPERTIES)) {
       APPEND_DESCRIPTION("$");
@@ -975,13 +975,13 @@ static std::string describe_weapon(const item_def &item, char verbose) {
 
   if (verbose == 1 && !launches_things(item.sub_type)) {
     APPEND_DESCRIPTION("$Damage rating: ");
-    append_value(description, property(item, PWPN_DAMAGE), false);
+    append_value(property(item, PWPN_DAMAGE), false);
 
     APPEND_DESCRIPTION("$Accuracy rating: ");
-    append_value(description, property(item, PWPN_HIT), true);
+    append_value(property(item, PWPN_HIT), true);
 
     APPEND_DESCRIPTION("$Base attack delay: ");
-    append_value(description, property(item, PWPN_SPEED) * 10, false);
+    append_value(property(item, PWPN_SPEED) * 10, false);
     APPEND_DESCRIPTION("%%");
   }
   APPEND_DESCRIPTION("$");
@@ -1084,10 +1084,9 @@ static std::string describe_weapon(const item_def &item, char verbose) {
 
     if (is_random_artefact(item)) {
       if (item_ident(item, ISFLAG_KNOW_PROPERTIES)) {
-        unsigned int old_length = description.length();
-        randart_descpr(description, item);
-
-        if (description.length() == old_length)
+        unsigned int old_length = describe_len;
+        randart_descpr(item);
+        if (describe_len == old_length)
           APPEND_DESCRIPTION("$");
       } else if (item_ident(item, ISFLAG_KNOW_TYPE)) {
         APPEND_DESCRIPTION("$This weapon may have some hidden properties.$");
@@ -1202,8 +1201,7 @@ static std::string describe_weapon(const item_def &item, char verbose) {
     }
   }
 
-  description = describe_text;
-  return (description);
+  return describe_text;
 }
 
 //---------------------------------------------------------------
@@ -1211,14 +1209,7 @@ static std::string describe_weapon(const item_def &item, char verbose) {
 // describe_ammo
 //
 //---------------------------------------------------------------
-static std::string describe_ammo(const item_def &item) {
-  std::string description;
-  // describe_text[0] = '\0';
-  // description_len = 0;
-
-  // std::string description;
-  // description.reserve(64);
-
+static char *describe_ammo(const item_def &item) {
   switch (item.sub_type) {
   case MI_STONE:
     APPEND_DESCRIPTION("A stone. ");
@@ -1268,9 +1259,7 @@ static std::string describe_ammo(const item_def &item) {
 
   APPEND_DESCRIPTION("$");
 
-  description = describe_text;
-
-  return (description);
+  return describe_text;
 }
 
 //---------------------------------------------------------------
@@ -1278,14 +1267,7 @@ static std::string describe_ammo(const item_def &item) {
 // describe_armour
 //
 //---------------------------------------------------------------
-static std::string describe_armour(const item_def &item, char verbose) {
-  std::string description;
-  // describe_text[0] = '\0';
-  // description_len = 0;
-
-  // std::string description;
-  // description.reserve(200);
-
+static char *describe_armour(const item_def &item, char verbose) {
   if (is_unrandom_artefact(item) && strlen(unrandart_descrip(1, item)) != 0) {
     APPEND_DESCRIPTION("$");
     APPEND_DESCRIPTION(unrandart_descrip(1, item));
@@ -1489,16 +1471,16 @@ static std::string describe_armour(const item_def &item, char verbose) {
         (get_helmet_type(item) == THELM_CAP ||
          get_helmet_type(item) == THELM_WIZARD_HAT)) {
       // caps and wizard hats don't have a base AC
-      append_value(description, 0, false);
+      append_value(0, false);
     } else if (item.sub_type == ARM_BOOTS && item.plus2 != TBOOT_BOOTS) {
       // Barding has AC value 4.
-      append_value(description, 4, false);
+      append_value(4, false);
     } else {
-      append_value(description, property(item, PARM_AC), false);
+      append_value(property(item, PARM_AC), false);
     }
 
     APPEND_DESCRIPTION("$Evasion modifier: ");
-    append_value(description, property(item, PARM_EVASION), true);
+    append_value(property(item, PARM_EVASION), true);
     APPEND_DESCRIPTION("$");
   }
 
@@ -1584,7 +1566,7 @@ static std::string describe_armour(const item_def &item, char verbose) {
 
   if (is_random_artefact(item)) {
     if (item_ident(item, ISFLAG_KNOW_PROPERTIES))
-      randart_descpr(description, item);
+      randart_descpr(item);
     else if (item_ident(item, ISFLAG_KNOW_TYPE))
       APPEND_DESCRIPTION("$This armour may have some hidden properties.$");
   } else {
@@ -1613,8 +1595,7 @@ static std::string describe_armour(const item_def &item, char verbose) {
     APPEND_DESCRIPTION("$It has a curse placed upon it.");
   }
 
-  description = describe_text;
-  return description;
+  return describe_text;
 }
 
 //---------------------------------------------------------------
@@ -1622,14 +1603,7 @@ static std::string describe_armour(const item_def &item, char verbose) {
 // describe_stick
 //
 //---------------------------------------------------------------
-static std::string describe_stick(const item_def &item) {
-  std::string description;
-  // describe_text[0] = '\0';
-  // description_len = 0;
-
-  // std::string description;
-  // description.reserve(64);
-
+static char *describe_stick(const item_def &item) {
   if (get_ident_type(OBJ_WANDS, item.sub_type) != ID_KNOWN_TYPE)
     APPEND_DESCRIPTION("A stick. Maybe it's magical. ");
   else {
@@ -1731,8 +1705,7 @@ static std::string describe_stick(const item_def &item) {
       APPEND_DESCRIPTION("Unfortunately, it has no charges left. ");
   }
 
-  description = describe_text;
-  return description;
+  return describe_text;
 }
 
 //---------------------------------------------------------------
@@ -1740,14 +1713,7 @@ static std::string describe_stick(const item_def &item) {
 // describe_food
 //
 //---------------------------------------------------------------
-static std::string describe_food(const item_def &item) {
-  std::string description;
-  // describe_text[0] = '\0';
-  // description_len = 0;
-
-  // std::string description;
-  // description.reserve(100);
-
+static char *describe_food(const item_def &item) {
   switch (item.sub_type) {
   // rations
   case FOOD_MEAT_RATION:
@@ -1940,8 +1906,7 @@ static std::string describe_food(const item_def &item) {
 
   APPEND_DESCRIPTION("$");
 
-  description = describe_text;
-  return (description);
+  return describe_text;
 }
 
 //---------------------------------------------------------------
@@ -1949,14 +1914,7 @@ static std::string describe_food(const item_def &item) {
 // describe_potion
 //
 //---------------------------------------------------------------
-static std::string describe_potion(const item_def &item) {
-  std::string description;
-  // describe_text[0] = '\0';
-  // description_len = 0;
-
-  // std::string description;
-  // description.reserve(64);
-
+static char *describe_potion(const item_def &item) {
   if (get_ident_type(OBJ_POTIONS, item.sub_type) != ID_KNOWN_TYPE)
     APPEND_DESCRIPTION("A small bottle of liquid.");
   else {
@@ -2164,8 +2122,7 @@ static std::string describe_potion(const item_def &item) {
 
   APPEND_DESCRIPTION("$");
 
-  description = describe_text;
-  return (description);
+  return describe_text;
 }
 
 //---------------------------------------------------------------
@@ -2173,14 +2130,7 @@ static std::string describe_potion(const item_def &item) {
 // describe_scroll
 //
 //---------------------------------------------------------------
-static std::string describe_scroll(const item_def &item) {
-  std::string description;
-  // describe_text[0] = '\0';
-  // description_len = 0;
-
-  // std::string description;
-  // description.reserve(64);
-
+static char *describe_scroll(const item_def &item) {
   if (get_ident_type(OBJ_SCROLLS, item.sub_type) != ID_KNOWN_TYPE)
     APPEND_DESCRIPTION("A scroll of paper covered in magical writing.");
   else {
@@ -2330,8 +2280,7 @@ static std::string describe_scroll(const item_def &item) {
 
   APPEND_DESCRIPTION("$");
 
-  description = describe_text;
-  return (description);
+  return describe_text;
 }
 
 //---------------------------------------------------------------
@@ -2339,14 +2288,7 @@ static std::string describe_scroll(const item_def &item) {
 // describe_jewellery
 //
 //---------------------------------------------------------------
-static std::string describe_jewellery(const item_def &item, char verbose) {
-  std::string description;
-  // describe_text[0] = '\0';
-  // description_len = 0;
-
-  // std::string description;
-  // description.reserve(200);
-
+static char *describe_jewellery(const item_def &item, char verbose) {
   if (is_unrandom_artefact(item) && strlen(unrandart_descrip(1, item)) != 0) {
     APPEND_DESCRIPTION("$");
     APPEND_DESCRIPTION(unrandart_descrip(1, item));
@@ -2584,44 +2526,44 @@ static std::string describe_jewellery(const item_def &item, char verbose) {
       switch (item.sub_type) {
       case RING_PROTECTION:
         APPEND_DESCRIPTION("$It affects your AC (");
-        append_value(description, item.plus, true);
+        append_value(item.plus, true);
         APPEND_DESCRIPTION(").");
         break;
 
       case RING_EVASION:
         APPEND_DESCRIPTION("$It affects your evasion (");
-        append_value(description, item.plus, true);
+        append_value(item.plus, true);
         APPEND_DESCRIPTION(").");
         break;
 
       case RING_STRENGTH:
         APPEND_DESCRIPTION("$It affects your strength (");
-        append_value(description, item.plus, true);
+        append_value(item.plus, true);
         APPEND_DESCRIPTION(").");
         break;
 
       case RING_INTELLIGENCE:
         APPEND_DESCRIPTION("$It affects your intelligence (");
-        append_value(description, item.plus, true);
+        append_value(item.plus, true);
         APPEND_DESCRIPTION(").");
         break;
 
       case RING_DEXTERITY:
         APPEND_DESCRIPTION("$It affects your dexterity (");
-        append_value(description, item.plus, true);
+        append_value(item.plus, true);
         APPEND_DESCRIPTION(").");
         break;
 
       case RING_SLAYING:
         if (item.plus != 0 || is_random_artefact(item)) {
           APPEND_DESCRIPTION("$It affects your accuracy (");
-          append_value(description, item.plus, true);
+          append_value(item.plus, true);
           APPEND_DESCRIPTION(").");
         }
 
         if (item.plus2 != 0 || is_random_artefact(item)) {
           APPEND_DESCRIPTION("$It affects your damage-dealing abilities (");
-          append_value(description, item.plus2, true);
+          append_value(item.plus2, true);
           APPEND_DESCRIPTION(").");
         }
         break;
@@ -2635,7 +2577,7 @@ static std::string describe_jewellery(const item_def &item, char verbose) {
   // randart properties
   if (is_random_artefact(item)) {
     if (item_ident(item, ISFLAG_KNOW_PROPERTIES))
-      randart_descpr(description, item);
+      randart_descpr(item);
     else if (item_ident(item, ISFLAG_KNOW_TYPE)) {
       if (item.sub_type >= AMU_RAGE)
         APPEND_DESCRIPTION("$This amulet may have hidden properties.$");
@@ -2648,8 +2590,7 @@ static std::string describe_jewellery(const item_def &item, char verbose) {
     APPEND_DESCRIPTION("$It has a curse placed upon it.");
   }
 
-  description = describe_text;
-  return (description);
+  return describe_text;
 } // end describe_jewellery()
 
 //---------------------------------------------------------------
@@ -2657,18 +2598,11 @@ static std::string describe_jewellery(const item_def &item, char verbose) {
 // describe_staff
 //
 //---------------------------------------------------------------
-static std::string describe_staff(const item_def &item) {
-  std::string description;
-  // describe_text[0] = '\0';
-  // description_len = 0;
-
-  // std::string description;
-  // description.reserve(200);
-
+static char *describe_staff(const item_def &item) {
   if (item_ident(item, ISFLAG_KNOW_TYPE)) {
     // NB: the leading space is here {dlb}
-    description +=
-        "This " + std::string(item_is_staff(item) ? "staff " : "rod ");
+    APPEND_DESCRIPTION("This ");
+    APPEND_DESCRIPTION(item_is_staff(item) ? "staff " : "rod ");
 
     switch (item.sub_type) {
     case STAFF_WIZARDRY:
@@ -2789,8 +2723,7 @@ static std::string describe_staff(const item_def &item) {
     APPEND_DESCRIPTION("A stick imbued with magical properties.$");
   }
 
-  description = describe_text;
-  return (description);
+  return describe_text;
 }
 
 //---------------------------------------------------------------
@@ -2798,14 +2731,7 @@ static std::string describe_staff(const item_def &item) {
 // describe_misc_item
 //
 //---------------------------------------------------------------
-static std::string describe_misc_item(const item_def &item) {
-  std::string description;
-  // describe_text[0] = '\0';
-  // description_len = 0;
-
-  // std::string description;
-  // description.reserve(100);
-
+static char *describe_misc_item(const item_def &item) {
   if (item_ident(item, ISFLAG_KNOW_TYPE)) {
     switch (item.sub_type) {
     case MISC_BOTTLED_EFREET:
@@ -2968,8 +2894,7 @@ static std::string describe_misc_item(const item_def &item) {
 
   APPEND_DESCRIPTION("$");
 
-  description = describe_text;
-  return (description);
+  return describe_text;
 }
 
 #if MAC
@@ -3008,17 +2933,11 @@ bool is_dumpable_artifact(const item_def &item, char verbose) {
 //---------------------------------------------------------------
 const char *get_item_description(const item_def &item, char verbose,
                                  bool dump) {
-  std::string description;
-  describe_text[0] = '\0';
-  description_len = 0;
-
-  // static std::string description = "";
-  // description.reserve(500);
-
   if (!dump) {
     char str_pass[ITEMNAME_SIZE];
     item_name(item, DESC_INVENTORY_EQUIP, str_pass);
-    description += std::string(str_pass);
+    APPEND_DESCRIPTION(str_pass);
+    // description += std::string(str_pass);
   }
 
   APPEND_DESCRIPTION("$$");
@@ -3098,8 +3017,9 @@ const char *get_item_description(const item_def &item, char verbose,
     break;
 
   case OBJ_CORPSES:
-    APPEND_DESCRIPTION(((item.sub_type == CORPSE_BODY) ? "A corpse. "
-                                                   : "A decaying skeleton. "));
+    APPEND_DESCRIPTION(((item.sub_type == CORPSE_BODY)
+                            ? "A corpse. "
+                            : "A decaying skeleton. "));
     break;
 
   default:
@@ -3150,15 +3070,14 @@ void describe_item(const item_def &item) {
 
   clrscr();
 
-  std::string description;
   describe_text[0] = '\0';
-  description_len = 0;
+  describe_len = 0;
 
   // std::string description = get_item_description(item, 1);
   get_item_description(item, 1);
 
-  description = describe_text;
-  print_description(description);
+  // description = describe_text;
+  print_description(describe_text);
 
   if (getch() == 0)
     getch();
@@ -3177,12 +3096,8 @@ void describe_item(const item_def &item) {
 //
 //---------------------------------------------------------------
 void describe_spell(int spelled) {
-  std::string description;
   describe_text[0] = '\0';
-  description_len = 0;
-
-  // std::string description;
-  // description.reserve(500);
+  describe_len = 0;
 
 #ifdef DOS_TERM
   char buffer[3400];
@@ -3192,7 +3107,7 @@ void describe_spell(int spelled) {
 #endif
 
   clrscr();
-  description += spell_title(spelled);
+  APPEND_DESCRIPTION(spell_title(spelled));
   APPEND_DESCRIPTION("$$This spell "); // NB: the leading space is here {dlb}
 
   switch (spelled) {
@@ -3989,16 +3904,16 @@ void describe_spell(int spelled) {
     break;
 
   case SPELL_SHADOW_CREATURES:
-    description += "weaves a creature from shadows and threads of "
-                   "Abyssal matter. The creature thus brought into "
-                   "existence will recreate some type of creature "
-                   "found in the caster's immediate vicinity. "
-                   "The spell even creates appropriate equipment for "
-                   "the creature, which are given a lasting substance "
-                   // jmf: if also conjuration:
-                   //"by the spell's conjuration component. ";
-                   // jmf: else:
-                   "by their firm contact with reality. ";
+    APPEND_DESCRIPTION("weaves a creature from shadows and threads of "
+                       "Abyssal matter. The creature thus brought into "
+                       "existence will recreate some type of creature "
+                       "found in the caster's immediate vicinity. "
+                       "The spell even creates appropriate equipment for "
+                       "the creature, which are given a lasting substance "
+                       // jmf: if also conjuration:
+                       //"by the spell's conjuration component. ";
+                       // jmf: else:
+                       "by their firm contact with reality. ");
     break;
 
     // jmf: new spells
@@ -4287,17 +4202,17 @@ void describe_spell(int spelled) {
 
   default:
     DEBUGSTR("Bad spell");
-    description += "apparently does not exist. "
-                   "Casting it may therefore be unwise. "
+    APPEND_DESCRIPTION("apparently does not exist. "
+                       "Casting it may therefore be unwise. ");
 #if DEBUG
-                   "Instead, go fix it. ";
+    APPEND_DESCRIPTION("Instead, go fix it. ");
 #else
-                   "Please contact Dungeon Tech Support "
-                   "at /dev/null for details. ";
+    APPEND_DESCRIPTION("Please contact Dungeon Tech Support "
+                       "at /dev/null for details. ");
 #endif // DEBUG
   }
 
-  print_description(description);
+  print_description(describe_text);
 
   if (getch() == 0)
     getch();
@@ -4316,12 +4231,8 @@ void describe_spell(int spelled) {
 //
 //---------------------------------------------------------------
 void describe_monsters(int class_described, unsigned char which_mons) {
-  std::string description;
   describe_text[0] = '\0';
-  description_len = 0;
-
-  // std::string description;
-  // description.reserve(200);
+  describe_len = 0;
 
 #ifdef DOS_TERM
   char buffer[3400];
@@ -5771,11 +5682,11 @@ void describe_monsters(int class_described, unsigned char which_mons) {
 
         get_class_name(ghost.values[GVAL_CLASS]));
 
-    description += tmp_buff;
+    APPEND_DESCRIPTION(tmp_buff);
   } break;
 
   case MONS_PANDEMONIUM_DEMON:
-    description += describe_demon();
+    describe_demon();
     break;
 
   // mimics -- I'm not considering these descriptions a bug. -- bwr
@@ -6078,7 +5989,7 @@ void describe_monsters(int class_described, unsigned char which_mons) {
 
 #endif
 
-  print_description(description);
+  print_description(describe_text);
 
   if (getch() == 0)
     getch();
@@ -6091,14 +6002,23 @@ void describe_monsters(int class_described, unsigned char which_mons) {
 
 static void print_god_abil_desc(int abil) {
   const ability_def &abil_info = get_ability_def(abil);
-  const std::string cost =
-      "(" + std::string(make_cost_description(abil_info)) + ")";
+  // const std::string cost =
+  //     "(" + std::string(make_cost_description(abil_info)) + ")";
 
-  // Produce a 79 character string with cost right justified:
-  std::string str(abil_info.name);
-  str += std::string(79 - str.length() - cost.length(), ' ') + cost + EOL;
+  // // Produce a 79 character string with cost right justified:
+  // std::string str(abil_info.name);
+  // str += std::string(79 - str.length() - cost.length(), ' ') + cost + EOL;
+  // cprintf(str.c_str());
 
-  cprintf(str.c_str());
+  describe_text[0] = '\0';
+  describe_len = 0;
+
+  APPEND_DESCRIPTION(abil_info.name);
+  APPEND_DESCRIPTION(" (");
+  APPEND_DESCRIPTION(make_cost_description(abil_info));
+  APPEND_DESCRIPTION(")" EOL);
+
+  cprintf(describe_text);
 }
 
 //---------------------------------------------------------------
@@ -6233,7 +6153,8 @@ void describe_god(int which_god, bool give_title) {
     APPEND_DESCRIPTION(
         "Sif Muna is a contemplative but powerful deity, served by those who "
         "seek" EOL "magical knowledge. Sif Muna appreciates sacrifices of "
-        "valuable items, and" EOL "the casting of spells as often as possible.");
+        "valuable items, and" EOL
+        "the casting of spells as often as possible.");
     break;
 
   case GOD_TROG:
@@ -6265,8 +6186,9 @@ void describe_god(int which_god, bool give_title) {
     break;
 
   default:
-    APPEND_DESCRIPTION( "God of Program Bugs is a weird and dangerous God and his "
-                  "presence should" EOL "be reported to dev-team.");
+    APPEND_DESCRIPTION(
+        "God of Program Bugs is a weird and dangerous God and his "
+        "presence should" EOL "be reported to dev-team.");
   }
 
   cprintf(description);

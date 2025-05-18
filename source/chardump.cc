@@ -20,7 +20,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <string>
 #if !(defined(__IBMCPP__) || defined(__BCPLUSPLUS__))
 #include <unistd.h>
 #endif
@@ -58,12 +57,16 @@
 #include "stuff.h"
 #include "version.h"
 
+extern char describe_text[MAX_DESCRIBE_TEXT_LEN];
+extern int describe_len;
+
 // ========================================================================
 //      Internal Functions
 // ========================================================================
 
 // fillstring() is a hack to get around a missing constructor in
 // Borland C++ implementation of the STD basic_string.   Argh!!!
+#if 0
 static std::string fillstring(size_t strlen, char filler) {
   std::string s;
 
@@ -72,6 +75,7 @@ static std::string fillstring(size_t strlen, char filler) {
 
   return s;
 }
+#endif
 
 //---------------------------------------------------------------
 //
@@ -84,6 +88,7 @@ static std::string fillstring(size_t strlen, char filler) {
 //  macro, which is of uncertain length (well, that and I didn't know how
 //  to do it any better at the time) (LH)
 //---------------------------------------------------------------
+#if 0
 static std::string munge_description(const std::string &inStr) {
   std::string outStr;
 
@@ -141,31 +146,32 @@ static std::string munge_description(const std::string &inStr) {
 
   return (outStr);
 } // end munge_description()
+#endif
 
 //---------------------------------------------------------------
 //
 // dump_stats
 //
 //---------------------------------------------------------------
-static void dump_stats(std::string &text) {
+static void dump_stats() {
   char st_prn[20];
 
-  text += you.your_name;
-  text += " the ";
+  APPEND_DESCRIPTION(you.your_name);
+  APPEND_DESCRIPTION(" the ");
 
-  text += player_title();
-  text += " (";
-  text += species_name(you.species, you.experience_level);
-  text += ")";
-  text += EOL;
+  APPEND_DESCRIPTION(player_title());
+  APPEND_DESCRIPTION(" (");
+  APPEND_DESCRIPTION(species_name(you.species, you.experience_level));
+  APPEND_DESCRIPTION(")");
+  APPEND_DESCRIPTION(EOL);
 
-  text += "(Level ";
+  APPEND_DESCRIPTION("(Level ");
   itoa(you.experience_level, st_prn, 10);
-  text += st_prn;
-  text += " ";
-  text += you.class_name;
-  text += ")";
-  text += EOL EOL;
+  APPEND_DESCRIPTION(st_prn);
+  APPEND_DESCRIPTION(" ");
+  APPEND_DESCRIPTION(you.class_name);
+  APPEND_DESCRIPTION(")");
+  APPEND_DESCRIPTION(EOL EOL);
 
   if (you.real_time != -1) {
     const time_t curr = you.real_time + (time(NULL) - you.start_time);
@@ -173,103 +179,103 @@ static void dump_stats(std::string &text) {
 
     make_time_string(curr, buff, sizeof(buff));
 
-    text += "Play time: ";
-    text += buff;
+    APPEND_DESCRIPTION("Play time: ");
+    APPEND_DESCRIPTION(buff);
 
-    text += "       Number of turns: ";
+    APPEND_DESCRIPTION("       Number of turns: ");
     itoa(you.num_turns, st_prn, 10);
-    text += st_prn;
-    text += EOL EOL;
+    APPEND_DESCRIPTION(st_prn);
+    APPEND_DESCRIPTION(EOL EOL);
   }
 
-  text += "Experience : ";
+  APPEND_DESCRIPTION("Experience : ");
   itoa(you.experience_level, st_prn, 10);
-  text += st_prn;
-  text += "/";
+  APPEND_DESCRIPTION(st_prn);
+  APPEND_DESCRIPTION("/");
   itoa(you.experience, st_prn, 10);
-  text += st_prn;
-  text += EOL;
+  APPEND_DESCRIPTION(st_prn);
+  APPEND_DESCRIPTION(EOL);
 
-  text += "Strength ";
+  APPEND_DESCRIPTION("Strength ");
   itoa(you.strength, st_prn, 10);
-  text += st_prn;
+  APPEND_DESCRIPTION(st_prn);
   if (you.strength < you.max_strength) {
-    text += "/";
+    APPEND_DESCRIPTION("/");
     itoa(you.max_strength, st_prn, 10);
-    text += st_prn;
+    APPEND_DESCRIPTION(st_prn);
   }
 
-  text += "     Dexterity ";
+  APPEND_DESCRIPTION("     Dexterity ");
   itoa(you.dex, st_prn, 10);
-  text += st_prn;
+  APPEND_DESCRIPTION(st_prn);
   if (you.dex < you.max_dex) {
-    text += "/";
+    APPEND_DESCRIPTION("/");
     itoa(you.max_dex, st_prn, 10);
-    text += st_prn;
+    APPEND_DESCRIPTION(st_prn);
   }
 
-  text += "     Intelligence ";
+  APPEND_DESCRIPTION("     Intelligence ");
   itoa(you.intel, st_prn, 10);
-  text += st_prn;
+  APPEND_DESCRIPTION(st_prn);
   if (you.intel < you.max_intel) {
-    text += "/";
+    APPEND_DESCRIPTION("/");
     itoa(you.max_intel, st_prn, 10);
-    text += st_prn;
+    APPEND_DESCRIPTION(st_prn);
   }
-  text += EOL;
+  APPEND_DESCRIPTION(EOL);
 
-  text += "Hit Points : ";
+  APPEND_DESCRIPTION("Hit Points : ");
   itoa(you.hp, st_prn, 10);
-  text += st_prn;
+  APPEND_DESCRIPTION(st_prn);
 
   int max_max_hp = you.hp_max + player_rotted();
 
   if (you.hp < you.hp_max || max_max_hp != you.hp_max) {
-    text += "/";
+    APPEND_DESCRIPTION("/");
     itoa(you.hp_max, st_prn, 10);
-    text += st_prn;
+    APPEND_DESCRIPTION(st_prn);
 
     if (max_max_hp != you.hp_max) {
-      text += " (";
+      APPEND_DESCRIPTION(" (");
       itoa(max_max_hp, st_prn, 10);
-      text += st_prn;
-      text += ")";
+      APPEND_DESCRIPTION(st_prn);
+      APPEND_DESCRIPTION(")");
     }
 
     if (you.hp < 1) {
-      text += " ";
-      text += ((!you.deaths_door) ? "(dead)" : "(almost dead)");
+      APPEND_DESCRIPTION(" ");
+      APPEND_DESCRIPTION(((!you.deaths_door) ? "(dead)" : "(almost dead)"));
     }
   }
 
-  text += "          Magic Points : ";
+  APPEND_DESCRIPTION("          Magic Points : ");
   itoa(you.magic_points, st_prn, 10);
-  text += st_prn;
+  APPEND_DESCRIPTION(st_prn);
   if (you.magic_points < you.max_magic_points) {
-    text += "/";
+    APPEND_DESCRIPTION("/");
     itoa(you.max_magic_points, st_prn, 10);
-    text += st_prn;
+    APPEND_DESCRIPTION(st_prn);
   }
-  text += EOL;
+  APPEND_DESCRIPTION(EOL);
 
-  text += "AC : ";
+  APPEND_DESCRIPTION("AC : ");
   itoa(player_AC(), st_prn, 10);
-  text += st_prn;
+  APPEND_DESCRIPTION(st_prn);
 
-  text += "          Evasion : ";
+  APPEND_DESCRIPTION("          Evasion : ");
   itoa(player_evasion(), st_prn, 10);
-  text += st_prn;
+  APPEND_DESCRIPTION(st_prn);
 
-  text += "          Shield : ";
+  APPEND_DESCRIPTION("          Shield : ");
   itoa(player_shield_class(), st_prn, 10);
-  text += st_prn;
-  text += EOL;
+  APPEND_DESCRIPTION(st_prn);
+  APPEND_DESCRIPTION(EOL);
 
-  text += "GP : ";
+  APPEND_DESCRIPTION("GP : ");
   itoa(you.gold, st_prn, 10);
-  text += st_prn;
-  text += EOL;
-  text += EOL;
+  APPEND_DESCRIPTION(st_prn);
+  APPEND_DESCRIPTION(EOL);
+  APPEND_DESCRIPTION(EOL);
 } // end dump_stats()
 
 //---------------------------------------------------------------
@@ -277,70 +283,70 @@ static void dump_stats(std::string &text) {
 // dump_location
 //
 //---------------------------------------------------------------
-static void dump_location(std::string &text) {
+static void dump_location() {
   if (you.level_type != LEVEL_DUNGEON || you.your_level != -1)
-    text += "You are ";
+    APPEND_DESCRIPTION("You are ");
 
   if (you.level_type == LEVEL_PANDEMONIUM)
-    text += "in Pandemonium";
+    APPEND_DESCRIPTION("in Pandemonium");
   else if (you.level_type == LEVEL_ABYSS)
-    text += "in the Abyss";
+    APPEND_DESCRIPTION("in the Abyss");
   else if (you.level_type == LEVEL_LABYRINTH)
-    text += "in a labyrinth";
+    APPEND_DESCRIPTION("in a labyrinth");
   else if (you.where_are_you == BRANCH_DIS)
-    text += "in Dis";
+    APPEND_DESCRIPTION("in Dis");
   else if (you.where_are_you == BRANCH_GEHENNA)
-    text += "in Gehenna";
+    APPEND_DESCRIPTION("in Gehenna");
   else if (you.where_are_you == BRANCH_VESTIBULE_OF_HELL)
-    text += "in the Vestibule of Hell";
+    APPEND_DESCRIPTION("in the Vestibule of Hell");
   else if (you.where_are_you == BRANCH_COCYTUS)
-    text += "in Cocytus";
+    APPEND_DESCRIPTION("in Cocytus");
   else if (you.where_are_you == BRANCH_TARTARUS)
-    text += "in Tartarus";
+    APPEND_DESCRIPTION("in Tartarus");
   else if (you.where_are_you == BRANCH_INFERNO)
-    text += "in the Inferno";
+    APPEND_DESCRIPTION("in the Inferno");
   else if (you.where_are_you == BRANCH_THE_PIT)
-    text += "in the Pit";
+    APPEND_DESCRIPTION("in the Pit");
   else if (you.where_are_you == BRANCH_ORCISH_MINES)
-    text += "in the Mines";
+    APPEND_DESCRIPTION("in the Mines");
   else if (you.where_are_you == BRANCH_HIVE)
-    text += "in the Hive";
+    APPEND_DESCRIPTION("in the Hive");
   else if (you.where_are_you == BRANCH_LAIR)
-    text += "in the Lair";
+    APPEND_DESCRIPTION("in the Lair");
   else if (you.where_are_you == BRANCH_SLIME_PITS)
-    text += "in the Slime Pits";
+    APPEND_DESCRIPTION("in the Slime Pits");
   else if (you.where_are_you == BRANCH_VAULTS)
-    text += "in the Vaults";
+    APPEND_DESCRIPTION("in the Vaults");
   else if (you.where_are_you == BRANCH_CRYPT)
-    text += "in the Crypt";
+    APPEND_DESCRIPTION("in the Crypt");
   else if (you.where_are_you == BRANCH_HALL_OF_BLADES)
-    text += "in the Hall of Blades";
+    APPEND_DESCRIPTION("in the Hall of Blades");
   else if (you.where_are_you == BRANCH_HALL_OF_ZOT)
-    text += "in the Hall of Zot";
+    APPEND_DESCRIPTION("in the Hall of Zot");
   else if (you.where_are_you == BRANCH_ECUMENICAL_TEMPLE)
-    text += "in the Ecumenical Temple";
+    APPEND_DESCRIPTION("in the Ecumenical Temple");
   else if (you.where_are_you == BRANCH_SNAKE_PIT)
-    text += "in the Snake Pit";
+    APPEND_DESCRIPTION("in the Snake Pit");
   else if (you.where_are_you == BRANCH_ELVEN_HALLS)
-    text += "in the Elven Halls";
+    APPEND_DESCRIPTION("in the Elven Halls");
   else if (you.where_are_you == BRANCH_TOMB)
-    text += "in the Tomb";
+    APPEND_DESCRIPTION("in the Tomb");
   else if (you.where_are_you == BRANCH_SWAMP)
-    text += "in the Swamp";
+    APPEND_DESCRIPTION("in the Swamp");
   else {
     if (you.your_level == -1)
-      text += "You escaped";
+      APPEND_DESCRIPTION("You escaped");
     else {
-      text += "on level ";
+      APPEND_DESCRIPTION("on level ");
 
       char st_prn[20];
       itoa(you.your_level + 1, st_prn, 10);
-      text += st_prn;
+      APPEND_DESCRIPTION(st_prn);
     }
   }
 
-  text += ".";
-  text += EOL;
+  APPEND_DESCRIPTION(".");
+  APPEND_DESCRIPTION(EOL);
 } // end dump_location()
 
 //---------------------------------------------------------------
@@ -348,31 +354,31 @@ static void dump_location(std::string &text) {
 // dump_religion
 //
 //---------------------------------------------------------------
-static void dump_religion(std::string &text) {
+static void dump_religion() {
   if (you.religion != GOD_NO_GOD) {
-    text += "You worship ";
-    text += god_name(you.religion);
-    text += ".";
-    text += EOL;
+    APPEND_DESCRIPTION("You worship ");
+    APPEND_DESCRIPTION(god_name(you.religion));
+    APPEND_DESCRIPTION(".");
+    APPEND_DESCRIPTION(EOL);
 
     if (!player_under_penance()) {
       if (you.religion != GOD_XOM) { // Xom doesn't care
-        text += god_name(you.religion);
-        text += " is ";
-        text += ((you.piety <= 5)     ? "displeased"
-                 : (you.piety <= 20)  ? "noncommittal"
-                 : (you.piety <= 40)  ? "pleased with you"
-                 : (you.piety <= 70)  ? "most pleased with you"
-                 : (you.piety <= 100) ? "greatly pleased with you"
-                 : (you.piety <= 130) ? "extremely pleased with you"
-                                      : "exalted by your worship");
-        text += ".";
-        text += EOL;
+        APPEND_DESCRIPTION(god_name(you.religion));
+        APPEND_DESCRIPTION(" is ");
+        APPEND_DESCRIPTION((you.piety <= 5)     ? "displeased"
+                           : (you.piety <= 20)  ? "noncommittal"
+                           : (you.piety <= 40)  ? "pleased with you"
+                           : (you.piety <= 70)  ? "most pleased with you"
+                           : (you.piety <= 100) ? "greatly pleased with you"
+                           : (you.piety <= 130) ? "extremely pleased with you"
+                                                : "exalted by your worship");
+        APPEND_DESCRIPTION(".");
+        APPEND_DESCRIPTION(EOL);
       }
     } else {
-      text += god_name(you.religion);
-      text += " is demanding penance.";
-      text += EOL;
+      APPEND_DESCRIPTION(god_name(you.religion));
+      APPEND_DESCRIPTION(" is demanding penance.");
+      APPEND_DESCRIPTION(EOL);
     }
   }
 } // end dump_religion()
@@ -382,11 +388,11 @@ static void dump_religion(std::string &text) {
 // dump_inventory
 //
 //---------------------------------------------------------------
-static void dump_inventory(std::string &text, bool show_prices) {
+static void dump_inventory(bool show_prices) {
   int i, j;
   char temp_id[4][50];
 
-  std::string text2;
+  // std::string text2;
 
   for (i = 0; i < 4; i++) {
     for (j = 0; j < 50; j++) {
@@ -412,85 +418,88 @@ static void dump_inventory(std::string &text, bool show_prices) {
   }
 
   if (!inv_count) {
-    text += "You aren't carrying anything.";
-    text += EOL;
+    APPEND_DESCRIPTION("You aren't carrying anything.");
+    APPEND_DESCRIPTION(EOL);
   } else {
-    text += "  Inventory:";
-    text += EOL;
+    APPEND_DESCRIPTION("  Inventory:");
+    APPEND_DESCRIPTION(EOL);
 
     for (i = 0; i < OBJ_GOLD; i++) {
       if (inv_class2[i] != 0) {
         switch (i) {
         case OBJ_WEAPONS:
-          text += "Hand weapons";
+          APPEND_DESCRIPTION("Hand weapons");
           break;
         case OBJ_MISSILES:
-          text += "Missiles";
+          APPEND_DESCRIPTION("Missiles");
           break;
         case OBJ_ARMOUR:
-          text += "Armour";
+          APPEND_DESCRIPTION("Armour");
           break;
         case OBJ_WANDS:
-          text += "Magical devices";
+          APPEND_DESCRIPTION("Magical devices");
           break;
         case OBJ_FOOD:
-          text += "Comestibles";
+          APPEND_DESCRIPTION("Comestibles");
           break;
         case OBJ_SCROLLS:
-          text += "Scrolls";
+          APPEND_DESCRIPTION("Scrolls");
           break;
         case OBJ_JEWELLERY:
-          text += "Jewellery";
+          APPEND_DESCRIPTION("Jewellery");
           break;
         case OBJ_POTIONS:
-          text += "Potions";
+          APPEND_DESCRIPTION("Potions");
           break;
         case OBJ_BOOKS:
-          text += "Books";
+          APPEND_DESCRIPTION("Books");
           break;
         case OBJ_STAVES:
-          text += "Magical staves";
+          APPEND_DESCRIPTION("Magical staves");
           break;
         case OBJ_ORBS:
-          text += "Orbs of Power";
+          APPEND_DESCRIPTION("Orbs of Power");
           break;
         case OBJ_MISCELLANY:
-          text += "Miscellaneous";
+          APPEND_DESCRIPTION("Miscellaneous");
           break;
         case OBJ_CORPSES:
-          text += "Carrion";
+          APPEND_DESCRIPTION("Carrion");
           break;
 
         default:
           DEBUGSTR("Bad item class");
         }
-        text += EOL;
+        APPEND_DESCRIPTION(EOL);
 
         for (j = 0; j < ENDOFPACK; j++) {
           if (is_valid_item(you.inv[j]) && you.inv[j].base_type == i) {
-            text += " ";
+            APPEND_DESCRIPTION(" ");
 
             in_name(j, DESC_INVENTORY_EQUIP, st_pass);
-            text += st_pass;
+            APPEND_DESCRIPTION(st_pass);
 
             inv_count--;
 
             if (show_prices) {
-              text += " (";
+              APPEND_DESCRIPTION(" (");
 
               itoa(item_value(you.inv[j], temp_id, true), tmp_quant, 10);
 
-              text += tmp_quant;
-              text += " gold)";
+              APPEND_DESCRIPTION(tmp_quant);
+              APPEND_DESCRIPTION(" gold)");
             }
 
             if (is_dumpable_artifact(you.inv[j], Options.verbose_dump)) {
-              text2 =
-                  get_item_description(you.inv[j], Options.verbose_dump, true);
+              // text2 =
+              //     get_item_description(you.inv[j], Options.verbose_dump,
+              //     true);
+              // APPEND_DESCRIPTION(munge_description(text2));
 
-              text += munge_description(text2);
+              get_item_description(you.inv[j], Options.verbose_dump, true);
+
             } else {
-              text += EOL;
+              APPEND_DESCRIPTION(EOL);
             }
           }
         }
@@ -504,31 +513,31 @@ static void dump_inventory(std::string &text, bool show_prices) {
 // dump_skills
 //
 //---------------------------------------------------------------
-static void dump_skills(std::string &text) {
+static void dump_skills() {
   char tmp_quant[20];
 
-  text += EOL;
-  text += EOL;
-  text += "   Skills:";
-  text += EOL;
+  APPEND_DESCRIPTION(EOL);
+  APPEND_DESCRIPTION(EOL);
+  APPEND_DESCRIPTION("   Skills:");
+  APPEND_DESCRIPTION(EOL);
 
   for (unsigned char i = 0; i < 50; i++) {
     if (you.skills[i] > 0) {
-      text += ((you.skills[i] == 27)     ? " * "
-               : (you.practise_skill[i]) ? " + "
-                                         : " - ");
+      APPEND_DESCRIPTION((you.skills[i] == 27)     ? " * "
+                         : (you.practise_skill[i]) ? " + "
+                                                   : " - ");
 
-      text += "Level ";
+      APPEND_DESCRIPTION("Level ");
       itoa(you.skills[i], tmp_quant, 10);
-      text += tmp_quant;
-      text += " ";
-      text += skill_name(i);
-      text += EOL;
+      APPEND_DESCRIPTION(tmp_quant);
+      APPEND_DESCRIPTION(" ");
+      APPEND_DESCRIPTION(skill_name(i));
+      APPEND_DESCRIPTION(EOL);
     }
   }
 
-  text += EOL;
-  text += EOL;
+  APPEND_DESCRIPTION(EOL);
+  APPEND_DESCRIPTION(EOL);
 } // end dump_skills()
 
 //---------------------------------------------------------------
@@ -536,14 +545,16 @@ static void dump_skills(std::string &text) {
 // Return string of the i-th spell type, with slash if required
 //
 //---------------------------------------------------------------
-static std::string spell_type_name(int spell_class, bool slash) {
-  std::string ret;
+static char *spell_type_name(int spell_class, bool slash) {
+  static char ret[32];
+  char *ptr = ret;
 
-  if (slash)
-    ret = "/";
+  if (slash) {
+    ret[0] = '/';
+    ptr++;
+  }
 
-  ret += spelltype_name(spell_class);
-
+  strcpy(ret, spelltype_name(spell_class));
   return (ret);
 } // end spell_type_name()
 
@@ -552,7 +563,7 @@ static std::string spell_type_name(int spell_class, bool slash) {
 // dump_spells
 //
 //---------------------------------------------------------------
-static void dump_spells(std::string &text) {
+static void dump_spells() {
   char tmp_quant[20];
 
   // This array helps output the spell types in the traditional order.
@@ -569,84 +580,89 @@ static void dump_spells(std::string &text) {
   int spell_levels = player_spell_levels();
 
   if (spell_levels == 1)
-    text += "You have one spell level left.";
+    APPEND_DESCRIPTION("You have one spell level left.");
   else if (spell_levels == 0)
-    text += "You cannot memorise any spells.";
+    APPEND_DESCRIPTION("You cannot memorise any spells.");
   else {
-    text += "You have ";
+    APPEND_DESCRIPTION("You have ");
     itoa(spell_levels, tmp_quant, 10);
-    text += tmp_quant;
-    text += " spell levels left.";
+    APPEND_DESCRIPTION(tmp_quant);
+    APPEND_DESCRIPTION(" spell levels left.");
   }
 
-  text += EOL;
+  APPEND_DESCRIPTION(EOL);
 
   if (!you.spell_no) {
-    text += "You don't know any spells.";
-    text += EOL;
+    APPEND_DESCRIPTION("You don't know any spells.");
+    APPEND_DESCRIPTION(EOL);
 
   } else {
-    text += "You know the following spells:" EOL;
-    text += EOL;
+    APPEND_DESCRIPTION("You know the following spells:" EOL);
+    APPEND_DESCRIPTION(EOL);
 
-    text += "  Your Spells                       Type                  Success "
-            "  Level" EOL;
+    APPEND_DESCRIPTION(
+        "  Your Spells                       Type                  Success ");
+    APPEND_DESCRIPTION("  Level" EOL);
 
     for (int j = 0; j < 52; j++) {
       const char letter = index_to_letter(j);
       const int spell = get_spell_by_letter(letter);
 
       if (spell != SPELL_NO_SPELL) {
-        std::string spell_line = " ";
+        // std::string spell_line = " ";
+        APPEND_DESCRIPTION(" ");
 
         char strng[2];
         strng[0] = letter;
         strng[1] = '\0';
 
-        spell_line += strng;
-        spell_line += " - ";
-        spell_line += spell_title(spell);
+        APPEND_DESCRIPTION(strng);
+        APPEND_DESCRIPTION(" - ");
+        APPEND_DESCRIPTION(spell_title(spell));
 
-        for (int i = spell_line.length(); i < 34; i++) {
-          spell_line += ' ';
-        }
+        // for (int i = spell_line.length(); i < 34; i++) {
+        //   APPEND_DESCRIPTION(" ");
+        // }
+        APPEND_DESCRIPTION("$");
 
         bool already = false;
 
         for (int i = 0; spell_type_index[i] != 0; i++) {
           if (spell_typematch(spell, spell_type_index[i])) {
-            spell_line += spell_type_name(spell_type_index[i], already);
+            APPEND_DESCRIPTION(spell_type_name(spell_type_index[i], already));
             already = true;
           }
         }
 
-        for (int i = spell_line.length(); i < 58; i++) {
-          spell_line += ' ';
-        }
+        // for (int i = spell_line.length(); i < 58; i++) {
+        //   spell_line += ' ';
+        // }
+        APPEND_DESCRIPTION("$");
 
         int fail_rate = spell_fail(spell);
 
-        spell_line += (fail_rate == 100) ? "Useless"
-                      : (fail_rate > 90) ? "Terrible"
-                      : (fail_rate > 80) ? "Cruddy"
-                      : (fail_rate > 70) ? "Bad"
-                      : (fail_rate > 60) ? "Very Poor"
-                      : (fail_rate > 50) ? "Poor"
-                      : (fail_rate > 40) ? "Fair"
-                      : (fail_rate > 30) ? "Good"
-                      : (fail_rate > 20) ? "Very Good"
-                      : (fail_rate > 10) ? "Great"
-                      : (fail_rate > 0)  ? "Excellent"
-                                         : "Perfect";
+        APPEND_DESCRIPTION((fail_rate == 100) ? "Useless"
+                           : (fail_rate > 90) ? "Terrible"
+                           : (fail_rate > 80) ? "Cruddy"
+                           : (fail_rate > 70) ? "Bad"
+                           : (fail_rate > 60) ? "Very Poor"
+                           : (fail_rate > 50) ? "Poor"
+                           : (fail_rate > 40) ? "Fair"
+                           : (fail_rate > 30) ? "Good"
+                           : (fail_rate > 20) ? "Very Good"
+                           : (fail_rate > 10) ? "Great"
+                           : (fail_rate > 0)  ? "Excellent"
+                                              : "Perfect");
 
-        for (int i = spell_line.length(); i < 70; i++)
-          spell_line += ' ';
+        // for (int i = spell_line.length(); i < 70; i++)
+        //   spell_line += ' ';
+        APPEND_DESCRIPTION("$");
 
         itoa((int)spell_difficulty(spell), tmp_quant, 10);
-        spell_line += tmp_quant;
-        spell_line += EOL;
+        APPEND_DESCRIPTION(tmp_quant);
+        APPEND_DESCRIPTION(EOL);
 
-        text += spell_line;
+        // APPEND_DESCRIPTION(spell_line.c_str());
       }
     }
   }
@@ -657,7 +673,7 @@ static void dump_spells(std::string &text) {
 // dump_mutations
 //
 //---------------------------------------------------------------
-static void dump_mutations(std::string &text) {
+static void dump_mutations() {
   // Can't use how_mutated() here, as it doesn't count demonic powers
   int xz = 0;
 
@@ -667,18 +683,18 @@ static void dump_mutations(std::string &text) {
   }
 
   if (xz > 0) {
-    text += "";
-    text += EOL;
-    text += "           Mutations & Other Weirdness";
-    text += EOL;
+    APPEND_DESCRIPTION("");
+    APPEND_DESCRIPTION(EOL);
+    APPEND_DESCRIPTION("           Mutations & Other Weirdness");
+    APPEND_DESCRIPTION(EOL);
 
     for (int j = 0; j < 100; j++) {
       if (you.mutation[j]) {
         if (you.demon_pow[j] > 0)
-          text += "* ";
+          APPEND_DESCRIPTION("* ");
 
-        text += mutation_name(j);
-        text += EOL;
+        APPEND_DESCRIPTION(mutation_name(j));
+        APPEND_DESCRIPTION(EOL);
       }
     }
   }
@@ -702,90 +718,92 @@ static void dump_mutations(std::string &text) {
 //---------------------------------------------------------------
 bool dump_char(const char fname[30], bool show_prices) // $$$ a try block?
 {
+  describe_text[0] = '\0';
+  describe_len = 0;
+
   bool succeeded = false;
 
-  std::string text;
-
+  // std::string text;
   // start with enough room for 100 80 character lines
-  text.reserve(100 * 80);
+  // text.reserve(100 * 80);
 
-  text += " Dungeon Crawl version " VERSION " character file.";
-  text += EOL;
-  text += EOL;
+  APPEND_DESCRIPTION(" Dungeon Crawl version " VERSION " character file.");
+  APPEND_DESCRIPTION(EOL);
+  APPEND_DESCRIPTION(EOL);
 
-  dump_stats(text);
-  dump_location(text);
-  dump_religion(text);
+  dump_stats();
+  dump_location();
+  dump_religion();
 
   switch (you.burden_state) {
   case BS_OVERLOADED:
-    text += "You are overloaded with stuff.";
-    text += EOL;
+    APPEND_DESCRIPTION("You are overloaded with stuff.");
+    APPEND_DESCRIPTION(EOL);
     break;
   case BS_ENCUMBERED:
-    text += "You are encumbered.";
-    text += EOL;
+    APPEND_DESCRIPTION("You are encumbered.");
+    APPEND_DESCRIPTION(EOL);
     break;
   }
 
-  text += "You are ";
+  APPEND_DESCRIPTION("You are ");
 
-  text += ((you.hunger <= 1000)   ? "starving"
-           : (you.hunger <= 2600) ? "hungry"
-           : (you.hunger < 7000)  ? "not hungry"
-           : (you.hunger < 11000) ? "full"
-                                  : "completely stuffed");
+  APPEND_DESCRIPTION((you.hunger <= 1000)   ? "starving"
+                     : (you.hunger <= 2600) ? "hungry"
+                     : (you.hunger < 7000)  ? "not hungry"
+                     : (you.hunger < 11000) ? "full"
+                                            : "completely stuffed");
 
-  text += ".";
-  text += EOL;
-  text += EOL;
+  APPEND_DESCRIPTION(".");
+  APPEND_DESCRIPTION(EOL);
+  APPEND_DESCRIPTION(EOL);
 
   if (you.attribute[ATTR_TRANSFORMATION]) {
     switch (you.attribute[ATTR_TRANSFORMATION]) {
     case TRAN_SPIDER:
-      text += "You are in spider-form.";
+      APPEND_DESCRIPTION("You are in spider-form.");
       break;
     case TRAN_BLADE_HANDS:
-      text += "Your hands are blades.";
+      APPEND_DESCRIPTION("Your hands are blades.");
       break;
     case TRAN_STATUE:
-      text += "You are a stone statue.";
+      APPEND_DESCRIPTION("You are a stone statue.");
       break;
     case TRAN_ICE_BEAST:
-      text += "You are a creature of crystalline ice.";
+      APPEND_DESCRIPTION("You are a creature of crystalline ice.");
       break;
     case TRAN_DRAGON:
-      text += "You are a fearsome dragon!";
+      APPEND_DESCRIPTION("You are a fearsome dragon!");
       break;
     case TRAN_LICH:
-      text += "You are in lich-form.";
+      APPEND_DESCRIPTION("You are in lich-form.");
       break;
     case TRAN_SERPENT_OF_HELL:
-      text += "You are a huge, demonic serpent!";
+      APPEND_DESCRIPTION("You are a huge, demonic serpent!");
       break;
     case TRAN_AIR:
-      text += "You are a cloud of diffuse gas.";
+      APPEND_DESCRIPTION("You are a cloud of diffuse gas.");
       break;
     }
 
-    text += EOL;
-    text += EOL;
+    APPEND_DESCRIPTION(EOL);
+    APPEND_DESCRIPTION(EOL);
   }
 
-  dump_inventory(text, show_prices);
+  dump_inventory(show_prices);
 
   char tmp_quant[20];
 
-  text += EOL;
-  text += EOL;
-  text += " You have ";
+  APPEND_DESCRIPTION(EOL);
+  APPEND_DESCRIPTION(EOL);
+  APPEND_DESCRIPTION(" You have ");
   itoa(you.exp_available, tmp_quant, 10);
-  text += tmp_quant;
-  text += " experience left.";
+  APPEND_DESCRIPTION(tmp_quant);
+  APPEND_DESCRIPTION(" experience left.");
 
-  dump_skills(text);
-  dump_spells(text);
-  dump_mutations(text);
+  dump_skills();
+  dump_spells();
+  dump_mutations();
 
   char file_name[kPathLen] = "\0";
 
@@ -806,22 +824,22 @@ bool dump_char(const char fname[30], bool show_prices) // $$$ a try block?
 #endif
 
   if (handle != NULL) {
-    size_t begin = 0;
-    size_t end = text.find(EOL);
+    // size_t begin = 0;
+    // size_t end = text.find(EOL);
 
-    while (end != std::string::npos) {
-      end += strlen(EOL);
+    // while (end != std::string::npos) {
+    //   end += strlen(EOL);
 
-      size_t len = end - begin;
+    //   size_t len = end - begin;
 
-      if (len > 80)
-        len = 80;
+    //   if (len > 80)
+    //     len = 80;
 
-      fwrite(text.c_str() + begin, len, 1, handle);
+    //   fwrite(text.c_str() + begin, len, 1, handle);
 
-      begin = end;
-      end = text.find(EOL, end);
-    }
+    //   begin = end;
+    //   end = text.find(EOL, end);
+    // }
 
     fclose(handle);
     succeeded = true;

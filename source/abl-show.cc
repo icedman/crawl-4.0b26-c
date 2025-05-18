@@ -24,7 +24,7 @@
 
 #include <ctype.h>
 #include <stdio.h>
-#include <string>
+#include <string.h>
 
 #ifdef DOS
 #include <conio.h>
@@ -246,80 +246,107 @@ const char *get_ability_name_by_index(char index)
 const char *make_cost_description(const struct ability_def &abil)
 /***********************************************************************/
 {
-  char tmp_buff[80]; // avoiding string steams for portability
-  static std::string ret = "";
+  static char tmp_buff[80]; // avoiding string steams for portability
+  static char ret[1024] = { 0 };
+  int ret_len = 0;
 
   if (abil.mp_cost) {
     snprintf(tmp_buff, sizeof(tmp_buff), "%d%s MP", abil.mp_cost,
              (abil.flags & ABFLAG_PERMANENT_MP) ? " Permanent" : "");
 
-    ret += tmp_buff;
+    // ret += tmp_buff;
+    APPEND_TO_STRING(ret, ret_len, 1024, tmp_buff);
   }
 
   if (abil.hp_cost) {
-    if (ret.length())
-      ret += ", ";
+    if (ret_len)
+      APPEND_TO_STRING(ret, ret_len, 1024, ", ");
 
     snprintf(tmp_buff, sizeof(tmp_buff), "%d%s HP", abil.hp_cost,
              (abil.flags & ABFLAG_PERMANENT_HP) ? " Permanent" : "");
 
-    ret += tmp_buff;
+    // ret += tmp_buff;
+    APPEND_TO_STRING(ret, ret_len, 1024, tmp_buff);
   }
 
   if (abil.food_cost) {
-    if (ret.length())
-      ret += ", ";
+    if (ret_len)
+      APPEND_TO_STRING(ret, ret_len, 1024, ", ");
+    // if (ret.length())
+    //   ret += ", ";
 
-    ret += "Food"; // randomized and amount hidden from player
+    // ret += "Food"; // randomized and amount hidden from player
+    APPEND_TO_STRING(ret, ret_len, 1024, "Food");
   }
 
   if (abil.piety_cost) {
-    if (ret.length())
-      ret += ", ";
+    if (ret_len)
+      APPEND_TO_STRING(ret, ret_len, 1024, ", ");
+    // if (ret.length())
+    //   ret += ", ";
 
-    ret += "Piety"; // randomized and amount hidden from player
+    // ret += "Piety"; // randomized and amount hidden from player
+    APPEND_TO_STRING(ret, ret_len, 1024, "Piety");
   }
 
   if (abil.flags & ABFLAG_BREATH) {
-    if (ret.length())
-      ret += ", ";
+    if (ret_len)
+      APPEND_TO_STRING(ret, ret_len, 1024, ", ");
+    // if (ret.length())
+    //   ret += ", ";
 
-    ret += "Breath";
+    // ret += "Breath";
+    APPEND_TO_STRING(ret, ret_len, 1024, "Breath");
   }
 
   if (abil.flags & ABFLAG_DELAY) {
-    if (ret.length())
-      ret += ", ";
+    if (ret_len)
+      APPEND_TO_STRING(ret, ret_len, 1024, ", ");
+    // if (ret.length())
+    //   ret += ", ";
 
-    ret += "Delay";
+    // ret += "Delay";
+    APPEND_TO_STRING(ret, ret_len, 1024, "Delay");
   }
 
   if (abil.flags & ABFLAG_PAIN) {
-    if (ret.length())
-      ret += ", ";
+    if (ret_len)
+      APPEND_TO_STRING(ret, ret_len, 1024, ", ");
+    // if (ret.length())
+    //   ret += ", ";
 
-    ret += "Pain";
+    // ret += "Pain";
+    APPEND_TO_STRING(ret, ret_len, 1024, "Pain");
   }
 
   if (abil.flags & ABFLAG_EXHAUSTION) {
-    if (ret.length())
-      ret += ", ";
+    if (ret_len)
+      APPEND_TO_STRING(ret, ret_len, 1024, ", ");
+    // if (ret.length())
+    //   ret += ", ";
 
-    ret += "Exhaustion";
+    // ret += "Exhaustion";
+    APPEND_TO_STRING(ret, ret_len, 1024, "Exhaustion");
   }
 
   if (abil.flags & ABFLAG_INSTANT) {
-    if (ret.length())
-      ret += ", ";
+    if (ret_len)
+      APPEND_TO_STRING(ret, ret_len, 1024, ", ");
+    // if (ret.length())
+    //   ret += ", ";
 
-    ret += "Instant"; // not really a cost, more of a bonus -bwr
+    // ret += "Instant"; // not really a cost, more of a bonus -bwr
+    APPEND_TO_STRING(ret, ret_len, 1024, "Instant");
   }
 
   // If we haven't output anything so far, then the effect has no cost
-  if (!ret.length())
-    ret += "None";
+  // if (!ret.length())
+  //   ret += "None";
+  if (!ret_len)
+    APPEND_TO_STRING(ret, ret_len, 1024, "None");
 
-  return (ret.c_str());
+  // return (ret.c_str());
+  return ret;
 }
 
 /*
@@ -1253,12 +1280,18 @@ char show_abilities(void)
         // Output costs:
         gotoxy(35, wherey());
 
-        std::string cost_str = make_cost_description(abil);
+        // std::string cost_str = make_cost_description(abil);
+        const char *cost_str = make_cost_description(abil);
 
-        if (cost_str.length() > 24)
-          cost_str = cost_str.substr(0, 24);
+        if (strlen(cost_str) > 24) {
+          char *trunc = (char*)cost_str;
+          trunc[23] = 0;
+        }
+        // if (cost_str.length() > 24)
+        //   cost_str = cost_str.substr(0, 24);
 
-        cprintf(cost_str.c_str());
+        // cprintf(cost_str.c_str());
+        cprintf(cost_str);
 
         gotoxy(60, wherey());
 

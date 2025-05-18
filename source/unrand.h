@@ -962,10 +962,10 @@
      0,
      LIGHTGREEN,
      {
-         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-         0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, // prevent spellcasting, prevent
-                                          // teleport
-         0, 0, 0, 0, 0, 1, 0              // cursed
+         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0,
+         1,                  // prevent spellcasting, prevent
+                             // teleport
+         0, 0, 0, 0, 0, 1, 0 // cursed
      },
      "",
      "A weird-looking armour.",
@@ -1239,7 +1239,7 @@
      YELLOW,
      {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 50, // res magic (base gives fire, cold,
                                            // poison)
-      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,  0, 0, 0, 0, 0, 0},
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
      "",
      "",
      ""},

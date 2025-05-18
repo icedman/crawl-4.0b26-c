@@ -5,7 +5,7 @@ def convert_description_appends(code: str) -> str:
     # description += "..." or multi-line strings ending with ";
     
     pattern = re.compile(r'''
-        description\s*\+=\s*              # match 'description +=' with optional spaces
+        text\s*\+=\s*              # match 'description +=' with optional spaces
         (                                 # start capture group for full string
             (?:                           # non-capturing group for one or more strings
                 "(?:[^"\\]|\\.)*"         # a quoted string, handling escaped quotes
@@ -25,8 +25,8 @@ def convert_description_appends(code: str) -> str:
 
 # Example usage
 if __name__ == "__main__":
-    input_path = "./source/describe.cc"
-    output_path = "./source/describe.c"
+    input_path = "./source/chardump.cc"
+    output_path = "./source/chardump.c"
 
     with open(input_path, "r", encoding="utf-8") as f:
         original_code = f.read()

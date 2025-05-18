@@ -11,9 +11,9 @@
 #ifndef INITFILE_H
 #define INITFILE_H
 
-#include <string>
+#include <string.h>
 
-std::string &trim_string(std::string &str);
+// std::string &trim_string(std::string &str);
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************

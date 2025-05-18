@@ -9,7 +9,7 @@
  */
 
 #include "AppHdr.h"
-#include <cstring>
+#include <string.h>
 #include <ctype.h>
 #include <stdio.h>
 

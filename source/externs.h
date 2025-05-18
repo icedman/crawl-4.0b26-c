@@ -14,8 +14,6 @@
 #ifndef EXTERNS_H
 #define EXTERNS_H
 
-// #include <queue>
-
 #include <time.h>
 
 #include "FixAry.h"
@@ -26,6 +24,28 @@
 #define INFO_SIZE 200      // size of message buffers
 #define ITEMNAME_SIZE 200  // size of item names/shop names/etc
 #define HIGHSCORE_SIZE 800 // <= 10 Lines for long format scores
+
+#define MAX_DESCRIBE_TEXT_LEN (1024 * 3)
+
+#define APPEND_TO_STRING(buffer, len, max, str)                                \
+  do {                                                                         \
+    size_t _slen = strlen(str);                                                \
+    if ((len) + _slen < max) {                                                 \
+      memcpy((buffer) + (len), (str), _slen);                                  \
+      (len) += _slen;                                                          \
+      (buffer)[(len)] = '\0';                                                  \
+    }                                                                          \
+  } while (0)
+
+#define APPEND_DESCRIPTION(str)                                                \
+  do {                                                                         \
+    size_t _slen = strlen(str);                                                \
+    if ((describe_len) + _slen < MAX_DESCRIBE_TEXT_LEN) {                      \
+      memcpy((describe_text) + (describe_len), (str), _slen);                  \
+      (describe_len) += _slen;                                                 \
+      (describe_text)[(describe_len)] = '\0';                                  \
+    }                                                                          \
+  } while (0)
 
 #define MAX_NUM_GODS 21
 

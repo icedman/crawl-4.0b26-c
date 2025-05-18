@@ -14,7 +14,7 @@
 #include "AppHdr.h"
 #include "religion.h"
 
-#include <cstdlib> // free
+#include <stdlib.h>
 #include <string.h>
 
 #ifdef DOS

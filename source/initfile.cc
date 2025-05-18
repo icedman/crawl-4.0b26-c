@@ -13,11 +13,10 @@
 #include "initfile.h"
 #include "AppHdr.h"
 
-#include <cstring>
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <string>
+#include <string.h>
 
 #include "defines.h"
 #include "externs.h"
@@ -38,6 +37,7 @@ extern unsigned char mapchar4(unsigned char ldfk);
 extern int character_set; // unices only
 #endif
 
+#if 0
 static std::string &tolower_string(std::string &str);
 
 const static char *obj_syms = ")([/%.?=!.+\\0}X$";
@@ -254,6 +254,7 @@ static bool read_bool(const std::string &field, bool def_value) {
 
   return (ret);
 }
+#endif
 
 void read_init_file(void) {
   unsigned int i;
@@ -367,6 +368,7 @@ void read_init_file(void) {
   if (f == NULL)
     return;
 
+#if 0
   while (!feof(f)) {
     fgets(s, 255, f);
 
@@ -650,6 +652,7 @@ void read_init_file(void) {
 #endif
     }
   }
+#endif
 
   fclose(f);
 } // end read_init_file()
@@ -690,6 +693,7 @@ bool parse_args(int argc, char **argv, bool rc_only) {
   if (argc < 2) // no args!
     return (true);
 
+#if 0
   char *arg, *next_arg;
   int current = 1;
   bool nextUsed = false;
@@ -852,6 +856,6 @@ bool parse_args(int argc, char **argv, bool rc_only) {
     if (nextUsed)
       current++;
   }
-
   return (true);
+#endif
 }
