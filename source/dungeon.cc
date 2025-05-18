@@ -136,9 +136,14 @@ static void beehive(spec_room &sr);
 // VAULT FUNCTIONS
 static void build_vaults(int level_number, int force_vault);
 static void build_minivaults(int level_number, int force_vault);
+// static int vault_grid( int level_number, int vx, int vy, int altar_count,
+//                        FixedVector < char, 7 > &acq_item_class, 
+//                        FixedVector < int, 7 > &mons_array,
+//                        char vgrid, int &initial_x, int &initial_y, 
+//                        int force_vault, int &num_runes );
 static int vault_grid( int level_number, int vx, int vy, int altar_count,
-                       FixedVector < char, 7 > &acq_item_class, 
-                       FixedVector < int, 7 > &mons_array,
+                       char acq_item_class[7], 
+                       int mons_array[7],
                        char vgrid, int &initial_x, int &initial_y, 
                        int force_vault, int &num_runes );
 
@@ -5011,7 +5016,9 @@ static void build_minivaults(int level_number, int force_vault)
     // isn't generated.
     int altar_count = 0;
 
-    FixedVector < char, 7 > acq_item_class;
+    // FixedVector < char, 7 > acq_item_class;
+    char acq_item_class[7];
+
     // hack - passing chars through '...' promotes them to ints, which
     // barfs under gcc in fixvec.h.  So don't.
     acq_item_class[0] = OBJ_WEAPONS;
@@ -5022,13 +5029,20 @@ static void build_minivaults(int level_number, int force_vault)
     acq_item_class[5] = OBJ_STAVES;
     acq_item_class[6] = OBJ_MISCELLANY;
 
-    FixedVector < int, 7 > mons_array(RANDOM_MONSTER,
-                                      RANDOM_MONSTER,
-                                      RANDOM_MONSTER,
-                                      RANDOM_MONSTER,
-                                      RANDOM_MONSTER,
-                                      RANDOM_MONSTER,
-                                      RANDOM_MONSTER);
+    // FixedVector < int, 7 > mons_array(RANDOM_MONSTER,
+    //                                   RANDOM_MONSTER,
+    //                                   RANDOM_MONSTER,
+    //                                   RANDOM_MONSTER,
+    //                                   RANDOM_MONSTER,
+    //                                   RANDOM_MONSTER,
+    //                                   RANDOM_MONSTER);
+    int mons_array[7] = { RANDOM_MONSTER,
+                          RANDOM_MONSTER,
+                          RANDOM_MONSTER,
+                          RANDOM_MONSTER,
+                          RANDOM_MONSTER,
+                          RANDOM_MONSTER,
+                          RANDOM_MONSTER};
 
     char vgrid[81][81];
 

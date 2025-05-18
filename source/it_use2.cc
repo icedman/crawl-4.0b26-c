@@ -504,7 +504,8 @@ void unuse_randart(unsigned char unw)
 {
     ASSERT( is_random_artefact( you.inv[unw] ) );
 
-    FixedVector< char, RA_PROPERTIES > proprt;
+    // FixedVector< char, RA_PROPERTIES > proprt;
+    char proprt[RA_PROPERTIES];
     randart_wpn_properties( you.inv[unw], proprt );
 
     if (proprt[RAP_AC])

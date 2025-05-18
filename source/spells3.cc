@@ -626,7 +626,8 @@ void you_teleport2( bool allow_control, bool new_abyss_area )
         return;
     }
 
-    FixedVector < int, 2 > plox;
+    // FixedVector < int, 2 > plox;
+    int plox[2];
 
     plox[0] = 1;
     plox[1] = 0;
@@ -845,7 +846,8 @@ void cast_poison_ammo(void)
 bool project_noise(void)
 {
     bool success = false;
-    FixedVector < int, 2 > plox;
+    // FixedVector < int, 2 > plox;
+    int plox[2];
 
     plox[0] = 1;
     plox[1] = 0;

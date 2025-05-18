@@ -51,8 +51,11 @@ static const char DOSidiocy[10] = { "OPQKSMGHI" };
 static const char *aim_prompt = "Aim (move cursor or -/+/=, change mode with CTRL-F, select with . or >)";
 
 static void describe_cell(int mx, int my);
+// static char mons_find( unsigned char xps, unsigned char yps, 
+//                        FixedVector<char, 2> &mfp, char direction, 
+                       // int mode = TARG_ANY );
 static char mons_find( unsigned char xps, unsigned char yps, 
-                       FixedVector<char, 2> &mfp, char direction, 
+                       char mfp[2], char direction, 
                        int mode = TARG_ANY );
 
 //---------------------------------------------------------------
@@ -297,7 +300,8 @@ void look_around(struct dist &moves, bool justLooking, int first_move, int mode)
     int newcx, newcy;
     int mx, my;         // actual map x,y (scratch)
     int mid;            // monster id (scratch)
-    FixedVector < char, 2 > monsfind_pos;
+    // FixedVector < char, 2 > monsfind_pos;
+    char monsfind_pos[2];
 
     monsfind_pos[0] = you.x_pos;
     monsfind_pos[1] = you.y_pos;
@@ -519,8 +523,10 @@ void look_around(struct dist &moves, bool justLooking, int first_move, int mode)
 // a monster, zero otherwise. If direction is -1, goes backwards.
 //
 //---------------------------------------------------------------
+// static char mons_find( unsigned char xps, unsigned char yps,
+//                        FixedVector<char, 2> &mfp, char direction, int mode )
 static char mons_find( unsigned char xps, unsigned char yps,
-                       FixedVector<char, 2> &mfp, char direction, int mode )
+                       char mfp[2], char direction, int mode )
 {
     unsigned char temp_xps = xps;
     unsigned char temp_yps = yps;

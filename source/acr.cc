@@ -134,7 +134,8 @@ char info[ INFO_SIZE ];         // messaging queue extern'd everywhere {dlb}
 int stealth;                    // externed in view.h     // no it is not {dlb}
 char use_colour = 1;
 
-FixedVector< char, NUM_STATUE_TYPES >  Visible_Statue;
+// FixedVector< char, NUM_STATUE_TYPES >  Visible_Statue;
+char Visible_Statue[NUM_STATUE_TYPES];
 
 // set to true once a new game starts or an old game loads
 bool game_has_started = false;
@@ -845,7 +846,8 @@ static void input(void)
 {
 
     bool its_quiet;             //jmf: for silence messages
-    FixedVector < int, 2 > plox;
+    // FixedVector < int, 2 > plox;
+    int plox[2];
     char move_x = 0;
     char move_y = 0;
 

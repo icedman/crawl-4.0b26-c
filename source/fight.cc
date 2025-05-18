@@ -153,7 +153,8 @@ void you_attack(int monster_attacked, bool unarmed_attacks)
     char st_prn[ 20 ];
 #endif
 
-    FixedVector< char, RA_PROPERTIES > art_proprt;
+    // FixedVector< char, RA_PROPERTIES > art_proprt;
+    char art_proprt[RA_PROPERTIES];
 
     if (ur_armed && you.inv[weapon].base_type == OBJ_WEAPONS
                  && is_random_artefact( you.inv[weapon] ))

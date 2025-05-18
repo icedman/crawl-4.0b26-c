@@ -162,7 +162,9 @@ static void randart_descpr( std::string &description, const item_def &item )
 {
     unsigned int old_length = description.length();
 
-    FixedVector< char, RA_PROPERTIES > proprt;
+    // FixedVector< char, RA_PROPERTIES > proprt;
+    char proprt[RA_PROPERTIES];
+    
     randart_wpn_properties( item, proprt );
 
     if (proprt[ RAP_AC ])

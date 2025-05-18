@@ -59,12 +59,14 @@
 #define MON_UNAFFECTED  1           // monster unaffected
 #define MON_AFFECTED    2           // monster was unaffected
 
-extern FixedVector< char, NUM_STATUE_TYPES >  Visible_Statue;  // in acr.cc
+// extern FixedVector< char, NUM_STATUE_TYPES >  Visible_Statue;  // in acr.cc
+extern char Visible_Statue[NUM_STATUE_TYPES];
 
 static int spreadx[] = { 0, 0, 1, -1 };
 static int spready[] = { -1, 1, 0, 0 };
 static int opdir[]   = { 2, 1, 4, 3 };
-static FixedArray < bool, 19, 19 > explode_map;
+// static FixedArray < bool, 19, 19 > explode_map;
+static bool explode_map[19][19];
 
 // helper functions (some of these, esp. affect(),  should probably
 // be public):

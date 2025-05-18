@@ -61,7 +61,8 @@ static void generate_area(unsigned char gx1, unsigned char gy1,
 
     int temp_rand;              // probability determination {dlb}
 
-    FixedVector < unsigned char, 5 > replaced;
+    // FixedVector < unsigned char, 5 > replaced;
+    unsigned char replaced[5];
 
     // nuke map
     for (i = 0; i < GXM; i++)

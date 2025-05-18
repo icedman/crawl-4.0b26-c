@@ -74,7 +74,8 @@ struct talent
     bool is_invocation;
 };
 
-static FixedVector< talent, 52 >  Curr_abil;
+// static FixedVector< talent, 52 >  Curr_abil;
+static talent Curr_abil[52];
 
 static bool insert_ability( int which_ability );
 

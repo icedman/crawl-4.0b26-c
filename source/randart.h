@@ -70,8 +70,10 @@ int find_okay_unrandart(unsigned char aclass, unsigned char atype = OBJ_RANDOM);
 /* ***********************************************************************
  * called from: describe - fight - it_use2 - item_use - player
  * *********************************************************************** */
+// void randart_wpn_properties( const item_def &item, 
+//                              FixedVector< char, RA_PROPERTIES > &proprt );
 void randart_wpn_properties( const item_def &item, 
-                             FixedVector< char, RA_PROPERTIES > &proprt );
+                             char proprt[RA_PROPERTIES] );
 
 int randart_wpn_property( const item_def &item, char prop );
 

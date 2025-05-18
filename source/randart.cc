@@ -747,8 +747,11 @@ static long calc_seed( const item_def &item )
     return (item.special & RANDART_SEED_MASK);
 }
 
+// void randart_wpn_properties( const item_def &item, 
+//                              FixedVector< char, RA_PROPERTIES > &proprt )
 void randart_wpn_properties( const item_def &item, 
-                             FixedVector< char, RA_PROPERTIES > &proprt )
+                             char proprt[RA_PROPERTIES] )
+
 {
     ASSERT( is_random_artefact( item ) ); 
 
@@ -1212,7 +1215,8 @@ finished_curses:
 
 int randart_wpn_property( const item_def &item, char prop )
 {
-    FixedVector< char, RA_PROPERTIES > proprt;
+    // FixedVector< char, RA_PROPERTIES > proprt;
+    char proprt[RA_PROPERTIES];
 
     randart_wpn_properties( item, proprt );
 

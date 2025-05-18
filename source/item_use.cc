@@ -3088,7 +3088,8 @@ void use_randart(unsigned char item_wield_2)
 {
     ASSERT( is_random_artefact( you.inv[ item_wield_2 ] ) );
 
-    FixedVector< char, RA_PROPERTIES >  proprt;
+    // FixedVector< char, RA_PROPERTIES >  proprt;
+    char proprt[RA_PROPERTIES];
     randart_wpn_properties( you.inv[item_wield_2], proprt );
 
     if (proprt[RAP_AC])

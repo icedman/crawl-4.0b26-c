@@ -1,37 +1,36 @@
  Dungeon Crawl version 4.0.0 beta 26 character file.
 
-a the Shield-Bearer (Human)
+a the Skirmisher (Human)
 (Level 1 Fighter)
 
-Play time: 00:01:15       Number of turns: 83
+Play time: 00:01:46       Number of turns: 5
 
 Experience : 1/0
-Strength 14     Dexterity 11     Intelligence 11
-Hit Points : 0/15 (dead)          Magic Points : 0
-AC : 0          Evasion : 10          Shield : 5
-GP : 20
+Strength 13     Dexterity 12     Intelligence 11
+Hit Points : 15          Magic Points : 0
+AC : 5          Evasion : 8          Shield : 5
+GP : 13
 
 You are on level 1.
-You are not hungry.
+You are full.
 
   Inventory:
 Hand weapons
  a - a +0 short sword (weapon)
 Armour
- b - a +0 scale mail
+ b - a +0 scale mail (worn)
  c - a +0 shield (worn)
-Comestibles
- d - a bread ration
 
 
- You have 21 experience left.
+ You have 25 experience left.
 
    Skills:
  + Level 3 Fighting
  + Level 2 Short Blades
  + Level 2 Throwing
  + Level 2 Armour
- + Level 3 Shields
+ + Level 1 Stabbing
+ + Level 2 Shields
 
 
 You cannot memorise any spells.

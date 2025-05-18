@@ -127,12 +127,14 @@ static char rand_demon_9(char vgrid[81][81], FixedVector<int, 7>& mons_array);
 
 // make sure that vault_n, where n is a number, is a vault which can be put
 // anywhere, while other vault names are for specific level ranges, etc.
-char vault_main( char vgrid[81][81], FixedVector<int, 7>& mons_array, int vault_force, int many_many )
+// char vault_main( char vgrid[81][81], FixedVector<int, 7>& mons_array, int vault_force, int many_many )
+char vault_main( char vgrid[81][81], int mons_array[7], int vault_force, int many_many )
 {
 
     int which_vault = 0;
     unsigned char vx, vy;
-    char (*fnc_vault) (char[81][81], FixedVector<int, 7>&) = 0;
+    // char (*fnc_vault) (char[81][81], FixedVector<int, 7>&) = 0;
+    char (*fnc_vault) (char[81][81], int[7]) = 0;
 
 // first, fill in entirely with walls and null-terminate {dlb}:
     for (vx = 0; vx < 80; vx++)

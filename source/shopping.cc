@@ -371,7 +371,8 @@ int randart_value( const item_def &item )
     ASSERT( is_random_artefact( item ) );
 
     int ret = 10;
-    FixedVector< char, RA_PROPERTIES >  prop;
+    // FixedVector< char, RA_PROPERTIES >  prop;
+    char prop[RA_PROPERTIES];
 
     randart_wpn_properties( item, prop );
 

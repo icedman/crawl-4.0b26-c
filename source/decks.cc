@@ -300,8 +300,11 @@ void deck_of_cards(unsigned char which_deck)
 
 static void cards(unsigned char which_card)
 {
-    FixedVector < int, 5 > dvar;
-    FixedVector < int, 5 > mvar;
+    // FixedVector < int, 5 > dvar;
+    // FixedVector < int, 5 > mvar;
+    int dvar[5];
+    int mvar[5];
+    
     int dvar1 = 0;
     int loopy = 0;              // general purpose loop variable {dlb}
     bool success = false;       // for summoning messages {dlb}

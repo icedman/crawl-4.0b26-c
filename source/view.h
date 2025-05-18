@@ -68,7 +68,8 @@ void noisy( int loudness, int nois_x, int nois_y );
 /* ***********************************************************************
  * called from: acr - spells3
  * *********************************************************************** */
-void show_map( FixedVector<int, 2>& spec_place );
+// void show_map( FixedVector<int, 2>& spec_place );
+void show_map( int spec_place[2] );
 
 
 // last updated 12may2000 {dlb}

@@ -1743,7 +1743,8 @@ void draw_border(void)
 // the player from getting "artificial" location clues by using the
 // map to see how close to the end they are.  They'll need to explore
 // to get that.  This function is still a mess, though. -- bwr
-void show_map( FixedVector<int, 2> &spec_place )
+// void show_map( FixedVector<int, 2> &spec_place )
+void show_map( int spec_place[2] )
 {
     int i, j;
 
