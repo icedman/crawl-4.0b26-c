@@ -13,7 +13,7 @@
 
 #include "externs.h"
 
-int randart_value(const item_def &item);
+int randart_value(const struct item_def item);
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************

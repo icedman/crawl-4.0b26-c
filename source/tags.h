@@ -30,23 +30,23 @@ int read2(FILE *file, char *buffer, unsigned int count);
 /* ***********************************************************************
  * called from: files tags
  * *********************************************************************** */
-void marshallByte(struct tagHeader &th, char data);
-void marshallShort(struct tagHeader &th, short data);
-void marshallLong(struct tagHeader &th, long data);
-void marshallFloat(struct tagHeader &th, float data);
-void marshallBoolean(struct tagHeader &th, bool data);
-void marshallString(struct tagHeader &th, char *data, int maxSize = 0);
+void marshallByte(struct tagHeader th, char data);
+void marshallShort(struct tagHeader th, short data);
+void marshallLong(struct tagHeader th, long data);
+void marshallFloat(struct tagHeader th, float data);
+void marshallBoolean(struct tagHeader th, bool data);
+void marshallString(struct tagHeader th, char *data, int maxSize = 0);
 
 // last updated 22jan2001 {gdl}
 /* ***********************************************************************
  * called from: tags files
  * *********************************************************************** */
-char unmarshallByte(struct tagHeader &th);
-short unmarshallShort(struct tagHeader &th);
-long unmarshallLong(struct tagHeader &th);
-float unmarshallFloat(struct tagHeader &th);
-bool unmarshallBoolean(struct tagHeader &th);
-void unmarshallString(struct tagHeader &th, char *data, int maxSize);
+char unmarshallByte(struct tagHeader th);
+short unmarshallShort(struct tagHeader th);
+long unmarshallLong(struct tagHeader th);
+float unmarshallFloat(struct tagHeader th);
+bool unmarshallBoolean(struct tagHeader th);
+void unmarshallString(struct tagHeader th, char *data, int maxSize);
 
 void make_date_string(time_t in_date, char buff[20]);
 time_t parse_date_string(char[20]);
@@ -61,13 +61,13 @@ void tag_init(long largest_tag = 50000);
 /* ***********************************************************************
  * called from: files
  * *********************************************************************** */
-void tag_construct(struct tagHeader &th, int i);
+void tag_construct(struct tagHeader th, int i);
 
 // last updated 22jan2001 {gdl}
 /* ***********************************************************************
  * called from: files
  * *********************************************************************** */
-void tag_write(struct tagHeader &th, FILE *saveFile);
+void tag_write(struct tagHeader th, FILE *saveFile);
 
 // last updated 22jan2001 {gdl}
 /* ***********************************************************************

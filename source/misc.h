@@ -35,7 +35,7 @@ void manage_clouds(void);
 /* ***********************************************************************
  * called from: acr
  * *********************************************************************** */
-void disarm_trap(struct dist &disa);
+void disarm_trap(struct dist disa);
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
@@ -71,7 +71,7 @@ void merfolk_start_swimming(void);
 /* ***********************************************************************
  * called from: misc - mstuff2
  * *********************************************************************** */
-void itrap(struct bolt &pbolt, int trapped);
+void itrap(struct bolt pbolt, int trapped);
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
@@ -83,7 +83,7 @@ void new_level(void);
 /* ***********************************************************************
  * called from: delay
  * *********************************************************************** */
-void turn_corpse_into_chunks(item_def &item);
+void turn_corpse_into_chunks(struct item_def item);
 
 // last updated 3jun2000 {dlb}
 /* ***********************************************************************

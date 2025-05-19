@@ -26,7 +26,7 @@ bool player_is_shapechanged(void);
 /* ***********************************************************************
  * called from: player - item_use
  * *********************************************************************** */
-bool is_light_armour(const item_def &item);
+bool is_light_armour(const struct item_def item);
 
 /* ***********************************************************************
  * called from: beam - fight - misc - newgame
@@ -55,8 +55,8 @@ bool wearing_amulet(char which_am);
 /* ***********************************************************************
  * called from: acr - chardump - describe - newgame - view
  * *********************************************************************** */
-char *species_name(int speci, int level, bool genus = false, bool adj = false,
-                   bool cap = true);
+char *species_name(int speci, int level, bool genus /* = false */, bool adj /* = false */,
+                   bool cap /* = true */);
 
 /* ***********************************************************************
  * called from: beam
@@ -289,7 +289,7 @@ void redraw_skill(const char your_name[kNameLen], const char class_name[80]);
  *              transfor
  * *********************************************************************** */
 bool player_genus(unsigned char which_genus,
-                  unsigned char species = SP_UNKNOWN);
+                  unsigned char species /* = SP_UNKNOWN */);
 
 /* ***********************************************************************
  * called from: ability - effects - fight - it_use3 - ouch - spell -
@@ -364,12 +364,12 @@ const char *get_class_name(int which_job);
 /* ***********************************************************************
  * called from:
  * *********************************************************************** */
-void contaminate_player(int change, bool statusOnly = false);
+void contaminate_player(int change, bool statusOnly /* = false */);
 
-void poison_player(int amount, bool force = false);
+void poison_player(int amount, bool force /* = false */);
 void reduce_poison_player(int amount);
 
-void confuse_player(int amount, bool resistable = true);
+void confuse_player(int amount, bool resistable /* = true */);
 void reduce_confuse_player(int amount);
 
 void slow_player(int amount);

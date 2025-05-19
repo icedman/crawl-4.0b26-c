@@ -29,7 +29,7 @@ struct message_item {
  *              misc - player - spell - spl-book - spells1 - spells2 -
  *              spells3
  * *********************************************************************** */
-void mesclr(bool force = false);
+void mesclr(bool force);
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
@@ -49,7 +49,7 @@ void more(void);
  *              spells1 - spells2 - spells3 - spells4 - stuff - transfor -
  *              view
  * *********************************************************************** */
-void mpr(const char *inf, int channel = MSGCH_PLAIN, int param = 0);
+void mpr(const char *inf, int channel /*= MSGCH_PLAIN */, int param /* = 0 */);
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************

@@ -32,7 +32,7 @@ bool cast_a_spell(void);
 /* ***********************************************************************
  * called from: ability - debug - it_use3 - spell
  * *********************************************************************** */
-bool your_spells(int spc2, int powc = 0, bool allow_fail = true);
+bool your_spells(int spc2, int powc /* = 0 */, bool allow_fail /* = true */);
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
@@ -40,6 +40,6 @@ bool your_spells(int spc2, int powc = 0, bool allow_fail = true);
  *              misc - mstuff2 - religion - spell - spl-book - spells4
  * *********************************************************************** */
 bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
-                    int force_effect, const char *cause = 0);
+                    int force_effect, const char *cause /* = 0 */);
 
 #endif

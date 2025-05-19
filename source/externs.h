@@ -39,9 +39,9 @@
 
 #define APPEND_DESCRIPTION(str)                                                \
   do {                                                                         \
-    size_t _slen = strlen(str);                                                \
+    size_t _slen = strlen(((char*)str));                                                \
     if ((describe_len) + _slen < MAX_DESCRIBE_TEXT_LEN) {                      \
-      memcpy((describe_text) + (describe_len), (str), _slen);                  \
+      memcpy((describe_text) + (describe_len), ((char*)str), _slen);                  \
       (describe_len) += _slen;                                                 \
       (describe_text)[(describe_len)] = '\0';                                  \
     }                                                                          \
@@ -58,20 +58,20 @@ extern unsigned char show_green; // defined in view.cc {dlb}
 extern unsigned short mcolour[1000];
 
 #ifdef SHORT_FILE_NAMES
-const int kNameLen = 30;
-const int kFileNameLen = 6;
-const int kFileNameSize = 5 + kFileNameLen;
+#define kNameLen 30
+#define kFileNameLen 6
+#define kFileNameSize (5 + kFileNameLen)
 
 #else
 #ifdef SAVE_DIR_PATH
 // file name length has to be able to cover full paths -- bwross
-const int kNameLen = 30;
-const int kFileNameLen = 250;
-const int kFileNameSize = 5 + kFileNameLen;
+#define kNameLen 30
+#define kFileNameLen 250
+#define kFileNameSize (5 + kFileNameLen)
 #else
-const int kNameLen = 30;
-const int kFileNameLen = 28;
-const int kFileNameSize = 5 + kFileNameLen;
+#define kNameLen 30
+#define kFileNameLen 28
+#define kFileNameSize (5 + kFileNameLen)
 #endif
 #endif
 
@@ -85,16 +85,18 @@ const int kPathLen = 256;
 struct coord_def {
   int x;
   int y;
-
   // coord_def( int x_in = 0, int y_in = 0 ) : x(x_in), y(y_in) {};
 };
+
+#define make_coord_def (x_in, y_in) { x_in, y_in };
 
 struct dice_def {
   int num;
   int size;
-
-  dice_def(int n = 0, int s = 0) : num(n), size(s) {}
+  // dice_def(n, s) : num(n), size(s) {};
 };
+
+#define make_dice_def(n, s) { n, s }
 
 // output from direction() function:
 struct dist {
@@ -118,7 +120,7 @@ struct bolt {
   int colour;
   int flavour;
   int source_x, source_y; // beam origin
-  dice_def damage;
+  struct dice_def damage;
   int ench_power, hit;
   int target_x, target_y; // intended target
   char thrower;           // what kind of thing threw this?
@@ -170,23 +172,25 @@ struct item_def {
   short x;    // x-location;         for inventory items = -1
   short y;    // y-location;         for inventory items = -1
   short link; // link to next item;  for inventory items = slot
+
+  struct item_def *self;
 };
 
 #define MAX_QUEUE_SIZE 128
 
-typedef struct {
-  delay_queue_item data[MAX_QUEUE_SIZE];
+struct delay_queue_t {
+  struct delay_queue_item data[MAX_QUEUE_SIZE];
   int front;
   int rear;
   int size;
-} delay_queue_t;
+};
 
-void delay_queue_init(delay_queue_t *q);
-bool delay_queue_push(delay_queue_t *q, delay_queue_item item);
-bool delay_queue_pop(delay_queue_t *q);
-bool delay_queue_empty(delay_queue_t *q);
-delay_queue_item *delay_queue_pfront(delay_queue_t *q);
-delay_queue_item delay_queue_front(delay_queue_t *q);
+void delay_queue_init(struct delay_queue_t *q);
+bool delay_queue_push(struct delay_queue_t *q, struct delay_queue_item item);
+bool delay_queue_pop(struct delay_queue_t *q);
+bool delay_queue_empty(struct delay_queue_t *q);
+struct delay_queue_item *delay_queue_pfront(struct delay_queue_t *q);
+struct delay_queue_item delay_queue_front(struct delay_queue_t *q);
 
 struct player {
   char turn_is_over; // flag signaling that player has performed a timed action
@@ -199,7 +203,7 @@ struct player {
   char run_x;
   char run_y;
   // FixedVector< run_check_dir, 3 > run_check; // array of grids to check
-  run_check_dir run_check[3];
+  struct run_check_dir run_check[3];
   char running;
 
   char special_wield;
@@ -268,7 +272,7 @@ struct player {
   char shield_blocks; // number of shield blocks since last action
 
   // FixedVector< item_def, ENDOFPACK > inv;
-  item_def inv[ENDOFPACK];
+  struct item_def inv[ENDOFPACK];
 
   int burden;
   char burden_state;
@@ -310,7 +314,7 @@ struct player {
   char is_undead; // see UNDEAD_STATES in enum.h
 
   // std::queue< delay_queue_item >  delay_queue;  // pending actions
-  delay_queue_t delay_queue;
+  struct delay_queue_t delay_queue;
 
   // FixedVector<unsigned char, 50>  skills;
   // FixedVector<unsigned char, 50>  practise_skill;
@@ -418,6 +422,8 @@ struct monsters {
   unsigned int number; // #heads (hydra), etc.
   int foe_memory;      // how long to 'remember' foe x,y
                        // once they go out of sight
+
+  struct monsters *self;
 };
 
 struct cloud_struct {
@@ -470,8 +476,8 @@ struct crawl_environment {
   // FixedVector< int, 20 >   mons_alloc;
 
   // Item and monster lists
-  item_def item[MAX_ITEMS];
-  monsters mons[MAX_MONSTERS];
+  struct item_def item[MAX_ITEMS];
+  struct monsters mons[MAX_MONSTERS];
 
   // Terrain and grids
   unsigned char grid[GXM][GYM];  // terrain grid
@@ -485,11 +491,11 @@ struct crawl_environment {
   unsigned short show_col[19][19]; // view window colors
 
   // Cloud and others
-  cloud_struct cloud[MAX_CLOUDS];
+  struct cloud_struct cloud[MAX_CLOUDS];
   unsigned char cloud_no;
 
-  shop_struct shop[MAX_SHOPS];
-  trap_struct trap[MAX_TRAPS];
+  struct shop_struct shop[MAX_SHOPS];
+  struct trap_struct trap[MAX_TRAPS];
 
   // Optional: allocate tracker for monster allocation
   int mons_alloc[20];
@@ -520,7 +526,7 @@ struct system_environment {
   bool board_with_nail; // Easter Egg silliness
 };
 
-extern system_environment SysEnv;
+extern struct system_environment SysEnv;
 
 struct game_options {
   long autopickups;           // items to autopickup
@@ -573,7 +579,7 @@ struct game_options {
   int sc_format;  // Format for score entries
 };
 
-extern game_options Options;
+extern struct game_options Options;
 
 struct tagHeader {
   short tagID;

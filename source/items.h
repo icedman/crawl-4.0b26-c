@@ -20,7 +20,7 @@ extern int autopickup_on;
 // used in initfile.cc {dlb}:
 extern long autopickups;
 
-bool is_valid_item(const item_def &item);
+bool is_valid_item(const struct item_def item);
 
 bool dec_inv_item_quantity(int obj, int amount);
 bool dec_mitm_item_quantity(int obj, int amount);
@@ -30,8 +30,8 @@ void inc_mitm_item_quantity(int obj, int amount);
 
 void move_item_to_grid(int *const obj, int x, int y);
 void move_item_stack_to_grid(int x, int y, int targ_x, int targ_y);
-int move_item_to_player(int obj, int quant_got, bool quiet = false);
-bool items_stack(const item_def &item1, const item_def &item2);
+int move_item_to_player(int obj, int quant_got, bool quiet /* = false */);
+bool items_stack(const struct item_def item1, const struct item_def item2);
 
 void init_item(int item);
 
@@ -54,7 +54,7 @@ void fix_item_coordinates(void);
 int cull_items(void);
 
 // last updated: 16oct2001 -- bwr
-int get_item_slot(int reserve = 50);
+int get_item_slot(int reserve /* = 50 */);
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
@@ -81,8 +81,8 @@ void pickup(void);
 /* ***********************************************************************
  * called from: beam - items - transfor
  * *********************************************************************** */
-bool copy_item_to_grid(const item_def &item, int x_plos, int y_plos,
-                       int quant_drop = -1); // item.quantity by default
+bool copy_item_to_grid(const struct item_def item, int x_plos, int y_plos,
+                       int quant_drop /* = -1 */); // item.quantity by default
 
 // last updated Oct 15, 2000 -- bwr
 /* ***********************************************************************

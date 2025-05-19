@@ -24,11 +24,11 @@ struct ability_def {
   unsigned int flags;      // used for additonal cost notices
 };
 
-const struct ability_def &get_ability_def(int abil);
+const struct ability_def get_ability_def(int abil);
 
 const char *get_ability_name_by_index(char index);
 
-const char *make_cost_description(const struct ability_def &abil);
+const char *make_cost_description(const struct ability_def abil);
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************

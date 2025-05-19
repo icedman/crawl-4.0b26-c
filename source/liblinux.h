@@ -36,6 +36,7 @@ void lincurses_startup(void);
 void textbackground(int bg);
 void textcolor(int col);
 
+#if 0
 #ifndef _LIBLINUX_IMPLEMENTATION
 /* Some stuff from curses, to remove compiling warnings.. */
 extern "C" {
@@ -44,6 +45,7 @@ int getch(void);
 int noecho(void);
 int echo(void);
 }
+#endif
 #endif
 
 #endif

@@ -48,8 +48,8 @@ int random2(int randmax);
  * *********************************************************************** */
 int random2avg(int max, int rolls);
 
-int roll_dice(int num, int size);
-int roll_dice(const struct dice_def &dice);
+int roll_dice_num_size(int num, int size);
+int roll_dice(const struct dice_def dice);
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
@@ -112,7 +112,7 @@ void canned_msg(unsigned char which_message);
  * called from: ability - acr - command - it_use3 - item_use - items -
  *              misc - ouch - religion - spl-book - spells4
  * *********************************************************************** */
-bool yesno(const char *str, bool safe = true, bool clear_after = true);
+bool yesno(const char *str, bool safe /* = true */, bool clear_after /* = true */);
 
 // last updated 21may2000 {dlb}
 /* ***********************************************************************
@@ -161,7 +161,7 @@ int letter_to_index(int the_letter);
 /* ***********************************************************************
  * called from: monplace
  * *********************************************************************** */
-int near_stairs(int px, int py, int max_dist, unsigned char &stair_gfx);
+int near_stairs(int px, int py, int max_dist, unsigned char *stair_gfx);
 
 // last updated 16mar2001 {dlb}
 /* ***********************************************************************

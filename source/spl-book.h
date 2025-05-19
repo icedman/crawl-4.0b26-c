@@ -35,7 +35,7 @@ bool is_valid_spell_in_book(unsigned int splbook, int spell);
 /* ***********************************************************************
  * called from: it_use3 - item_use - spl-book
  * *********************************************************************** */
-unsigned char read_book(item_def &item, int action);
+unsigned char read_book(struct item_def item, int action);
 
 // updated 24may2000 {dlb}
 /* ***********************************************************************

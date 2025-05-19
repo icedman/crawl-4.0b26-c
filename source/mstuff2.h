@@ -50,32 +50,32 @@ struct SBeam mons_spells(int spell_cast, int power);
 /* ***********************************************************************
  * called from: monstuff
  * *********************************************************************** */
-void setup_dragon(struct monsters *monster, struct bolt &pbolt);
+void setup_dragon(struct monsters *monster, struct bolt pbolt);
 
 // last updated 13feb2001 {gdl}
 /* ***********************************************************************
  * called from: monstuff
  * *********************************************************************** */
-void mons_cast(struct monsters *monster, struct bolt &pbolt, int spell_cast);
+void mons_cast(struct monsters *monster, struct bolt pbolt, int spell_cast);
 
 // last updated 7jan2001 {gdl}
 /* ***********************************************************************
  * called from: monstuff
  * *********************************************************************** */
-void setup_mons_cast(struct monsters *monster, struct bolt &pbolt,
+void setup_mons_cast(struct monsters *monster, struct bolt pbolt,
                      int spell_cast);
 
 // last updated 28july2000 (gdl)
 /* ***********************************************************************
  * called from: monstuff
  * *********************************************************************** */
-bool mons_throw(struct monsters *monster, struct bolt &pbolt, int hand_used);
+bool mons_throw(struct monsters *monster, struct bolt pbolt, int hand_used);
 
 // last updated 07jan2001 (gdl)
 /* ***********************************************************************
  * called from: monstuff
  * *********************************************************************** */
-void setup_generic_throw(struct monsters *monster, struct bolt &pbolt);
+void setup_generic_throw(struct monsters *monster, struct bolt pbolt);
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
@@ -100,6 +100,6 @@ void spore_goes_pop(struct monsters *monster);
  * called from: monstuff
  * *********************************************************************** */
 void throw_type(int lnchClass, int lnchType, int wepClass, int wepType,
-                bool &launched, bool &thrown);
+                bool *launched, bool *thrown);
 
 #endif

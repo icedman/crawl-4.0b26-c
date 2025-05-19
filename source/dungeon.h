@@ -16,7 +16,7 @@
 
 #define MAKE_GOOD_ITEM 351
 
-void item_colour(item_def &item);
+void item_colour(struct item_def item);
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************

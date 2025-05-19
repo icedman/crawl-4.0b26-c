@@ -28,8 +28,8 @@ const char *skill_name(unsigned char which_skill);
  * *********************************************************************** */
 const char *skill_title(unsigned char best_skill, unsigned char skill_lev,
                         // these used for ghosts and hiscores:
-                        int species = -1, int str = -1, int dex = -1,
-                        int god = -1);
+                        int species /* = -1*/, int str /* = -1*/, int dex /* = -1*/,
+                        int god /* = -1*/);
 
 // last_updated Sept 20 -- bwr
 /* ***********************************************************************
@@ -82,6 +82,6 @@ void show_skills(void);
 /* ***********************************************************************
  * called from: item_use
  * *********************************************************************** */
-void wield_warning(bool newWeapon = true);
+void wield_warning(bool newWeapon /* = true */);
 
 #endif

@@ -17,13 +17,13 @@
 /* ***********************************************************************
  * called from: ouch - religion
  * *********************************************************************** */
-void simple_god_message(const char *event, int which_deity = GOD_NO_GOD);
+void simple_god_message(const char *event, int which_deity /*= GOD_NO_GOD*/);
 
 // last updated 11jan2001 {mv}
 /* ***********************************************************************
  * called from: chardump - overmap - religion
  * *********************************************************************** */
-char *god_name(int which_god, bool long_name = false); // mv
+char *god_name(int which_god, bool long_name /* = false */); // mv
 
 // last updated 24may2000 {dlb}
 /* ***********************************************************************

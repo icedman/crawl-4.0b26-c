@@ -431,9 +431,13 @@ using namespace std;
 // Must include libutil.h here if one of the above is defined.
 #include "libutil.h"
 
+#if 0
 template <class T>
 inline void UNUSED(const volatile T &) {
 } // Note that this generates no code with CodeWarrior or MSVC (if inlining is
   // on).
+#endif
+
+#define UNUSED(x)
 
 #endif
