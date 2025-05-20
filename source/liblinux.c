@@ -30,6 +30,8 @@
 
    Jan 1998 Svante Gerhard <svante@algonet.se>                          */
 
+#ifndef IMPACT_ENGINE
+
 #include "AppHdr.h"
 #include <ctype.h>
 #include <stdarg.h>
@@ -64,6 +66,9 @@ static struct ltchars game_term;
 #ifdef USE_UNIX_SIGNALS
 #include <signal.h>
 #endif
+
+int rogue_main( int argc, char *argv[]);
+void rogue_input();
 
 // Its best if curses comes at the end (name conflicts with Solaris). -- bwr
 #ifndef CURSES_INCLUDE_FILE
@@ -678,3 +683,13 @@ int kbhit() {
 
   return (i);
 }
+
+int main(int argc, char *argv[]) {
+    rogue_main(argc, argv);
+    while(true) {
+      rogue_input();
+    }
+}
+
+
+#endif

@@ -287,12 +287,11 @@ bool new_game(void) {
       cprintf(you.your_name);
       cprintf("!");
       textcolor(LIGHTGREY);
-
       return (false);
     }
   }
 
-  if (Options.random_pick) {
+  if (Options.random_pick || true) {
     pick_random_species_and_class();
   } else {
     bool keep_going = true;
@@ -306,6 +305,8 @@ bool new_game(void) {
 
   strcpy(you.class_name, get_class_name(you.char_class));
 
+  printf("%s\n", you.class_name);
+  
   // new: pick name _after_ race and class choices
   if (you.your_name[0] == '\0') {
     clrscr();
@@ -1304,7 +1305,9 @@ void choose_weapon(void) {
       cprintf(EOL "Which weapon? ");
       textcolor(LIGHTGREY);
 
-      keyin = get_ch();
+      // blocking!
+      // keyin = get_ch();
+      keyin = '?';
     } while (keyin != '?' && (keyin < 'a' || keyin > ('a' + num_choices)));
 
     if (keyin != '?' && effective_stat_bonus(startwep[keyin - 'a']) > -4)
@@ -2080,6 +2083,8 @@ void enterPlayerName(bool blankOK) {
       cprintf(EOL "What is your name today? ");
       textcolor(LIGHTGREY);
       get_input_line(name_entered, sizeof(name_entered));
+
+      printf("%s\n", name_entered);
 
       strncpy(you.your_name, name_entered, kNameLen);
       you.your_name[kNameLen - 1] = '\0';

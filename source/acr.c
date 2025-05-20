@@ -189,11 +189,15 @@ static void input(void);
 static void move_player(char move_x, char move_y);
 static void open_door(char move_x, char move_y);
 
+void rogue_input() {
+    input();
+}
+
 /*
    It all starts here. Some initialisations are run first, then straight to
    new_game and then input.
 */
-int main(int argc, char *argv[]) {
+int rogue_main(int argc, char *argv[]) {
 #ifdef USE_ASCII_CHARACTERS
   // Default to the non-ibm set when it makes sense.
   viewwindow = &viewwindow3;
@@ -335,10 +339,10 @@ int main(int argc, char *argv[]) {
     wield_warning(false);
   }
 
-  while (true) {
-    input();
-    //      cprintf("x");
-  }
+  // while (true) {
+  //   input();
+  //   //      cprintf("x");
+  // }
 
   // Should never reach this stage, right?
 

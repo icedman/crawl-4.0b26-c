@@ -10,10 +10,7 @@ sdl2_mixer_dep = dependency('SDL2_Mixer', required: true, disabler: true)
 sdl2_image_dep = dependency('SDL2_image', required: true, disabler: true)
 ncurses_dep = dependency('ncurses', required: true, disabler: true)
 
-engine_files = [
-]
-
-game_files = [
+crawl_files = [
 	'source/abl-show.c',
 	'source/abyss.c',
 	'source/acr.c',
@@ -42,6 +39,7 @@ game_files = [
 	'source/it_use3.c',
 	'source/lev-pand.c',
 	'source/liblinux.c',
+	'source/libimpact.c',
 	'source/libutil.c',
 	'source/macro.c',
 	'source/MacString.c',
@@ -81,6 +79,8 @@ game_files = [
 
 includes = include_directories(
     'source',
+    'impact',
+    'impact/engine',
     './'
 )
 
@@ -89,9 +89,12 @@ if get_option('sanitize') == 'address'
     add_project_link_arguments('-fsanitize=address', language: 'c')
 endif
 
+subdir('impact')
+
 executable('game',
-    game_files,
+    crawl_files,
     include_directories: [ includes ],
-    c_args: ['-DLINUX', '-Wno-int-to-pointer-cast', '-Wno-format', '-Wno-narrowing', '-Wno-overflow', '-Wno-format-truncation', '-Wno-unused-but-set-variable', '-Wno-parentheses', '-Wno-attributes', '-Wno-unused-parameter', '-Wno-unused-variable', '-Wno-char-subscripts'],
-    dependencies: [ m_dep, sdl2_dep, sdl2_mixer_dep, sdl2_image_dep, gl_dep, ncurses_dep ]
+    c_args: ['-DLINUX', '-DIMPACT_ENGINE', '-Wno-int-to-pointer-cast', '-Wno-format', '-Wno-narrowing', '-Wno-overflow', '-Wno-format-truncation', '-Wno-unused-but-set-variable', '-Wno-parentheses', '-Wno-attributes', '-Wno-unused-parameter', '-Wno-unused-variable', '-Wno-char-subscripts'],
+    dependencies: [ m_dep, sdl2_dep, sdl2_mixer_dep, sdl2_image_dep, gl_dep ],
+    link_with: libimpact
 )
