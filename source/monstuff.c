@@ -161,7 +161,7 @@ int get_mimic_colour(struct monsters *mimic) {
   else if (mimic->type == MONS_GOLD_MIMIC)
     return (YELLOW);
 
-  struct item_def item;
+  struct item_def item; item.self = &item;
   get_mimic_item(mimic, item);
 
   return (item.colour);

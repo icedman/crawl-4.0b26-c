@@ -1538,7 +1538,7 @@ bool go_berserk(bool intentional) {
 } // end go_berserk()
 
 bool trap_item(char base_type, char sub_type, char beam_x, char beam_y) {
-  struct item_def item;
+  struct item_def item; item.self = &item;
 
   item.base_type = base_type;
   item.sub_type = sub_type;

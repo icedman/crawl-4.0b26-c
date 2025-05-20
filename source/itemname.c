@@ -333,7 +333,7 @@ void in_name(int inn, char des, char buff[ITEMNAME_SIZE], bool terse) {
 void quant_name(const struct item_def item, int quant, char des,
                 char buff[ITEMNAME_SIZE], bool terse) {
   // item_name now requires a "real" item, so we'll mangle a tmp
-  struct item_def tmp = item;
+  struct item_def tmp = item; tmp.self = &tmp;
   tmp.quantity = quant;
 
   item_name(tmp, des, buff, terse);

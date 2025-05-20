@@ -261,6 +261,11 @@ void load(unsigned char stair_taken, int load_mode, bool was_a_labyrinth,
   unsigned char foll_flags[8];
 
   struct item_def foll_item[8][8];
+  for(int y=0; y<8; y++) {
+    for(int x=0; x<8; x++) {
+      foll_item[y][x].self = &foll_item[y][x];
+    }
+  }
 
   int itmf = 0;
   int ic = 0;

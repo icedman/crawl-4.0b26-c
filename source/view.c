@@ -1271,7 +1271,6 @@ struct Cell {
   bool visible; // for blockers only
 };
 
-// TODO
 void cell_init(struct Cell *cell) {
   cell->up_count = 0;
   cell->up_max = 0;
@@ -1309,6 +1308,13 @@ static struct Cell cells[MAX_LIGHT_RADIUS + 1];
 // this given cell.
 // static FixedVector < int, MAX_LIGHT_RADIUS + 1 > circle;
 static int circle[MAX_LIGHT_RADIUS + 1];
+
+void cells_init() {
+  for(int i=0; i<MAX_LIGHT_RADIUS + 1; i++) {
+    cell_init(&cells[i]);
+  }
+}
+
 
 // current light radius
 static int LR = 0;

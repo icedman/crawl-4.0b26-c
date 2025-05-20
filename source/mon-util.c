@@ -938,7 +938,7 @@ const char *ptr_monam(struct monsters *mon, char desc) {
   if (mons_is_mimic(mon->type) && mon->type != MONS_GOLD_MIMIC) {
     static char mimic_name_buff[ITEMNAME_SIZE];
 
-    struct item_def item;
+    struct item_def item; item.self = &item;
     get_mimic_item(mon, item);
     item_name(item, desc, mimic_name_buff, false);
 

@@ -2661,8 +2661,8 @@ enum SPELLS {
   SPELL_STONESKIN,
   SPELL_SIMULACRUM,
   SPELL_CONJURE_BALL_LIGHTNING, // 203 (be wary of 210, see below)
+  SPELL_NO_SPELL, // = 210 //  210 - added 22jan2000 {dlb}
   NUM_SPELLS,
-  SPELL_NO_SPELL = 210 //  210 - added 22jan2000 {dlb}
 };
 
 enum SPELL_TYPES // jmf: 24jul2000: changed from integer-list to bitfield

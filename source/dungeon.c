@@ -162,9 +162,14 @@ static void place_altar(void);
  **************************************************
  */
 
+// necessary?
+void cells_init();
+
 void builder(int level_number, char level_type) {
   int i;    // generic loop variable
   int x, y; // generic map loop variables
+
+  cells_init();
 
   srandom(time(NULL));
 

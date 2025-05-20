@@ -1,0 +1,7 @@
+option(
+  'sanitize',
+  type: 'combo',
+  choices: ['none', 'address', 'undefined'],
+  value: 'none',
+  description: 'Which sanitizer to enable'
+)
