@@ -190,7 +190,7 @@ void make_filename(char *buf, const char *prefix, int level, int where,
 #endif
 
   strncpy(finalprefix, prefix, kFileNameLen);
-  finalprefix[kFileNameLen] = '\0';
+  finalprefix[kFileNameLen - 1] = '\0';
 
   strcat(buf, finalprefix);
 
@@ -978,7 +978,7 @@ void restore_game(void) {
            (int)getuid());
 #else
   strncpy(char_f, you.your_name, kFileNameLen);
-  char_f[kFileNameLen] = 0;
+  char_f[kFileNameLen-1] = '\0';
 #endif
 
   strcat(char_f, ".sav");

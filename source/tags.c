@@ -205,15 +205,20 @@ long unmarshallLong(struct tagHeader th) {
 
 // single precision float -- marshall in network order.
 void marshallFloat(struct tagHeader th, float data) {
-  long intBits = *((long *)(&data));
+  // long intBits = *((long *)(&data));
+  long intBits;
+  memcpy(&intBits, &data, sizeof(float));  // safely bit-copies 4 bytes
   marshallLong(th, intBits);
 }
 
 // single precision float -- unmarshall in network order.
 float unmarshallFloat(struct tagHeader th) {
-  long intBits = unmarshallLong(th);
-
-  return *((float *)(&intBits));
+  // long intBits = unmarshallLong(th);
+  // return *((float *)(&intBits));
+  long intBits = (long)unmarshallLong(th);  // truncate to 32 bits
+  float result;
+  memcpy(&result, &intBits, sizeof(float));
+  return result;
 }
 
 // string -- marshall length & string data

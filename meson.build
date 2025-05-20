@@ -84,10 +84,10 @@ includes = include_directories(
     './'
 )
 
-# if get_option('sanitize') == 'address'
-#     add_project_arguments('-fsanitize=address', language: 'c')
-#     add_project_link_arguments('-fsanitize=address', language: 'c')
-# endif
+if get_option('sanitize') == 'address'
+    add_project_arguments('-fsanitize=address', language: 'c')
+    add_project_link_arguments('-fsanitize=address', language: 'c')
+endif
 
 executable('game',
     game_files,
