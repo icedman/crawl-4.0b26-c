@@ -2066,7 +2066,7 @@ const char *skill_title(unsigned char best_skill, unsigned char skill_lev,
     // need species name
     snprintf(title_buff, sizeof(title_buff), tempstr,
              species_name(species, 0, true,
-                          (ptr == tempstr && best_skill != SK_NECROMANCY)));
+                          (ptr == tempstr && best_skill != SK_NECROMANCY), true));
     // The above code only capitalises start-of-string racenames
     tempstr = title_buff;
   }
@@ -2077,7 +2077,7 @@ const char *skill_title(unsigned char best_skill, unsigned char skill_lev,
 const char *player_title(void) {
   const unsigned char best = best_skill(SK_FIGHTING, (NUM_SKILLS - 1), 99);
 
-  return (skill_title(best, you.skills[best]));
+  return (skill_title(best, you.skills[best], -1, -1, -1, -1));
 } // end player_title()
 
 unsigned char best_skill(unsigned char min_skill, unsigned char max_skill,
@@ -2316,7 +2316,7 @@ void wield_warning(bool newWeapon) {
   // only warn about str/dex for non-launcher weapons
   if (!launches_things(wepType)) {
 #ifdef USE_NEW_COMBAT_STATS
-    const int stat_bonus = effective_stat_bonus();
+    const int stat_bonus = effective_stat_bonus(-1);
 
     if (stat_bonus <= -4) {
       if (you.strength < you.dex) {

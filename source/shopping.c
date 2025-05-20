@@ -121,7 +121,7 @@ print_stock:
 
     textcolor((i % 2) ? WHITE : LIGHTGREY);
 
-    it_name(itty, DESC_NOCAP_A, st_pass);
+    it_name(itty, DESC_NOCAP_A, st_pass, false);
     putch(i + 96);
     cprintf(" - ");
     cprintf(st_pass);
@@ -258,16 +258,16 @@ void shop_init_id(int i, int shop_id[4][50]) {
       env.shop[i].type != SHOP_GENERAL_ANTIQUE) {
     for (j = 0; j < 50; j++) {
       shop_id[IDTYPE_WANDS][j] = get_ident_type(OBJ_WANDS, j);
-      set_ident_type(OBJ_WANDS, j, ID_KNOWN_TYPE);
+      set_ident_type(OBJ_WANDS, j, ID_KNOWN_TYPE, false);
 
       shop_id[IDTYPE_SCROLLS][j] = get_ident_type(OBJ_SCROLLS, j);
-      set_ident_type(OBJ_SCROLLS, j, ID_KNOWN_TYPE);
+      set_ident_type(OBJ_SCROLLS, j, ID_KNOWN_TYPE, false);
 
       shop_id[IDTYPE_JEWELLERY][j] = get_ident_type(OBJ_JEWELLERY, j);
-      set_ident_type(OBJ_JEWELLERY, j, ID_KNOWN_TYPE);
+      set_ident_type(OBJ_JEWELLERY, j, ID_KNOWN_TYPE, false);
 
       shop_id[IDTYPE_POTIONS][j] = get_ident_type(OBJ_POTIONS, j);
-      set_ident_type(OBJ_POTIONS, j, ID_KNOWN_TYPE);
+      set_ident_type(OBJ_POTIONS, j, ID_KNOWN_TYPE, false);
     }
   }
 }

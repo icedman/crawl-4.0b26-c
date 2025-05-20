@@ -269,7 +269,7 @@ int main(int argc, char *argv[]) {
 
   if (game_start || Options.always_greet) {
     snprintf(info, INFO_SIZE, "Welcome, %s the %s %s.", you.your_name,
-             species_name(you.species, you.experience_level), you.class_name);
+             species_name(you.species, you.experience_level, false, false, true), you.class_name);
 
     mpr(info, 0, 0);
 
@@ -1393,7 +1393,7 @@ get_keyin_again:
     mpr("Move the cursor around to observe a square.", MSGCH_PROMPT, 0);
     mpr("Press '?' for a monster description.", MSGCH_PROMPT, 0);
 
-    struct dist lmove;
+    struct dist lmove; lmove.self = &lmove;
     look_around(lmove, true, -1, TARG_ANY);
     break;
 
@@ -1487,7 +1487,7 @@ get_keyin_again:
   case 'C':
   case CMD_EXPERIENCE_CHECK:
     snprintf(info, INFO_SIZE, "You are a level %d %s %s.", you.experience_level,
-             species_name(you.species, you.experience_level), you.class_name);
+             species_name(you.species, you.experience_level, false, false, true), you.class_name);
     mpr(info, 0, 0);
 
     if (you.experience_level < 27) {
@@ -2180,7 +2180,7 @@ get_keyin_again:
       }
 
       if ((you.hp == 1 && one_chance_in(3)) || one_chance_in(8))
-        reduce_poison_player(1, false);
+        reduce_poison_player(1);
     }
   }
 
@@ -2376,7 +2376,8 @@ get_keyin_again:
    to be opened (eg if you type ctrl - dir).
  */
 static void open_door(char move_x, char move_y) {
-  struct dist door_move;
+  struct dist door_move; door_move.self = &door_move;
+  door_move.self = &door_move;
   int dx, dy; // door x, door y
 
   door_move.dx = move_x;
@@ -2445,7 +2446,7 @@ static void open_door(char move_x, char move_y) {
    Similar to open_door. Can you spot the difference?
  */
 static void close_door(char door_x, char door_y) {
-  struct dist door_move;
+  struct dist door_move; door_move.self = &door_move;
   int dx, dy; // door x, door y
 
   door_move.dx = door_x;

@@ -161,7 +161,7 @@ static void dump_stats() {
 
   APPEND_DESCRIPTION(player_title());
   APPEND_DESCRIPTION(" (");
-  APPEND_DESCRIPTION(species_name(you.species, you.experience_level));
+  APPEND_DESCRIPTION(species_name(you.species, you.experience_level, false, false, true));
   APPEND_DESCRIPTION(")");
   APPEND_DESCRIPTION(EOL);
 
@@ -357,13 +357,13 @@ static void dump_location() {
 static void dump_religion() {
   if (you.religion != GOD_NO_GOD) {
     APPEND_DESCRIPTION("You worship ");
-    APPEND_DESCRIPTION(god_name(you.religion));
+    APPEND_DESCRIPTION(god_name(you.religion, false));
     APPEND_DESCRIPTION(".");
     APPEND_DESCRIPTION(EOL);
 
     if (!player_under_penance()) {
       if (you.religion != GOD_XOM) { // Xom doesn't care
-        APPEND_DESCRIPTION(god_name(you.religion));
+        APPEND_DESCRIPTION(god_name(you.religion, false));
         APPEND_DESCRIPTION(" is ");
         APPEND_DESCRIPTION((you.piety <= 5)     ? "displeased"
                            : (you.piety <= 20)  ? "noncommittal"
@@ -376,7 +376,7 @@ static void dump_religion() {
         APPEND_DESCRIPTION(EOL);
       }
     } else {
-      APPEND_DESCRIPTION(god_name(you.religion));
+      APPEND_DESCRIPTION(god_name(you.religion, false));
       APPEND_DESCRIPTION(" is demanding penance.");
       APPEND_DESCRIPTION(EOL);
     }
@@ -693,7 +693,7 @@ static void dump_mutations() {
         if (you.demon_pow[j] > 0)
           APPEND_DESCRIPTION("* ");
 
-        APPEND_DESCRIPTION(mutation_name(j));
+        APPEND_DESCRIPTION(mutation_name(j, -1));
         APPEND_DESCRIPTION(EOL);
       }
     }
@@ -805,7 +805,7 @@ bool dump_char(const char fname[30], bool show_prices) // $$$ a try block?
   dump_spells();
   dump_mutations();
 
-  char file_name[kPathLen] = "\0";
+  char file_name[kPathLen] = { '\0' };
 
   if (SysEnv.crawl_dir)
     strncpy(file_name, SysEnv.crawl_dir, kPathLen);

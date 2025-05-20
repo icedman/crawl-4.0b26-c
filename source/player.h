@@ -387,4 +387,6 @@ void rot_player(int amount);
  * *********************************************************************** */
 bool player_has_spell(int spell);
 
+bool player_hurt_monster(int monster, int damage);
+
 #endif

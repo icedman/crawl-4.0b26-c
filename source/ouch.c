@@ -235,7 +235,7 @@ void weapon_acid(char acid_strength) {
     snprintf(info, INFO_SIZE, "Your %s burn!", your_hand(true));
     mpr(info, 0, 0);
 
-    ouch(roll_dice_num_size(1, acid_strength), 0, KILLED_BY_ACID, NULL, 0);
+    ouch(roll_dice_num_size(1, acid_strength), 0, KILLED_BY_ACID, NULL);
   } else if (random2(20) <= acid_strength) {
     item_corrode(hand_thing);
   }
@@ -781,7 +781,7 @@ void ouch(int dam, int death_source, char death_type, const char *aux) {
     hiscores_new_entry(se);
 
     if (death_type != KILLED_BY_LEAVING && death_type != KILLED_BY_WINNING)
-      save_ghost();
+      save_ghost(false);
   }
 
 #endif
@@ -857,7 +857,7 @@ void end_game(struct scorefile_entry se) {
 #if DEBUG_DIAGNOSTICS
   // jmf: switched logic and moved "success" message to debug-only
   else
-    mpr("Char dump successful! (morgue.txt).");
+    mpr("Char dump successful! (morgue.txt).", 0, 0);
 #endif // DEBUG
 
   more();

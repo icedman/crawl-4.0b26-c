@@ -143,23 +143,23 @@ unsigned char search_third_list(unsigned char ignore_spell);
 unsigned char search_second_list(unsigned char ignore_spell);
 unsigned char search_first_list(unsigned char ignore_spell);
 
-void add_spells(struct ghost_struct &gs);
+void add_spells(struct ghost_struct gs);
 void generate_random_demon();
 
-static bool determine_version(FILE *restoreFile, char &majorVersion,
-                              char &minorVersion);
+static bool determine_version(FILE *restoreFile, char *_majorVersion,
+                              char *_minorVersion);
 
 static void restore_version(FILE *restoreFile, char majorVersion,
                             char minorVersion);
 
-static bool determine_level_version(FILE *levelFile, char &majorVersion,
-                                    char &minorVersion);
+static bool determine_level_version(FILE *levelFile, char *_majorVersion,
+                                    char *_minorVersion);
 
 static void restore_level_version(FILE *levelFile, char majorVersion,
                                   char minorVersion);
 
-static bool determine_ghost_version(FILE *ghostFile, char &majorVersion,
-                                    char &minorVersion);
+static bool determine_ghost_version(FILE *ghostFile, char *_majorVersion,
+                                    char *_minorVersion);
 
 static void restore_ghost_version(FILE *ghostFile, char majorVersion,
                                   char minorVersion);
@@ -260,7 +260,7 @@ void load(unsigned char stair_taken, int load_mode, bool was_a_labyrinth,
   unsigned char foll_ench[8][NUM_MON_ENCHANTS];
   unsigned char foll_flags[8];
 
-  item_def foll_item[8][8];
+  struct item_def foll_item[8][8];
 
   int itmf = 0;
   int ic = 0;
@@ -419,7 +419,7 @@ void load(unsigned char stair_taken, int load_mode, bool was_a_labyrinth,
     char majorVersion;
     char minorVersion;
 
-    if (!determine_level_version(levelFile, majorVersion, minorVersion)) {
+    if (!determine_level_version(levelFile, &majorVersion, &minorVersion)) {
       perror("\nLevel file appears to be invalid.\n");
       end(-1);
     }
@@ -887,7 +887,7 @@ void load_ghost(void) {
   if (gfile == NULL)
     return; // no such ghost.
 
-  if (!determine_ghost_version(gfile, majorVersion, minorVersion)) {
+  if (!determine_ghost_version(gfile, &majorVersion, &minorVersion)) {
     fclose(gfile);
 #if DEBUG_DIAGNOSTICS
     snprintf(info, INFO_SIZE, "Ghost file \"%s\" seems to be invalid.",
@@ -995,7 +995,7 @@ void restore_game(void) {
   char majorVersion;
   char minorVersion;
 
-  if (!determine_version(restoreFile, majorVersion, minorVersion)) {
+  if (!determine_version(restoreFile, &majorVersion, &minorVersion)) {
     perror("\nSavefile appears to be invalid.\n");
     end(-1);
   }
@@ -1013,8 +1013,10 @@ void restore_game(void) {
   fclose(restoreFile);
 }
 
-static bool determine_version(FILE *restoreFile, char &majorVersion,
-                              char &minorVersion) {
+static bool determine_version(FILE *restoreFile, char *_majorVersion,
+                              char *_minorVersion) {
+  char majorVersion, minorVersion;
+
   // read first two bytes.
   char buf[2];
   if (read2(restoreFile, buf, 2) != 2)
@@ -1025,6 +1027,7 @@ static bool determine_version(FILE *restoreFile, char &majorVersion,
     majorVersion = 0;
     minorVersion = 0;
     rewind(restoreFile);
+    *_majorVersion = majorVersion; *_minorVersion = minorVersion;
     return true;
   }
 
@@ -1032,6 +1035,7 @@ static bool determine_version(FILE *restoreFile, char &majorVersion,
   majorVersion = buf[0];
   minorVersion = buf[1];
 
+  *_majorVersion = majorVersion; *_minorVersion = minorVersion;
   if (majorVersion == 1 || majorVersion == 4)
     return true;
 
@@ -1081,8 +1085,10 @@ static void restore_tagged_file(FILE *restoreFile, int fileType,
   }
 }
 
-static bool determine_level_version(FILE *levelFile, char &majorVersion,
-                                    char &minorVersion) {
+static bool determine_level_version(FILE *levelFile, char *_majorVersion,
+                                    char *_minorVersion) {
+  char majorVersion, minorVersion;
+
   // read first two bytes.
   char buf[2];
   if (read2(levelFile, buf, 2) != 2)
@@ -1093,6 +1099,7 @@ static bool determine_level_version(FILE *levelFile, char &majorVersion,
   {
     majorVersion = 0;
     minorVersion = 0;
+    *_majorVersion = majorVersion; *_minorVersion = minorVersion;
     rewind(levelFile);
     return true;
   }
@@ -1101,6 +1108,7 @@ static bool determine_level_version(FILE *levelFile, char &majorVersion,
   majorVersion = buf[0];
   minorVersion = buf[1];
 
+  *_majorVersion = majorVersion; *_minorVersion = minorVersion;
   if (majorVersion == 1 || majorVersion == 4)
     return true;
 
@@ -1128,8 +1136,10 @@ static void restore_level_version(FILE *levelFile, char majorVersion,
   }
 }
 
-static bool determine_ghost_version(FILE *ghostFile, char &majorVersion,
-                                    char &minorVersion) {
+static bool determine_ghost_version(FILE *ghostFile, char *_majorVersion,
+                                    char *_minorVersion) {
+  char majorVersion, minorVersion;
+
   // read first two bytes.
   char buf[2];
   if (read2(ghostFile, buf, 2) != 2)
@@ -1139,6 +1149,7 @@ static bool determine_ghost_version(FILE *ghostFile, char &majorVersion,
   if (isprint(buf[0]) && buf[0] > 4) {
     majorVersion = 0;
     minorVersion = 0;
+    *_majorVersion = majorVersion; *_minorVersion = minorVersion;
     rewind(ghostFile);
     return true;
   }
@@ -1147,6 +1158,7 @@ static bool determine_ghost_version(FILE *ghostFile, char &majorVersion,
   majorVersion = buf[0];
   minorVersion = buf[1];
 
+  *_majorVersion = majorVersion; *_minorVersion = minorVersion;
   if (majorVersion == 4)
     return true;
 
@@ -1162,7 +1174,7 @@ static void restore_old_ghost(FILE *ghostFile) {
   memcpy(ghost.name, buf, 20);
 
   for (int i = 0; i < 20; i++)
-    ghost.values[i] = static_cast<unsigned short>(buf[i + 20]);
+    ghost.values[i] = (buf[i + 20]);
 
   if (ghost.values[GVAL_RES_FIRE] >= 97)
     ghost.values[GVAL_RES_FIRE] -= 100;
@@ -1291,7 +1303,7 @@ void save_ghost(bool force) {
    Used when creating ghosts: goes through and finds spells for the ghost to
    cast. Death is a traumatic experience, so ghosts only remember a few spells.
  */
-void add_spells(struct ghost_struct &gs) {
+void add_spells(struct ghost_struct gs) {
   int i = 0;
 
   for (i = GVAL_SPELL_1; i <= GVAL_SPELL_6; i++)
@@ -1324,6 +1336,8 @@ void add_spells(struct ghost_struct &gs) {
 
   for (i = GVAL_SPELL_1; i <= GVAL_SPELL_6; i++)
     gs.values[i] = translate_spell(gs.values[i]);
+
+  *gs.self = gs;
 } // end add_spells()
 
 unsigned char search_first_list(unsigned char ignore_spell) {

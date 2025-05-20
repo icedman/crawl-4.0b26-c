@@ -74,7 +74,7 @@ const char *your_hand(bool plural) {
 
   switch (you.attribute[ATTR_TRANSFORMATION]) {
   default:
-    mpr("ERROR: unknown transformation in your_hand() (spells4.cc)");
+    mpr("ERROR: unknown transformation in your_hand() (spells4.cc)", 0, 0);
   case TRAN_NONE:
   case TRAN_STATUE:
     if (you.species == SP_TROLL || you.species == SP_GHOUL) {
@@ -144,7 +144,7 @@ static void place_debris(int x, int y, int debris_type) {
 
 // just to avoid typing this over and over
 // now returns true if monster died -- bwr
-inline bool player_hurt_monster(int monster, int damage) {
+bool player_hurt_monster(int monster, int damage) {
   ASSERT(monster != NON_MONSTER);
 
   if (damage > 0) {
@@ -165,7 +165,8 @@ inline bool player_hurt_monster(int monster, int damage) {
 static int shatter_monsters(int x, int y, int pow, int garbage) {
   UNUSED(garbage);
 
-  dice_def dam_dice(0, 5 + pow / 4); // number of dice set below
+  struct dice_def dam_dice;
+  make_dice_def(dam_dice, 0, 5 + pow / 4); // number of dice set below
   const int monster = mgrd[x][y];
 
   if (monster == NON_MONSTER)
@@ -399,11 +400,11 @@ void cast_shatter(int pow) {
     break;
 
   default:
-    mpr("cast_shatter(): unknown transformation in spells4.cc");
+    mpr("cast_shatter(): unknown transformation in spells4.cc", 0, 0);
   }
 
   if (damage)
-    ouch(damage, 0, KILLED_BY_TARGETTING);
+    ouch(damage, 0, KILLED_BY_TARGETTING, 0);
 
   int rad = 3 + (you.skills[SK_EARTH_MAGIC] / 5);
 
@@ -457,7 +458,7 @@ void cast_see_invisible(int pow) {
 //        probably is).
 static void cast_detect_magic(int pow)
 {
-    struct dist bmove;
+    struct dist bmove; bmove.self = &bmove;
     int x, y;
     int monster = 0, item = 0, next;    //int max;
     FixedVector < int, NUM_SPELL_TYPES > found;
@@ -705,7 +706,7 @@ void cast_sticks_to_snakes(int pow) {
       (you.inv[weapon].sub_type == DEBRIS_WOOD)) {
     // this is how you get multiple big snakes
     how_many = 1;
-    mpr("FIXME: implement OBJ_DEBRIS conversion! (spells4.cc)");
+    mpr("FIXME: implement OBJ_DEBRIS conversion! (spells4.cc)", 0, 0);
   }
 #endif // USE_DEBRIS_CODE
 
@@ -775,7 +776,7 @@ void cast_conjure_ball_lightning(int pow) {
     }
 
     int mon =
-        mons_place(MONS_BALL_LIGHTNING, BEH_FRIENDLY, MHITNOT, true, tx, ty);
+        mons_place(MONS_BALL_LIGHTNING, BEH_FRIENDLY, MHITNOT, true, tx, ty, LEVEL_DUNGEON, PROX_ANYWHERE, 250);
 
     // int mon = create_monster( MONS_BALL_LIGHTNING, 0, BEH_FRIENDLY,
     //                           tx, ty, MHITNOT, 250 );
@@ -809,7 +810,7 @@ static int sleep_monsters(int x, int y, int pow, int garbage) {
   // jmf: now that sleep == hibernation:
   if (mons_res_cold(&menv[mnstr]) > 0 && coinflip())
     return 0;
-  if (mons_has_ench(&menv[mnstr], ENCH_SLEEP_WARY))
+  if (mons_has_ench(&menv[mnstr], ENCH_SLEEP_WARY, ENCH_NONE))
     return 0;
 
   menv[mnstr].behaviour = BEH_SLEEP;
@@ -856,7 +857,7 @@ static int tame_beast_monsters(int x, int y, int pow, int garbage) {
   // I'd like to make the monsters affected permanently, but that's
   // pretty powerful. Maybe a small (pow/10) chance of being permanently
   // tamed, large chance of just being enslaved.
-  simple_monster_message(monster, " is tamed!");
+  simple_monster_message(monster, " is tamed!", 0, 0);
 
   if (random2(100) < random2(pow / 10))
     monster->attitude = ATT_FRIENDLY; // permanent, right?
@@ -944,7 +945,8 @@ static int ignite_poison_monsters(int x, int y, int pow, int garbage) {
   struct bolt beam;
   beam.flavour = BEAM_FIRE; // this is dumb, only used for adjust!
 
-  dice_def dam_dice(0, 5 + pow / 7); // dice added below if applicable
+  struct dice_def dam_dice;
+  make_dice_def(dam_dice, 0, 5 + pow / 7); // dice added below if applicable
 
   const int mon_index = mgrd[x][y];
   if (mon_index == NON_MONSTER)
@@ -979,7 +981,7 @@ static int ignite_poison_monsters(int x, int y, int pow, int garbage) {
 
   int damage = roll_dice(dam_dice);
   if (damage > 0) {
-    damage = mons_adjust_flavoured(mon, beam, damage);
+    damage = mons_adjust_flavoured(mon, beam, damage, true);
 
 #if DEBUG_DIAGNOSTICS
     snprintf(info, INFO_SIZE, "Dice: %dd%d; Damage: %d", dam_dice.num,
@@ -990,8 +992,8 @@ static int ignite_poison_monsters(int x, int y, int pow, int garbage) {
 
     if (!player_hurt_monster(mon_index, damage)) {
       // Monster survived, remove any poison.
-      mons_del_ench(mon, ENCH_POISON_I, ENCH_POISON_IV);
-      mons_del_ench(mon, ENCH_YOUR_POISON_I, ENCH_YOUR_POISON_IV);
+      mons_del_ench(mon, ENCH_POISON_I, ENCH_POISON_IV, false);
+      mons_del_ench(mon, ENCH_YOUR_POISON_I, ENCH_YOUR_POISON_IV, false);
     }
 
     return (1);
@@ -1012,7 +1014,7 @@ void cast_ignite_poison(int pow) {
   if (wpn != -1 && you.duration[DUR_WEAPON_BRAND] &&
       get_weapon_brand(you.inv[wpn]) == SPWPN_VENOM) {
     if (set_item_ego_type(you.inv[wpn], OBJ_WEAPONS, SPWPN_FLAMING)) {
-      in_name(wpn, DESC_CAP_YOUR, str_pass);
+      in_name(wpn, DESC_CAP_YOUR, str_pass, false);
       strcpy(info, str_pass);
       strcat(info, " bursts into flame!");
       mpr(info, 0, 0);
@@ -1100,7 +1102,7 @@ void cast_ignite_poison(int pow) {
   }
 
   // player is poisoned
-  damage += roll_dice(you.poison, 6);
+  damage += roll_dice_num_size(you.poison, 6);
 
   if (damage) {
     const int resist = player_res_fire();
@@ -1115,7 +1117,7 @@ void cast_ignite_poison(int pow) {
       mpr("The poison in your system burns!", 0, 0);
     }
 
-    ouch(damage, 0, KILLED_BY_TARGETTING);
+    ouch(damage, 0, KILLED_BY_TARGETTING, 0);
 
     if (you.poison > 0) {
       mpr("You feel that the poison has left your system.", 0, 0);
@@ -1172,14 +1174,14 @@ static int discharge_monsters(int x, int y, int pow, int garbage) {
     mpr("You are struck by lightning.", 0, 0);
     damage = 3 + random2(5 + pow / 10);
     damage = check_your_resists(damage, BEAM_ELECTRICITY);
-    ouch(damage, 0, KILLED_BY_WILD_MAGIC);
+    ouch(damage, 0, KILLED_BY_WILD_MAGIC, 0);
   } else if (mon == NON_MONSTER)
     return (0);
   else if (mons_res_elec(&menv[mon]) > 0 || mons_flies(&menv[mon]))
     return (0);
   else {
     damage = 3 + random2(5 + pow / 10);
-    damage = mons_adjust_flavoured(&menv[mon], beam, damage);
+    damage = mons_adjust_flavoured(&menv[mon], beam, damage, true);
 
     if (damage) {
       strcpy(info, ptr_monam(&(menv[mon]), DESC_CAP_THE));
@@ -1327,14 +1329,14 @@ int disperse_monsters(int x, int y, int pow, int message) {
   struct monsters *defender = &menv[monster_attacked];
 
   if (defender->type == MONS_BLINK_FROG) {
-    simple_monster_message(defender, " resists.");
+    simple_monster_message(defender, " resists.", 0, 0);
     return 1;
   } else if (check_mons_resist_magic(defender, pow)) {
     if (coinflip()) {
-      simple_monster_message(defender, " partially resists.");
+      simple_monster_message(defender, " partially resists.", 0, 0);
       monster_blink(defender);
     } else
-      simple_monster_message(defender, " resists.");
+      simple_monster_message(defender, " resists.", 0, 0);
 
     return 1;
   } else {
@@ -1364,7 +1366,7 @@ static int spell_swap_func(int x, int y, int pow, int message) {
 
   if (defender->type == MONS_BLINK_FROG ||
       check_mons_resist_magic(defender, pow)) {
-    simple_monster_message(defender, " resists.");
+    simple_monster_message(defender, " resists.", 0, 0);
   } else {
     // Swap doesn't seem to actually swap, but just sets the
     // monster's location equal to the players... this being because
@@ -1523,7 +1525,7 @@ static int passwall(int x, int y, int pow, int garbage) {
 
     if (yesno("Try anyway?", true, true)) {
       if (howdeep > range) {
-        ouch(1 + you.hp, 0, KILLED_BY_PETRIFICATION);
+        ouch(1 + you.hp, 0, KILLED_BY_PETRIFICATION, 0);
         // jmf: not return; if wizard, successful transport is option
       }
     } else {
@@ -1569,7 +1571,7 @@ static int intoxicate_monsters(int x, int y, int pow, int garbage) {
 void cast_intoxicate(int pow) {
   potion_effect(POT_CONFUSION, 10 + (100 - pow) / 10);
 
-  if (one_chance_in(20) && lose_stat(STAT_INTELLIGENCE, 1 + random2(3)))
+  if (one_chance_in(20) && lose_stat(STAT_INTELLIGENCE, 1 + random2(3), false))
     mpr("Your head spins!", 0, 0);
 
   apply_area_visible(intoxicate_monsters, pow);
@@ -1710,17 +1712,17 @@ bool backlight_monsters(int x, int y, int pow, int garbage) {
   int lvl = mons_has_ench(&menv[mon], ENCH_BACKLIGHT_I, ENCH_BACKLIGHT_IV);
 
   if (lvl == ENCH_NONE)
-    simple_monster_message(&menv[mon], " is outlined in light.");
+    simple_monster_message(&menv[mon], " is outlined in light.", 0, 0);
   else if (lvl == ENCH_BACKLIGHT_IV)
-    simple_monster_message(&menv[mon], " glows brighter for a moment.");
+    simple_monster_message(&menv[mon], " glows brighter for a moment.", 0, 0);
   else {
     // remove old level
     mons_del_ench(&menv[mon], ENCH_BACKLIGHT_I, ENCH_BACKLIGHT_III, true);
-    simple_monster_message(&menv[mon], " glows brighter.");
+    simple_monster_message(&menv[mon], " glows brighter.", 0, 0);
   }
 
   // this enchantment wipes out invisibility (neat)
-  mons_del_ench(&menv[mon], ENCH_INVIS);
+  mons_del_ench(&menv[mon], ENCH_INVIS, ENCH_NONE, false);
   mons_add_ench(&menv[mon], ENCH_BACKLIGHT_IV);
 
   return (true);
@@ -1729,10 +1731,10 @@ bool backlight_monsters(int x, int y, int pow, int garbage) {
 void cast_evaporate(int pow) {
   // experimenting with allowing the potion to be thrown... we're
   // still making it have to be "in hands" at this point. -- bwr
-  struct dist spelld;
+  struct dist spelld; spelld.self = &spelld;
   struct bolt beem;
 
-  const int potion = prompt_invent_item("Throw which potion?", OBJ_POTIONS);
+  const int potion = prompt_invent_item("Throw which potion?", OBJ_POTIONS, true, true, true, '\0', NULL);
 
   if (potion == -1) {
     snprintf(info, INFO_SIZE, "Wisps of steam play over your %s!",
@@ -1775,7 +1777,7 @@ void cast_evaporate(int pow) {
   beem.isTracer = false;
 
   beem.hit = you.dex / 2 + roll_dice_num_size(2, you.skills[SK_THROWING] / 2 + 1);
-  beem.damage = dice_def(1, 0); // no damage, just producing clouds
+  make_dice_def(beem.damage, 1, 0); // no damage, just producing clouds
   beem.ench_power = pow;        // used for duration only?
 
   beem.flavour = BEAM_POTION_STINKING_CLOUD;
@@ -1878,7 +1880,7 @@ void cast_evaporate(int pow) {
   if (coinflip())
     exercise(SK_THROWING, 1);
 
-  fire_beam(beem);
+  fire_beam(beem, NULL);
 
   // both old and new code use up a potion:
   dec_inv_item_quantity(potion, 1);
@@ -1909,7 +1911,7 @@ void cast_fulsome_distillation(int powc) {
        curr_item = mitm[curr_item].link) {
     if (mitm[curr_item].base_type == OBJ_CORPSES &&
         mitm[curr_item].sub_type == CORPSE_BODY) {
-      it_name(curr_item, DESC_NOCAP_THE, str_pass);
+      it_name(curr_item, DESC_NOCAP_THE, str_pass, NULL);
       snprintf(info, INFO_SIZE, "Distill a potion from %s?", str_pass);
 
       if (yesno(info, true, false)) {
@@ -2022,13 +2024,13 @@ void cast_fulsome_distillation(int powc) {
   mitm[corpse].plus2 = 0;
   item_colour(mitm[corpse]); // sets special as well
 
-  it_name(corpse, DESC_NOCAP_A, str_pass);
+  it_name(corpse, DESC_NOCAP_A, str_pass, NULL);
   snprintf(info, INFO_SIZE, "You extract %s from the corpse.", str_pass);
   mpr(info, 0, 0);
 
   // try to move the potion to the player (for convenience)
-  if (move_item_to_player(corpse, 1) != 1) {
-    mpr("Unfortunately, you can't carry it right now!", 0);
+  if (move_item_to_player(corpse, 1, false) != 1) {
+    mpr("Unfortunately, you can't carry it right now!", 0, 0);
   }
 }
 
@@ -2195,7 +2197,7 @@ void cast_snake_charm(int pow) {
 
 void cast_fragmentation(int pow) // jmf: ripped idea from airstrike
 {
-  struct dist beam;
+  struct dist beam; beam.self = &beam;
   struct bolt blast;
   int debris = 0;
   int trap;
@@ -2203,7 +2205,7 @@ void cast_fragmentation(int pow) // jmf: ripped idea from airstrike
   bool hole = true;
   const char *what = NULL;
 
-  mpr("Fragment what (e.g. a wall)?", MSGCH_PROMPT);
+  mpr("Fragment what (e.g. a wall)?", MSGCH_PROMPT, 0);
   direction(beam, DIR_TARGET, TARG_ENEMY);
 
   if (!beam.isValid) {
@@ -2224,7 +2226,7 @@ void cast_fragmentation(int pow) // jmf: ripped idea from airstrike
   blast.flavour = BEAM_FRAG;
 
   // Number of dice vary... 3 is easy/common, but it can get as high as 6.
-  blast.damage = dice_def(0, 5 + pow / 10);
+  make_dice_def(blast.damage, 0, 5 + pow / 10);
 
   const int grid = grd[beam.tx][beam.ty];
   const int mon = mgrd[beam.tx][beam.ty];
@@ -2279,7 +2281,7 @@ void cast_fragmentation(int pow) // jmf: ripped idea from airstrike
 
     case MONS_WOOD_GOLEM:
       explode = false;
-      simple_monster_message(&menv[mon], " shudders violently!");
+      simple_monster_message(&menv[mon], " shudders violently!", 0, 0);
 
       // We use blast.damage not only for inflicting damage here,
       // but so that later on we'll know that the spell didn't
@@ -2326,7 +2328,7 @@ void cast_fragmentation(int pow) // jmf: ripped idea from airstrike
 
       // Yes, this spell does lousy damage if the
       // monster isn't susceptable. -- bwr
-      player_hurt_monster(mon, roll_dice(1, 5 + pow / 25));
+      player_hurt_monster(mon, roll_dice_num_size(1, 5 + pow / 25));
       goto do_terrain;
     }
 
@@ -2514,7 +2516,7 @@ all_done:
 } // end cast_fragmentation()
 
 void cast_twist(int pow) {
-  struct dist targ;
+  struct dist targ; targ.self = &targ;
   struct bolt tmp; // used, but ignored
 
   // level one power cap -- bwr
@@ -2523,7 +2525,7 @@ void cast_twist(int pow) {
 
   // Get target,  using DIR_TARGET for targetting only,
   // since we don't use fire_beam() for this spell.
-  if (spell_direction(targ, tmp, DIR_TARGET) == -1)
+  if (spell_direction(targ, tmp, DIR_TARGET, TARG_ENEMY) == -1)
     return;
 
   const int mons = mgrd[targ.tx][targ.ty];
@@ -2536,7 +2538,7 @@ void cast_twist(int pow) {
 
   // Monster can magically save vs attack.
   if (check_mons_resist_magic(&menv[mons], pow * 2)) {
-    simple_monster_message(&menv[mons], " resists.");
+    simple_monster_message(&menv[mons], " resists.", 0, 0);
     return;
   }
 
@@ -2567,12 +2569,12 @@ void cast_twist(int pow) {
 //
 
 void cast_far_strike(int pow) {
-  struct dist targ;
+  struct dist targ; targ.self = &targ;
   struct bolt tmp; // used, but ignored
 
   // Get target,  using DIR_TARGET for targetting only,
   // since we don't use fire_beam() for this spell.
-  if (spell_direction(targ, tmp, DIR_TARGET) == -1)
+  if (spell_direction(targ, tmp, DIR_TARGET, TARG_ENEMY) == -1)
     return;
 
   // Get the target monster...
@@ -2662,7 +2664,7 @@ void cast_far_strike(int pow) {
   // Monster can magically save vs attack (this could be replaced or
   // augmented with an EV check).
   if (check_mons_resist_magic(monster, pow * 2)) {
-    simple_monster_message(monster, " resists.");
+    simple_monster_message(monster, " resists.", 0, 0);
     return;
   }
 
@@ -2677,11 +2679,11 @@ void cast_far_strike(int pow) {
 } // end cast_far_strike()
 
 void cast_apportation(int pow) {
-  struct dist beam;
+  struct dist beam; beam.self = &beam;
 
   mpr("Pull items from where?", 0, 0);
 
-  direction(beam, DIR_TARGET);
+  direction(beam, DIR_TARGET, TARG_ANY);
 
   if (!beam.isValid) {
     canned_msg(MSG_SPELL_FIZZLES);
@@ -2770,7 +2772,7 @@ void cast_apportation(int pow) {
 
 void cast_sandblast(int pow) {
   bool big = true;
-  struct dist spd;
+  struct dist spd; spd.self = &spd;
   struct bolt beam;
 
   // this type of power manipulation should be done with the others,
@@ -2787,7 +2789,7 @@ void cast_sandblast(int pow) {
       big = true;
   }
 
-  if (spell_direction(spd, beam) == -1)
+  if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
     return;
 
   if (spd.isMe) {
@@ -2814,7 +2816,7 @@ static bool mons_can_host_shuggoth(int type) // jmf: simplified
 }
 
 void cast_shuggoth_seed(int powc) {
-  struct dist beam;
+  struct dist beam; beam.self = &beam;
   int i;
 
   mpr("Sow seed in whom?", MSGCH_PROMPT, 0);
@@ -2847,7 +2849,7 @@ void cast_shuggoth_seed(int powc) {
     else
       mons_add_ench(&menv[i], ENCH_YOUR_SHUGGOTH_IV);
 
-    simple_monster_message(&menv[i], " twitches.");
+    simple_monster_message(&menv[i], " twitches.", 0, 0);
   }
 
   return;

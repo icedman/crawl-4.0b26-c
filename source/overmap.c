@@ -64,8 +64,8 @@ void print_one_simple_line(const char *line, int colour);
 void print_one_highlighted_line(const char *pre, const char *text,
                                 const char *post, int colour);
 
-static void print_level_name(int branch, int depth, bool &printed_branch,
-                             bool &printed_level);
+static void print_level_name(int branch, int depth, bool *printed_branch,
+                             bool *printed_level);
 
 void init_overmap(void) {
   for (int i = 0; i < MAX_LEVELS; i++) {
@@ -129,7 +129,7 @@ void display_overmap(void) {
       bool printed_level = false;
 
       if (altars_present[j][i] != 0) {
-        print_level_name(i, j, printed_branch, printed_level);
+        print_level_name(i, j, &printed_branch, &printed_level);
         output = true;
 
         if (altars_present[j][i] == 100) {
@@ -137,14 +137,14 @@ void display_overmap(void) {
                                      WHITE);
         } else {
           snprintf(info, INFO_SIZE, "altar to %s",
-                   god_name(altars_present[j][i]));
+                   god_name(altars_present[j][i], false));
 
           print_one_highlighted_line("    - an ", info, ".", WHITE);
         }
       }
 
       if ((feature[j][i] & FEATURE_SHOP)) {
-        print_level_name(i, j, printed_branch, printed_level);
+        print_level_name(i, j, &printed_branch, &printed_level);
 
         // print_one_simple_line("    - facilities for the purchase of
         // goods.",LIGHTGREY);
@@ -155,7 +155,7 @@ void display_overmap(void) {
       }
 
       if ((feature[j][i] & FEATURE_ABYSS)) {
-        print_level_name(i, j, printed_branch, printed_level);
+        print_level_name(i, j, &printed_branch, &printed_level);
         // print_one_simple_line("    - a gateway into the Abyss.", LIGHTRED);
         print_one_highlighted_line("    - a gateway into ", "the Abyss", ".",
                                    MAGENTA);
@@ -163,7 +163,7 @@ void display_overmap(void) {
       }
 
       if ((feature[j][i] & FEATURE_PANDEMONIUM)) {
-        print_level_name(i, j, printed_branch, printed_level);
+        print_level_name(i, j, &printed_branch, &printed_level);
         // print_one_simple_line("    - a link to Pandemonium.", LIGHTRED);
 
         print_one_highlighted_line("    - a link to ", "Pandemonium", ".",
@@ -172,14 +172,14 @@ void display_overmap(void) {
       }
 
       if ((feature[j][i] & FEATURE_HELL)) {
-        print_level_name(i, j, printed_branch, printed_level);
+        print_level_name(i, j, &printed_branch, &printed_level);
         // print_one_simple_line("    - a mouth of Hell.", LIGHTRED);
         print_one_highlighted_line("    - a mouth of ", "Hell", ".", RED);
         output = true;
       }
 
       if ((feature[j][i] & FEATURE_LABYRINTH)) {
-        print_level_name(i, j, printed_branch, printed_level);
+        print_level_name(i, j, &printed_branch, &printed_level);
         // print_one_simple_line("    - the entrance of a Labyrinth.",
         // LIGHTRED);
         print_one_highlighted_line("    - an entrance to ", "a Labyrinth", ".",
@@ -276,7 +276,7 @@ void display_overmap(void) {
         }
 
         if (pr_lev) {
-          print_level_name(i, j, printed_branch, printed_level);
+          print_level_name(i, j, &printed_branch, &printed_level);
           print_one_highlighted_line("    - the entrance to ", info, ".",
                                      YELLOW);
           output = true;
@@ -299,8 +299,9 @@ void display_overmap(void) {
 #endif
 } // end display_overmap()
 
-static void print_level_name(int branch, int depth, bool &printed_branch,
-                             bool &printed_level) {
+static void print_level_name(int branch, int depth, bool *_printed_branch,
+                             bool *_printed_level) {
+  bool printed_branch = *_printed_branch;
   if (!printed_branch) {
     printed_branch = true;
 
@@ -332,12 +333,15 @@ static void print_level_name(int branch, int depth, bool &printed_branch,
         YELLOW);
   }
 
+  bool printed_level = * _printed_level;
   if (!printed_level) {
     printed_level = true;
 
     if (branch == BRANCH_ECUMENICAL_TEMPLE || branch == BRANCH_HALL_OF_BLADES ||
         branch == BRANCH_VESTIBULE_OF_HELL) {
       // these areas only have one level... let's save the space
+      *_printed_level = printed_level;
+      *_printed_branch = printed_branch;
       return;
     }
 
@@ -354,6 +358,9 @@ static void print_level_name(int branch, int depth, bool &printed_branch,
 
     snprintf(buff, INFO_SIZE, "  Level %d:", depth);
     print_one_simple_line(buff, LIGHTRED);
+
+    *_printed_level = printed_level;
+    *_printed_branch = printed_branch;
   }
 }
 

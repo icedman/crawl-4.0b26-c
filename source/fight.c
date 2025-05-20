@@ -2157,7 +2157,7 @@ void monster_attack(int monster_attacking) {
 
       case MONS_RED_WASP:
         if (!player_res_poison())
-          poison_player((coinflip(, false) ? 2 : 1), false);
+          poison_player((coinflip() ? 2 : 1), false);
         // intentional fall-through {dlb}
       case MONS_YELLOW_WASP:
         strcpy(info, ptr_monam(attacker, DESC_CAP_THE));

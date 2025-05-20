@@ -43,7 +43,7 @@
 #include "wpn-misc.h"
 
 void blink(void) {
-  struct dist beam;
+  struct dist beam; beam.self = &beam;
 
   // yes, there is a logic to this ordering {dlb}:
   if (scan_randarts(RAP_PREVENT_TELEPORTATION))
@@ -60,7 +60,7 @@ void blink(void) {
     for (;;) {
       mpr("Blink to where?", MSGCH_PROMPT, 0);
 
-      direction(beam, DIR_TARGET);
+      direction(beam, DIR_TARGET, TARG_ANY);
 
       if (!beam.isValid) {
         canned_msg(MSG_SPELL_FIZZLES);
@@ -87,7 +87,7 @@ void blink(void) {
       you.y_pos = beam.ty;
 
       // controlling teleport contaminates the player -- bwr
-      contaminate_player(1);
+      contaminate_player(1, false);
     }
 
     if (you.duration[DUR_CONDENSATION_SHIELD] > 0) {
@@ -169,7 +169,7 @@ void fireball(int power) {
 
 void cast_fire_storm(int powc) {
   struct bolt beam;
-  struct dist targ;
+  struct dist targ; targ.self = &targ;
 
   mpr("Where?", 0, 0);
 
@@ -198,7 +198,7 @@ void cast_fire_storm(int powc) {
   beam.hit = 20 + powc / 10;
   beam.damage = calc_dice(6, 15 + powc);
 
-  explosion(beam);
+  explosion(beam, false);
   mpr("A raging storm of fire appears!", 0, 0);
 
   viewwindow(1, false);
@@ -215,19 +215,19 @@ void identify(int power) {
 
   do {
     item_slot =
-        prompt_invent_item("Identify which item?", -1, true, false, false);
+        prompt_invent_item("Identify which item?", -1, true, false, false, '\0', NULL);
     if (item_slot == PROMPT_ABORT) {
       canned_msg(MSG_OK);
       return;
     }
 
     set_ident_type(you.inv[item_slot].base_type, you.inv[item_slot].sub_type,
-                   ID_KNOWN_TYPE);
+                   ID_KNOWN_TYPE, false);
 
     set_ident_flags(you.inv[item_slot], ISFLAG_IDENT_MASK);
 
     // output identified item
-    in_name(item_slot, DESC_INVENTORY_EQUIP, str_pass);
+    in_name(item_slot, DESC_INVENTORY_EQUIP, str_pass, false);
     mpr(str_pass, 0, 0);
 
     if (item_slot == you.equip[EQ_WEAPON])
@@ -238,7 +238,7 @@ void identify(int power) {
 } // end identify()
 
 void conjure_flame(int pow) {
-  struct dist spelld;
+  struct dist spelld; spelld.self = &spelld;
 
   bool done_first_message = false;
 
@@ -281,7 +281,7 @@ void conjure_flame(int pow) {
 } // end cast_conjure_flame()
 
 void stinking_cloud(int pow) {
-  struct dist spelld;
+  struct dist spelld; spelld.self = &spelld;
   struct bolt beem;
 
   mpr(STD_DIRECTION_PROMPT, MSGCH_PROMPT, 0);
@@ -305,7 +305,7 @@ void stinking_cloud(int pow) {
   beem.colour = GREEN;
   beem.range = 6;
   beem.rangeMax = 6;
-  beem.damage = dice_def(1, 0);
+  make_dice_def(beem.damage, 1, 0);
   beem.hit = 20;
   beem.type = SYM_ZAP;
   beem.flavour = BEAM_MMISSILE;
@@ -316,7 +316,7 @@ void stinking_cloud(int pow) {
   beem.isBeam = false;
   beem.isTracer = false;
 
-  fire_beam(beem);
+  fire_beam(beem, NULL);
 } // end stinking_cloud()
 
 void cast_big_c(int pow, char cty) {
@@ -340,7 +340,7 @@ void big_cloud(char clouds, char cl_x, char cl_y, int pow, int size) {
 static char healing_spell(int healed) {
   int mgr = 0;
   struct monsters *monster = 0; // NULL {dlb}
-  struct dist bmove;
+  struct dist bmove; bmove.self = &bmove;
 
   mpr("Which direction?", MSGCH_PROMPT, 0);
   direction(bmove, DIR_DIR, TARG_FRIEND);
@@ -372,7 +372,7 @@ static char healing_spell(int healed) {
     mpr(info, 0, 0);
 
     if (monster->hit_points == monster->max_hit_points)
-      simple_monster_message(monster, " is completely healed.");
+      simple_monster_message(monster, " is completely healed.", 0, 0);
     else
       print_wounds(monster);
   } else {
@@ -493,20 +493,20 @@ void abjuration(int pow) {
 
     int abjLevel;
 
-    if (monster->type == -1 || !mons_near(monster))
+    if (monster->type == -1 || !mons_near(monster, MHITYOU))
       continue;
 
     if (mons_friendly(monster))
       continue;
 
-    abjLevel = mons_del_ench(monster, ENCH_ABJ_I, ENCH_ABJ_VI);
+    abjLevel = mons_del_ench(monster, ENCH_ABJ_I, ENCH_ABJ_VI, false);
     if (abjLevel != ENCH_NONE) {
       abjLevel -= 1 + (random2(pow) / 8);
 
       if (abjLevel < ENCH_ABJ_I)
         monster_die(monster, KILL_RESET, 0);
       else {
-        simple_monster_message(monster, " shudders.");
+        simple_monster_message(monster, " shudders.", 0, 0);
         mons_add_ench(monster, abjLevel);
       }
     }
@@ -595,7 +595,7 @@ void antimagic(void) {
   if (you.duration[DUR_CONDENSATION_SHIELD])
     you.duration[DUR_CONDENSATION_SHIELD] = 1;
 
-  contaminate_player(-1 * (1 + random2(5)));
+  contaminate_player(-1 * (1 + random2(5)), false);
 } // end antimagic()
 
 void extension(int pow) {
@@ -698,7 +698,7 @@ void extension(int pow) {
     cast_condensation_shield(pow);
 
   if (contamination)
-    contaminate_player(contamination);
+    contaminate_player(contamination, false);
 } // end extension()
 
 void ice_armour(int pow, bool extending) {

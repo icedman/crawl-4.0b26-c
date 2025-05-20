@@ -232,7 +232,7 @@ void special_wielded(void) {
 } // end special_wielded()
 
 static void reaching_weapon_attack(void) {
-  struct dist beam;
+  struct dist beam; beam.self = &beam;
   int x_distance, y_distance;
   int x_middle, y_middle;
   int skill;
@@ -717,7 +717,7 @@ void tome_of_power(char sc_read_2) {
   int temp_rand = 0; // probability determination {dlb}
 
   int powc =
-      5 + you.skills[SK_EVOCATIONS] + roll_dice(5, you.skills[SK_EVOCATIONS]);
+      5 + you.skills[SK_EVOCATIONS] + roll_dice_num_size(5, you.skills[SK_EVOCATIONS]);
 
   int spell_casted = 0;
   struct bolt beam;
@@ -781,7 +781,7 @@ void tome_of_power(char sc_read_2) {
     }
 
     beam.type = SYM_BURST;
-    beam.damage = dice_def(3, 15);
+    make_dice_def(beam.damage, 3, 15);
     // unsure about this    // BEAM_EXPLOSION instead? [dlb]
     beam.flavour = BEAM_FIRE;
     beam.target_x = you.x_pos;

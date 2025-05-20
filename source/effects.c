@@ -1184,7 +1184,7 @@ bool recharge_wand(void) {
 void yell(void) {
   bool targ_prev = false;
   int mons_targd = MHITNOT;
-  struct dist targ;
+  struct dist targ; targ.self = &targ;
 
   if (silenced(you.x_pos, you.y_pos)) {
     mpr("You are unable to make a sound!", 0, 0);

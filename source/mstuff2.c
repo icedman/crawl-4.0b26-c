@@ -691,7 +691,7 @@ void setup_dragon(struct monsters *monster, struct bolt pbolt) {
 
   pbolt.range = 4;
   pbolt.rangeMax = 13;
-  pbolt.damage = dice_def(3, (monster->hit_dice * 2));
+  make_dice_def(pbolt.damage, 3, (monster->hit_dice * 2));
   pbolt.type = SYM_ZAP;
   pbolt.hit = 30;
   pbolt.beam_source = monster_index(monster);
@@ -766,7 +766,7 @@ bool mons_throw(struct monsters *monster, struct bolt pbolt, int hand_used) {
   int lnchClass = (weapon != NON_ITEM) ? mitm[weapon].base_type : -1;
   int lnchType = (weapon != NON_ITEM) ? mitm[weapon].sub_type : 0;
 
-  item_def item = mitm[hand_used]; // copy changed for venom launchers
+  struct item_def item = mitm[hand_used]; // copy changed for venom launchers
   item.quantity = 1;
 
   pbolt.range = 9;
@@ -779,7 +779,7 @@ bool mons_throw(struct monsters *monster, struct bolt pbolt, int hand_used) {
   pbolt.aux_source = NULL;
 
   // figure out if we're thrown or launched
-  throw_type(lnchClass, lnchType, wepClass, wepType, launched, thrown);
+  throw_type(lnchClass, lnchType, wepClass, wepType, &launched, &thrown);
 
   // extract launcher bonuses due to magic
   if (launched) {
@@ -963,8 +963,7 @@ bool mons_throw(struct monsters *monster, struct bolt pbolt, int hand_used) {
 
   // add everything up.
   pbolt.hit = baseHit + random2avg(exHitBonus, 2) + ammoHitBonus;
-  pbolt.damage =
-      dice_def(1, baseDam + random2avg(exDamBonus, 2) + ammoDamBonus);
+  make_dice_def(pbolt.damage, 1, baseDam + random2avg(exDamBonus, 2) + ammoDamBonus);
 
   if (launched) {
     pbolt.damage.size += lnchDamBonus;
@@ -1000,14 +999,14 @@ void spore_goes_pop(struct monsters *monster) {
     beam.flavour = BEAM_SPORE;
     strcpy(beam.beam_name, "explosion of spores");
     beam.colour = LIGHTGREY;
-    beam.damage = dice_def(3, 15);
+    make_dice_def(beam.damage, 3, 15);
     beam.ex_size = 2;
     strcpy(info, "The giant spore explodes!");
   } else {
     beam.flavour = BEAM_ELECTRICITY;
     strcpy(beam.beam_name, "blast of lightning");
     beam.colour = LIGHTCYAN;
-    beam.damage = dice_def(3, 20);
+    make_dice_def(beam.damage, 3, 20);
     beam.ex_size = coinflip() ? 3 : 2;
     strcpy(info, "The ball lightning explodes!");
   }
@@ -1030,7 +1029,7 @@ struct SBeam mons_spells(int spell_cast, int power) {
   beam.colour = 1000;
   beam.range = -1;
   beam.hit = -1;
-  beam.damage = dice_def(1, 0);
+  make_dice_def(beam.damage, 1, 0);
   beam.ench_power = -1;
   beam.type = -1;
   beam.flavour = -1;
@@ -1042,7 +1041,7 @@ struct SBeam mons_spells(int spell_cast, int power) {
     strcpy(beam.name, "magic dart"); // inv_name [throw_2]);
     beam.range = 6;
     beam.rangeMax = 10;
-    beam.damage = dice_def(3, 4 + (power / 100));
+    make_dice_def(beam.damage, 3, 4 + (power / 100));
     beam.hit = 1500;
     beam.type = SYM_ZAP;
     beam.thrown = KILL_MON_MISSILE;
@@ -1059,7 +1058,7 @@ struct SBeam mons_spells(int spell_cast, int power) {
     // should this be the same as magic missile?
     // No... magic missile is special in that it has a really
     // high to-hit value, so these should do more damage -- bwr
-    beam.damage = dice_def(3, 5 + (power / 40));
+    make_dice_def(beam.damage, 3, 5 + (power / 40));
 
     beam.hit = 60;
     beam.type = SYM_ZAP;
@@ -1076,7 +1075,7 @@ struct SBeam mons_spells(int spell_cast, int power) {
 
     // should this be the same as magic missile?
     // see MS_FLAME -- bwr
-    beam.damage = dice_def(3, 5 + (power / 40));
+    make_dice_def(beam.damage, 3, 5 + (power / 40));
 
     beam.hit = 60;
     beam.type = SYM_ZAP;
@@ -1129,7 +1128,7 @@ struct SBeam mons_spells(int spell_cast, int power) {
     strcpy(beam.name, "bolt of poison");
     beam.range = 7;
     beam.rangeMax = 16;
-    beam.damage = dice_def(3, 6 + power / 13);
+    make_dice_def(beam.damage, 3, 6 + power / 13);
     beam.colour = LIGHTGREEN;
     beam.type = SYM_ZAP;
     beam.thrown = KILL_MON;
@@ -1142,7 +1141,7 @@ struct SBeam mons_spells(int spell_cast, int power) {
     strcpy(beam.name, "bolt of fire");
     beam.range = 4;
     beam.rangeMax = 13;
-    beam.damage = dice_def(3, 8 + power / 11);
+    make_dice_def(beam.damage, 3, 8 + power / 11);
     beam.colour = RED;
     beam.type = SYM_ZAP;
     beam.thrown = KILL_MON;
@@ -1155,7 +1154,7 @@ struct SBeam mons_spells(int spell_cast, int power) {
     strcpy(beam.name, "bolt of cold");
     beam.range = 4;
     beam.rangeMax = 13;
-    beam.damage = dice_def(3, 8 + power / 11);
+    make_dice_def(beam.damage, 3, 8 + power / 11);
     beam.colour = WHITE;
     beam.type = SYM_ZAP;
     beam.thrown = KILL_MON;
@@ -1168,7 +1167,7 @@ struct SBeam mons_spells(int spell_cast, int power) {
     strcpy(beam.name, "bolt of lightning");
     beam.range = 7;
     beam.rangeMax = 16;
-    beam.damage = dice_def(3, 10 + power / 9);
+    make_dice_def(beam.damage, 3, 10 + power / 9);
     beam.colour = LIGHTCYAN;
     beam.type = SYM_ZAP;
     beam.thrown = KILL_MON;
@@ -1192,7 +1191,7 @@ struct SBeam mons_spells(int spell_cast, int power) {
     strcpy(beam.name, "fireball");
     beam.range = 6;
     beam.rangeMax = 10;
-    beam.damage = dice_def(3, 7 + power / 10);
+    make_dice_def(beam.damage, 3, 7 + power / 10);
     beam.hit = 40;
     beam.type = SYM_ZAP;
     beam.thrown = KILL_MON;
@@ -1239,7 +1238,7 @@ struct SBeam mons_spells(int spell_cast, int power) {
     strcpy(beam.name, "crystal spear");
     beam.range = 7;
     beam.rangeMax = 16;
-    beam.damage = dice_def(3, 12 + power / 10);
+    make_dice_def(beam.damage, 3, 12 + power / 10);
     beam.colour = WHITE;
     beam.type = SYM_MISSILE;
     beam.thrown = KILL_MON;
@@ -1262,7 +1261,7 @@ struct SBeam mons_spells(int spell_cast, int power) {
     strcpy(beam.name, "bolt of negative energy");
     beam.range = 7;
     beam.rangeMax = 16;
-    beam.damage = dice_def(3, 6 + power / 13);
+    make_dice_def(beam.damage, 3, 6 + power / 13);
     beam.colour = DARKGREY;
     beam.type = SYM_ZAP;
     beam.thrown = KILL_MON;
@@ -1278,7 +1277,7 @@ struct SBeam mons_spells(int spell_cast, int power) {
     strcpy(beam.name, "orb of energy");
     beam.range = 6;
     beam.rangeMax = 10;
-    beam.damage = dice_def(3, 7 + (power / 14));
+    make_dice_def(beam.damage, 3, 7 + (power / 14));
     beam.hit = 10 + (power / 20);
     beam.type = SYM_ZAP;
     beam.thrown = KILL_MON_MISSILE;
@@ -1293,7 +1292,7 @@ struct SBeam mons_spells(int spell_cast, int power) {
     strcpy(beam.name, "ball of steam");
     beam.range = 6;
     beam.rangeMax = 10;
-    beam.damage = dice_def(3, 6);
+    make_dice_def(beam.damage, 3, 6);
     beam.hit = 11;
     beam.type = SYM_ZAP;
     beam.thrown = KILL_MON_MISSILE;
@@ -1311,8 +1310,8 @@ struct SBeam mons_spells(int spell_cast, int power) {
     beam.type = 0;
     beam.flavour = BEAM_PAIN; // pain
     beam.thrown = KILL_MON;
-    // beam.damage = dice_def( 1, 50 );
-    beam.damage = dice_def(1, 7 + (power / 20));
+    // make_dice_def(beam.damage,  1, 50 );
+    make_dice_def(beam.damage, 1, 7 + (power / 20));
     beam.ench_power = 50;
     beam.isBeam = true;
     break;
@@ -1324,7 +1323,7 @@ struct SBeam mons_spells(int spell_cast, int power) {
     strcpy(beam.name, "sticky flame");
     beam.range = 6;
     beam.rangeMax = 10;
-    beam.damage = dice_def(3, 3 + power / 50);
+    make_dice_def(beam.damage, 3, 3 + power / 50);
     beam.hit = 8 + power / 15;
     beam.type = SYM_ZAP;
     beam.thrown = KILL_MON_MISSILE;
@@ -1336,7 +1335,7 @@ struct SBeam mons_spells(int spell_cast, int power) {
     strcpy(beam.name, "blast of poison");
     beam.range = 7;
     beam.rangeMax = 16;
-    beam.damage = dice_def(3, 3 + power / 25);
+    make_dice_def(beam.damage, 3, 3 + power / 25);
     beam.colour = LIGHTGREEN;
     beam.type = SYM_ZAP;
     beam.thrown = KILL_MON;
@@ -1350,7 +1349,7 @@ struct SBeam mons_spells(int spell_cast, int power) {
     strcpy(beam.name, "orb of energy");
     beam.range = 6;
     beam.rangeMax = 10;
-    beam.damage = dice_def(3, 10 + power / 15);
+    make_dice_def(beam.damage, 3, 10 + power / 15);
     beam.hit = 10 + power / 20;
     beam.type = SYM_ZAP;
     beam.thrown = KILL_MON_MISSILE;
@@ -1363,7 +1362,7 @@ struct SBeam mons_spells(int spell_cast, int power) {
     strcpy(beam.name, "bolt of energy");
     beam.range = 9;
     beam.rangeMax = 23;
-    beam.damage = dice_def(3, 20);
+    make_dice_def(beam.damage, 3, 20);
     beam.hit = 9;
     beam.type = SYM_ZAP;
     beam.thrown = KILL_MON_MISSILE;
@@ -1376,7 +1375,7 @@ struct SBeam mons_spells(int spell_cast, int power) {
     strcpy(beam.name, "sting");
     beam.range = 8;
     beam.rangeMax = 12;
-    beam.damage = dice_def(1, 6 + power / 25);
+    make_dice_def(beam.damage, 1, 6 + power / 25);
     beam.hit = 60;
     beam.type = SYM_ZAP;
     beam.thrown = KILL_MON_MISSILE;
@@ -1389,7 +1388,7 @@ struct SBeam mons_spells(int spell_cast, int power) {
     strcpy(beam.name, "iron bolt");
     beam.range = 4;
     beam.rangeMax = 8;
-    beam.damage = dice_def(3, 8 + (power / 9));
+    make_dice_def(beam.damage, 3, 8 + (power / 9));
     beam.hit = 6 + (power / 25);
     beam.type = SYM_MISSILE;
     beam.thrown = KILL_MON_MISSILE;
@@ -1402,7 +1401,7 @@ struct SBeam mons_spells(int spell_cast, int power) {
     strcpy(beam.name, "stone arrow");
     beam.range = 8;
     beam.rangeMax = 12;
-    beam.damage = dice_def(3, 5 + (power / 10));
+    make_dice_def(beam.damage, 3, 5 + (power / 10));
     beam.hit = 5 + power / 47;
     beam.type = SYM_MISSILE;
     beam.thrown = KILL_MON_MISSILE;
@@ -1415,7 +1414,7 @@ struct SBeam mons_spells(int spell_cast, int power) {
     strcpy(beam.name, "splash of poison");
     beam.range = 5;
     beam.rangeMax = 10;
-    beam.damage = dice_def(1, 4 + power / 10);
+    make_dice_def(beam.damage, 1, 4 + power / 10);
     beam.hit = 9;
     beam.type = SYM_ZAP;
     beam.thrown = KILL_MON_MISSILE;
@@ -1432,7 +1431,7 @@ struct SBeam mons_spells(int spell_cast, int power) {
     beam.thrown = KILL_MON;
     beam.ench_power = 50;
     // beam.hit = 30 + (power / 10);
-    beam.damage = dice_def(1, 30 + (power / 10));
+    make_dice_def(beam.damage, 1, 30 + (power / 10));
     beam.isBeam = true;
     break;
 
@@ -1440,7 +1439,7 @@ struct SBeam mons_spells(int spell_cast, int power) {
     strcpy(beam.name, "foul vapour");
     beam.range = 7;
     beam.rangeMax = 16;
-    beam.damage = dice_def(3, 2 + power / 25);
+    make_dice_def(beam.damage, 3, 2 + power / 25);
     beam.colour = GREEN;
     beam.type = SYM_ZAP;
     beam.thrown = KILL_MON;
@@ -1454,7 +1453,7 @@ struct SBeam mons_spells(int spell_cast, int power) {
     strcpy(beam.name, "bolt of energy");
     beam.range = 9;
     beam.rangeMax = 23;
-    beam.damage = dice_def(3, 25);
+    make_dice_def(beam.damage, 3, 25);
     beam.hit = 9;
     beam.type = SYM_ZAP;
     beam.thrown = KILL_MON_MISSILE;
@@ -1467,7 +1466,7 @@ struct SBeam mons_spells(int spell_cast, int power) {
     beam.colour = RED;
     beam.range = 4;
     beam.rangeMax = 13;
-    beam.damage = dice_def(3, 25);
+    make_dice_def(beam.damage, 3, 25);
     beam.hit = 20;
     beam.type = SYM_ZAP;
     beam.thrown = KILL_MON;
@@ -1479,7 +1478,7 @@ struct SBeam mons_spells(int spell_cast, int power) {
     strcpy(beam.name, "spray of metal splinters");
     beam.range = 7;
     beam.rangeMax = 16;
-    beam.damage = dice_def(3, 20 + power / 20);
+    make_dice_def(beam.damage, 3, 20 + power / 20);
     beam.colour = CYAN;
     beam.type = SYM_ZAP;
     beam.thrown = KILL_MON;

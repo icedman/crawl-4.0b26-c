@@ -361,7 +361,7 @@ void cast_twisted(int power, int corps_beh, int corps_hit) {
   // at the practical maximum).  That's the same as the mass
   // of a hippogriff, a spiny frog, or a steam dragon.  Thus,
   // material components are far more important to this spell. -- bwr
-  total_mass += roll_dice(20, power);
+  total_mass += roll_dice_num_size(20, power);
 
 #if DEBUG_DIAGNOSTICS
   snprintf(info, INFO_SIZE, "Mass including power bonus: %d", total_mass);
@@ -433,7 +433,7 @@ bool brand_weapon(int which_brand, int power) {
   }
 
   char str_pass[ITEMNAME_SIZE];
-  in_name(wpn, DESC_CAP_YOUR, str_pass);
+  in_name(wpn, DESC_CAP_YOUR, str_pass, false);
   strcpy(info, str_pass);
 
   const int wpn_type =
@@ -594,24 +594,24 @@ void turn_undead(int pow) {
   for (int tu = 0; tu < MAX_MONSTERS; tu++) {
     monster = &menv[tu];
 
-    if (monster->type == -1 || !mons_near(monster))
+    if (monster->type == -1 || !mons_near(monster, MHITYOU))
       continue;
 
     // used to inflict random2(5) + (random2(pow) / 20) damage,
     // in addition {dlb}
     if (mons_holiness(monster->type) == MH_UNDEAD) {
       if (check_mons_resist_magic(monster, pow)) {
-        simple_monster_message(monster, " resists.");
+        simple_monster_message(monster, " resists.", 0, 0);
         continue;
       }
 
       if (!mons_add_ench(monster, ENCH_FEAR))
         continue;
 
-      simple_monster_message(monster, " is repelled!");
+      simple_monster_message(monster, " is repelled!", 0, 0);
 
       // mv: must be here to work
-      behaviour_event(monster, ME_SCARE, MHITYOU);
+      behaviour_event(monster, ME_SCARE, MHITYOU, 0, 0);
 
       // reduce power based on monster turned
       pow -= monster->hit_dice * 3;
@@ -634,12 +634,12 @@ void holy_word(int pow) {
   for (int tu = 0; tu < MAX_MONSTERS; tu++) {
     monster = &menv[tu];
 
-    if (monster->type == -1 || !mons_near(monster))
+    if (monster->type == -1 || !mons_near(monster, MHITYOU))
       continue;
 
     if (mons_holiness(monster->type) == MH_UNDEAD ||
         mons_holiness(monster->type) == MH_DEMONIC) {
-      simple_monster_message(monster, " convulses!");
+      simple_monster_message(monster, " convulses!", 0, 0);
 
       hurt_monster(monster, roll_dice_num_size(2, 15) + (random2(pow) / 3));
 
@@ -681,12 +681,12 @@ void cast_toxic_radiance(void) {
   for (int toxy = 0; toxy < MAX_MONSTERS; toxy++) {
     monster = &menv[toxy];
 
-    if (monster->type != -1 && mons_near(monster)) {
-      if (!mons_has_ench(monster, ENCH_INVIS)) {
-        poison_monster(monster, true);
+    if (monster->type != -1 && mons_near(monster, MHITYOU)) {
+      if (!mons_has_ench(monster, ENCH_INVIS, ENCH_NONE)) {
+        poison_monster(monster, true, 1, false);
 
         if (coinflip()) // 50-50 chance for a "double hit" {dlb}
-          poison_monster(monster, true);
+          poison_monster(monster, true, 1, false);
 
       } else if (player_see_invis()) {
         // message player re:"miss" where appropriate {dlb}
@@ -707,7 +707,8 @@ void cast_refrigeration(int pow) {
 
   beam.flavour = BEAM_COLD;
 
-  const dice_def dam_dice(3, 5 + pow / 10);
+  struct dice_def dam_dice;
+  make_dice_def(dam_dice, 3, 5 + pow / 10);
 
   mpr("The heat is drained from your surroundings.", 0, 0);
 
@@ -722,7 +723,7 @@ void cast_refrigeration(int pow) {
 
   if (hurted > 0) {
     mpr("You feel very cold.", 0, 0);
-    ouch(hurted, 0, KILLED_BY_FREEZING);
+    ouch(hurted, 0, KILLED_BY_FREEZING, 0);
 
     // Note: this used to be 12!... and it was also applied even if
     // the player didn't take damage from the cold, so we're being
@@ -737,14 +738,14 @@ void cast_refrigeration(int pow) {
     if (monster->type == -1)
       continue;
 
-    if (mons_near(monster)) {
+    if (mons_near(monster, MHITYOU)) {
       snprintf(info, INFO_SIZE, "You freeze %s.",
                ptr_monam(monster, DESC_NOCAP_THE));
 
       mpr(info, 0, 0);
 
       hurted = roll_dice(dam_dice);
-      hurted = mons_adjust_flavoured(monster, beam, hurted);
+      hurted = mons_adjust_flavoured(monster, beam, hurted, true);
 
       if (hurted > 0) {
         hurt_monster(monster, hurted);
@@ -792,7 +793,7 @@ void drain_life(int pow) {
     if (mons_res_negative_energy(monster))
       continue;
 
-    if (mons_near(monster)) {
+    if (mons_near(monster, MHITYOU)) {
       strcpy(info, "You draw life from ");
       strcat(info, ptr_monam(monster, DESC_NOCAP_THE));
       strcat(info, ".");
@@ -826,7 +827,7 @@ int vampiric_drain(int pow) {
   int inflicted = 0;
   int mgr = 0;
   struct monsters *monster = 0; // NULL
-  struct dist vmove;
+  struct dist vmove; vmove.self = &vmove;
 
 dirc:
   mpr("Which direction?", MSGCH_PROMPT, 0);
@@ -899,7 +900,7 @@ dirc:
 char burn_freeze(int pow, char flavour) {
   int mgr = NON_MONSTER;
   struct monsters *monster = 0; // NULL {dlb}
-  struct dist bmove;
+  struct dist bmove; bmove.self = &bmove;
 
   if (pow > 25)
     pow = 25;
@@ -948,7 +949,7 @@ char burn_freeze(int pow, char flavour) {
   beam.flavour = flavour;
 
   if (flavour != BEAM_MISSILE)
-    hurted = mons_adjust_flavoured(monster, beam, hurted);
+    hurted = mons_adjust_flavoured(monster, beam, hurted, true);
 
   if (hurted) {
     hurt_monster(monster, hurted);
@@ -982,7 +983,7 @@ int summon_elemental(int pow, unsigned char restricted_type,
                      unsigned char unfriendly) {
   int type_summoned = MONS_PROGRAM_BUG; // error trapping {dlb}
   char summ_success = 0;
-  struct dist smove;
+  struct dist smove; smove.self = &smove;
 
   int dir_x;
   int dir_y;
@@ -997,7 +998,7 @@ int summon_elemental(int pow, unsigned char restricted_type,
   for (;;) {
     mpr("Summon from material in which direction?", MSGCH_PROMPT, 0);
 
-    direction(smove, DIR_DIR);
+    direction(smove, DIR_DIR, TARG_ANY);
 
     if (!smove.isValid) {
       canned_msg(MSG_NOTHING_HAPPENS);

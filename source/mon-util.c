@@ -111,7 +111,7 @@ static const char *monster_spell_name[] = {
 #endif
 
 static int mons_exp_mod(int mclass);
-static monsterentry *seekmonster(int *p_monsterid);
+static struct monsterentry *seekmonster(int *p_monsterid);
 
 // macro that saves some typing, nothing more
 #define smc seekmonster(&mc)
@@ -938,7 +938,7 @@ const char *ptr_monam(struct monsters *mon, char desc) {
   if (mons_is_mimic(mon->type) && mon->type != MONS_GOLD_MIMIC) {
     static char mimic_name_buff[ITEMNAME_SIZE];
 
-    item_def item;
+    struct item_def item;
     get_mimic_item(mon, item);
     item_name(item, desc, mimic_name_buff, false);
 
@@ -1013,7 +1013,7 @@ const char *monam(int mons_num, int mons, bool vis, char desc, int mons_wpn) {
     if (mons_wpn == NON_ITEM)
       moname(mons, vis, desc, gmo_n);
     else {
-      item_def item = mitm[mons_wpn];
+      struct item_def item = mitm[mons_wpn];
       unset_ident_flags(item, ISFLAG_KNOW_CURSE | ISFLAG_KNOW_PLUSES);
       item_name(item, desc, gmo_n, false);
     }
@@ -1178,7 +1178,7 @@ bool mons_friendly(struct monsters *m) {
 
 // In the name of England, I declare this function wasteful! {dlb}
 
-static monsterentry *seekmonster( int mc )
+static struct monsterentry *seekmonster( int mc )
 {
 
     ASSERT(mc >= 0);
@@ -1747,7 +1747,7 @@ bool mons_has_ranged_attack(struct monsters *mon) {
   bool launched = false;
   bool thrown = false;
 
-  throw_type(lnchClass, lnchType, ammoClass, ammoType, launched, thrown);
+  throw_type(lnchClass, lnchType, ammoClass, ammoType, &launched, &thrown);
 
   if (launched || thrown)
     return (true);

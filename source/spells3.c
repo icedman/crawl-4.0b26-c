@@ -53,7 +53,7 @@ void cast_selective_amnesia(bool force) {
   else {
     // query - conditional ordering is important {dlb}:
     for (;;) {
-      mpr("Forget which spell ([?*] list [ESC] exit)? ", MSGCH_PROMPT);
+      mpr("Forget which spell ([?*] list [ESC] exit)? ", MSGCH_PROMPT, 0);
 
       keyin = (unsigned char)get_ch();
 
@@ -165,7 +165,7 @@ bool detect_curse(bool suppress_msg) {
 
 bool cast_smiting(int power) {
   bool success = false;
-  struct dist beam;
+  struct dist beam; beam.self = &beam;
   struct monsters *monster = 0; // NULL {dlb}
 
   mpr("Smite whom?", MSGCH_PROMPT, 0);
@@ -197,7 +197,7 @@ bool cast_smiting(int power) {
 
 bool airstrike(int power) {
   bool success = false;
-  struct dist beam;
+  struct dist beam; beam.self = &beam;
   struct monsters *monster = 0; // NULL {dlb}
   int hurted = 0;
 
@@ -238,14 +238,14 @@ bool airstrike(int power) {
 bool cast_bone_shards(int power) {
   bool success = false;
   struct bolt beam;
-  struct dist spelld;
+  struct dist spelld; spelld.self = &spelld;
 
   if (you.equip[EQ_WEAPON] == -1 ||
       you.inv[you.equip[EQ_WEAPON]].base_type != OBJ_CORPSES) {
     canned_msg(MSG_SPELL_FIZZLES);
   } else if (you.inv[you.equip[EQ_WEAPON]].sub_type != CORPSE_SKELETON)
     mpr("The corpse collapses into a mass of pulpy flesh.", 0, 0);
-  else if (spell_direction(spelld, beam) != -1) {
+  else if (spell_direction(spelld, beam, TARG_ENEMY, TARG_ENEMY) != -1) {
     // practical max of 100 * 15 + 3000 = 4500
     // actual max of    200 * 15 + 3000 = 6000
     power *= 15;
@@ -407,7 +407,7 @@ void dancing_weapon(int pow, bool force_hostile) {
   mitm[i].y = 0;
   mitm[i].link = NON_ITEM;
 
-  in_name(wpn, DESC_CAP_YOUR, str_pass);
+  in_name(wpn, DESC_CAP_YOUR, str_pass, false);
   strcpy(info, str_pass);
   strcat(info, " dances into the air!");
   mpr(info, 0, 0);
@@ -498,7 +498,7 @@ bool allow_control_teleport(bool silent) {
     mpr("A powerful magic prevents control of your teleportation.", 0, 0);
 
   return ret;
-} // end allow_control_teleport()
+} // end allow_control_teleport(false)
 
 void you_teleport(void) {
   if (scan_randarts(RAP_PREVENT_TELEPORTATION))
@@ -524,7 +524,7 @@ void you_teleport(void) {
 void you_teleport2(bool allow_control, bool new_abyss_area) {
   bool is_controlled =
       (allow_control && !you.conf && you.attribute[ATTR_CONTROL_TELEPORT] &&
-       allow_control_teleport());
+       allow_control_teleport(false));
 
   if (scan_randarts(RAP_PREVENT_TELEPORTATION)) {
     mpr("You feel a strange sense of stasis.", 0, 0);
@@ -554,7 +554,7 @@ void you_teleport2(bool allow_control, bool new_abyss_area) {
   plox[1] = 0;
 
   if (is_controlled) {
-    mpr("You may choose your destination (press '.' or delete to select).");
+    mpr("You may choose your destination (press '.' or delete to select).", 0, 0);
     mpr("Expect minor deviation.", 0, 0);
     more();
 
@@ -598,7 +598,7 @@ void you_teleport2(bool allow_control, bool new_abyss_area) {
         is_controlled = false;
       } else {
         // controlling teleport contaminates the player -- bwr
-        contaminate_player(1);
+        contaminate_player(1, false);
       }
     }
   } // end "if is_controlled"
@@ -725,7 +725,7 @@ void cast_poison_ammo(void) {
   }
 
   if (set_item_ego_type(you.inv[ammo], OBJ_MISSILES, SPMSL_POISONED)) {
-    in_name(ammo, DESC_CAP_YOUR, str_pass);
+    in_name(ammo, DESC_CAP_YOUR, str_pass, false);
     strcpy(info, str_pass);
     strcat(info, (you.inv[ammo].quantity == 1) ? " is" : " are");
     strcat(info, " covered in a thin film of poison.");
@@ -745,7 +745,7 @@ bool project_noise(void) {
   plox[0] = 1;
   plox[1] = 0;
 
-  mpr("Choose the noise's source (press '.' or delete to select).");
+  mpr("Choose the noise's source (press '.' or delete to select).", 0, 0);
   more();
   show_map(plox);
 
@@ -839,7 +839,7 @@ bool recall(char type_recalled) {
       mgrd[monster->x][monster->y] = monster_index(monster);
 
       // only informed if monsters recalled are visible {dlb}:
-      if (simple_monster_message(monster, " is recalled."))
+      if (simple_monster_message(monster, " is recalled.", 0, 0))
         success = true;
     } else {
       break; // no more room to place monsters {dlb}
@@ -865,7 +865,7 @@ void portal(void) {
   } else {
     // the first query {dlb}:
     mpr("Which direction ('<' for up, '>' for down, 'x' to quit)?",
-        MSGCH_PROMPT);
+        MSGCH_PROMPT, 0);
 
     for (;;) {
       keyi = (unsigned char)get_ch();
@@ -895,7 +895,7 @@ void portal(void) {
     }
 
     // the second query {dlb}:
-    mpr("How many levels (1 - 9, 'x' to quit)?", MSGCH_PROMPT);
+    mpr("How many levels (1 - 9, 'x' to quit)?", MSGCH_PROMPT, 0);
 
     for (;;) {
       keyi = (unsigned char)get_ch();
@@ -920,7 +920,7 @@ void portal(void) {
     }
 
     mpr("You fall through a mystic portal, and materialise at the "
-        "foot of a staircase.", 0);
+        "foot of a staircase.", 0, 0);
     more();
 
     you.your_level = target_level - 1;
@@ -937,7 +937,7 @@ bool cast_death_channel(int power) {
   bool success = false;
 
   if (you.duration[DUR_DEATH_CHANNEL] < 30) {
-    mpr("Malign forces permeate your being, awaiting release.", 0);
+    mpr("Malign forces permeate your being, awaiting release.", 0, 0);
 
     you.duration[DUR_DEATH_CHANNEL] += 15 + random2(1 + (power / 3));
 

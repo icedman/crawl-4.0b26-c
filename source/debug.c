@@ -458,7 +458,7 @@ void debug_change_species(void) {
 
   for (int i = SP_HUMAN; i < NUM_SPECIES; i++) {
     char sp_name[80];
-    strncpy(sp_name, species_name(i, you.experience_level), sizeof(sp_name));
+    strncpy(sp_name, species_name(i, you.experience_level, false, false, true), sizeof(sp_name));
 
     char *ptr = strstr(strlwr(sp_name), strlwr(specs));
     if (ptr != NULL) {
@@ -941,10 +941,10 @@ void tweak_object(void) {
     }
 
     if (keyin != 'c') {
-      const short *const ptr = static_cast<short *>(field_ptr);
+      const short *const ptr = (void*)(field_ptr);
       snprintf(info, INFO_SIZE, "Old value: %d (0x%04x)", *ptr, *ptr);
     } else {
-      const long *const ptr = static_cast<long *>(field_ptr);
+      const long *const ptr = (void*)(field_ptr);
       snprintf(info, INFO_SIZE, "Old value: %ld (0x%08lx)", *ptr, *ptr);
     }
 
@@ -963,10 +963,10 @@ void tweak_object(void) {
       return;
 
     if (keyin != 'c') {
-      short *ptr = static_cast<short *>(field_ptr);
+      short *ptr = (void*)(field_ptr);
       *ptr = new_value;
     } else {
-      long *ptr = static_cast<long *>(field_ptr);
+      long *ptr = (void*)(field_ptr);
       *ptr = new_value;
     }
   }
@@ -1009,7 +1009,7 @@ static const char *enchant_names[] = {
     "*BUG-too big*"};
 
 void stethoscope(int mwh) {
-  struct dist stth;
+  struct dist stth; stth.self = &stth;
   int steth_x, steth_y;
   int i, j;
 
@@ -1050,7 +1050,7 @@ void stethoscope(int mwh) {
 
   // print type of monster
   snprintf(info, INFO_SIZE, "%s (id #%d; type=%d loc=(%d,%d) align=%s)",
-           monam(menv[i].number, menv[i].type, true, DESC_CAP_THE), i,
+           monam(menv[i].number, menv[i].type, true, DESC_CAP_THE, NON_ITEM), i,
            menv[i].type, menv[i].x, menv[i].y,
            ((menv[i].attitude == ATT_FRIENDLY)  ? "friendly"
             : (menv[i].attitude == ATT_HOSTILE) ? "hostile"
@@ -1092,7 +1092,7 @@ void stethoscope(int mwh) {
             : (menv[menv[i].foe].type == -1)
                 ? "unassigned monster"
                 : monam(menv[menv[i].foe].number, menv[menv[i].foe].type, true,
-                        DESC_PLAIN)),
+                        DESC_PLAIN, NON_ITEM)),
            menv[i].foe, menv[i].foe_memory,
 
            menv[i].target_x, menv[i].target_y);
@@ -1503,7 +1503,7 @@ void debug_get_religion(void) {
 
   for (int i = 1; i < NUM_GODS; i++) {
     char name[80];
-    strncpy(name, god_name(i), sizeof(name));
+    strncpy(name, god_name(i, false), sizeof(name));
 
     char *ptr = strstr(strlwr(name), strlwr(specs));
     if (ptr != NULL) {

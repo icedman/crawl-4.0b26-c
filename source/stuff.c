@@ -193,7 +193,7 @@ int roll_dice_num_size(int num, int size) {
 }
 
 int roll_dice(const struct dice_def dice) {
-  return (roll_dice(dice.num, dice.size));
+  return (roll_dice_num_size(dice.num, dice.size));
 }
 
 // originally designed to randomize evasion -
@@ -457,7 +457,7 @@ void canned_msg(unsigned char which_message) {
     mpr("You can't do that yet.", 0, 0);
     break;
   case MSG_OK:
-    mpr("Okay, then.", 0);
+    mpr("Okay, then.", 0, 0);
     break;
   case MSG_UNTHINKING_ACT:
     mpr("Why would you want to do that?", 0, 0);
@@ -499,7 +499,7 @@ bool yesno(const char *str, bool safe, bool clear_after) {
     else if (tmp == 'Y')
       return true;
     else
-      mpr("[Y]es or [N]o only, please.", 0);
+      mpr("[Y]es or [N]o only, please.", 0, 0);
   }
 } // end yesno()
 
@@ -601,4 +601,8 @@ int near_stairs(int px, int py, int max_dist, unsigned char *stair_gfx) {
   }
 
   return false;
+}
+
+bool testbits(unsigned int flags, unsigned int test) {
+  return ((flags & test) == test);
 }

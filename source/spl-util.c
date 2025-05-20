@@ -307,7 +307,7 @@ int apply_random_around_square(int (*func)(int, int, int, int), int targ_x,
   }
 
   // FixedVector< coord_def, 8 > targs;
-  coord_def targs[8];
+  struct coord_def targs[8];
   int count = 0;
 
   for (int x = targ_x - 1; x <= targ_x + 1; x++) {
@@ -417,7 +417,7 @@ int apply_random_around_square(int (*func)(int, int, int, int), int targ_x,
 
 // apply func to one square of player's choice beside the player
 int apply_one_neighbouring_square(int (*func)(int, int, int, int), int power) {
-  struct dist bmove;
+  struct dist bmove; bmove.self = &bmove;
 
   mpr("Which direction? [ESC to cancel]", MSGCH_PROMPT, 0);
   direction(bmove, DIR_DIR, TARG_ENEMY);
@@ -612,7 +612,7 @@ void apply_area_cloud(int (*func)(int, int, int, int), int x, int y, int pow,
 char spell_direction(struct dist spelld, struct bolt pbolt, int rstrict,
                      int mode) {
   if (rstrict == DIR_TARGET)
-    mpr("Choose a target (+/- for next/prev monster)", MSGCH_PROMPT);
+    mpr("Choose a target (+/- for next/prev monster)", MSGCH_PROMPT, 0);
   else
     mpr(STD_DIRECTION_PROMPT, MSGCH_PROMPT, 0);
 

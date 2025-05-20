@@ -1126,37 +1126,37 @@ void handle_traps(char trt, int i, bool trap_known) {
   switch (trt) {
   case TRAP_DART:
     strcpy(beam.beam_name, " dart");
-    beam.damage = dice_def(1, 4 + (you.your_level / 2));
+    make_dice_def(beam.damage, 1, 4 + (you.your_level / 2));
     dart_trap(trap_known, i, beam, false);
     break;
 
   case TRAP_NEEDLE:
     strcpy(beam.beam_name, " needle");
-    beam.damage = dice_def(1, 0);
+    make_dice_def(beam.damage, 1, 0);
     dart_trap(trap_known, i, beam, true);
     break;
 
   case TRAP_ARROW:
     strcpy(beam.beam_name, "n arrow");
-    beam.damage = dice_def(1, 7 + you.your_level);
+    make_dice_def(beam.damage, 1, 7 + you.your_level);
     dart_trap(trap_known, i, beam, false);
     break;
 
   case TRAP_BOLT:
     strcpy(beam.beam_name, " bolt");
-    beam.damage = dice_def(1, 13 + you.your_level);
+    make_dice_def(beam.damage, 1, 13 + you.your_level);
     dart_trap(trap_known, i, beam, false);
     break;
 
   case TRAP_SPEAR:
     strcpy(beam.beam_name, " spear");
-    beam.damage = dice_def(1, 10 + you.your_level);
+    make_dice_def(beam.damage, 1, 10 + you.your_level);
     dart_trap(trap_known, i, beam, false);
     break;
 
   case TRAP_AXE:
     strcpy(beam.beam_name, "n axe");
-    beam.damage = dice_def(1, 15 + you.your_level);
+    make_dice_def(beam.damage, 1, 15 + you.your_level);
     dart_trap(trap_known, i, beam, false);
     break;
 
@@ -1199,7 +1199,7 @@ void handle_traps(char trt, int i, bool trap_known) {
   }
 } // end handle_traps()
 
-void disarm_trap(struct dist &disa) {
+void disarm_trap(struct dist disa) {
   if (you.berserker) {
     canned_msg(MSG_TOO_BERSERK);
     return;
@@ -1538,7 +1538,7 @@ bool go_berserk(bool intentional) {
 } // end go_berserk()
 
 bool trap_item(char base_type, char sub_type, char beam_x, char beam_y) {
-  item_def item;
+  struct item_def item;
 
   item.base_type = base_type;
   item.sub_type = sub_type;

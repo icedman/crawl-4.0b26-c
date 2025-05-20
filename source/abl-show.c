@@ -73,7 +73,7 @@ struct talent {
 };
 
 // static FixedVector< talent, 52 >  Curr_abil;
-static talent Curr_abil[52];
+static struct talent Curr_abil[52];
 
 static bool insert_ability(int which_ability);
 
@@ -362,9 +362,9 @@ bool activate_ability(void)
   unsigned char spc, spc2;
 
   int power;
-  struct dist abild;
+  struct dist abild; abild.self = &abild;
   struct bolt beam;
-  struct dist spd;
+  struct dist spd; spd.self = &spd;
 
   unsigned char abil_used;
 
@@ -1004,7 +1004,7 @@ bool activate_ability(void)
       // make a divine lightning bolt...
       beam.beam_source = NON_MONSTER;
       beam.type = SYM_BURST;
-      beam.damage = dice_def(3, 30);
+      make_dice_def(beam.damage, 3, 30);
       beam.flavour = BEAM_ELECTRICITY;
       beam.target_x = you.x_pos;
       beam.target_y = you.y_pos;

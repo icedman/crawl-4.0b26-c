@@ -168,8 +168,6 @@ int near_stairs(int px, int py, int max_dist, unsigned char *stair_gfx);
  * called from: fight
  * *********************************************************************** */
 // just want to do this in a consistent fashion
-inline bool testbits(unsigned int flags, unsigned int test) {
-  return ((flags & test) == test);
-}
+bool testbits(unsigned int flags, unsigned int test);
 
 #endif

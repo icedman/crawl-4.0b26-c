@@ -845,12 +845,12 @@ void monster_grid(bool do_updates) {
   for (int s = 0; s < MAX_MONSTERS; s++) {
     monster = &menv[s];
 
-    if (monster->type != -1 && mons_near(monster)) {
+    if (monster->type != -1 && mons_near(monster, MHITYOU)) {
       if (do_updates &&
           (monster->behaviour == BEH_SLEEP ||
            monster->behaviour == BEH_WANDER) &&
           check_awaken(s)) {
-        behaviour_event(monster, ME_ALERT, MHITYOU);
+        behaviour_event(monster, ME_ALERT, MHITYOU, 0, 0);
 
         if (you.turn_is_over == 1 && mons_shouts(monster->type) > 0 &&
             random2(30) >= you.skills[SK_STEALTH]) {
@@ -1012,7 +1012,7 @@ bool check_awaken(int mons_aw) {
   if (monster->behaviour == BEH_SLEEP) {
     if (mon_holy == MH_NATURAL) {
       // monster is "hibernating"... reduce chance of waking
-      if (mons_has_ench(monster, ENCH_SLEEP_WARY))
+      if (mons_has_ench(monster, ENCH_SLEEP_WARY, ENCH_NONE))
         mons_perc -= 10;
     } else // unnatural creature
     {
@@ -1233,7 +1233,7 @@ void noisy(int loudness, int nois_x, int nois_y) {
       // If the noise came from the character, any nearby monster
       // will be jumping on top of them.
       if (nois_x == you.x_pos && nois_y == you.y_pos)
-        behaviour_event(monster, ME_ALERT, MHITYOU);
+        behaviour_event(monster, ME_ALERT, MHITYOU, 0, 0);
       else
         behaviour_event(monster, ME_DISTURB, MHITNOT, nois_x, nois_y);
     }
@@ -1261,9 +1261,7 @@ const int sh_xo = 9; // X and Y origins for the sh array
 const int sh_yo = 9;
 
 // the Cell class,  used in the shadow-casting LOS algorithm
-class Cell {
-
-public:
+struct Cell {
   int up_count;
   int up_max;
   int low_count;
@@ -1271,37 +1269,33 @@ public:
   bool lit;
   bool lit_delay;
   bool visible; // for blockers only
-  void init();
-  bool reachedLower();
-  bool reachedUpper();
-
-  Cell() { init(); };
 };
 
-void Cell::init() {
-  up_count = 0;
-  up_max = 0;
-  low_count = 0;
-  low_max = 0;
-  lit = true;
-  visible = true;
-  lit_delay = false;
+// TODO
+void cell_init(struct Cell *cell) {
+  cell->up_count = 0;
+  cell->up_max = 0;
+  cell->low_count = 0;
+  cell->low_max = 0;
+  cell->lit = true;
+  cell->visible = true;
+  cell->lit_delay = false;
 }
 
-bool Cell::reachedLower() {
+bool cell_reachedLower(struct Cell cell) {
   // integer math: a 'step' has a value of 10
   // see if we're within a half step of the max.  VERY important
   // to use 'half step' or else things look really stupid.
-  if (low_max != 0 && low_count + 5 >= low_max && low_count - 5 < low_max)
+  if (cell.low_max != 0 && cell.low_count + 5 >= cell.low_max && cell.low_count - 5 < cell.low_max)
     return true;
 
   return false;
 }
 
-bool Cell::reachedUpper() {
+bool cell_reachedUpper(struct Cell cell) {
   // see if we're within a half step of the max.  VERY important
   // to use 'half step' or else things look really stupid.
-  if (up_max != 0 && up_count + 5 >= up_max && up_count - 5 < up_max)
+  if (cell.up_max != 0 && cell.up_count + 5 >= cell.up_max && cell.up_count - 5 < cell.up_max)
     return true;
 
   return false;
@@ -1309,7 +1303,7 @@ bool Cell::reachedUpper() {
 
 // the cell array
 // static FixedVector < Cell, MAX_LIGHT_RADIUS + 1 > cells;
-static Cell cells[MAX_LIGHT_RADIUS + 1];
+static struct Cell cells[MAX_LIGHT_RADIUS + 1];
 
 // the 'circle' array.  For any given row,  we won't check higher than
 // this given cell.
@@ -1323,7 +1317,7 @@ static int LR = 0;
 const int view = 2; // 1=widest LOS .. 5=narrowest
 
 // initialize LOS code for a given light radius
-extern void setLOSRadius(int newLR) {
+void setLOSRadius(int newLR) {
   int i, j;
 
   // sanity check - also allows multiple calls w/out performance loss
@@ -1398,7 +1392,7 @@ static void los_octant(int o, unsigned int sh[19][19], unsigned char gr[80][70],
   // leave [0,0] alone,  because the old LOS code seems to.
 
   // init cell[0].  this is the only one that needs clearing.
-  cells[0].init();
+  cell_init(&cells[0]);
   all_dark = false;
   vis_corner = false;
 
@@ -1457,7 +1451,7 @@ static void los_octant(int o, unsigned int sh[19][19], unsigned char gr[80][70],
         }
       } else {
         // initialize new cell.
-        cells[cell].init();
+        cell_init(&cells[cell]);
       }
 
       // STEP 2 - check for blocker
@@ -1502,8 +1496,8 @@ static void los_octant(int o, unsigned int sh[19][19], unsigned char gr[80][70],
 
       // STEP 4 - check south for dark
       if (south >= 0)
-        if (cells[south].reachedUpper() == true) {
-          if (cells[cell].reachedUpper() == false) {
+        if (cell_reachedUpper(cells[south]) == true) {
+          if (cell_reachedUpper(cells[cell]) == false) {
             cells[cell].up_max = cells[south].up_max;
             cells[cell].up_count = cells[south].up_count;
             cells[cell].up_count -= cells[south].up_max;
@@ -1514,7 +1508,7 @@ static void los_octant(int o, unsigned int sh[19][19], unsigned char gr[80][70],
 
       // STEP 5 - nuke lower if south lower
       if (south >= 0) {
-        if (cells[south].reachedLower()) {
+        if (cell_reachedLower(cells[south])) {
           cells[cell].low_max = cells[south].low_max;
           cells[cell].low_count = cells[south].low_count;
           cells[cell].low_count -= cells[south].low_max;
@@ -1528,7 +1522,7 @@ static void los_octant(int o, unsigned int sh[19][19], unsigned char gr[80][70],
       }
 
       // STEP 6 - light up if we've reached lower bound
-      if (cells[cell].reachedLower() == true)
+      if (cell_reachedLower(cells[cell]) == true)
         cells[cell].lit = true;
 
       // now place appropriate value in sh
@@ -1564,7 +1558,7 @@ void draw_border(void) {
   redraw_skill(you.your_name, player_title());
 
   gotoxy(40, 2);
-  cprintf("%s %s", species_name(you.species, you.experience_level),
+  cprintf("%s %s", species_name(you.species, you.experience_level, false, false, true),
           (you.wizard ? "*WIZARD*" : ""));
 
   gotoxy(40, 3);

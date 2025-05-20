@@ -161,7 +161,7 @@ int get_mimic_colour(struct monsters *mimic) {
   else if (mimic->type == MONS_GOLD_MIMIC)
     return (YELLOW);
 
-  item_def item;
+  struct item_def item;
   get_mimic_item(mimic, item);
 
   return (item.colour);
@@ -797,7 +797,7 @@ bool monster_polymorph(struct monsters *monster, int targetc, int power) {
   if (invis && !player_see_invis())
     strcat(str_polymon, "something you cannot see!");
   else {
-    strcat(str_polymon, monam(250, targetc, !invis, DESC_NOCAP_A));
+    strcat(str_polymon, monam(250, targetc, !invis, DESC_NOCAP_A, NON_ITEM));
 
     if (targetc == MONS_PULSATING_LUMP)
       strcat(str_polymon, " of flesh");
@@ -2000,14 +2000,14 @@ static void handle_nearby_ability(struct monsters *monster) {
 // $$$ not sure what to say here...
 //
 //---------------------------------------------------------------
-static bool handle_special_ability(struct monsters *monster, bolt &beem) {
+static bool handle_special_ability(struct monsters *monster, struct bolt beem) {
   bool used = false;
 
   // FixedArray < unsigned int, 19, 19 > show;
   unsigned int show[19][19];
 
-  if (!mons_near(monster) || monster->behaviour == BEH_SLEEP ||
-      mons_has_ench(monster, ENCH_SUBMERGED)) {
+  if (!mons_near(monster, MHITYOU) || monster->behaviour == BEH_SLEEP ||
+      mons_has_ench(monster, ENCH_SUBMERGED, ENCH_NONE)) {
     return (false);
   }
 
@@ -2058,7 +2058,7 @@ static bool handle_special_ability(struct monsters *monster, bolt &beem) {
     break;
 
   case MONS_LAVA_SNAKE:
-    if (mons_has_ench(monster, ENCH_CONFUSION))
+    if (mons_has_ench(monster, ENCH_CONFUSION, ENCH_NONE))
       break;
 
     if (!mons_player_visible(monster))
@@ -2071,7 +2071,7 @@ static bool handle_special_ability(struct monsters *monster, bolt &beem) {
     strcpy(beem.beam_name, "glob of lava");
     beem.range = 4;
     beem.rangeMax = 13;
-    beem.damage = dice_def(3, 10);
+    make_dice_def(beem.damage, 3, 10);
     beem.colour = RED;
     beem.type = SYM_ZAP;
     beem.flavour = BEAM_LAVA;
@@ -2085,14 +2085,14 @@ static bool handle_special_ability(struct monsters *monster, bolt &beem) {
 
     // good idea?
     if (mons_should_fire(beem)) {
-      simple_monster_message(monster, " spits lava!");
-      fire_beam(beem);
+      simple_monster_message(monster, " spits lava!", 0, 0);
+      fire_beam(beem, NULL);
       used = true;
     }
     break;
 
   case MONS_ELECTRICAL_EEL:
-    if (mons_has_ench(monster, ENCH_CONFUSION))
+    if (mons_has_ench(monster, ENCH_CONFUSION, ENCH_NONE))
       break;
 
     if (!mons_player_visible(monster))
@@ -2103,7 +2103,7 @@ static bool handle_special_ability(struct monsters *monster, bolt &beem) {
 
     // setup tracer
     strcpy(beem.beam_name, "bolt of electricity");
-    beem.damage = dice_def(3, 6);
+    make_dice_def(beem.damage, 3, 6);
     beem.colour = LIGHTCYAN;
     beem.type = SYM_ZAP;
     beem.flavour = BEAM_ELECTRICITY;
@@ -2120,15 +2120,15 @@ static bool handle_special_ability(struct monsters *monster, bolt &beem) {
 
     // good idea?
     if (mons_should_fire(beem)) {
-      simple_monster_message(monster, " shoots out a bolt of electricity!");
-      fire_beam(beem);
+      simple_monster_message(monster, " shoots out a bolt of electricity!", 0, 0);
+      fire_beam(beem, NULL);
       used = true;
     }
     break;
 
   case MONS_ACID_BLOB:
   case MONS_OKLOB_PLANT:
-    if (mons_has_ench(monster, ENCH_CONFUSION))
+    if (mons_has_ench(monster, ENCH_CONFUSION, ENCH_NONE))
       break;
 
     if (!mons_player_visible(monster))
@@ -2144,7 +2144,7 @@ static bool handle_special_ability(struct monsters *monster, bolt &beem) {
       break;
     // deliberate fall through
   case MONS_FIEND:
-    if (mons_has_ench(monster, ENCH_CONFUSION))
+    if (mons_has_ench(monster, ENCH_CONFUSION, ENCH_NONE))
       break;
 
     // friendly fiends won't use torment,  preferring hellfire
@@ -2174,7 +2174,7 @@ static bool handle_special_ability(struct monsters *monster, bolt &beem) {
         // good idea?
         if (mons_should_fire(beem)) {
           simple_monster_message(monster, " makes a gesture!",
-                                 MSGCH_MONSTER_SPELL);
+                                 MSGCH_MONSTER_SPELL, 0);
 
           mons_cast(monster, beem, spell_cast);
           used = true;
@@ -2193,7 +2193,7 @@ static bool handle_special_ability(struct monsters *monster, bolt &beem) {
   case MONS_BLINK_FROG:
   case MONS_KILLER_KLOWN:
     if (one_chance_in(7)) {
-      simple_monster_message(monster, " blinks.");
+      simple_monster_message(monster, " blinks.", 0, 0);
       monster_blink(monster);
     }
     break;
@@ -2202,10 +2202,10 @@ static bool handle_special_ability(struct monsters *monster, bolt &beem) {
     if (!mons_player_visible(monster))
       break;
 
-    if (mons_has_ench(monster, ENCH_CONFUSION))
+    if (mons_has_ench(monster, ENCH_CONFUSION, ENCH_NONE))
       break;
 
-    if (!mons_near(monster))
+    if (!mons_near(monster, MHITYOU))
       break;
 
     // the fewer spikes the manticore has left,  the less
@@ -2221,7 +2221,7 @@ static bool handle_special_ability(struct monsters *monster, bolt &beem) {
     beem.range = 9;
     beem.rangeMax = 9;
     beem.hit = 14;
-    beem.damage = dice_def(2, 10);
+    make_dice_def(beem.damage, 2, 10);
     beem.beam_source = monster_index(monster);
     beem.type = SYM_MISSILE;
     beem.colour = LIGHTGREY;
@@ -2235,8 +2235,8 @@ static bool handle_special_ability(struct monsters *monster, bolt &beem) {
 
     // good idea?
     if (mons_should_fire(beem)) {
-      simple_monster_message(monster, " flicks its tail!");
-      fire_beam(beem);
+      simple_monster_message(monster, " flicks its tail!", 0, 0);
+      fire_beam(beem, NULL);
       used = true;
       // decrement # of volleys left
       monster->number -= 1;
@@ -2253,7 +2253,7 @@ static bool handle_special_ability(struct monsters *monster, bolt &beem) {
     if (!mons_player_visible(monster))
       break;
 
-    if (mons_has_ench(monster, ENCH_CONFUSION))
+    if (mons_has_ench(monster, ENCH_CONFUSION, ENCH_NONE))
       break;
 
     if ((monster->type != MONS_HELL_HOUND && random2(13) < 3) ||
@@ -2265,8 +2265,8 @@ static bool handle_special_ability(struct monsters *monster, bolt &beem) {
 
       // good idea?
       if (mons_should_fire(beem)) {
-        simple_monster_message(monster, " breathes.");
-        fire_beam(beem);
+        simple_monster_message(monster, " breathes.", 0, 0);
+        fire_beam(beem, NULL);
         mmov_x = 0;
         mmov_y = 0;
         used = true;
@@ -2286,7 +2286,7 @@ static bool handle_special_ability(struct monsters *monster, bolt &beem) {
 // the monster imbibed.
 //
 //---------------------------------------------------------------
-static bool handle_potion(struct monsters *monster, bolt &beem) {
+static bool handle_potion(struct monsters *monster, struct bolt beem) {
 
   // yes, there is a logic to this ordering {dlb}:
   if (monster->behaviour == BEH_SLEEP)
@@ -2305,10 +2305,10 @@ static bool handle_potion(struct monsters *monster, bolt &beem) {
           mons_holiness(monster->type) != MH_UNDEAD &&
           mons_holiness(monster->type) != MH_NONLIVING &&
           mons_holiness(monster->type) != MH_PLANT) {
-        simple_monster_message(monster, " drinks a potion.");
+        simple_monster_message(monster, " drinks a potion.", 0, 0);
 
         if (heal_monster(monster, 5 + random2(7), false))
-          simple_monster_message(monster, " is healed!");
+          simple_monster_message(monster, " is healed!", 0, 0);
 
         if (mitm[monster->inv[MSLOT_POTION]].sub_type == POT_HEAL_WOUNDS) {
           heal_monster(monster, 10 + random2avg(28, 3), false);
@@ -2328,8 +2328,8 @@ static bool handle_potion(struct monsters *monster, bolt &beem) {
         beem.colour = MAGENTA;
 
       // why only drink these if not near player? {dlb}
-      if (!mons_near(monster)) {
-        simple_monster_message(monster, " drinks a potion.");
+      if (!mons_near(monster, MHITYOU)) {
+        simple_monster_message(monster, " drinks a potion.", 0, 0);
 
         mons_ench_f2(monster, beem);
 
@@ -2458,13 +2458,13 @@ static bool handle_scroll(struct monsters *monster) {
 // monster zapped.
 //
 //---------------------------------------------------------------
-static bool handle_wand(struct monsters *monster, bolt &beem) {
+static bool handle_wand(struct monsters *monster, struct bolt beem) {
   // yes, there is a logic to this ordering {dlb}:
   if (monster->behaviour == BEH_SLEEP)
     return (false);
-  else if (!mons_near(monster))
+  else if (!mons_near(monster, MHITYOU))
     return (false);
-  else if (mons_has_ench(monster, ENCH_SUBMERGED))
+  else if (mons_has_ench(monster, ENCH_SUBMERGED, ENCH_NONE))
     return (false);
   else if (monster->inv[MSLOT_WAND] == NON_ITEM ||
            mitm[monster->inv[MSLOT_WAND]].plus <= 0) {
@@ -2500,7 +2500,7 @@ static bool handle_wand(struct monsters *monster, bolt &beem) {
     beem.thrower = theBeam.thrown;
     beem.isBeam = theBeam.isBeam;
 
-    item_def item = mitm[monster->inv[MSLOT_WAND]];
+    struct item_def item = mitm[monster->inv[MSLOT_WAND]];
 
 #if HISCORE_WEAPON_DETAIL
     set_ident_flags(item, ISFLAG_IDENT_MASK);
@@ -2509,7 +2509,7 @@ static bool handle_wand(struct monsters *monster, bolt &beem) {
     set_ident_flags(item, ISFLAG_KNOW_TYPE);
 #endif
 
-    item_name(item, DESC_PLAIN, wand_buff);
+    item_name(item, DESC_PLAIN, wand_buff, false);
 
     beem.aux_source = wand_buff;
 
@@ -2523,7 +2523,7 @@ static bool handle_wand(struct monsters *monster, bolt &beem) {
 
     // these are wands that monsters will aim at themselves {dlb}:
     case WAND_HASTING:
-      if (!mons_has_ench(monster, ENCH_HASTE)) {
+      if (!mons_has_ench(monster, ENCH_HASTE, ENCH_NONE)) {
         beem.target_x = monster->x;
         beem.target_y = monster->y;
 
@@ -2543,8 +2543,8 @@ static bool handle_wand(struct monsters *monster, bolt &beem) {
       return (false);
 
     case WAND_INVISIBILITY:
-      if (!mons_has_ench(monster, ENCH_INVIS) &&
-          !mons_has_ench(monster, ENCH_SUBMERGED)) {
+      if (!mons_has_ench(monster, ENCH_INVIS, ENCH_NONE) &&
+          !mons_has_ench(monster, ENCH_SUBMERGED, ENCH_NONE)) {
         beem.target_x = monster->x;
         beem.target_y = monster->y;
 
@@ -2555,7 +2555,7 @@ static bool handle_wand(struct monsters *monster, bolt &beem) {
 
     case WAND_TELEPORTATION:
       if (monster->hit_points <= monster->max_hit_points / 2) {
-        if (!mons_has_ench(monster, ENCH_TP_I) && !one_chance_in(20)) {
+        if (!mons_has_ench(monster, ENCH_TP_I, ENCH_NONE) && !one_chance_in(20)) {
           beem.target_x = monster->x;
           beem.target_y = monster->y;
 
@@ -2577,7 +2577,7 @@ static bool handle_wand(struct monsters *monster, bolt &beem) {
     }
 
     if (niceWand || zap) {
-      if (!simple_monster_message(monster, " zaps a wand.")) {
+      if (!simple_monster_message(monster, " zaps a wand.", 0, 0)) {
         if (!silenced(you.x_pos, you.y_pos))
           mpr("You hear a zap.", 0, 0);
       }
@@ -2585,7 +2585,7 @@ static bool handle_wand(struct monsters *monster, bolt &beem) {
       // charge expenditure {dlb}
       mitm[monster->inv[MSLOT_WAND]].plus--;
       beem.isTracer = false;
-      fire_beam(beem);
+      fire_beam(beem, NULL);
 
       return (true);
     }
@@ -2602,14 +2602,14 @@ static bool handle_wand(struct monsters *monster, bolt &beem) {
 // a spell was cast.
 //
 //---------------------------------------------------------------
-static bool handle_spell(struct monsters *monster, bolt &beem) {
-  bool monsterNearby = mons_near(monster);
+static bool handle_spell(struct monsters *monster, struct bolt beem) {
+  bool monsterNearby = mons_near(monster, MHITYOU);
   bool finalAnswer = false; // as in: "Is that your...?" {dlb}
 
   // yes, there is a logic to this ordering {dlb}:
   if (monster->behaviour == BEH_SLEEP ||
       !mons_flag(monster->type, M_SPELLCASTER) ||
-      mons_has_ench(monster, ENCH_SUBMERGED)) {
+      mons_has_ench(monster, ENCH_SUBMERGED, ENCH_NONE)) {
     return (false);
   }
 
@@ -2618,7 +2618,7 @@ static bool handle_spell(struct monsters *monster, bolt &beem) {
       (mons_has_ench(monster, ENCH_GLOWING_SHAPESHIFTER, ENCH_SHAPESHIFTER))) {
     return (false); // jmf: shapeshiftes don't get spells, just
                     //      physical powers.
-  } else if (mons_has_ench(monster, ENCH_CONFUSION) &&
+  } else if (mons_has_ench(monster, ENCH_CONFUSION, ENCH_NONE) &&
              !mons_flag(monster->type, M_CONFUSED)) {
     return (false);
   } else if (monster->type == MONS_PANDEMONIUM_DEMON &&
@@ -2775,9 +2775,9 @@ static bool handle_spell(struct monsters *monster, bolt &beem) {
           return (false);
 
         simple_monster_message(monster, " winds a great silver horn.",
-                               MSGCH_MONSTER_SPELL);
+                               MSGCH_MONSTER_SPELL, 0);
       } else if (mons_is_demon(monster->type)) {
-        simple_monster_message(monster, " gestures.", MSGCH_MONSTER_SPELL);
+        simple_monster_message(monster, " gestures.", MSGCH_MONSTER_SPELL, 0);
       } else {
         switch (monster->type) {
         default:
@@ -2787,16 +2787,16 @@ static bool handle_spell(struct monsters *monster, bolt &beem) {
           if (mons_flag(monster->type, M_PRIEST)) {
             switch (random2(3)) {
             case 0:
-              simple_monster_message(monster, " prays.", MSGCH_MONSTER_SPELL);
+              simple_monster_message(monster, " prays.", MSGCH_MONSTER_SPELL, 0);
               break;
             case 1:
               simple_monster_message(monster, " mumbles some strange prayers.",
-                                     MSGCH_MONSTER_SPELL);
+                                     MSGCH_MONSTER_SPELL, 0);
               break;
             case 2:
             default:
               simple_monster_message(monster, " utters an invocation.",
-                                     MSGCH_MONSTER_SPELL);
+                                     MSGCH_MONSTER_SPELL, 0);
               break;
             }
           } else {
@@ -2806,16 +2806,16 @@ static bool handle_spell(struct monsters *monster, bolt &beem) {
               // ones in monspeak.cc... has the problem
               // that it doesn't suggest a vocal component. -- bwr
               simple_monster_message(monster, " gestures wildly.",
-                                     MSGCH_MONSTER_SPELL);
+                                     MSGCH_MONSTER_SPELL, 0);
               break;
             case 1:
               simple_monster_message(monster, " mumbles some strange words.",
-                                     MSGCH_MONSTER_SPELL);
+                                     MSGCH_MONSTER_SPELL, 0);
               break;
             case 2:
             default:
               simple_monster_message(monster, " casts a spell.",
-                                     MSGCH_MONSTER_SPELL);
+                                     MSGCH_MONSTER_SPELL, 0);
               break;
             }
           }
@@ -2837,7 +2837,7 @@ static bool handle_spell(struct monsters *monster, bolt &beem) {
         case MONS_QUICKSILVER_DRAGON:
         case MONS_IRON_DRAGON:
           if (!simple_monster_message(monster, " breathes.",
-                                      MSGCH_MONSTER_SPELL)) {
+                                      MSGCH_MONSTER_SPELL, 0)) {
             if (!silenced(monster->x, monster->y) &&
                 !silenced(you.x_pos, you.y_pos)) {
               mpr("You hear a roar.", MSGCH_MONSTER_SPELL, 0);
@@ -2857,17 +2857,17 @@ static bool handle_spell(struct monsters *monster, bolt &beem) {
         case MONS_GREAT_ORB_OF_EYES:
         case MONS_SHINING_EYE:
         case MONS_EYE_OF_DEVASTATION:
-          simple_monster_message(monster, " gazes.", MSGCH_MONSTER_SPELL);
+          simple_monster_message(monster, " gazes.", MSGCH_MONSTER_SPELL, 0);
           break;
 
         case MONS_GIANT_ORANGE_BRAIN:
-          simple_monster_message(monster, " pulsates.", MSGCH_MONSTER_SPELL);
+          simple_monster_message(monster, " pulsates.", MSGCH_MONSTER_SPELL, 0);
           break;
 
         case MONS_NAGA:
         case MONS_NAGA_WARRIOR:
           simple_monster_message(monster, " spits poison.",
-                                 MSGCH_MONSTER_SPELL);
+                                 MSGCH_MONSTER_SPELL, 0);
           break;
         }
       }
@@ -2882,7 +2882,7 @@ static bool handle_spell(struct monsters *monster, bolt &beem) {
     if (spell_cast == MS_BLINK && monsterNearby)
     // why only cast blink if nearby? {dlb}
     {
-      simple_monster_message(monster, " blinks!");
+      simple_monster_message(monster, " blinks!", 0, 0);
       monster_blink(monster);
     } else {
       mons_cast(monster, beem, spell_cast);
@@ -2902,11 +2902,11 @@ static bool handle_spell(struct monsters *monster, bolt &beem) {
 // the monster hurled.
 //
 //---------------------------------------------------------------
-static bool handle_throw(struct monsters *monster, bolt &beem) {
+static bool handle_throw(struct monsters *monster, struct bolt beem) {
   // yes, there is a logic to this ordering {dlb}:
-  if (mons_has_ench(monster, ENCH_CONFUSION) ||
+  if (mons_has_ench(monster, ENCH_CONFUSION, ENCH_NONE) ||
       monster->behaviour == BEH_SLEEP ||
-      mons_has_ench(monster, ENCH_SUBMERGED)) {
+      mons_has_ench(monster, ENCH_SUBMERGED, ENCH_NONE)) {
     return (false);
   }
 
@@ -2918,7 +2918,7 @@ static bool handle_throw(struct monsters *monster, bolt &beem) {
     return (false);
 
   // don't allow offscreen throwing.. for now.
-  if (monster->foe == MHITYOU && !mons_near(monster))
+  if (monster->foe == MHITYOU && !mons_near(monster, MHITYOU))
     return (false);
 
   // poor 2-headed ogres {dlb}
@@ -2945,7 +2945,7 @@ static bool handle_throw(struct monsters *monster, bolt &beem) {
   bool thrown = false;
   bool launched = false;
 
-  throw_type(lnchClass, lnchType, wepClass, wepType, launched, thrown);
+  throw_type(lnchClass, lnchType, wepClass, wepType, &launched, &thrown);
 
   if (!launched && !thrown)
     return (false);
@@ -3545,7 +3545,7 @@ static bool handle_pickup(struct monsters *monster) {
     if (monsterNearby) {
 
       strcpy(info, monam(monster->number, monster->type,
-                         player_monster_visible(monster), DESC_CAP_THE));
+                         player_monster_visible(monster), DESC_CAP_THE, NON_ITEM));
 
       strcat(info, " picks up some gold.");
       mpr(info, 0, 0);
@@ -4017,7 +4017,7 @@ static bool plant_spit(struct monsters *monster, struct bolt pbolt) {
   pbolt.colour = YELLOW;
   pbolt.flavour = BEAM_ACID;
   pbolt.beam_source = monster_index(monster);
-  pbolt.damage = dice_def(3, 7);
+  make_dice_def(pbolt.damage, 3, 7);
   pbolt.hit = 20 + (3 * monster->hit_dice);
   pbolt.thrower = KILL_MON_MISSILE;
   pbolt.aux_source = NULL;

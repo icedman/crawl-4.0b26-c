@@ -247,9 +247,9 @@ int spell_fail(int spell) {
     int race_arm = get_equip_race(you.inv[you.equip[EQ_BODY_ARMOUR]]);
     int racial_type = 0;
 
-    if (player_genus(GENPC_DWARVEN))
+    if (player_genus(GENPC_DWARVEN, SP_UNKNOWN))
       racial_type = ISFLAG_DWARVEN;
-    else if (player_genus(GENPC_ELVEN))
+    else if (player_genus(GENPC_ELVEN, SP_UNKNOWN))
       racial_type = ISFLAG_ELVEN;
     else if (you.species == SP_HILL_ORC)
       racial_type = ISFLAG_ORCISH;
@@ -535,7 +535,7 @@ bool cast_a_spell(void) {
   // first query {dlb}:
   for (;;) {
     // jmf: FIXME: change to reflect range of known spells
-    mpr("Cast which spell ([?*] list)? ", MSGCH_PROMPT);
+    mpr("Cast which spell ([?*] list)? ", MSGCH_PROMPT, 0);
 
     keyin = get_ch();
 
@@ -606,7 +606,7 @@ bool cast_a_spell(void) {
   if (you.conf)
     random_uselessness(2 + random2(7), 0);
   else {
-    exercise_spell(spell, true, your_spells(spell));
+    exercise_spell(spell, true, your_spells(spell, 0, true));
     naughty(NAUGHTY_SPELLCASTING, 1 + random2(5));
   }
 
@@ -619,7 +619,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
   int dem_hor = 0;
   int dem_hor2 = 0;
   int total_skill = 0;
-  struct dist spd;
+  struct dist spd; spd.self = &spd;
   struct bolt beam;
 
   alert_nearby_monsters();
@@ -691,7 +691,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
       set_ident_flags(you.inv[you.equip[EQ_WEAPON]], ISFLAG_KNOW_TYPE);
 
       strcpy(info, "You are wielding ");
-      in_name(you.equip[EQ_WEAPON], DESC_NOCAP_A, str_pass);
+      in_name(you.equip[EQ_WEAPON], DESC_NOCAP_A, str_pass, false);
       strcat(info, str_pass);
       strcat(info, ".");
       mpr(info, 0, 0);
@@ -717,7 +717,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
       // Reduced penenance reduction here because casting spells
       // is a player controllable act.  -- bwr
       if (one_chance_in(7))
-        dec_penance(1);
+        dec_penance_your_rel(1);
     }
 
     if (spfl < spell_fail(spc2)) {
@@ -750,9 +750,9 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
       if (random2(500) < (nastiness % 500))
         cont_points++;
 
-      contaminate_player(cont_points);
+      contaminate_player(cont_points, false);
 
-      miscast_effect(sptype, spell_mana(spc2), spell_fail(spc2) - spfl, 100);
+      miscast_effect(sptype, spell_mana(spc2), spell_fail(spc2) - spfl, 100, 0);
 
       if (you.religion == GOD_XOM && random2(75) < spell_mana(spc2))
         Xom_acts(coinflip(), spell_mana(spc2), false);
@@ -834,7 +834,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_MAGIC_DART:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
 
     zapping(ZAP_MAGIC_DARTS, powc, beam);
@@ -881,7 +881,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_STRIKING:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
 
     zapping(ZAP_STRIKING, powc, beam);
@@ -892,7 +892,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_DIG:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
 
     if (spd.isMe) {
@@ -903,42 +903,42 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_BOLT_OF_FIRE:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     zapping(ZAP_FIRE, powc, beam);
     break;
 
   case SPELL_BOLT_OF_COLD:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     zapping(ZAP_COLD, powc, beam);
     break;
 
   case SPELL_LIGHTNING_BOLT:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     zapping(ZAP_LIGHTNING, powc, beam);
     break;
 
   case SPELL_BOLT_OF_MAGMA:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     zapping(ZAP_MAGMA, powc, beam);
     break;
 
   case SPELL_POLYMORPH_OTHER:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
 
     if (spd.isMe) {
-      mpr("Sorry, it doesn't work like that.", 0);
+      mpr("Sorry, it doesn't work like that.", 0, 0);
       return (false);
     }
     zapping(ZAP_POLYMORPH_OTHER, powc, beam);
     break;
 
   case SPELL_SLOW:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     zapping(ZAP_SLOWING, powc, beam);
     break;
@@ -950,13 +950,13 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_PARALYZE:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     zapping(ZAP_PARALYSIS, powc, beam);
     break;
 
   case SPELL_CONFUSE:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     zapping(ZAP_CONFUSION, powc, beam);
     break;
@@ -976,13 +976,13 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_THROW_FLAME:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     zapping(ZAP_FLAME, powc, beam);
     break;
 
   case SPELL_THROW_FROST:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     zapping(ZAP_FROST, powc, beam);
     break;
@@ -1016,7 +1016,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_VENOM_BOLT:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     zapping(ZAP_VENOM_BOLT, powc, beam);
     break;
@@ -1026,11 +1026,11 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_TELEPORT_OTHER:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
 
     if (spd.isMe) {
-      mpr("Sorry, it doesn't work like that.", 0);
+      mpr("Sorry, it doesn't work like that.", 0, 0);
       return (false);
     }
     // teleport creature (I think)
@@ -1098,19 +1098,19 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_BOLT_OF_DRAINING:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     zapping(ZAP_NEGATIVE_ENERGY, powc, beam);
     break;
 
   case SPELL_LEHUDIBS_CRYSTAL_SPEAR:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     zapping(ZAP_CRYSTAL_SPEAR, powc, beam);
     break;
 
   case SPELL_BOLT_OF_INACCURACY:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     zapping(ZAP_BEAM_OF_ENERGY, powc, beam);
     break;
@@ -1120,7 +1120,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_POISON_ARROW:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
 
     zapping(ZAP_POISON_ARROW, powc, beam);
@@ -1141,7 +1141,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_ISKENDERUNS_MYSTIC_BLAST:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
 
     zapping(ZAP_MYSTIC_BLAST, powc, beam);
@@ -1156,7 +1156,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_ENSLAVEMENT:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     if (spd.isMe) {
       canned_msg(MSG_UNTHINKING_ACT);
@@ -1182,7 +1182,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
       return (false);
 
     if (spd.isMe) {
-      mpr("Sorry, it doesn't work like that.", 0);
+      mpr("Sorry, it doesn't work like that.", 0, 0);
       return (false);
     }
     zapping(ZAP_HEALING, powc, beam);
@@ -1194,7 +1194,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_PAIN:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     dec_hp(1, false);
     zapping(ZAP_PAIN, powc, beam);
@@ -1247,7 +1247,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_STICKY_FLAME:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     zapping(ZAP_STICKY_FLAME, powc, beam);
     break;
@@ -1278,7 +1278,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_DISPEL_UNDEAD:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     zapping(ZAP_DISPEL_UNDEAD, powc, beam);
     break;
@@ -1290,13 +1290,13 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     // jmf: FIXME: SPELL_PESTILENCE?
 
   case SPELL_THUNDERBOLT:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     zapping(ZAP_LIGHTNING, powc, beam);
     break;
 
   case SPELL_FLAME_OF_CLEANSING:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     zapping(ZAP_CLEANSING_FLAME, powc, beam);
     break;
@@ -1326,13 +1326,13 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_BANISHMENT:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     zapping(ZAP_BANISHMENT, powc, beam);
     break;
 
   case SPELL_CIGOTUVIS_DEGENERATION:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
 
     if (spd.isMe) {
@@ -1343,7 +1343,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_STING:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     zapping(ZAP_STING, powc, beam);
     break;
@@ -1359,7 +1359,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
   case SPELL_HELLFIRE:
     // should only be available from:
     // staff of Dispater & Sceptre of Asmodeus
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
 
     zapping(ZAP_HELLFIRE, powc, beam);
@@ -1430,13 +1430,13 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_BOLT_OF_IRON:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     zapping(ZAP_IRON_BOLT, powc, beam);
     break;
 
   case SPELL_STONE_ARROW:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     zapping(ZAP_STONE_ARROW, powc, beam);
     break;
@@ -1450,7 +1450,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_SHOCK:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     zapping(ZAP_ELECTRICITY, powc, beam);
     break;
@@ -1468,7 +1468,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_ORB_OF_ELECTROCUTION:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     zapping(ZAP_ORB_OF_ELECTRICITY, powc, beam);
     break;
@@ -1528,7 +1528,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_AGONY:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
 
     if (spd.isMe) {
@@ -1543,14 +1543,14 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_DISRUPT:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
 
     zapping(ZAP_DISRUPTION, powc, beam);
     break;
 
   case SPELL_DISINTEGRATE:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
 
     if (spd.isMe) {
@@ -1586,7 +1586,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
 
   case SPELL_SYMBOL_OF_TORMENT:
     if (you.is_undead || you.mutation[MUT_TORMENT_RESISTANCE]) {
-      mpr("To torment others, one must first know what torment means. ", 0);
+      mpr("To torment others, one must first know what torment means. ", 0, 0);
       return (false);
     }
     torment(you.x_pos, you.y_pos);
@@ -1597,13 +1597,13 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_ORB_OF_FRAGMENTATION:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     zapping(ZAP_ORB_OF_FRAGMENTATION, powc, beam);
     break;
 
   case SPELL_ICE_BOLT:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     zapping(ZAP_ICE_BOLT, powc, beam);
     break;
@@ -1617,7 +1617,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_ICE_STORM:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     zapping(ZAP_ICE_STORM, powc, beam);
     break;
@@ -1630,7 +1630,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
 
   // jmf: new spells 19mar2000
   case SPELL_FLAME_TONGUE:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
 
     if (spd.isMe) {
@@ -1672,7 +1672,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_SLEEP:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
 
     if (spd.isMe) {
@@ -1733,7 +1733,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_BACKLIGHT:
-    if (spell_direction(spd, beam) == -1)
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1)
       return (false);
     if (spd.isMe) {
       canned_msg(MSG_UNTHINKING_ACT);
@@ -2008,7 +2008,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
       case 1:
         mpr("You are caught in a violent explosion!", 0, 0);
         beam.type = SYM_BURST;
-        beam.damage = dice_def(3, 12);
+        make_dice_def(beam.damage, 3, 12);
         beam.flavour = BEAM_MISSILE; // unsure about this
         // BEAM_EXPLOSION instead? {dlb}
 
@@ -2021,7 +2021,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         beam.aux_source = cause;
         beam.ex_size = 1;
 
-        explosion(beam);
+        explosion(beam, false);
         break;
       }
       break;
@@ -2035,7 +2035,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
       case 1:
         mpr("There is a sudden explosion of magical energy!", 0, 0);
         beam.type = SYM_BURST;
-        beam.damage = dice_def(3, 20);
+        make_dice_def(beam.damage, 3, 20);
         beam.flavour = BEAM_MISSILE; // unsure about this
         // BEAM_EXPLOSION instead? {dlb}
         beam.target_x = you.x_pos;
@@ -2047,7 +2047,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         beam.aux_source = cause;
         beam.ex_size = coinflip() ? 1 : 2;
 
-        explosion(beam);
+        explosion(beam, false);
         break;
       }
       break;
@@ -2281,7 +2281,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
     case 0: // harmless messages only
       switch (random2(10)) {
       case 0:
-        mpr("Shadowy shapes form in the air around you, then vanish.", 0);
+        mpr("Shadowy shapes form in the air around you, then vanish.", 0, 0);
         break;
       case 1:
         if (!silenced(you.x_pos, you.y_pos))
@@ -2454,7 +2454,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         break;
       case 7:
         mpr("You seem to have forgotten something, but you can't remember what "
-            "it was!", 0);
+            "it was!", 0, 0);
         break;
       case 8:
         canned_msg(MSG_NOTHING_HAPPENS);
@@ -2482,7 +2482,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
       case 0:
         if (you.is_undead)
           mpr("You suddenly recall your previous life!", 0, 0);
-        else if (lose_stat(STAT_INTELLIGENCE, 1 + random2(3)))
+        else if (lose_stat(STAT_INTELLIGENCE, 1 + random2(3), false))
           mpr("You have damaged your brain!", 0, 0);
         else
           mpr("You have a terrible headache.", 0, 0);
@@ -2500,7 +2500,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
       switch (random2(3)) {
       case 0:
         mpr(forget_spell() ? "You have forgotten a spell!"
-                           : "You get a splitting headache.");
+                           : "You get a splitting headache.", 0, 0);
         break;
       case 1:
         mpr("You feel completely lost.", 0, 0);
@@ -2509,7 +2509,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
       case 2:
         if (you.is_undead)
           mpr("You suddenly recall your previous life.", 0, 0);
-        else if (lose_stat(STAT_INTELLIGENCE, 3 + random2(3)))
+        else if (lose_stat(STAT_INTELLIGENCE, 3 + random2(3), false))
           mpr("You have damaged your brain!", 0, 0);
         else
           mpr("You have a terrible headache.", 0, 0);
@@ -2634,7 +2634,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
       switch (random2(6)) {
       case 0:
         if (you.is_undead) {
-          mpr("Something just walked over your grave. No, really!", 0);
+          mpr("Something just walked over your grave. No, really!", 0, 0);
           break;
         }
         mpr("Your body is wracked with pain!", 0, 0);
@@ -2651,7 +2651,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         } // otherwise it just flows through...
 
       case 2:
-        lose_stat(STAT_RANDOM, 1 + random2avg(7, 2));
+        lose_stat(STAT_RANDOM, 1 + random2avg(7, 2), false);
         break;
 
       case 3:
@@ -2770,7 +2770,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
 
       case 2:
         mpr("Your body is distorted in a weirdly horrible way!", 0, 0);
-        failMsg = !give_bad_mutation();
+        failMsg = !give_bad_mutation(false, false);
         if (coinflip())
           give_bad_mutation(false, failMsg);
 
@@ -2862,7 +2862,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         mpr("You are caught a fiery explosion!", 0, 0);
 
         beam.type = SYM_BURST;
-        beam.damage = dice_def(3, 14);
+        make_dice_def(beam.damage, 3, 14);
         beam.flavour = BEAM_FIRE;
         beam.target_x = you.x_pos;
         beam.target_y = you.y_pos;
@@ -2873,7 +2873,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         beam.aux_source = cause;
         beam.ex_size = 1;
 
-        explosion(beam);
+        explosion(beam, false);
         break;
       }
       break;
@@ -2892,7 +2892,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         mpr("There is a sudden and violent explosion of flames!", 0, 0);
 
         beam.type = SYM_BURST;
-        beam.damage = dice_def(3, 20);
+        make_dice_def(beam.damage, 3, 20);
         beam.flavour = BEAM_FIRE;
         beam.target_x = you.x_pos;
         beam.target_y = you.y_pos;
@@ -2903,7 +2903,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         beam.aux_source = cause;
         beam.ex_size = coinflip() ? 1 : 2;
 
-        explosion(beam);
+        explosion(beam, false);
         break;
 
       case 2:
@@ -2989,7 +2989,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         mpr("You are caught in an explosion of ice and frost!", 0, 0);
 
         beam.type = SYM_BURST;
-        beam.damage = dice_def(3, 11);
+        make_dice_def(beam.damage, 3, 11);
         beam.flavour = BEAM_COLD;
         beam.target_x = you.x_pos;
         beam.target_y = you.y_pos;
@@ -3000,7 +3000,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         beam.aux_source = cause;
         beam.ex_size = 1;
 
-        explosion(beam);
+        explosion(beam, false);
         break;
       }
       break;
@@ -3103,7 +3103,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         mpr("You are caught in an explosion of flying shrapnel!", 0, 0);
 
         beam.type = SYM_BURST;
-        beam.damage = dice_def(3, 15);
+        make_dice_def(beam.damage, 3, 15);
         beam.flavour = BEAM_FRAG;
         beam.target_x = you.x_pos;
         beam.target_y = you.y_pos;
@@ -3120,7 +3120,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         beam.aux_source = cause;
         beam.ex_size = 1;
 
-        explosion(beam);
+        explosion(beam, false);
         break;
       }
       break;
@@ -3180,7 +3180,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
     case 1: // a bit less harmless stuff
       switch (random2(2)) {
       case 0:
-        mpr("There is a short, sharp shower of sparks.", 0);
+        mpr("There is a short, sharp shower of sparks.", 0, 0);
         break;
       case 1:
         snprintf(info, INFO_SIZE, "The wind %s around you!",
@@ -3213,7 +3213,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         mpr("You are caught in an explosion of electrical discharges!", 0, 0);
 
         beam.type = SYM_BURST;
-        beam.damage = dice_def(3, 8);
+        make_dice_def(beam.damage, 3, 8);
         beam.flavour = BEAM_ELECTRICITY;
         beam.target_x = you.x_pos;
         beam.target_y = you.y_pos;
@@ -3224,7 +3224,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         beam.aux_source = cause;
         beam.ex_size = one_chance_in(4) ? 1 : 2;
 
-        explosion(beam);
+        explosion(beam, false);
         break;
       case 1:
         snprintf(info, INFO_SIZE, "Venomous gasses pour from your %s!",
@@ -3324,7 +3324,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
           canned_msg(MSG_NOTHING_HAPPENS);
           return (false);
         }
-        lose_stat(STAT_RANDOM, 1);
+        lose_stat(STAT_RANDOM, 1, false);
         break;
       }
       break;
@@ -3353,7 +3353,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
           return (false);
         }
 
-        lose_stat(STAT_RANDOM, 1 + random2avg(5, 2));
+        lose_stat(STAT_RANDOM, 1 + random2avg(5, 2), false);
         break;
       }
       break;

@@ -54,7 +54,7 @@ bool remove_equipment(char remove_stuff[8]) {
     if (remove_stuff[i] == 0 || you.equip[i] == -1)
       continue;
 
-    in_name(you.equip[i], DESC_CAP_YOUR, str_pass);
+    in_name(you.equip[i], DESC_CAP_YOUR, str_pass, false);
 
     snprintf(info, INFO_SIZE, "%s falls away.", str_pass);
     mpr(info, 0, 0);
@@ -200,8 +200,8 @@ bool transform(int pow, char which_trans) {
 
   case TRAN_STATUE: // also AC +20, ev -5, elec +1, pois +1, neg +1, slow
     if (you.species == SP_GNOME && coinflip())
-      mpr("Look, a garden gnome.  How cute!", 0);
-    else if (player_genus(GENPC_DWARVEN) && one_chance_in(10))
+      mpr("Look, a garden gnome.  How cute!", 0, 0);
+    else if (player_genus(GENPC_DWARVEN, SP_UNKNOWN) && one_chance_in(10))
       mpr("You inwardly fear your resemblance to a lawn ornament.", 0, 0);
     else
       mpr("You turn into a living statue of rough stone.", 0, 0);
@@ -513,7 +513,7 @@ void drop_everything(void) {
 
   for (i = 0; i < ENDOFPACK; i++) {
     if (is_valid_item(you.inv[i])) {
-      copy_item_to_grid(you.inv[i], you.x_pos, you.y_pos);
+      copy_item_to_grid(you.inv[i], you.x_pos, you.y_pos, -1);
       you.inv[i].quantity = 0;
     }
   }

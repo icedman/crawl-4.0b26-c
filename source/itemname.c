@@ -91,10 +91,16 @@ void do_uncurse_item(struct item_def item) { if (item.self) item.self->flags &= 
 
 void set_ident_flags(struct item_def item, unsigned long flags) {
   item.flags |= flags;
+  if (item.self) {
+    *item.self = item;
+  }
 }
 
 void unset_ident_flags(struct item_def item, unsigned long flags) {
   item.flags &= (~flags);
+  if (item.self) {
+    *item.self = item;
+  }
 }
 
 // These six functions might seem silly, but they provide a nice layer
@@ -170,6 +176,9 @@ void set_equip_race(struct item_def item, unsigned long flags) {
 
   item.flags &= ~ISFLAG_RACIAL_MASK; // delete previous
   item.flags |= flags;
+  if (item.self) {
+    *item.self = item;
+  }
 }
 
 void set_equip_desc(struct item_def item, unsigned long flags) {
@@ -177,6 +186,9 @@ void set_equip_desc(struct item_def item, unsigned long flags) {
 
   item.flags &= ~ISFLAG_COSMETIC_MASK; // delete previous
   item.flags |= flags;
+  if (item.self) {
+    *item.self = item;
+  }
 }
 
 short get_helmet_type(const struct item_def item) {
@@ -197,6 +209,9 @@ void set_helmet_type(struct item_def item, short type) {
 
   item.plus2 &= ~THELM_TYPE_MASK;
   item.plus2 |= type;
+  if (item.self) {
+    *item.self = item;
+  }
 }
 
 void set_helmet_desc(struct item_def item, short type) {
@@ -205,6 +220,9 @@ void set_helmet_desc(struct item_def item, short type) {
 
   item.plus2 &= ~THELM_DESC_MASK;
   item.plus2 |= type;
+  if (item.self) {
+    *item.self = item;
+  }
 }
 
 void set_helmet_random_desc(struct item_def item) {
@@ -212,6 +230,9 @@ void set_helmet_random_desc(struct item_def item) {
 
   item.plus2 &= ~THELM_DESC_MASK;
   item.plus2 |= (random2(8) << 8);
+  if (item.self) {
+    *item.self = item;
+  }
 }
 
 bool cmp_helmet_type(const struct item_def item, short val) {
@@ -231,6 +252,9 @@ bool set_item_ego_type(struct item_def item, int item_type, int ego_type) {
       !is_fixed_artefact(item)) {
     item.special = ego_type;
     item.self->special = ego_type;
+    if (item.self) {
+      *item.self = item;
+    }
     return (true);
   }
 

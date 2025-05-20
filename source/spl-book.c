@@ -817,7 +817,7 @@ int which_spell_in_book(int sbook_type, int spl) {
   return (wsib_pass[spl + 1]);
 } // end which_spell_in_book()
 
-static unsigned char spellbook_contents(item_def &book, int action) {
+static unsigned char spellbook_contents(struct item_def book, int action) {
   // FixedVector<int, SPELLBOOK_SIZE> spell_types;    // was 10 {dlb}
   int spell_types[SPELLBOOK_SIZE]; // was 10 {dlb}
   int spelcount = 0;
@@ -852,7 +852,7 @@ static unsigned char spellbook_contents(item_def &book, int action) {
   textcolor(LIGHTGREY);
 
   char str_pass[ITEMNAME_SIZE];
-  item_name(book, DESC_CAP_THE, str_pass);
+  item_name(book, DESC_CAP_THE, str_pass, false);
   cprintf(str_pass);
 
   cprintf(EOL EOL " Spells                             Type                    "
@@ -1066,7 +1066,7 @@ bool is_valid_spell_in_book(unsigned int splbook, int spell) {
   return false;
 } // end is_valid_spell_in_book()
 
-static bool which_spellbook(int &book, int &spell) {
+static bool which_spellbook(int *_book, int *_spell) {
   const int avail_levels = player_spell_levels();
 
   // Knowing delayed fireball will allow Fireball to be learned for free -bwr
@@ -1083,7 +1083,8 @@ static bool which_spellbook(int &book, int &spell) {
 
   mpr(info, 0, 0);
 
-  book = prompt_invent_item("Memorise from which spellbook?", OBJ_BOOKS);
+  int book = prompt_invent_item("Memorise from which spellbook?", OBJ_BOOKS, true, true, true, '\0', NULL);
+  *_book = book;
   if (book == PROMPT_ABORT) {
     canned_msg(MSG_OK);
     return (false);
@@ -1100,7 +1101,8 @@ static bool which_spellbook(int &book, int &spell) {
     return (false);
   }
 
-  spell = read_book(you.inv[book], RBOOK_MEMORIZE);
+  int spell = read_book(you.inv[book], RBOOK_MEMORIZE);
+  *_spell = spell;
   clrscr();
 
   return (true);
@@ -1108,7 +1110,7 @@ static bool which_spellbook(int &book, int &spell) {
 
 // Returns false if the player cannot read/memorize from the book,
 // and true otherwise. -- bwr
-static bool player_can_read_spellbook(const item_def &book) {
+static bool player_can_read_spellbook(const struct item_def book) {
   if (book.base_type != OBJ_BOOKS)
     return (true);
 
@@ -1126,7 +1128,7 @@ static bool player_can_read_spellbook(const item_def &book) {
   return (true);
 }
 
-unsigned char read_book(item_def &book, int action) {
+unsigned char read_book(struct item_def book, int action) {
   unsigned char key2 = 0;
 
   if (book.base_type == OBJ_BOOKS && !player_can_read_spellbook(book)) {
@@ -1242,7 +1244,7 @@ bool learn_spell(void) {
     return (false);
   }
 
-  if (!which_spellbook(book, spell))
+  if (!which_spellbook(&book, &spell))
     return (false);
 
   if (spell < 'A' || (spell > 'Z' && spell < 'a') || spell > 'z') {
@@ -1485,7 +1487,7 @@ int staff_spell(int staff) {
 
   if (you.magic_points < mana || you.experience_level < diff) {
     mpr("Your brain hurts!", 0, 0);
-    confuse_player(2 + random2(4));
+    confuse_player(2 + random2(4), true);
     you.turn_is_over = 1;
     return (0);
   }
@@ -1503,7 +1505,7 @@ int staff_spell(int staff) {
 
   you.turn_is_over = 1;
 
-  return (roll_dice(1, 1 + spell_difficulty(specspell) / 2));
+  return (roll_dice_num_size(1, 1 + spell_difficulty(specspell) / 2));
 
 whattt:
   mpr("What?", 0, 0);

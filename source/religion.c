@@ -53,24 +53,24 @@
 #include "stuff.h"
 
 const char *sacrifice[] = {
-    {" glows silver and disappears."},
-    {" glows a brilliant golden colour and disappears."},
-    {" rots away in an instant."},
-    {" crumbles to dust."},
-    {" is eaten by a bug."}, /* Xom - no sacrifices */
-    {" explodes into nothingness."},
-    {" is consumed in a burst of flame."},
-    {" is consumed in a roaring column of flame."},
-    {" glows faintly for a moment, then is gone."},
-    {" is consumed in a roaring column of flame."},
-    {" glows with a rainbow of weird colours and disappears."},
-    {" evaporates."}};
+    " glows silver and disappears.",
+    " glows a brilliant golden colour and disappears.",
+    " rots away in an instant.",
+    " crumbles to dust.",
+    " is eaten by a bug.", /* Xom - no sacrifices */
+    " explodes into nothingness.",
+    " is consumed in a burst of flame.",
+    " is consumed in a roaring column of flame.",
+    " glows faintly for a moment, then is gone.",
+    " is consumed in a roaring column of flame.",
+    " glows with a rainbow of weird colours and disappears.",
+    " evaporates."};
 
 void altar_prayer(void);
 void dec_penance(int god, int val);
 void divine_retribution(int god);
 void inc_penance(int god, int val);
-void inc_penance(int val);
+#define inc_penance_your_rel(val) inc_penance(you.religion, val)
 
 void dec_penance(int god, int val) {
   if (you.penance[god] > 0) {
@@ -82,10 +82,6 @@ void dec_penance(int god, int val) {
   }
 } // end dec_penance()
 
-void dec_penance(int val) {
-  dec_penance(you.religion, val);
-} // end dec_penance()
-
 void inc_penance(int god, int val) {
   if ((int)you.penance[god] + val > 200)
     you.penance[god] = 200;
@@ -93,9 +89,9 @@ void inc_penance(int god, int val) {
     you.penance[god] += val;
 } // end inc_penance()
 
-void inc_penance(int val) {
-  inc_penance(you.religion, val);
-} // end inc_penance()
+// void inc_penance(int val) {
+//   inc_penance(you.religion, val);
+// } // end inc_penance()
 
 static void inc_gift_timeout(int val) {
   if ((int)you.gift_timeout + val > 200)
@@ -163,7 +159,7 @@ void pray(void) {
   }
 
   strcpy(info, "You offer a prayer to ");
-  strcat(info, god_name(you.religion));
+  strcat(info, god_name(you.religion, false));
   strcat(info, ".");
   mpr(info, 0, 0);
 
@@ -173,7 +169,7 @@ void pray(void) {
   if (player_under_penance())
     simple_god_message(" demands penance!", GOD_NO_GOD);
   else {
-    strcpy(info, god_name(you.religion));
+    strcpy(info, god_name(you.religion, false));
     strcat(info, " is ");
 
     strcat(info, (you.piety > 130)   ? "exalted by your worship"
@@ -824,7 +820,7 @@ okay_try_again:
 
       beam.beam_source = NON_MONSTER;
       beam.type = SYM_BURST;
-      beam.damage = dice_def(3, 30);
+      make_dice_def(beam.damage, 3, 30);
       beam.flavour = BEAM_ELECTRICITY;
       beam.target_x = you.x_pos;
       beam.target_y = you.y_pos;
@@ -993,7 +989,7 @@ void done_good(char thing_done, int pgain) {
 void gain_piety(char pgn) {
   // check to see if we owe anything first
   if (you.penance[you.religion] > 0) {
-    dec_penance(pgn);
+    dec_penance_your_rel(pgn);
     return;
   } else if (you.gift_timeout > 0) {
     if (you.gift_timeout > pgn)
@@ -1337,7 +1333,7 @@ void naughty(char type_naughty, int naughtiness) {
     // jmf: FIXME: add randomness to following message:
     god_speaks(you.religion,
                "\"You will pay for your transgression, mortal!\"");
-    inc_penance(penance);
+    inc_penance_your_rel(penance);
   }
 } // end naughty()
 
@@ -2294,7 +2290,7 @@ void simple_god_message(const char *event, int which_deity) {
   if (which_deity == GOD_NO_GOD)
     which_deity = you.religion;
 
-  snprintf(buff, sizeof(buff), "%s%s", god_name(which_deity), event);
+  snprintf(buff, sizeof(buff), "%s%s", god_name(which_deity, false), event);
 
   god_speaks(which_deity, buff);
 }

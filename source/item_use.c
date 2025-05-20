@@ -295,7 +295,7 @@ void wield_effects(int item_wield_2, bool showMsgs) {
           break;
 
         case SPWPN_ORC_SLAYING:
-          mpr((you.species == SP_HILL_ORC, MSGCH_PLAIN, 0)
+          mpr((you.species == SP_HILL_ORC)
                   ? "You feel a sudden desire to commit suicide."
                   : "You feel a sudden desire to kill orcs!", MSGCH_PLAIN, 0);
           break;
@@ -985,7 +985,7 @@ void shoot_thing(void) {
 // throw_it - currently handles player throwing only.  Monster
 // throwing is handled in mstuff2:mons_throw()
 static void throw_it(struct bolt pbolt, int throw_2) {
-  struct dist thr;
+  struct dist thr; thr.self = &thr;
   char shoot_skill = 0;
 
   char wepClass, wepType;   // ammo class and type
@@ -1115,7 +1115,7 @@ static void throw_it(struct bolt pbolt, int throw_2) {
   }
 
   // figure out if we're thrown or launched
-  throw_type(lnchClass, lnchType, wepClass, wepType, launched, thrown);
+  throw_type(lnchClass, lnchType, wepClass, wepType, &launched, &thrown);
 
   // extract launcher bonuses due to magic
   if (launched) {
@@ -1907,7 +1907,7 @@ void remove_ring(void) {
 
 void zap_wand(void) {
   struct bolt beam;
-  struct dist zap_wand;
+  struct dist zap_wand; zap_wand.self = &zap_wand;
   int item_slot;
   char str_pass[ITEMNAME_SIZE];
 
@@ -2433,8 +2433,7 @@ static bool enchant_armour(void) {
   mpr(info, 0, 0);
 
   item.plus++;
-  // TODO - review!
-  item->self = (item.plus + 1);
+  item.self->plus = (item.plus + 1);
 
   do_uncurse_item(item);
   you.redraw_armour_class = 1;

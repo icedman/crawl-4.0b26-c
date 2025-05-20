@@ -54,7 +54,7 @@ static void describe_cell(int mx, int my);
 //                        FixedVector<char, 2> &mfp, char direction,
 // int mode = TARG_ANY );
 static char mons_find(unsigned char xps, unsigned char yps, char mfp[2],
-                      char direction, int mode = TARG_ANY);
+                      char direction, int mode /*= TARG_ANY */);
 
 //---------------------------------------------------------------
 //
@@ -86,7 +86,7 @@ static char mons_find(unsigned char xps, unsigned char yps, char mfp[2],
 //
 // targetting mode is handled by look_around()
 //---------------------------------------------------------------
-void direction(struct dist moves, int restrict, int mode) {
+void direction(struct dist moves, int restricts, int mode) {
   bool dirChosen = false;
   bool targChosen = false;
   int dir = 0;
@@ -98,6 +98,8 @@ void direction(struct dist moves, int restrict, int mode) {
   moves.isCancel = false;
   moves.dx = moves.dy = 0;
   moves.tx = moves.ty = 0;
+
+  if (moves.self) *moves.self = moves;
 
   // XXX.  this is ALWAYS in relation to the player. But a bit of a hack
   // nonetheless!  --GDL
@@ -161,6 +163,7 @@ void direction(struct dist moves, int restrict, int mode) {
 
       case ESCAPE:
         moves.isCancel = true;
+        if (moves.self) *moves.self = moves;
         return;
 
       default:
@@ -170,13 +173,13 @@ void direction(struct dist moves, int restrict, int mode) {
   }
 
   // at this point, we know exactly the input - validate
-  if (!(targChosen || dirChosen) || (targChosen &&restrict == DIR_DIR)) {
+  if (!(targChosen || dirChosen) || (targChosen && restricts == DIR_DIR)) {
     mpr("What an unusual direction.", 0, 0);
     return;
   }
 
   // special case: they typed a dir key, but they're in target-only mode
-  if (dirChosen &&restrict == DIR_TARGET) {
+  if (dirChosen && restricts == DIR_TARGET) {
     mpr(aim_prompt, 0, 0);
     look_around(moves, false, dir, mode);
     return;
@@ -186,6 +189,7 @@ void direction(struct dist moves, int restrict, int mode) {
     if (dir < 2) {
       mpr(aim_prompt, 0, 0);
       moves.prev_target = dir;
+      if (moves.self) *moves.self = moves;
       look_around(moves, false, -1, mode);
       if (moves.prev_target != -1) // -1 means they pressed 'p'
         return;
@@ -208,6 +212,7 @@ void direction(struct dist moves, int restrict, int mode) {
       moves.isTarget = true;
       moves.tx = montarget->x;
       moves.ty = montarget->y;
+      if (moves.self) *moves.self = moves;
     }
     return;
   }
@@ -219,6 +224,8 @@ void direction(struct dist moves, int restrict, int mode) {
   moves.dy = ycomp[dir];
   if (xcomp[dir] == 0 && ycomp[dir] == 0)
     moves.isMe = true;
+
+  if (moves.self) *moves.self = moves;
 
   // now the tricky bit - extend the target x,y out to map edge.
   int mx, my;
@@ -242,6 +249,7 @@ void direction(struct dist moves, int restrict, int mode) {
   }
   moves.tx = you.x_pos + moves.dx * mx;
   moves.ty = you.y_pos + moves.dy * my;
+  if (moves.self) *moves.self = moves;
 }
 
 //---------------------------------------------------------------

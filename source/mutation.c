@@ -1039,7 +1039,7 @@ void display_mutations(void) {
       if (you.demon_pow[i] != 0 && you.demon_pow[i] < you.mutation[i])
         textcolor(LIGHTRED);
 
-      cprintf(mutation_name(i));
+      cprintf(mutation_name(i, -1));
       cprintf(EOL);
     }
   }
@@ -1080,7 +1080,7 @@ bool mutate(int which_mutation, bool failMsg) {
         lose_stat(STAT_RANDOM, 1, false);
       else {
         ouch(3, 0, KILLED_BY_ROTTING, 0);
-        rot_hp(roll_dice(1, 3));
+        rot_hp(roll_dice_num_size(1, 3));
       }
 
       return (true);

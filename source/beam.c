@@ -75,13 +75,13 @@ static void sticky_flame_monster(int mn, bool source, int hurt_final);
 static bool affectsWalls(struct bolt beam);
 static int affect(struct bolt beam, int x, int y);
 static bool isBouncy(struct bolt beam);
-static void beam_drop_object(struct bolt beam, item_def *item, int x, int y);
+static void beam_drop_object(struct bolt beam, struct item_def *item, int x, int y);
 static bool beam_term_on_target(struct bolt beam);
 static void beam_explodes(struct bolt beam, int x, int y);
-static int bounce(int &step1, int &step2, int w1, int w2, int &n1, int &n2,
-                  int l1, int l2, int &t1, int &t2, bool topBlocked,
+static int bounce(int *step1, int *step2, int w1, int w2, int *n1, int *n2,
+                  int l1, int l2, int *t1, int *t2, bool topBlocked,
                   bool sideBlocked);
-static bool fuzzyLine(int nx, int ny, int &tx, int &ty, int lx, int ly,
+static bool fuzzyLine(int nx, int ny, int *tx, int *ty, int lx, int ly,
                       int stepx, int stepy, bool roundX, bool roundY);
 static int affect_wall(struct bolt beam, int x, int y);
 static int affect_place_clouds(struct bolt beam, int x, int y);
@@ -1260,7 +1260,7 @@ void fire_beam(struct bolt pbolt, struct item_def *item) {
       } else {
         // BEGIN fuzzy line algorithm
         fuzzyOK =
-            fuzzyLine(nx, ny, tx, ty, lx, ly, stepx, stepy, roundX, roundY);
+            fuzzyLine(nx, ny, &tx, &ty, lx, ly, stepx, stepy, roundX, roundY);
         if (!fuzzyOK) {
           // BEGIN bounce case
           if (!isBouncy(pbolt)) {
@@ -1282,8 +1282,8 @@ void fire_beam(struct bolt pbolt, struct item_def *item) {
                 topBlocked = true;
             }
 
-            rangeRemaining -= bounce(stepx, stepy, wx, wy, nx, ny, lx, ly, tx,
-                                     ty, topBlocked, sideBlocked);
+            rangeRemaining -= bounce(&stepx, &stepy, wx, wy, &nx, &ny, lx, ly, &tx,
+                                     &ty, topBlocked, sideBlocked);
           } else {
             if (grd[lx][ly + stepy / 100] < MINMOVE)
               sideBlocked = true;
@@ -1293,8 +1293,8 @@ void fire_beam(struct bolt pbolt, struct item_def *item) {
                 topBlocked = true;
             }
 
-            rangeRemaining -= bounce(stepy, stepx, wy, wx, ny, nx, ly, lx, ty,
-                                     tx, topBlocked, sideBlocked);
+            rangeRemaining -= bounce(&stepy, &stepx, wy, wx, &ny, &nx, ly, lx, &ty,
+                                     &tx, topBlocked, sideBlocked);
           }
           // END bounce case - range check
           if (rangeRemaining < 1) {
@@ -2142,7 +2142,7 @@ static bool beam_term_on_target(struct bolt beam) {
   return (false);
 }
 
-static void beam_drop_object(struct bolt beam, item_def *item, int x, int y) {
+static void beam_drop_object(struct bolt beam, struct item_def *item, int x, int y) {
   ASSERT(item != NULL);
 
   // conditions: beam is missile and not tracer.
@@ -2194,9 +2194,16 @@ static void beam_drop_object(struct bolt beam, item_def *item, int x, int y) {
 #define B_VERT 2
 #define B_BOTH 3
 
-static int bounce(int &step1, int &step2, int w1, int w2, int &n1, int &n2,
-                  int l1, int l2, int &t1, int &t2, bool topBlocked,
+static int bounce(int *_step1, int *_step2, int w1, int w2, int *_n1, int *_n2,
+                  int l1, int l2, int *_t1, int *_t2, bool topBlocked,
                   bool sideBlocked) {
+  int step1 = *_step1;
+  int step2 = *_step2;
+  int n1 = *_n1;
+  int n2 = *_n2;
+  int t1 = *_t1;
+  int t2 = *_t2;
+
   int bounceType = 0;
   int bounceCount = 1;
 
@@ -2253,11 +2260,19 @@ static int bounce(int &step1, int &step2, int w1, int w2, int &n1, int &n2,
     break;
   }
 
+  *_step1 = step1;
+  *_step2 = step2;
+  *_n1 = n1;
+  *_n2 = n2;
+  *_t1 = t1;
+  *_t2 = t2;
   return (bounceCount);
 }
 
-static bool fuzzyLine(int nx, int ny, int &tx, int &ty, int lx, int ly,
+static bool fuzzyLine(int nx, int ny, int *_tx, int *_ty, int lx, int ly,
                       int stepx, int stepy, bool roundX, bool roundY) {
+  int tx = *_tx;
+  int ty = *_ty;
   bool fuzzyOK = false;
   int fx, fy; // fuzzy x,y
 
@@ -2309,6 +2324,8 @@ static bool fuzzyLine(int nx, int ny, int &tx, int &ty, int lx, int ly,
     ty = fy;
   }
 
+  *_tx = tx;
+  *_ty = ty;
   return (fuzzyOK);
 }
 

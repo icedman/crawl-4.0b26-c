@@ -258,6 +258,8 @@ void init_item(int item) {
   mitm[item].x = 0;
   mitm[item].y = 0;
   mitm[item].link = NON_ITEM;
+
+  mitm[item].self = &mitm[item];
 }
 
 // Returns an unused mitm slot, or NON_ITEM if none available.
@@ -1914,7 +1916,7 @@ void handle_time(long time_delta) {
         boom.flavour = BEAM_RANDOM;
         boom.target_x = you.x_pos;
         boom.target_y = you.y_pos;
-        boom.damage = dice_def(3, (you.magic_contamination / 2));
+        make_dice_def(boom.damage, 3, (you.magic_contamination / 2));
         boom.thrower = KILL_MISC;
         boom.aux_source = "a magical explosion";
         boom.beam_source = NON_MONSTER;

@@ -48,4 +48,9 @@ int echo(void);
 #endif
 #endif
 
+int getstr(char *);
+int getch(void);
+int noecho(void);
+int echo(void);
+
 #endif

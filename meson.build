@@ -92,6 +92,6 @@ includes = include_directories(
 executable('game',
     game_files,
     include_directories: [ includes ],
-    c_args: ['-DLINUX', '-Wno-format', '-Wno-narrowing', '-Wno-overflow', '-Wno-format-truncation', '-Wno-unused-but-set-variable', '-Wno-parentheses', '-Wno-attributes', '-Wno-unused-parameter', '-Wno-unused-variable', '-Wno-char-subscripts'],
+    c_args: ['-DLINUX', '-Wno-int-to-pointer-cast', '-Wno-format', '-Wno-narrowing', '-Wno-overflow', '-Wno-format-truncation', '-Wno-unused-but-set-variable', '-Wno-parentheses', '-Wno-attributes', '-Wno-unused-parameter', '-Wno-unused-variable', '-Wno-char-subscripts'],
     dependencies: [ m_dep, sdl2_dep, sdl2_mixer_dep, sdl2_image_dep, gl_dep, ncurses_dep ]
 )

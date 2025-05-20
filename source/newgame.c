@@ -311,7 +311,7 @@ bool new_game(void) {
     clrscr();
 
     char spec_buff[80];
-    strncpy(spec_buff, species_name(you.species, you.experience_level), 80);
+    strncpy(spec_buff, species_name(you.species, you.experience_level, false, false, true), 80);
 
     snprintf(info, INFO_SIZE, "You are a%s %s %s." EOL,
              (is_vowel(spec_buff[0])) ? "n" : "", spec_buff, you.class_name);
@@ -2850,7 +2850,7 @@ job_query:
       cprintf(you.your_name);
       cprintf(" the ");
     }
-    cprintf(species_name(you.species, you.experience_level));
+    cprintf(species_name(you.species, you.experience_level, false, false, true));
     cprintf("." EOL EOL);
 
     textcolor(CYAN);

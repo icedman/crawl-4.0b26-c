@@ -76,7 +76,7 @@ extern unsigned short mcolour[1000];
 #endif
 
 // Length of Path + File Name
-const int kPathLen = 256;
+#define kPathLen 256
 
 // This value is used to mark that the current berserk is free from
 // penalty (Xom's granted or from a deck of cards).
@@ -110,6 +110,8 @@ struct dist {
 
   // internal use - ignore
   int prev_target; // previous target
+
+  struct dist *self;
 };
 
 struct bolt {
@@ -511,6 +513,8 @@ struct ghost_struct {
   // FixedVector< short, NUM_GHOST_VALUES > values;
   // short values[NUM_GHOST_VALUES];
   short values[NUM_GHOST_VALUES];
+
+  struct ghost_struct *self;
 };
 
 extern struct ghost_struct ghost;
@@ -624,5 +628,7 @@ struct scorefile_entry {
   int num_diff_runes;              // number of rune types in inventory
   int num_runes;                   // total number of runes in inventory
 };
+
+unsigned char get_ch(void);
 
 #endif // EXTERNS_H

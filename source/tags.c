@@ -1209,16 +1209,16 @@ static void tag_read_you_items(struct tagHeader th, char minorVersion) {
 
       switch (i) {
       case IDTYPE_WANDS:
-        set_ident_type(OBJ_WANDS, j, ch);
+        set_ident_type(OBJ_WANDS, j, ch, false);
         break;
       case IDTYPE_SCROLLS:
-        set_ident_type(OBJ_SCROLLS, j, ch);
+        set_ident_type(OBJ_SCROLLS, j, ch, false);
         break;
       case IDTYPE_JEWELLERY:
-        set_ident_type(OBJ_JEWELLERY, j, ch);
+        set_ident_type(OBJ_JEWELLERY, j, ch, false);
         break;
       case IDTYPE_POTIONS:
-        set_ident_type(OBJ_POTIONS, j, ch);
+        set_ident_type(OBJ_POTIONS, j, ch, false);
         break;
       }
     }
@@ -1625,7 +1625,7 @@ void tag_missing_level_attitude() {
       new_beh = BEH_SEEK;
       break;
     case 7: // old BEH_ENSLAVED
-      if (!mons_has_ench(&menv[i], ENCH_CHARM))
+      if (!mons_has_ench(&menv[i], ENCH_CHARM, ENCH_NONE))
         isFriendly = true;
       break;
     default:

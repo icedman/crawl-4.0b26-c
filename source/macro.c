@@ -383,7 +383,7 @@ void macro_add_query(void) {
   unsigned char input;
   bool keymap = false;
 
-  mpr("Command (m)acro or (k)eymap? ", MSGCH_PROMPT);
+  mpr("Command (m)acro or (k)eymap? ", MSGCH_PROMPT, 0);
   input = getch();
   if (input == 0)
     input = getch();
@@ -414,7 +414,7 @@ void macro_add_query(void) {
              (vtostr(mapref[key])).c_str());
 
     mpr(info, MSGCH_WARN, 0);
-    mpr("Do you wish to (r)edefine, (c)lear, or (a)bort?", MSGCH_PROMPT);
+    mpr("Do you wish to (r)edefine, (c)lear, or (a)bort?", MSGCH_PROMPT, 0);
 
     input = getch();
     if (input == 0)
