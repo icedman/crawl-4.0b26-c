@@ -1,6 +1,8 @@
 #ifndef MON_SPLL_H
 #define MON_SPLL_H
 
+#include "externs.h"
+
 /* *********************************************************************
 
     this will do as long as ( 0 >= (template/sec numbers) <= 255 )

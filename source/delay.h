@@ -10,6 +10,8 @@
 #ifndef DELAY_H
 #define DELAY_H
 
+#include "externs.h"
+
 void start_delay(int type, int turns, int parm1 /* = 0 */, int parm2 /* = 0 */);
 void stop_delay(void);
 bool you_are_delayed(void);

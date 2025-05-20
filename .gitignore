@@ -2,3 +2,7 @@ NORMAL
 WIZARD
 out.txt
 build
+build_device
+build_sim
+*.zip
+*.pdx

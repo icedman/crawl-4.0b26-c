@@ -12,6 +12,7 @@
 #ifndef SKILLS2_H
 #define SKILLS2_H
 
+#include "externs.h"
 #include <stddef.h> // For NULL
 
 #define MAX_SKILL_ORDER 100

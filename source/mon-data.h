@@ -1,6 +1,8 @@
 #ifndef MONDATA_H
 #define MONDATA_H
 
+#include "externs.h"
+
 /*
    This whole file was very generously condensed from its initial ugly form
    by Wladimir van der Laan ($pellbinder).

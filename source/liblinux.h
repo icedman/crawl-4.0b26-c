@@ -1,6 +1,8 @@
 #ifndef LIBLINUX_H
 #define LIBLINUX_H
 
+#include "externs.h"
+
 // Some replacement routines missing in gcc
 
 #define _NORMALCURSOR 1

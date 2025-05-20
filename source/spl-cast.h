@@ -11,6 +11,8 @@
 #ifndef SPL_CAST_H
 #define SPL_CAST_H
 
+#include "externs.h"
+
 char list_spells(void);
 int spell_fail(int spell);
 int calc_spell_power(int spell, bool apply_intel);

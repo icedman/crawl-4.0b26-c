@@ -13,7 +13,7 @@
 #ifndef ITEM_USE_H
 #define ITEM_USE_H
 
-#include <string.h>
+#include "externs.h"
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************

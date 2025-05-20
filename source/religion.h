@@ -12,6 +12,7 @@
 #define RELIGION_H
 
 #include "enum.h"
+#include "externs.h"
 
 // last updated 03jun2000 {dlb}
 /* ***********************************************************************

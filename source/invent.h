@@ -11,6 +11,7 @@
 #ifndef INVENT_H
 #define INVENT_H
 
+#include "externs.h"
 #include <stddef.h>
 
 #define PROMPT_ABORT -1

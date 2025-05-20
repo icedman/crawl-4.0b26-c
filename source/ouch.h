@@ -15,6 +15,8 @@
 #ifndef OUCH_H
 #define OUCH_H
 
+#include "externs.h"
+
 #define DEATH_NAME_LENGTH 10
 
 // last updated 12may2000 {dlb}

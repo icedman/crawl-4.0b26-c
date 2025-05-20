@@ -13,6 +13,7 @@
 
 #include "FixVec.h"
 #include "enum.h"
+#include "externs.h"
 
 // last updated 13mar2001 {gdl}
 /* ***********************************************************************

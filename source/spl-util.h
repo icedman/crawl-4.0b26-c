@@ -14,6 +14,7 @@
 
 #include "direct.h" // just for DIR_NONE
 #include "enum.h"   // just for NUM_SPELL_TYPES and TARG_ENEMY
+#include "externs.h"
 
 struct playerspell {
   int id;

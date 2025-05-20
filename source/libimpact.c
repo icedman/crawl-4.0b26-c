@@ -7,7 +7,6 @@
 #include <stdio.h>
 
 #include "impact.h"
-
 int rogue_main( int argc, char *argv[]);
 void rogue_input();
 
@@ -215,15 +214,25 @@ void on_draw(int i, void* data) {
     db->data = (int*)displayBuffer;
 }
 
-int impact_main(int argc, char *argv[]);
-int main(int argc, char *argv[]) {
+void on_init() {
     Callbacks cb = {
         .on_input = on_input,
         .on_draw = on_draw,
     };
     register_callbacks(cb);
+
+    char *argv[] = {
+        "crawl"
+    };
     rogue_main(1, argv);
+}
+
+#ifndef PLATFORM_PLAYDATE
+int impact_main(int argc, char *argv[]);
+int main(int argc, char *argv[]) {
+    on_init();
     return impact_main(argc, argv);
 }
+#endif
 
 #endif

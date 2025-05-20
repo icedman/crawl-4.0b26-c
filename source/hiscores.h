@@ -11,6 +11,8 @@
 #ifndef HISCORES_H
 #define HISCORES_H
 
+#include "externs.h"
+
 // last updated 16feb2001 {gdl}
 /* ***********************************************************************
  * called from: ouch

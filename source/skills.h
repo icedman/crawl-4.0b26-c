@@ -11,6 +11,8 @@
 #ifndef SKILLS_H
 #define SKILLS_H
 
+#include "externs.h"
+
 int skill_cost_needed(int level);
 void calc_total_skill_points(void);
 

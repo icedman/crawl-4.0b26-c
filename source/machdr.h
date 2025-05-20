@@ -12,6 +12,8 @@
 #ifndef MACHDR_H
 #define MACHDR_H
 
+#include "externs.h"
+
 #pragma check_header_flags on
 
 // ===================================================================================

@@ -12,6 +12,8 @@
 #ifndef CHARDUMP_H
 #define CHARDUMP_H
 
+#include "externs.h"
+
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
  * called from: acr - ouch

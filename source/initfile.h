@@ -11,7 +11,7 @@
 #ifndef INITFILE_H
 #define INITFILE_H
 
-#include <string.h>
+#include "externs.h"
 
 // std::string &trim_string(std::string &str);
 

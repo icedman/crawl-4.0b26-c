@@ -13,6 +13,8 @@
 #ifndef DEBUG_H
 #define DEBUG_H
 
+#include "externs.h"
+
 // Synch with ANSI definitions.
 // #if DEBUG && defined(NDEBUG)
 // #error DEBUG and NDEBUG are out of sync!

@@ -12,6 +12,7 @@
 #define FILES_H
 
 #include "FixAry.h"
+#include "externs.h"
 
 // referenced in files - newgame - ouch - overmap:
 #define MAX_LEVELS 50

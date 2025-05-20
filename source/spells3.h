@@ -11,6 +11,8 @@
 #ifndef SPELLS3_H
 #define SPELLS3_H
 
+#include "externs.h"
+
 // updated 24may2000 {dlb}
 /* ***********************************************************************
  * called from: spells1 - spells3

@@ -12,6 +12,7 @@
 #define MAPS_H
 
 #include "FixVec.h"
+#include "externs.h"
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************

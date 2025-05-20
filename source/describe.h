@@ -15,7 +15,6 @@
 #define DESCRIBE_H
 
 #include "externs.h"
-#include <string.h>
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************

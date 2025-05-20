@@ -59,7 +59,9 @@
 #define MULTIUSER
 
 // Set curses include file if you don't want the default curses.h
+#ifndef PLATFORM_PLAYDATE
 #define USE_CURSES
+#endif
 // #define CURSES_INCLUDE_FILE     <ncurses.h>
 #define EOL "\n"
 

@@ -11,6 +11,8 @@
 
 #ifdef USE_MACROS
 
+#include "externs.h"
+
 #ifndef MACRO_H
 #define MACRO_H
 

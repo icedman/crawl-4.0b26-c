@@ -14,7 +14,6 @@
 #define MSTUFF2_H
 
 #include "externs.h"
-#include <string.h>
 
 struct SBeam {
   char name[32];

@@ -34,7 +34,10 @@ static void update(void) {
 
 static void draw(void) {
   render_clear(0);
-  if (!cb.on_draw) return;
+  if (!cb.on_draw) {
+    font_draw(g.font, vec2(200, 120), "callbacks not set", FONT_ALIGN_CENTER);
+    return;
+  }
   DisplayBuffer db;
   cb.on_draw(0, &db);
 
@@ -53,7 +56,6 @@ static void draw(void) {
 
 scene_t scene_game = {.update = update, .draw = draw };
 entity_vtab_t entity_vtab_other = {};
-
 
 #ifdef PLATFORM_PLAYDATE
 void on_init();

@@ -15,6 +15,8 @@
 #define EXTERNS_H
 
 #include <time.h>
+#include <stdbool.h>
+#include <string.h>
 
 #include "FixAry.h"
 #include "defines.h"

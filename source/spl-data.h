@@ -131,6 +131,8 @@
 #ifndef SPLDATA_H
 #define SPLDATA_H
 
+#include "externs.h"
+
 {SPELL_IDENTIFY, "Identify", SPTYP_DIVINATION, 6},
 
     {SPELL_TELEPORT_SELF, "Teleport Self", SPTYP_TRANSLOCATION, 5},

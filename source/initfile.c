@@ -306,7 +306,7 @@ void read_init_file(void) {
   Options.sc_format = SCORE_REGULAR;
 
 #ifdef USE_COLOUR_OPTS
-  Options.friend_brand = CHATTR_NORMAL;
+  Options.friend_brand = 0;
   Options.no_dark_brand = 0;
 #endif
 

@@ -11,6 +11,8 @@
 #ifndef COMMAND_H
 #define COMMAND_H
 
+#include "externs.h"
+
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
  * called from: acr

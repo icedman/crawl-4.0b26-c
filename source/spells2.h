@@ -11,6 +11,8 @@
 #ifndef SPELLS2_H
 #define SPELLS2_H
 
+#include "externs.h"
+
 // last updated 24may2000 {dlb}
 /* ***********************************************************************
  * called from: spell

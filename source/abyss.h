@@ -11,6 +11,8 @@
 #ifndef ABYSS_H
 #define ABYSS_H
 
+#include "externs.h"
+
 // last updated 02apr2001 {gdl}
 /* ***********************************************************************
  * called from: dungeon

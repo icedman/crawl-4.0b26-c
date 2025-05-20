@@ -11,7 +11,7 @@
 #ifndef ABLSHOW_H
 #define ABLSHOW_H
 
-#include <string.h>
+#include "externs.h"
 
 // Structure for representing an ability:
 struct ability_def {

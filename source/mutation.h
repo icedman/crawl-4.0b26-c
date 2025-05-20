@@ -11,6 +11,8 @@
 #ifndef MUTATION_H
 #define MUTATION_H
 
+#include "externs.h"
+
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
  * called from: acr - decks - effects - fight - food - it_use2 - items -

@@ -11,6 +11,8 @@
 #ifndef LIBUTIL_H
 #define LIBUTIL_H
 
+#include "externs.h"
+
 void get_input_line(char *const buff, int len);
 
 #ifdef NEED_USLEEP

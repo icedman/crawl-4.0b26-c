@@ -11,6 +11,8 @@
 #ifndef FOOD_H
 #define FOOD_H
 
+#include "externs.h"
+
 // last updated 19jun2000 {dlb}
 /* ***********************************************************************
  * called from: acr

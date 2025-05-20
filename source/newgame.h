@@ -11,6 +11,8 @@
 #ifndef NEWGAME_H
 #define NEWGAME_H
 
+#include "externs.h"
+
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
  * called from: acr

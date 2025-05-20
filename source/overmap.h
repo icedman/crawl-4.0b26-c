@@ -11,6 +11,8 @@
 #ifndef OVERMAP_H
 #define OVERMAP_H
 
+#include "externs.h"
+
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
  * called from: view

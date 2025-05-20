@@ -12,8 +12,6 @@
 #ifndef MESSAGE_H
 #define MESSAGE_H
 
-#include <string.h>
-
 #include "externs.h"
 
 struct message_item {
