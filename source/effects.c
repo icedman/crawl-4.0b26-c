@@ -52,9 +52,9 @@ static int torment_monsters(int x, int y, int pow, int garbage) {
   // is player?
   if (x == you.x_pos && y == you.y_pos) {
     if (you.is_undead || you.mutation[MUT_TORMENT_RESISTANCE])
-      mpr("You feel a surge of unholy energy.");
+      mpr("You feel a surge of unholy energy.", 0, 0);
     else {
-      mpr("Your body is wracked with pain!");
+      mpr("Your body is wracked with pain!", 0, 0);
       dec_hp((you.hp / 2) - 1, false);
     }
 
@@ -76,7 +76,7 @@ static int torment_monsters(int x, int y, int pow, int garbage) {
     return 0;
 
   monster->hit_points = 1 + (monster->hit_points / 2);
-  simple_monster_message(monster, " convulses!");
+  simple_monster_message(monster, " convulses!", MSGCH_PLAIN, 0);
 
   return 1;
 }
@@ -86,7 +86,7 @@ void torment(int tx, int ty) {
 } // end torment()
 
 void banished(unsigned char gate_type) {
-  you_teleport2(false);
+  you_teleport2(false, false);
 
   // this is to ensure that you're standing on a suitable space (67)
   grd[you.x_pos][you.y_pos] = gate_type;
@@ -202,7 +202,7 @@ void direct_effect(struct bolt pbolt) {
 
   switch (pbolt.type) {
   case DMNBM_HELLFIRE:
-    mpr("You are engulfed in a burst of hellfire!");
+    mpr("You are engulfed in a burst of hellfire!", 0, 0);
     strcpy(pbolt.beam_name, "hellfire");
     pbolt.ex_size = 1;
     pbolt.flavour = BEAM_EXPLOSION;
@@ -213,13 +213,13 @@ void direct_effect(struct bolt pbolt) {
     pbolt.isBeam = false;
     pbolt.isTracer = false;
     pbolt.hit = 20;
-    pbolt.damage = dice_def(3, 20);
+    make_dice_def(pbolt.damage, 3, 20);
     pbolt.aux_source = "burst of hellfire";
     explosion(pbolt);
     break;
 
   case DMNBM_SMITING:
-    mpr("Something smites you!");
+    mpr("Something smites you!", 0, 0);
     strcpy(pbolt.beam_name, "smiting"); // for ouch
     pbolt.aux_source = "by divine providence";
     damage_taken = 7 + random2avg(11, 2);
@@ -228,13 +228,13 @@ void direct_effect(struct bolt pbolt) {
   case DMNBM_BRAIN_FEED:
     // lose_stat() must come last {dlb}
     if (one_chance_in(3) && lose_stat(STAT_INTELLIGENCE, 1))
-      mpr("Something feeds on your intellect!");
+      mpr("Something feeds on your intellect!", 0, 0);
     else
-      mpr("Something tries to feed on your intellect!");
+      mpr("Something tries to feed on your intellect!", 0, 0);
     break;
 
   case DMNBM_MUTATION:
-    mpr("Strange energies course through your body.");
+    mpr("Strange energies course through your body.", 0, 0);
     if (one_chance_in(5))
       mutate(100);
     else
@@ -261,7 +261,7 @@ void mons_direct_effect(struct bolt pbolt, int i) {
 
   switch (pbolt.type) {
   case DMNBM_HELLFIRE:
-    simple_monster_message(monster, " is engulfed in hellfire.");
+    simple_monster_message(monster, " is engulfed in hellfire.", MSGCH_PLAIN, 0);
     strcpy(pbolt.beam_name, "hellfire");
     pbolt.flavour = BEAM_LAVA;
 
@@ -270,7 +270,7 @@ void mons_direct_effect(struct bolt pbolt, int i) {
     break;
 
   case DMNBM_SMITING:
-    simple_monster_message(monster, " is smitten.");
+    simple_monster_message(monster, " is smitten.", MSGCH_PLAIN, 0);
     strcpy(pbolt.beam_name, "smiting");
     pbolt.flavour = BEAM_MISSILE;
 
@@ -282,9 +282,9 @@ void mons_direct_effect(struct bolt pbolt, int i) {
 
   case DMNBM_MUTATION:
     if (mons_holiness(monster->type) != MH_NATURAL)
-      simple_monster_message(monster, " is unaffected.");
+      simple_monster_message(monster, " is unaffected.", MSGCH_PLAIN, 0);
     else if (check_mons_resist_magic(monster, pbolt.ench_power))
-      simple_monster_message(monster, " resists.");
+      simple_monster_message(monster, " resists.", MSGCH_PLAIN, 0);
     else
       monster_polymorph(monster, RANDOM_MONSTER, 100);
     break;
@@ -315,14 +315,14 @@ void random_uselessness(unsigned char ru, unsigned char sc_read_2) {
     break;
 
   case 1:
-    mpr("The scroll reassembles itself in your hand!");
+    mpr("The scroll reassembles itself in your hand!", 0, 0);
     inc_inv_item_quantity(sc_read_2, 1);
     break;
 
   case 2:
     if (you.equip[EQ_WEAPON] != -1) {
       char str_pass[ITEMNAME_SIZE];
-      in_name(you.equip[EQ_WEAPON], DESC_CAP_YOUR, str_pass);
+      in_name(you.equip[EQ_WEAPON], DESC_CAP_YOUR, str_pass, false);
       strcpy(info, str_pass);
       strcat(info, " glows ");
       weird_colours(random2(256), wc);
@@ -372,7 +372,7 @@ void random_uselessness(unsigned char ru, unsigned char sc_read_2) {
     break;
 
   case 5:
-    mpr("You experience a momentary feeling of inescapable doom!");
+    mpr("You experience a momentary feeling of inescapable doom!", 0, 0);
     break;
 
   case 6:
@@ -387,7 +387,7 @@ void random_uselessness(unsigned char ru, unsigned char sc_read_2) {
     break;
 
   case 7:
-    mpr("You hear the tinkle of a tiny bell.");
+    mpr("You hear the tinkle of a tiny bell.", 0, 0);
     cast_summon_butterflies(100);
     break;
 
@@ -440,14 +440,14 @@ bool acquirement(unsigned char force_class) {
     spell_skills += you.skills[i];
 
   if (force_class == OBJ_RANDOM) {
-    mpr("This is a scroll of acquirement!");
+    mpr("This is a scroll of acquirement!", 0, 0);
 
   query:
-    mpr("[a|A] Weapon  [b|B] Armour  [c|C] Jewellery      [d|D] Book");
-    mpr("[e|E] Staff   [f|F] Food    [g|G] Miscellaneous  [h|H] Gold");
+    mpr("[a|A] Weapon  [b|B] Armour  [c|C] Jewellery      [d|D] Book", 0, 0);
+    mpr("[e|E] Staff   [f|F] Food    [g|G] Miscellaneous  [h|H] Gold", 0, 0);
 
-    // mpr("[r|R] - Just give me something good.");
-    mpr("What kind of item would you like to acquire? ", MSGCH_PROMPT);
+    // mpr("[r|R] - Just give me something good.", 0, 0);
+    mpr("What kind of item would you like to acquire? ", MSGCH_PROMPT, 0);
 
     keyin = get_ch();
 
@@ -667,7 +667,7 @@ bool acquirement(unsigned char force_class) {
                  "acquirement: iteration = %d, best_spell = %d", iteration,
                  best_spell);
 
-        mpr(info, MSGCH_DIAGNOSTICS);
+        mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif // jmf: debugging
 
         switch (best_spell) {
@@ -968,14 +968,14 @@ bool acquirement(unsigned char force_class) {
 
   if (grd[you.x_pos][you.y_pos] == DNGN_LAVA ||
       grd[you.x_pos][you.y_pos] == DNGN_DEEP_WATER) {
-    mpr("You hear a splash."); // how sad (and stupid)
+    mpr("You hear a splash.", 0, 0); // how sad (and stupid)
   } else {
     // BCR - unique is now used for food quantity.
     thing_created =
         items(unique, class_wanted, type_wanted, true, MAKE_GOOD_ITEM, 250);
 
     if (thing_created == NON_ITEM) {
-      mpr("The demon of the infinite void smiles at you.");
+      mpr("The demon of the infinite void smiles at you.", 0, 0);
       return (false);
     }
 
@@ -1166,7 +1166,7 @@ bool recharge_wand(void) {
   }
 
   char str_pass[ITEMNAME_SIZE];
-  in_name(you.equip[EQ_WEAPON], DESC_CAP_YOUR, str_pass);
+  in_name(you.equip[EQ_WEAPON], DESC_CAP_YOUR, str_pass, false);
   strcpy(info, str_pass);
   strcat(info, " glows for a moment.");
   mpr(info, 0, 0);
@@ -1187,19 +1187,19 @@ void yell(void) {
   struct dist targ;
 
   if (silenced(you.x_pos, you.y_pos)) {
-    mpr("You are unable to make a sound!");
+    mpr("You are unable to make a sound!", 0, 0);
     return;
   }
 
-  mpr("What do you say?", MSGCH_PROMPT);
-  mpr(" ! - Yell");
-  mpr(" a - Order allies to attack a monster");
+  mpr("What do you say?", MSGCH_PROMPT, 0);
+  mpr(" ! - Yell", 0, 0);
+  mpr(" a - Order allies to attack a monster", 0, 0);
 
   if (!(you.prev_targ == MHITNOT || you.prev_targ == MHITYOU)) {
     struct monsters *target = &menv[you.prev_targ];
 
     if (mons_near(target) && player_monster_visible(target)) {
-      mpr(" p - Order allies to attack your previous target");
+      mpr(" p - Order allies to attack your previous target", 0, 0);
       targ_prev = true;
     }
   }
@@ -1215,13 +1215,13 @@ void yell(void) {
 
   switch (keyn) {
   case '!':
-    mpr("You yell for attention!");
+    mpr("You yell for attention!", 0, 0);
     you.turn_is_over = 1;
     noisy(12, you.x_pos, you.y_pos);
     return;
 
   case 'a':
-    mpr("Gang up on whom?", MSGCH_PROMPT);
+    mpr("Gang up on whom?", MSGCH_PROMPT, 0);
     direction(targ, DIR_TARGET, TARG_ENEMY);
 
     if (targ.isCancel) {
@@ -1230,7 +1230,7 @@ void yell(void) {
     }
 
     if (!targ.isValid || mgrd[targ.tx][targ.ty] == NON_MONSTER) {
-      mpr("Yeah, whatever.");
+      mpr("Yeah, whatever.", 0);
       return;
     }
 
@@ -1244,12 +1244,12 @@ void yell(void) {
     }
     /* fall through... */
   default:
-    mpr("Okely-dokely.");
+    mpr("Okely-dokely.", 0, 0);
     return;
   }
 
   you.pet_target = mons_targd;
 
   noisy(10, you.x_pos, you.y_pos);
-  mpr("Attack!");
+  mpr("Attack!", 0, 0);
 } // end yell()

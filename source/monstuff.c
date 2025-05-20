@@ -246,9 +246,9 @@ static void monster_drop_ething(struct monsters *monster) {
 
   if (destroyed) {
     if (grd[monster->x][monster->y] == DNGN_LAVA)
-      mpr("You hear a hissing sound.");
+      mpr("You hear a hissing sound.", 0, 0);
     else
-      mpr("You hear a splashing sound.");
+      mpr("You hear a splashing sound.", 0, 0);
   }
 } // end monster_drop_ething()
 
@@ -310,7 +310,7 @@ void monster_die(struct monsters *monster, char killer, int i) {
       you.might += bonus;
       haste_player(bonus);
 
-      mpr("Your amulet glows a violent red.");
+      mpr("Your amulet glows a violent red.", 0, 0);
     }
   }
 
@@ -378,7 +378,7 @@ void monster_die(struct monsters *monster, char killer, int i) {
         gain_exp(exper_value(monster));
       } else {
         if (death_message)
-          mpr("That felt strangely unrewarding.");
+          mpr("That felt strangely unrewarding.", 0, 0);
       }
 
       // Xom doesn't care who you killed:
@@ -419,7 +419,7 @@ void monster_die(struct monsters *monster, char killer, int i) {
           (you.religion == GOD_MAKHLEB && you.duration[DUR_PRAYER] &&
            (!player_under_penance() && random2(you.piety) >= 30))) {
         if (you.hp < you.hp_max) {
-          mpr("You feel a little better.");
+          mpr("You feel a little better.", 0, 0);
           inc_hp(monster->hit_dice + random2(monster->hit_dice), false);
         }
       }
@@ -428,7 +428,7 @@ void monster_die(struct monsters *monster, char killer, int i) {
           you.duration[DUR_PRAYER] &&
           (!player_under_penance() && random2(you.piety) >= 30)) {
         if (you.magic_points < you.max_magic_points) {
-          mpr("You feel your power returning.");
+          mpr("You feel your power returning.", 0, 0);
           inc_mp(1 + random2(monster->hit_dice / 2), false);
         }
       }
@@ -440,7 +440,7 @@ void monster_die(struct monsters *monster, char killer, int i) {
                            monster->y, you.pet_target,
                            mons_charclass(monster->type)) != -1) {
           if (death_message)
-            mpr("A glowing mist starts to gather...");
+            mpr("A glowing mist starts to gather...", 0, 0);
         }
       }
       break;
@@ -474,7 +474,7 @@ void monster_die(struct monsters *monster, char killer, int i) {
                convenience, no real reason except that Vehumet
                prefers demons) */
             if (you.magic_points < you.max_magic_points) {
-              mpr("You feel your power returning.");
+              mpr("You feel your power returning.", 0, 0);
               inc_mp(1 + random2(random2(monster->hit_dice)), false);
             }
           }
@@ -511,13 +511,13 @@ void monster_die(struct monsters *monster, char killer, int i) {
   if (monster->type == MONS_MUMMY) {
     if (YOU_KILL(killer)) {
       if (curse_an_item(1, 0))
-        mpr("You feel nervous for a moment...", MSGCH_MONSTER_SPELL);
+        mpr("You feel nervous for a moment...", MSGCH_MONSTER_SPELL, 0);
     }
   } else if (monster->type == MONS_GUARDIAN_MUMMY ||
              monster->type == MONS_GREATER_MUMMY ||
              monster->type == MONS_MUMMY_PRIEST) {
     if (YOU_KILL(killer)) {
-      mpr("You feel extremely nervous for a moment...", MSGCH_MONSTER_SPELL);
+      mpr("You feel extremely nervous for a moment...", MSGCH_MONSTER_SPELL, 0);
 
       miscast_effect(SPTYP_NECROMANCY,
                      3 + (monster->type == MONS_GREATER_MUMMY) * 8 +
@@ -679,7 +679,7 @@ static bool jelly_divide(struct monsters *parent) {
 
   if (!simple_monster_message(parent, " splits in two!")) {
     if (!silenced(parent->x, parent->y) || !silenced(child->x, child->y))
-      mpr("You hear a squelching noise.");
+      mpr("You hear a squelching noise.", 0, 0);
   }
 
   return (true);
@@ -849,7 +849,7 @@ bool monster_polymorph(struct monsters *monster, int targetc, int power) {
 void monster_blink(struct monsters *monster) {
   int nx, ny;
 
-  if (!random_near_space(monster->x, monster->y, nx, ny, false, false))
+  if (!random_near_space(monster->x, monster->y, &nx, &ny, false, false))
     return;
 
   mgrd[monster->x][monster->y] = NON_MONSTER;
@@ -862,9 +862,11 @@ void monster_blink(struct monsters *monster) {
 
 // allow_adjacent:  allow target to be adjacent to origin
 // restrict_LOS:    restict target to be within PLAYER line of sight
-bool random_near_space(int ox, int oy, int &tx, int &ty, bool allow_adjacent,
+bool random_near_space(int ox, int oy, int *_tx, int *_ty, bool allow_adjacent,
                        bool restrict_LOS) {
   int tries = 0;
+  int tx = *_tx;
+  int ty = *_ty;
 
   do {
     tx = ox - 6 + random2(14);
@@ -882,6 +884,8 @@ bool random_near_space(int ox, int oy, int &tx, int &ty, bool allow_adjacent,
            grd[tx][ty] < DNGN_SHALLOW_WATER || mgrd[tx][ty] != NON_MONSTER ||
            (!allow_adjacent && distance(ox, oy, tx, ty) <= 2));
 
+  *_tx = tx;
+  *_ty = ty;
   return (tries < 150);
 } // end random_near_space()
 
@@ -977,7 +981,7 @@ bool swap_places(struct monsters *monster) {
   }
 
   if (swap) {
-    mpr("You swap places.");
+    mpr("You swap places.", 0, 0);
 
     mgrd[monster->x][monster->y] = NON_MONSTER;
 
@@ -1636,7 +1640,7 @@ static bool handle_enchantment(struct monsters *monster) {
         simple_monster_message(monster, " takes poison damage.",
                                MSGCH_DIAGNOSTICS);
         snprintf(info, INFO_SIZE, "poison damage: %d", dam);
-        mpr(info, MSGCH_DIAGNOSTICS);
+        mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
         if (monster->hit_points < 1) {
@@ -1718,7 +1722,7 @@ static bool handle_enchantment(struct monsters *monster) {
 
 #if DEBUG_DIAGNOSTICS
         snprintf(info, INFO_SIZE, "sticky flame damage: %d", dam);
-        mpr(info, MSGCH_DIAGNOSTICS);
+        mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
         if (monster->hit_points < 1) {
@@ -2575,7 +2579,7 @@ static bool handle_wand(struct monsters *monster, bolt &beem) {
     if (niceWand || zap) {
       if (!simple_monster_message(monster, " zaps a wand.")) {
         if (!silenced(you.x_pos, you.y_pos))
-          mpr("You hear a zap.");
+          mpr("You hear a zap.", 0, 0);
       }
 
       // charge expenditure {dlb}
@@ -2836,7 +2840,7 @@ static bool handle_spell(struct monsters *monster, bolt &beem) {
                                       MSGCH_MONSTER_SPELL)) {
             if (!silenced(monster->x, monster->y) &&
                 !silenced(you.x_pos, you.y_pos)) {
-              mpr("You hear a roar.", MSGCH_MONSTER_SPELL);
+              mpr("You hear a roar.", MSGCH_MONSTER_SPELL, 0);
             }
           }
           break;
@@ -2870,7 +2874,7 @@ static bool handle_spell(struct monsters *monster, bolt &beem) {
     } else // handle far-away monsters
     {
       if (monster->type == MONS_GERYON && !silenced(you.x_pos, you.y_pos)) {
-        mpr("You hear a weird and mournful sound.");
+        mpr("You hear a weird and mournful sound.", 0, 0);
       }
     }
 
@@ -3939,7 +3943,7 @@ forget_it:
       grd[monster->x + mmov_x][monster->y + mmov_y] = DNGN_FLOOR;
 
       if (!silenced(you.x_pos, you.y_pos))
-        mpr("You hear a grinding noise.");
+        mpr("You hear a grinding noise.", 0, 0);
     }
   }
 
@@ -3960,7 +3964,7 @@ forget_it:
       snprintf(info, INFO_SIZE, "%s is skipping movement in order to follow.",
                ptr_monam(monster, DESC_CAP_THE));
 
-      mpr(info, MSGCH_DIAGNOSTICS);
+      mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
       mmov_x = 0;
       mmov_y = 0;
@@ -4289,7 +4293,7 @@ bool message_current_target(void) {
       return (true); // early return {dlb}
     }
 
-    mpr("You have no current target.");
+    mpr("You have no current target.", 0, 0);
   }
 
   return (false);

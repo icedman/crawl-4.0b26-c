@@ -150,7 +150,7 @@ void deck_of_cards(unsigned char which_deck) {
   int i = 0;
   int brownie_points = 0; // for passing to done_good() {dlb}
 
-  mpr("You draw a card...");
+  mpr("You draw a card...", 0, 0);
 
   switch (which_deck) {
   case DECK_OF_WONDERS:
@@ -178,7 +178,7 @@ void deck_of_cards(unsigned char which_deck) {
   i = (int)card[random2(max_card)];
 
   if (one_chance_in(250)) {
-    mpr("This card doesn't seem to belong here.");
+    mpr("This card doesn't seem to belong here.", 0, 0);
     i = random2(NUM_CARDS);
   }
 
@@ -193,7 +193,7 @@ void deck_of_cards(unsigned char which_deck) {
     you.inv[you.equip[EQ_WEAPON]].plus--;
 
     if (you.inv[you.equip[EQ_WEAPON]].plus == 0) {
-      mpr("The deck of cards disappears in a puff of smoke.");
+      mpr("The deck of cards disappears in a puff of smoke.", 0, 0);
 
       unwield_item(you.equip[EQ_WEAPON]);
 
@@ -236,11 +236,11 @@ static void cards(unsigned char which_card) {
   switch (which_card) {
   default:
   case CARD_BLANK:
-    mpr("It is blank.");
+    mpr("It is blank.", 0, 0);
     break;
 
   case CARD_BUTTERFLY:
-    mpr("You have drawn the Butterfly.");
+    mpr("You have drawn the Butterfly.", 0, 0);
 
     summ_dur = ENCH_ABJ_I + random2(3) + you.skills[SK_EVOCATIONS] / 2;
     if (summ_dur > ENCH_ABJ_VI)
@@ -248,31 +248,31 @@ static void cards(unsigned char which_card) {
 
     if (create_monster(MONS_BUTTERFLY, summ_dur, BEH_FRIENDLY, you.x_pos,
                        you.y_pos, MHITYOU, 250) != -1) {
-      mpr("A brightly coloured insect flies from the card!");
+      mpr("A brightly coloured insect flies from the card!", 0, 0);
     }
     break;
 
   case CARD_WRAITH:
-    mpr("You have drawn the Wraith.");
+    mpr("You have drawn the Wraith.", 0, 0);
 
     lose_level();
     drain_exp();
     break;
 
   case CARD_EXPERIENCE:
-    mpr("You have drawn Experience.");
+    mpr("You have drawn Experience.", 0, 0);
     potion_effect(POT_EXPERIENCE, 0);
     break;
 
   case CARD_WEALTH:
-    mpr("You have drawn Wealth.");
+    mpr("You have drawn Wealth.", 0, 0);
 
     you.gold += roll_dice_num_size(2, 20 * you.skills[SK_EVOCATIONS]);
     you.redraw_gold = 1;
     break;
 
   case CARD_INTELLIGENCE:
-    mpr("You have drawn the Brain!");
+    mpr("You have drawn the Brain!", 0, 0);
 
     you.intel += 1 + random2(you.skills[SK_EVOCATIONS]) / 7;
 
@@ -283,7 +283,7 @@ static void cards(unsigned char which_card) {
     break;
 
   case CARD_STRENGTH:
-    mpr("You have drawn Strength!");
+    mpr("You have drawn Strength!", 0, 0);
 
     you.strength += 1 + random2(you.skills[SK_EVOCATIONS]) / 7;
 
@@ -294,7 +294,7 @@ static void cards(unsigned char which_card) {
     break;
 
   case CARD_QUICKSILVER:
-    mpr("You have drawn the Quicksilver card.");
+    mpr("You have drawn the Quicksilver card.", 0, 0);
 
     you.dex += 1 + random2(you.skills[SK_EVOCATIONS]) / 7;
 
@@ -305,7 +305,7 @@ static void cards(unsigned char which_card) {
     break;
 
   case CARD_STUPIDITY:
-    mpr("You have drawn Stupidity!");
+    mpr("You have drawn Stupidity!", 0, 0);
 
     you.intel -= (2 + random2avg(3, 2));
     if (you.intel < 4)
@@ -318,7 +318,7 @@ static void cards(unsigned char which_card) {
     break;
 
   case CARD_WEAKNESS:
-    mpr("You have drawn Weakness.");
+    mpr("You have drawn Weakness.", 0, 0);
 
     you.strength -= (2 + random2avg(3, 2));
     if (you.strength < 4)
@@ -331,7 +331,7 @@ static void cards(unsigned char which_card) {
     break;
 
   case CARD_SLOTH:
-    mpr("You have drawn the Slug.");
+    mpr("You have drawn the Slug.", 0, 0);
 
     you.dex -= (2 + random2avg(3, 2));
     if (you.dex < 4)
@@ -344,7 +344,7 @@ static void cards(unsigned char which_card) {
     break;
 
   case CARD_SHUFFLE: // shuffle stats
-    mpr("You have drawn the Shuffle card!");
+    mpr("You have drawn the Shuffle card!", 0, 0);
 
     dvar[STAT_STRENGTH] = you.strength;
     dvar[STAT_DEXTERITY] = you.dex;
@@ -386,7 +386,7 @@ static void cards(unsigned char which_card) {
     break;
 
   case CARD_FREAK:
-    mpr("You have drawn the Freak!");
+    mpr("You have drawn the Freak!", 0, 0);
     for (loopy = 0; loopy < 6; loopy++) {
       if (!mutate(100, failMsg))
         failMsg = false;
@@ -394,7 +394,7 @@ static void cards(unsigned char which_card) {
     break;
 
   case CARD_DEATH:
-    mpr("Oh no! You have drawn the Death card!");
+    mpr("Oh no! You have drawn the Death card!", 0, 0);
 
     if (you.duration[DUR_TELEPORT])
       you_teleport();
@@ -406,20 +406,20 @@ static void cards(unsigned char which_card) {
     break;
 
   case CARD_NORMALITY:
-    mpr("You have drawn Normalisation.");
+    mpr("You have drawn Normalisation.", 0, 0);
     for (loopy = 0; loopy < 6; loopy++) {
       delete_mutation(100);
     }
     break;
 
   case CARD_SHADOW:
-    mpr("You have drawn the Shadow.");
+    mpr("You have drawn the Shadow.", 0, 0);
     create_monster(MONS_SOUL_EATER, 0, BEH_HOSTILE, you.x_pos, you.y_pos,
                    MHITYOU, 250);
     break;
 
   case CARD_GATE:
-    mpr("You have drawn the Gate!");
+    mpr("You have drawn the Gate!", 0, 0);
     more();
 
     if (you.level_type == LEVEL_ABYSS)
@@ -431,24 +431,24 @@ static void cards(unsigned char which_card) {
     break;
 
   case CARD_STATUE:
-    mpr("You have drawn the Crystal Statue.");
+    mpr("You have drawn the Crystal Statue.", 0, 0);
     create_monster(MONS_CRYSTAL_GOLEM, 0, BEH_FRIENDLY, you.x_pos, you.y_pos,
                    you.pet_target, 250);
     break;
 
   case CARD_ACQUISITION:
-    mpr("You have drawn Acquisition!");
-    mpr("The card unfolds to form a scroll of paper.");
+    mpr("You have drawn Acquisition!", 0, 0);
+    mpr("The card unfolds to form a scroll of paper.", 0, 0);
     acquirement(OBJ_RANDOM);
     break;
 
   case CARD_HASTEN:
-    mpr("You have drawn Haste.");
+    mpr("You have drawn Haste.", 0, 0);
     potion_effect(POT_SPEED, 5 * you.skills[SK_EVOCATIONS]);
     break;
 
   case CARD_DEMON_LESSER:
-    mpr("On the card is a picture of a little demon.");
+    mpr("On the card is a picture of a little demon.", 0, 0);
 
     summ_dur = ENCH_ABJ_I + random2(3) + you.skills[SK_EVOCATIONS] / 3;
     if (summ_dur > ENCH_ABJ_VI)
@@ -456,12 +456,12 @@ static void cards(unsigned char which_card) {
 
     if (create_monster(summon_any_demon(DEMON_LESSER), summ_dur, BEH_FRIENDLY,
                        you.x_pos, you.y_pos, you.pet_target, 250) != -1) {
-      mpr("The picture comes to life!");
+      mpr("The picture comes to life!", 0, 0);
     }
     break;
 
   case CARD_DEMON_COMMON:
-    mpr("On the card is a picture of a demon.");
+    mpr("On the card is a picture of a demon.", 0, 0);
 
     summ_dur = ENCH_ABJ_I + random2(3) + you.skills[SK_EVOCATIONS] / 4;
     if (summ_dur > ENCH_ABJ_VI)
@@ -469,27 +469,27 @@ static void cards(unsigned char which_card) {
 
     if (create_monster(summon_any_demon(DEMON_COMMON), summ_dur, BEH_FRIENDLY,
                        you.x_pos, you.y_pos, you.pet_target, 250) != -1) {
-      mpr("The picture comes to life!");
+      mpr("The picture comes to life!", 0, 0);
     }
     break;
 
   case CARD_DEMON_GREATER:
-    mpr("On the card is a picture of a huge demon.");
+    mpr("On the card is a picture of a huge demon.", 0, 0);
 
     summ_beh =
         (you.skills[SK_EVOCATIONS] > random2(30)) ? BEH_FRIENDLY : BEH_CHARMED;
 
     if (summ_beh == BEH_CHARMED)
-      mpr("You don't feel so good about this...");
+      mpr("You don't feel so good about this...", 0, 0);
 
     if (create_monster(summon_any_demon(DEMON_GREATER), ENCH_ABJ_V, summ_beh,
                        you.x_pos, you.y_pos, you.pet_target, 250) != -1) {
-      mpr("The picture comes to life!");
+      mpr("The picture comes to life!", 0, 0);
     }
     break;
 
   case CARD_DEMON_SWARM:
-    mpr("On the card is a picture of a swarm of little demons.");
+    mpr("On the card is a picture of a swarm of little demons.", 0, 0);
 
     success = false;
 
@@ -504,11 +504,11 @@ static void cards(unsigned char which_card) {
     }
 
     if (success)
-      mpr("The picture comes to life!");
+      mpr("The picture comes to life!", 0, 0);
     break;
 
   case CARD_YAK:
-    mpr("On the card is a picture of a huge shaggy yak.");
+    mpr("On the card is a picture of a huge shaggy yak.", 0, 0);
 
     summ_dur = ENCH_ABJ_II + you.skills[SK_EVOCATIONS] / 2;
     if (summ_dur > ENCH_ABJ_VI)
@@ -516,12 +516,12 @@ static void cards(unsigned char which_card) {
 
     if (create_monster(MONS_DEATH_YAK, summ_dur, BEH_FRIENDLY, you.x_pos,
                        you.y_pos, you.pet_target, 250) != -1) {
-      mpr("The picture comes to life!");
+      mpr("The picture comes to life!", 0, 0);
     }
     break;
 
   case CARD_FIEND:
-    mpr("On the card is a picture of a huge scaly devil.");
+    mpr("On the card is a picture of a huge scaly devil.", 0, 0);
 
     summ_dur = ENCH_ABJ_II + you.skills[SK_EVOCATIONS] / 6;
     if (summ_dur > ENCH_ABJ_VI)
@@ -529,12 +529,12 @@ static void cards(unsigned char which_card) {
 
     if (create_monster(MONS_FIEND, summ_dur, BEH_FRIENDLY, you.x_pos, you.y_pos,
                        you.pet_target, 250) != -1) {
-      mpr("The picture comes to life!");
+      mpr("The picture comes to life!", 0, 0);
     }
     break;
 
   case CARD_DRAGON:
-    mpr("On the card is a picture of a huge scaly dragon.");
+    mpr("On the card is a picture of a huge scaly dragon.", 0, 0);
 
     summ_dur = ENCH_ABJ_III + you.skills[SK_EVOCATIONS] / 6;
     if (summ_dur > ENCH_ABJ_VI)
@@ -543,12 +543,12 @@ static void cards(unsigned char which_card) {
     if (create_monster((coinflip() ? MONS_DRAGON : MONS_ICE_DRAGON), summ_dur,
                        BEH_FRIENDLY, you.x_pos, you.y_pos, you.pet_target,
                        250) != -1) {
-      mpr("The picture comes to life!");
+      mpr("The picture comes to life!", 0, 0);
     }
     break;
 
   case CARD_GOLEM:
-    mpr("On the card is a picture of a statue.");
+    mpr("On the card is a picture of a statue.", 0, 0);
 
     summ_dur = ENCH_ABJ_II + you.skills[SK_EVOCATIONS] / 4;
     if (summ_dur > ENCH_ABJ_VI)
@@ -556,12 +556,12 @@ static void cards(unsigned char which_card) {
 
     if (create_monster(MONS_CLAY_GOLEM + random2(6), summ_dur, BEH_FRIENDLY,
                        you.x_pos, you.y_pos, you.pet_target, 250) != -1) {
-      mpr("The picture comes to life!");
+      mpr("The picture comes to life!", 0, 0);
     }
     break;
 
   case CARD_THING_FUGLY:
-    mpr("On the card is a picture of a very ugly thing.");
+    mpr("On the card is a picture of a very ugly thing.", 0, 0);
 
     summ_dur = ENCH_ABJ_II + you.skills[SK_EVOCATIONS] / 4;
     if (summ_dur > ENCH_ABJ_VI)
@@ -569,25 +569,25 @@ static void cards(unsigned char which_card) {
 
     if (create_monster(MONS_VERY_UGLY_THING, summ_dur, BEH_FRIENDLY, you.x_pos,
                        you.y_pos, you.pet_target, 250) != -1) {
-      mpr("The picture comes to life!");
+      mpr("The picture comes to life!", 0, 0);
     }
     break;
 
   case CARD_LICH:
     mpr("On the card is a picture of a very irritated-looking "
-        "skeletal thing.");
+        "skeletal thing.", 0, 0);
 
     if (create_monster(MONS_LICH, 0, BEH_HOSTILE, you.x_pos, you.y_pos, MHITYOU,
                        250) != -1) {
-      mpr("The picture comes to life!");
+      mpr("The picture comes to life!", 0, 0);
     }
     break;
 
   case CARD_HORROR_UNSEEN:
     if (!player_see_invis())
-      mpr("It is blank!");
+      mpr("It is blank!", 0, 0);
     else
-      mpr("On the card is a picture of a hideous abomination.");
+      mpr("On the card is a picture of a hideous abomination.", 0, 0);
 
     summ_dur = ENCH_ABJ_II + you.skills[SK_EVOCATIONS] / 4;
     if (summ_dur > ENCH_ABJ_VI)
@@ -596,29 +596,29 @@ static void cards(unsigned char which_card) {
     if (create_monster(MONS_UNSEEN_HORROR, summ_dur, BEH_FRIENDLY, you.x_pos,
                        you.y_pos, you.pet_target, 250) != -1) {
       if (player_see_invis()) {
-        mpr("The picture comes to life!");
+        mpr("The picture comes to life!", 0, 0);
       }
     }
     break;
 
   case CARD_BLINK:
-    mpr("You have drawn Blink.");
+    mpr("You have drawn Blink.", 0, 0);
     blink();
     // random_blink(true);
     break;
 
   case CARD_TELEPORT:
-    mpr("You have drawn the Portal of Delayed Transposition.");
+    mpr("You have drawn the Portal of Delayed Transposition.", 0, 0);
     you_teleport();
     break;
 
   case CARD_TELEPORT_NOW:
-    mpr("You have drawn the Portal of Instantaneous Transposition.");
+    mpr("You have drawn the Portal of Instantaneous Transposition.", 0, 0);
     you_teleport2(true, true); // in abyss, always to new area
     break;
 
   case CARD_RAGE:
-    mpr("You have drawn Rage.");
+    mpr("You have drawn Rage.", 0, 0);
 
     if (!go_berserk(false))
       canned_msg(MSG_NOTHING_HAPPENS);
@@ -627,52 +627,52 @@ static void cards(unsigned char which_card) {
     break;
 
   case CARD_LEVITY:
-    mpr("You have drawn Levity.");
+    mpr("You have drawn Levity.", 0, 0);
     potion_effect(POT_LEVITATION, 5 * you.skills[SK_EVOCATIONS]);
     break;
 
   case CARD_VENOM:
-    mpr("You have drawn Venom.");
-    poison_player(2 + random2(7 - you.skills[SK_EVOCATIONS] / 5));
+    mpr("You have drawn Venom.", 0, 0);
+    poison_player(2 + random2(7 - you.skills[SK_EVOCATIONS] / 5), false);
     break;
 
   case CARD_XOM:
-    mpr("You have drawn the card of Xom!");
+    mpr("You have drawn the card of Xom!", 0, 0);
     Xom_acts(true, 5 + random2(you.skills[SK_EVOCATIONS]), true);
     break;
 
   case CARD_SLOW:
-    mpr("You have drawn Slowness.");
+    mpr("You have drawn Slowness.", 0, 0);
     potion_effect(POT_SLOWING, 100 - 2 * you.skills[SK_EVOCATIONS]);
     break;
 
   case CARD_DECAY:
-    mpr("You have drawn Decay.");
+    mpr("You have drawn Decay.", 0, 0);
 
     if (you.is_undead)
-      mpr("You feel terrible.");
+      mpr("You feel terrible.", 0, 0);
     else
       rot_player(2 + random2(7 - you.skills[SK_EVOCATIONS] / 4));
     break;
 
   case CARD_HEALING:
-    mpr("You have drawn the Elixir of Health.");
+    mpr("You have drawn the Elixir of Health.", 0, 0);
     potion_effect(POT_HEALING, 5 * you.skills[SK_EVOCATIONS]);
     break;
 
   case CARD_HEAL_WOUNDS:
-    mpr("You have drawn the Symbol of Immediate Regeneration.");
+    mpr("You have drawn the Symbol of Immediate Regeneration.", 0, 0);
     potion_effect(POT_HEAL_WOUNDS, 5 * you.skills[SK_EVOCATIONS]);
     break;
 
   case CARD_TORMENT:
-    mpr("You have drawn the Symbol of Torment.");
+    mpr("You have drawn the Symbol of Torment.", 0, 0);
     torment(you.x_pos, you.y_pos);
     break;
 
     // what about checking whether there are items there, too? {dlb}
   case CARD_FOUNTAIN:
-    mpr("You have drawn the Fountain.");
+    mpr("You have drawn the Fountain.", 0, 0);
 
     if (grd[you.x_pos][you.y_pos] == DNGN_FLOOR) {
       strcpy(info, "A beautiful fountain of clear blue water grows "
@@ -689,7 +689,7 @@ static void cards(unsigned char which_card) {
     break;
 
   case CARD_ALTAR:
-    mpr("You have drawn the Altar.");
+    mpr("You have drawn the Altar.", 0, 0);
 
     if (you.religion == GOD_NO_GOD) {
       canned_msg(MSG_NOTHING_HAPPENS);
@@ -711,51 +711,51 @@ static void cards(unsigned char which_card) {
 
         grd[dvar[0]][dvar[1]] = dvar1;
 
-        mpr("You sense divine power!");
+        mpr("You sense divine power!", 0, 0);
       }
     }
     break;
 
   case CARD_FAMINE:
-    mpr("You have drawn Famine.");
+    mpr("You have drawn Famine.", 0, 0);
 
     if (you.is_undead == US_UNDEAD)
-      mpr("You feel rather smug.");
+      mpr("You feel rather smug.", 0, 0);
     else
       set_hunger(500, true);
     break;
 
   case CARD_FEAST:
-    mpr("You have drawn the Feast.");
+    mpr("You have drawn the Feast.", 0, 0);
 
     if (you.is_undead == US_UNDEAD)
-      mpr("You feel a horrible emptiness.");
+      mpr("You feel a horrible emptiness.", 0, 0);
     else
       set_hunger(12000, true);
     break;
 
   case CARD_WILD_MAGIC:
-    mpr("You have drawn Wild Magic.");
-    miscast_effect(SPTYP_RANDOM, random2(15) + 5, random2(250), 0);
+    mpr("You have drawn Wild Magic.", 0, 0);
+    miscast_effect(SPTYP_RANDOM, random2(15) + 5, random2(250), 0, 0);
     break;
 
   case CARD_VIOLENCE:
-    mpr("You have drawn Violence.");
+    mpr("You have drawn Violence.", 0, 0);
     acquirement(OBJ_WEAPONS);
     break;
 
   case CARD_PROTECTION:
-    mpr("You have drawn Protection.");
+    mpr("You have drawn Protection.", 0, 0);
     acquirement(OBJ_ARMOUR);
     break;
 
   case CARD_KNOWLEDGE:
-    mpr("You have drawn Knowledge.");
+    mpr("You have drawn Knowledge.", 0, 0);
     acquirement(OBJ_BOOKS);
     break;
 
   case CARD_MAZE:
-    mpr("You have drawn the Maze!");
+    mpr("You have drawn the Maze!", 0, 0);
     more();
 
     if (you.level_type == LEVEL_DUNGEON)
@@ -763,7 +763,7 @@ static void cards(unsigned char which_card) {
     break;
 
   case CARD_PANDEMONIUM:
-    mpr("You have drawn the Pandemonium card!");
+    mpr("You have drawn the Pandemonium card!", 0, 0);
     more();
 
     if (you.level_type == LEVEL_PANDEMONIUM)
@@ -775,12 +775,12 @@ static void cards(unsigned char which_card) {
     break;
 
   case CARD_RULES_FOR_BRIDGE:
-    mpr("You have drawn the rules for contract bridge.");
-    mpr("How intriguing!");
+    mpr("You have drawn the rules for contract bridge.", 0, 0);
+    mpr("How intriguing!", 0, 0);
     break;
 
   case CARD_IMPRISONMENT:
-    mpr("You have drawn the Prison!");
+    mpr("You have drawn the Prison!", 0, 0);
     entomb();
     break;
   }

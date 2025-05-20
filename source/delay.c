@@ -33,7 +33,7 @@
 void start_delay(int type, int turns, int parm1, int parm2)
 /***********************************************************/
 {
-  delay_queue_item delay;
+  struct delay_queue_item delay;
 
   delay.type = type;
   delay.duration = turns;
@@ -46,7 +46,7 @@ void start_delay(int type, int turns, int parm1, int parm2)
 void stop_delay(void)
 /*********************/
 {
-  delay_queue_item delay = delay_queue_front(&you.delay_queue);
+  struct delay_queue_item delay = delay_queue_front(&you.delay_queue);
 
   // At the very least we can remove any queued delays, right
   // now there is no problem with doing this... note that
@@ -64,14 +64,14 @@ void stop_delay(void)
   switch (delay.type) {
   case DELAY_BUTCHER:
     // Corpse keeps track of work in plus2 field, see handle_delay() -- bwr
-    mpr("You stop butchering the corpse.");
+    mpr("You stop butchering the corpse.", 0, 0);
     delay_queue_pop(&you.delay_queue);
     break;
 
   case DELAY_MEMORIZE:
     // Losing work here is okay... having to start from
     // scratch is a reasonable behaviour. -- bwr
-    mpr("Your memorization is interrupted.");
+    mpr("Your memorization is interrupted.", 0, 0);
     delay_queue_pop(&you.delay_queue);
     break;
 
@@ -80,7 +80,7 @@ void stop_delay(void)
     // the player to "attune to the rock".  If changed, the
     // the delay should be increased to reduce the power of
     // this spell. -- bwr
-    mpr("Your meditation is interrupted.");
+    mpr("Your meditation is interrupted.", 0, 0);
     delay_queue_pop(&you.delay_queue);
     break;
 
@@ -142,8 +142,8 @@ void handle_delay(void)
 
   if (you_are_delayed()) {
     // delay_queue_item &delay = delay_queue_front(&you.delay_queue);
-    delay_queue_item delay = delay_queue_front(&you.delay_queue);
-    delay_queue_item *pdelay = delay_queue_pfront(&you.delay_queue);
+    struct delay_queue_item delay = delay_queue_front(&you.delay_queue);
+    struct delay_queue_item *pdelay = delay_queue_pfront(&you.delay_queue);
 
     // First check cases where delay may no longer be valid:
     // XXX: need to handle passwall when monster digs -- bwr
@@ -174,7 +174,7 @@ void handle_delay(void)
       snprintf(info, INFO_SIZE, "Delay type: %d   duration: %d", delay.type,
                delay.duration);
 
-      mpr(info, MSGCH_DIAGNOSTICS);
+      mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
       delay.duration--;
       pdelay->duration--;
@@ -190,7 +190,7 @@ void handle_delay(void)
       case DELAY_ARMOUR_ON:
         set_ident_flags(you.inv[delay.parm1], ISFLAG_EQ_ARMOUR_MASK);
 
-        in_name(delay.parm1, DESC_NOCAP_YOUR, str_pass);
+        in_name(delay.parm1, DESC_NOCAP_YOUR, str_pass, false);
         snprintf(info, INFO_SIZE, "You finish putting on %s.", str_pass);
         mpr(info, 0, 0);
 
@@ -199,7 +199,7 @@ void handle_delay(void)
           you.equip[EQ_BODY_ARMOUR] = delay.parm1;
 
           if (you.duration[DUR_ICY_ARMOUR] != 0) {
-            mpr("Your icy armour melts away.", MSGCH_DURATION);
+            mpr("Your icy armour melts away.", MSGCH_DURATION, 0);
             you.redraw_armour_class = 1;
             you.duration[DUR_ICY_ARMOUR] = 0;
           }
@@ -209,7 +209,7 @@ void handle_delay(void)
           case ARM_LARGE_SHIELD:
           case ARM_SHIELD:
             if (you.duration[DUR_CONDENSATION_SHIELD]) {
-              mpr("Your icy shield evaporates.", MSGCH_DURATION);
+              mpr("Your icy shield evaporates.", MSGCH_DURATION, 0);
               you.duration[DUR_CONDENSATION_SHIELD] = 0;
             }
             you.equip[EQ_SHIELD] = delay.parm1;
@@ -241,24 +241,24 @@ void handle_delay(void)
             break;
 
           case SPARM_FIRE_RESISTANCE:
-            mpr("You feel resistant to fire.");
+            mpr("You feel resistant to fire.", 0, 0);
             break;
 
           case SPARM_COLD_RESISTANCE:
-            mpr("You feel resistant to cold.");
+            mpr("You feel resistant to cold.", 0, 0);
             break;
 
           case SPARM_POISON_RESISTANCE:
-            mpr("You feel healthy.");
+            mpr("You feel healthy.", 0, 0);
             break;
 
           case SPARM_SEE_INVISIBLE:
-            mpr("You feel perceptive.");
+            mpr("You feel perceptive.", 0, 0);
             break;
 
           case SPARM_DARKNESS:
             if (!you.invis)
-              mpr("You become transparent for a moment.");
+              mpr("You become transparent for a moment.", 0, 0);
             break;
 
           case SPARM_STRENGTH:
@@ -274,40 +274,40 @@ void handle_delay(void)
             break;
 
           case SPARM_PONDEROUSNESS:
-            mpr("You feel rather ponderous.");
+            mpr("You feel rather ponderous.", 0, 0);
             // you.speed += 2;
             you.redraw_evasion = 1;
             break;
 
           case SPARM_LEVITATION:
-            mpr("You feel rather light.");
+            mpr("You feel rather light.", 0, 0);
             break;
 
           case SPARM_MAGIC_RESISTANCE:
-            mpr("You feel resistant to magic.");
+            mpr("You feel resistant to magic.", 0, 0);
             break;
 
           case SPARM_PROTECTION:
-            mpr("You feel protected.");
+            mpr("You feel protected.", 0, 0);
             break;
 
           case SPARM_STEALTH:
-            mpr("You feel stealthy.");
+            mpr("You feel stealthy.", 0, 0);
             break;
 
           case SPARM_RESISTANCE:
-            mpr("You feel resistant to extremes of temperature.");
+            mpr("You feel resistant to extremes of temperature.", 0, 0);
             break;
 
           case SPARM_POSITIVE_ENERGY:
-            mpr("Your life-force is being protected.");
+            mpr("Your life-force is being protected.", 0, 0);
             break;
 
           case SPARM_ARCHMAGI:
             if (!you.skills[SK_SPELLCASTING])
-              mpr("You feel strangely numb.");
+              mpr("You feel strangely numb.", 0, 0);
             else
-              mpr("You feel extremely powerful.");
+              mpr("You feel extremely powerful.", 0, 0);
             break;
           }
         }
@@ -316,14 +316,14 @@ void handle_delay(void)
           use_randart(delay.parm1);
 
         if (item_cursed(you.inv[delay.parm1]))
-          mpr("Oops, that feels deathly cold.");
+          mpr("Oops, that feels deathly cold.", 0, 0);
 
         you.redraw_armour_class = 1;
         you.redraw_evasion = 1;
         break;
 
       case DELAY_ARMOUR_OFF:
-        in_name(delay.parm1, DESC_NOCAP_YOUR, str_pass);
+        in_name(delay.parm1, DESC_NOCAP_YOUR, str_pass, false);
         snprintf(info, INFO_SIZE, "You finish taking off %s.", str_pass);
         mpr(info, 0, 0);
 
@@ -368,16 +368,16 @@ void handle_delay(void)
         break;
 
       case DELAY_EAT:
-        mpr("You finish eating.");
+        mpr("You finish eating.", 0, 0);
         break;
 
       case DELAY_MEMORIZE:
-        mpr("You finish memorising.");
+        mpr("You finish memorising.", 0, 0);
         add_spell_to_memory(delay.parm1);
         break;
 
       case DELAY_PASSWALL: {
-        mpr("You finish merging with the rock.");
+        mpr("You finish merging with the rock.", 0, 0);
         more(); // or the above message won't be seen
 
         const int pass_x = delay.parm1;
@@ -393,7 +393,7 @@ void handle_delay(void)
           case DNGN_WAX_WALL:
           case DNGN_SILVER_STATUE:
           case DNGN_ORANGE_CRYSTAL_STATUE:
-            ouch(1 + you.hp, 0, KILLED_BY_PETRIFICATION);
+            ouch(1 + you.hp, 0, KILLED_BY_PETRIFICATION, 0);
             break;
 
           case DNGN_SECRET_DOOR: // oughtn't happen
@@ -428,7 +428,7 @@ void handle_delay(void)
               !player_is_levitating()) {
             if (you.species == SP_MERFOLK && grid == DNGN_DEEP_WATER) {
               mpr("You fall into the water and return "
-                  "to your normal form.");
+                  "to your normal form.", 0, 0);
               merfolk_start_swimming();
             } else {
               fall_into_a_pool(true, grid);
@@ -450,7 +450,7 @@ void handle_delay(void)
         turn_corpse_into_chunks(mitm[delay.parm1]);
 
         if (you.berserker && you.berserk_penalty != NO_BERSERK_PENALTY) {
-          mpr("You enjoyed that.");
+          mpr("You enjoyed that.", 0, 0);
           you.berserk_penalty = 0;
         }
         break;
@@ -474,9 +474,9 @@ void handle_delay(void)
 
         if (!copy_item_to_grid(you.inv[delay.parm1], you.x_pos, you.y_pos,
                                delay.parm2)) {
-          mpr("Too many items on this level, not dropping the item.");
+          mpr("Too many items on this level, not dropping the item.", 0, 0);
         } else {
-          quant_name(you.inv[delay.parm1], delay.parm2, DESC_NOCAP_A, str_pass);
+          quant_name(you.inv[delay.parm1], delay.parm2, DESC_NOCAP_A, str_pass, false);
 
           snprintf(info, INFO_SIZE, "You drop %s.", str_pass);
           mpr(info, 0, 0);
@@ -501,7 +501,7 @@ void handle_delay(void)
         break;
 
       default:
-        mpr("You finish doing something.");
+        mpr("You finish doing something.", 0, 0);
         break;
       }
 

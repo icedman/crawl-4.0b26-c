@@ -250,7 +250,7 @@ unsigned char invent(int item_class_inv, bool show_price) {
 
             yps = wherey();
 
-            in_name(j, DESC_INVENTORY_EQUIP, st_pass);
+            in_name(j, DESC_INVENTORY_EQUIP, st_pass, false);
             cprintf(st_pass);
 
             inv_count--;
@@ -309,7 +309,8 @@ putty:
 
 // Reads in digits for a count and apprends then to val, the
 // return value is the character that stopped the reading.
-static unsigned char get_invent_quant(unsigned char keyin, int &quant) {
+static unsigned char get_invent_quant(unsigned char keyin, int *_quant) {
+  int quant = *_quant;
   quant = keyin - '0';
 
   for (;;) {
@@ -328,6 +329,7 @@ static unsigned char get_invent_quant(unsigned char keyin, int &quant) {
     }
   }
 
+  *_quant = quant;
   return (keyin);
 }
 
@@ -370,7 +372,7 @@ int prompt_invent_item(const char *prompt, int type_expect, bool must_exist,
     }
 
     if (need_prompt)
-      mpr(prompt, MSGCH_PROMPT);
+      mpr(prompt, MSGCH_PROMPT, 0);
 
     if (need_getch)
       keyin = get_ch();
@@ -400,7 +402,7 @@ int prompt_invent_item(const char *prompt, int type_expect, bool must_exist,
       need_prompt = (count != NULL && isdigit(keyin));
     } else if (count != NULL && isdigit(keyin)) {
       // The "read in quantity" mode
-      keyin = get_invent_quant(keyin, *count);
+      keyin = get_invent_quant(keyin, count);
 
       need_prompt = false;
       need_getch = false;
@@ -412,7 +414,7 @@ int prompt_invent_item(const char *prompt, int type_expect, bool must_exist,
       ret = letter_to_index(keyin);
 
       if (must_exist && !is_valid_item(you.inv[ret]))
-        mpr("You do not have any such object.");
+        mpr("You do not have any such object.", 0, 0);
       else
         break;
     } else if (!isspace(keyin)) {

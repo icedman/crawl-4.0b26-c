@@ -67,7 +67,7 @@ void monster_blink(struct monsters *monster);
  * defaults are set up for player blink;  monster blink should call with
  * false, false
  * *********************************************************************** */
-bool random_near_space(int ox, int oy, int &tx, int &ty,
+bool random_near_space(int ox, int oy, int *tx, int *ty,
                        bool allow_adjacent /* = false */, bool restrict_LOS /* = true */);
 
 /* ***********************************************************************

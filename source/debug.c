@@ -371,7 +371,7 @@ static int debug_prompt_for_monster(void) {
   char *ptr;
 
   mpr("(Hint: 'generated' names, eg 'orc zombie', won't work)", MSGCH_PROMPT);
-  mpr("Which monster by name? ", MSGCH_PROMPT);
+  mpr("Which monster by name? ", MSGCH_PROMPT, 0);
   get_input_line(specs, sizeof(specs));
 
   if (specs[0] == '\0')
@@ -384,7 +384,7 @@ static int debug_prompt_for_monster(void) {
 
     ptr = strstr(strlwr(obj_name), strlwr(specs));
     if (ptr != NULL) {
-      mpr(obj_name);
+      mpr(obj_name, 0, 0);
       if (ptr == obj_name) {
         // we prefer prefixes over partial matches
         mon = i;
@@ -407,7 +407,7 @@ static int debug_prompt_for_monster(void) {
 static int debug_prompt_for_skill(const char *prompt) {
   char specs[80];
 
-  mpr(prompt, MSGCH_PROMPT);
+  mpr(prompt, MSGCH_PROMPT, 0);
   get_input_line(specs, sizeof(specs));
 
   if (specs[0] == '\0')
@@ -448,7 +448,7 @@ void debug_change_species(void) {
   char specs[80];
   int i;
 
-  mpr("What species would you like to be now? ", MSGCH_PROMPT);
+  mpr("What species would you like to be now? ", MSGCH_PROMPT, 0);
   get_input_line(specs, sizeof(specs));
 
   if (specs[0] == '\0')
@@ -472,7 +472,7 @@ void debug_change_species(void) {
   }
 
   if (sp == -1)
-    mpr("That species isn't available.");
+    mpr("That species isn't available.", 0, 0);
   else {
     for (i = 0; i < NUM_SKILLS; i++) {
       you.skill_points[i] *= species_skills(i, sp);
@@ -497,7 +497,7 @@ void debug_change_species(void) {
 static int debug_prompt_for_int(const char *prompt, bool nonneg) {
   char specs[80];
 
-  mpr(prompt, MSGCH_PROMPT);
+  mpr(prompt, MSGCH_PROMPT, 0);
   get_input_line(specs, sizeof(specs));
 
   if (specs[0] == '\0')
@@ -545,7 +545,7 @@ void cast_spec_spell_name(void) {
   char specs[80];
   char spname[80];
 
-  mpr("Cast which spell by name? ", MSGCH_PROMPT);
+  mpr("Cast which spell by name? ", MSGCH_PROMPT, 0);
   get_input_line(specs, sizeof(specs));
 
   for (i = 0; i < NUM_SPELLS; i++) {
@@ -588,10 +588,10 @@ void create_spec_monster_name(void) {
   int mon = debug_prompt_for_monster();
 
   if (mon == -1) {
-    mpr("I couldn't find that monster.");
+    mpr("I couldn't find that monster.", 0, 0);
 
     if (one_chance_in(20))
-      mpr("Maybe it's hiding.");
+      mpr("Maybe it's hiding.", 0, 0);
   } else {
     create_monster(mon, 0, BEH_SLEEP, you.x_pos, you.y_pos, MHITNOT, 250);
   }
@@ -613,7 +613,7 @@ void level_travel(int delta) {
   }
 
   if (new_level < 0 || new_level >= 50) {
-    mpr("That level is out of bounds.");
+    mpr("That level is out of bounds.", 0, 0);
     return;
   }
 
@@ -669,12 +669,10 @@ void create_spec_object(void) {
   for (;;) {
     mpr(") - weapons     ( - missiles  [ - armour  / - wands    ?  - scrolls",
         MSGCH_PROMPT);
-    mpr("= - jewellery   ! - potions   : - books   | - staves   0  - The Orb",
-        MSGCH_PROMPT);
-    mpr("} - miscellany  X - corpses   %% - food    $ - gold    ESC - exit",
-        MSGCH_PROMPT);
+    mpr("= - jewellery   ! - potions   : - books   | - staves   0  - The Orb", MSGCH_PROMPT, 0);
+    mpr("} - miscellany  X - corpses   %% - food    $ - gold    ESC - exit", MSGCH_PROMPT, 0);
 
-    mpr("What class of item? ", MSGCH_PROMPT);
+    mpr("What class of item? ", MSGCH_PROMPT, 0);
 
     keyin = toupper(get_ch());
 
@@ -719,7 +717,7 @@ void create_spec_object(void) {
   // allocate an item to play with:
   thing_created = get_item_slot(50);
   if (thing_created == NON_ITEM) {
-    mpr("Could not allocate item.");
+    mpr("Could not allocate item.", 0, 0);
     return;
   }
 
@@ -742,7 +740,7 @@ void create_spec_object(void) {
     mon = debug_prompt_for_monster();
 
     if (mon == -1) {
-      mpr("No such monster.");
+      mpr("No such monster.", 0, 0);
       return;
     }
 
@@ -756,7 +754,7 @@ void create_spec_object(void) {
     mitm[thing_created].quantity = 1;
     mitm[thing_created].flags = 0;
   } else {
-    mpr("What type of item? ", MSGCH_PROMPT);
+    mpr("What type of item? ", MSGCH_PROMPT, 0);
     get_input_line(specs, sizeof(specs));
 
     if (specs[0] == '\0') {
@@ -807,7 +805,7 @@ void create_spec_object(void) {
         if (ptr != NULL) {
           // earliest match is the winner
           if (ptr - obj_name < best_index) {
-            mpr(obj_name);
+            mpr(obj_name, 0, 0);
             type_wanted = i;
             best_index = ptr - obj_name;
           }
@@ -815,7 +813,7 @@ void create_spec_object(void) {
       }
 
       if (type_wanted == -1) {
-        mpr("No such item.");
+        mpr("No such item.", 0, 0);
         return;
       }
 
@@ -828,7 +826,7 @@ void create_spec_object(void) {
       // intentional fall-through
     case OBJ_WEAPONS:
     case OBJ_ARMOUR:
-      mpr("What ego type? ", MSGCH_PROMPT);
+      mpr("What ego type? ", MSGCH_PROMPT, 0);
       get_input_line(specs, sizeof(specs));
 
       if (specs[0] != '\0') {
@@ -843,7 +841,7 @@ void create_spec_object(void) {
           if (ptr != NULL) {
             // earliest match is the winner
             if (ptr - obj_name < best_index) {
-              mpr(obj_name);
+              mpr(obj_name, 0, 0);
               special_wanted = i;
               best_index = ptr - obj_name;
             }
@@ -860,7 +858,7 @@ void create_spec_object(void) {
         if (special_wanted != -1)
           mitm[thing_created].plus = special_wanted;
         else
-          mpr("Sorry, no books on that skill today.");
+          mpr("Sorry, no books on that skill today.", 0);
       }
       break;
 
@@ -903,7 +901,7 @@ void tweak_object(void) {
   char specs[50];
   char keyin;
 
-  int item = prompt_invent_item("Tweak which item? ", -1);
+  int item = prompt_invent_item("Tweak which item? ", -1, true, true, true, '\0', NULL);
   if (item == PROMPT_ABORT) {
     canned_msg(MSG_OK);
     return;
@@ -919,9 +917,8 @@ void tweak_object(void) {
       item_name(you.inv[item], DESC_INVENTORY_EQUIP, info);
       mpr(info, 0, 0);
 
-      mpr("a - plus  b - plus2  c - special  d - quantity  ESC - exit",
-          MSGCH_PROMPT);
-      mpr("Which field? ", MSGCH_PROMPT);
+      mpr("a - plus  b - plus2  c - special  d - quantity  ESC - exit", MSGCH_PROMPT, 0);
+      mpr("Which field? ", MSGCH_PROMPT, 0);
 
       keyin = tolower(get_ch());
 
@@ -953,7 +950,7 @@ void tweak_object(void) {
 
     mpr(info, 0, 0);
 
-    mpr("New value? ", MSGCH_PROMPT);
+    mpr("New value? ", MSGCH_PROMPT, 0);
     get_input_line(specs, sizeof(specs));
 
     if (specs[0] == '\0')
@@ -1019,7 +1016,7 @@ void stethoscope(int mwh) {
   if (mwh != RANDOM_MONSTER)
     i = mwh;
   else {
-    mpr("Which monster?", MSGCH_PROMPT);
+    mpr("Which monster?", MSGCH_PROMPT, 0);
 
     direction(stth);
 
@@ -1039,12 +1036,12 @@ void stethoscope(int mwh) {
                env.cloud[env.cgrid[steth_x][steth_y]].type,
                env.cloud[env.cgrid[steth_x][steth_y]].decay);
 
-      mpr(info, MSGCH_DIAGNOSTICS);
+      mpr(info, MSGCH_DIAGNOSTICS, 0);
     }
 
     if (mgrd[steth_x][steth_y] == NON_MONSTER) {
       snprintf(info, INFO_SIZE, "item grid = %d", igrd[steth_x][steth_y]);
-      mpr(info, MSGCH_DIAGNOSTICS);
+      mpr(info, MSGCH_DIAGNOSTICS, 0);
       return;
     }
 
@@ -1060,7 +1057,7 @@ void stethoscope(int mwh) {
             : (menv[i].attitude == ATT_NEUTRAL) ? "neutral"
                                                 : "unknown alignment"));
 
-  mpr(info, MSGCH_DIAGNOSTICS);
+  mpr(info, MSGCH_DIAGNOSTICS, 0);
 
   // print stats and other info
   snprintf(info, INFO_SIZE,
@@ -1070,7 +1067,7 @@ void stethoscope(int mwh) {
            menv[i].speed, menv[i].speed_increment, menv[i].number,
            menv[i].flags);
 
-  mpr(info, MSGCH_DIAGNOSTICS);
+  mpr(info, MSGCH_DIAGNOSTICS, 0);
 
   // print behaviour information
 
@@ -1100,7 +1097,7 @@ void stethoscope(int mwh) {
 
            menv[i].target_x, menv[i].target_y);
 
-  mpr(info, MSGCH_DIAGNOSTICS);
+  mpr(info, MSGCH_DIAGNOSTICS, 0);
 
   // print resistances
   snprintf(info, INFO_SIZE, "resist: fire=%d cold=%d elec=%d pois=%d neg=%d",
@@ -1108,7 +1105,7 @@ void stethoscope(int mwh) {
            mons_res_elec(&menv[i]), mons_res_poison(&menv[i]),
            mons_res_negative_energy(&menv[i]));
 
-  mpr(info, MSGCH_DIAGNOSTICS);
+  mpr(info, MSGCH_DIAGNOSTICS, 0);
 
   // print enchantments
   strncpy(info, "ench: ", INFO_SIZE);
@@ -1121,18 +1118,18 @@ void stethoscope(int mwh) {
     if (strlen(info) <= 70)
       strncat(info, " ", INFO_SIZE);
     else if (j < 5) {
-      mpr(info, MSGCH_DIAGNOSTICS);
+      mpr(info, MSGCH_DIAGNOSTICS, 0);
       strncpy(info, "ench: ", INFO_SIZE);
     }
   }
 
-  mpr(info, MSGCH_DIAGNOSTICS);
+  mpr(info, MSGCH_DIAGNOSTICS, 0);
 
   if (menv[i].type == MONS_PLAYER_GHOST ||
       menv[i].type == MONS_PANDEMONIUM_DEMON) {
     snprintf(info, INFO_SIZE, "Ghost damage: %d; brand: %d",
              ghost.values[GVAL_DAMAGE], ghost.values[GVAL_BRAND]);
-    mpr(info, MSGCH_DIAGNOSTICS);
+    mpr(info, MSGCH_DIAGNOSTICS, 0);
   }
 } // end stethoscope()
 #endif
@@ -1144,7 +1141,7 @@ void stethoscope(int mwh) {
 //
 //---------------------------------------------------------------
 static void dump_item(const char *name, int num, const struct item_def item) {
-  mpr(name, MSGCH_WARN);
+  mpr(name, MSGCH_WARN, 0);
 
   snprintf(
       info, INFO_SIZE,
@@ -1192,7 +1189,7 @@ void debug_item_scan(void) {
         // Check for invalid (zero quantity) items that are linked in
         if (!is_valid_item(mitm[obj])) {
           snprintf(info, INFO_SIZE, "Linked invalid item at (%d,%d)!", x, y);
-          mpr(info, MSGCH_WARN);
+          mpr(info, MSGCH_WARN, 0);
           item_name(mitm[obj], DESC_PLAIN, name);
           dump_item(name, obj, mitm[obj]);
         }
@@ -1201,7 +1198,7 @@ void debug_item_scan(void) {
         if (mitm[obj].x != x || mitm[obj].y != y) {
           snprintf(info, INFO_SIZE, "Item position incorrect at (%d,%d)!", x,
                    y);
-          mpr(info, MSGCH_WARN);
+          mpr(info, MSGCH_WARN, 0);
           item_name(mitm[obj], DESC_PLAIN, name);
           dump_item(name, obj, mitm[obj]);
         }
@@ -1211,7 +1208,7 @@ void debug_item_scan(void) {
         if (mitm[obj].flags & ISFLAG_DEBUG_MARK) {
           snprintf(info, INFO_SIZE, "Potential INFINITE STACK at (%d, %d)", x,
                    y);
-          mpr(info, MSGCH_WARN);
+          mpr(info, MSGCH_WARN, 0);
           break;
         }
 
@@ -1230,7 +1227,7 @@ void debug_item_scan(void) {
     // Don't check (-1,-1) player items or (0,0) monster items
     if ((mitm[i].x > 0 || mitm[i].y > 0) &&
         !(mitm[i].flags & ISFLAG_DEBUG_MARK)) {
-      mpr("Unlinked item:", MSGCH_WARN);
+      mpr("Unlinked item:", MSGCH_WARN, 0);
       dump_item(name, i, mitm[i]);
 
       snprintf(info, INFO_SIZE, "igrd(%d,%d) = %d", mitm[i].x, mitm[i].y,
@@ -1265,7 +1262,7 @@ void debug_item_scan(void) {
     if (strstr(name, "questionable") != NULL ||
         strstr(name, "eggplant") != NULL || strstr(name, "bola") != NULL ||
         strstr(name, "bugg") != NULL) {
-      mpr("Bad item:", MSGCH_WARN);
+      mpr("Bad item:", MSGCH_WARN, 0);
       dump_item(name, i, mitm[i]);
     } else if ((mitm[i].base_type == OBJ_WEAPONS &&
                 (abs(mitm[i].plus) > 30 || abs(mitm[i].plus2) > 30 ||
@@ -1280,7 +1277,7 @@ void debug_item_scan(void) {
                    (abs(mitm[i].plus) > 25 || (!is_random_artefact(mitm[i]) &&
                                                mitm[i].sub_type != ARM_HELMET &&
                                                mitm[i].special >= 30)))) {
-      mpr("Bad plus or special value:", MSGCH_WARN);
+      mpr("Bad plus or special value:", MSGCH_WARN, 0);
       dump_item(name, i, mitm[i]);
     }
   }
@@ -1299,13 +1296,13 @@ void debug_item_scan(void) {
     moname(monster->type, true, DESC_PLAIN, name);
 
     if (strcmp(name, "program bug") == 0) {
-      mpr("Program bug detected!", MSGCH_WARN);
+      mpr("Program bug detected!", MSGCH_WARN, 0);
 
       snprintf(info, INFO_SIZE,
                "Buggy monster detected: monster #%d; position (%d,%d)", i,
                monster->x, monster->y);
 
-      mpr(info, MSGCH_WARN);
+      mpr(info, MSGCH_WARN, 0);
     }
   }
 }
@@ -1321,9 +1318,9 @@ void debug_add_skills(void) {
   int skill = debug_prompt_for_skill("Which skill (by name)? ");
 
   if (skill == -1)
-    mpr("That skill doesn't seem to exist.");
+    mpr("That skill doesn't seem to exist.", 0, 0);
   else {
-    mpr("Exercising...");
+    mpr("Exercising...", 0, 0);
     exercise(skill, 100);
   }
 } // end debug_add_skills()
@@ -1339,7 +1336,7 @@ void debug_set_skills(void) {
   int skill = debug_prompt_for_skill("Which skill (by name)? ");
 
   if (skill == -1)
-    mpr("That skill doesn't seem to exist.");
+    mpr("That skill doesn't seem to exist.", 0, 0);
   else {
     mpr(skill_name(skill));
     int amount = debug_prompt_for_int("To what level? ", true);
@@ -1460,7 +1457,7 @@ bool debug_add_mutation(void) {
   }
 
   if (mutation == -1)
-    mpr("I can't warp you that way!");
+    mpr("I can't warp you that way!", 0, 0);
   else {
     snprintf(info, INFO_SIZE, "Found: %s", mutation_name(mutation, 1));
     mpr(info, 0, 0);
@@ -1516,7 +1513,7 @@ void debug_get_religion(void) {
   }
 
   if (god == -1)
-    mpr("That god doesn't seem to be taking followers today.");
+    mpr("That god doesn't seem to be taking followers today.", 0, 0);
   else {
     grd[you.x_pos][you.y_pos] = 179 + god;
     god_pitch(god);
@@ -1525,7 +1522,7 @@ void debug_get_religion(void) {
 #endif
 
 void error_message_to_player(void) {
-  mpr("Oh dear. There appears to be a bug in the program.");
-  mpr("I suggest you leave this level then save as soon as possible.");
+  mpr("Oh dear. There appears to be a bug in the program.", 0, 0);
+  mpr("I suggest you leave this level then save as soon as possible.", 0, 0);
 
 } // end error_message_to_player()

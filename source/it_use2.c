@@ -49,7 +49,7 @@ bool potion_effect(char pot_eff, int pow) {
 
   switch (pot_eff) {
   case POT_HEALING:
-    mpr("You feel better.");
+    mpr("You feel better.", 0, 0);
     inc_hp(5 + random2(7), false);
 
     // only fix rot when healed to full
@@ -65,7 +65,7 @@ bool potion_effect(char pot_eff, int pow) {
     break;
 
   case POT_HEAL_WOUNDS:
-    mpr("You feel much better.");
+    mpr("You feel much better.", 0, 0);
     inc_hp(10 + random2avg(28, 3), false);
 
     // only fix rot when healed to full
@@ -83,9 +83,9 @@ bool potion_effect(char pot_eff, int pow) {
     bool were_mighty = (you.might > 0);
 
     if (!were_mighty)
-      mpr("You feel very mighty all of a sudden.");
+      mpr("You feel very mighty all of a sudden.", 0, 0);
     else {
-      mpr("You still feel pretty mighty.");
+      mpr("You still feel pretty mighty.", 0, 0);
       contaminate_player(1);
     }
 
@@ -121,7 +121,7 @@ bool potion_effect(char pot_eff, int pow) {
     mpr(info, 0, 0);
 
     if (!player_is_levitating())
-      mpr("You gently float upwards from the floor.");
+      mpr("You gently float upwards from the floor.", 0, 0);
 
     you.levitation += 25 + random2(pow);
 
@@ -157,7 +157,7 @@ bool potion_effect(char pot_eff, int pow) {
     snprintf(info, INFO_SIZE, "You %s the ability to move!",
              (you.paralysis) ? "still haven't" : "suddenly lose");
 
-    mpr(info, MSGCH_WARN);
+    mpr(info, MSGCH_WARN, 0);
 
     new_value = 2 + random2(6 + you.paralysis);
 
@@ -188,25 +188,25 @@ bool potion_effect(char pot_eff, int pow) {
 
   // carnivore check here? {dlb}
   case POT_PORRIDGE: // oatmeal - always gluggy white/grey?
-    mpr("That potion was really gluggy!");
+    mpr("That potion was really gluggy!", 0, 0);
     lessen_hunger(6000, true);
     break;
 
   case POT_DEGENERATION:
-    mpr("There was something very wrong with that liquid!");
+    mpr("There was something very wrong with that liquid!", 0, 0);
     lose_stat(STAT_RANDOM, 1 + random2avg(4, 2));
     break;
 
   // Don't generate randomly - should be rare and interesting
   case POT_DECAY:
     if (you.is_undead)
-      mpr("You feel terrible.");
+      mpr("You feel terrible.", 0, 0);
     else
       rot_player(10 + random2(10));
     break;
 
   case POT_WATER:
-    mpr("This tastes like water.");
+    mpr("This tastes like water.", 0, 0);
     // we should really separate thirst from hunger {dlb}
     // Thirst would just be annoying for the player, the
     // 20 points here doesn't represesent real food anyways -- bwr
@@ -215,16 +215,16 @@ bool potion_effect(char pot_eff, int pow) {
 
   case POT_EXPERIENCE:
     if (you.experience_level < 27) {
-      mpr("You feel more experienced!");
+      mpr("You feel more experienced!", 0, 0);
 
       you.experience = 1 + exp_needed(2 + you.experience_level);
       level_change();
     } else
-      mpr("A flood of memories washes over you.");
+      mpr("A flood of memories washes over you.", 0, 0);
     break; // I'll let this slip past robe of archmagi
 
   case POT_MAGIC:
-    mpr("You feel magical!");
+    mpr("You feel magical!", 0, 0);
     new_value = 5 + random2avg(19, 2);
 
     // increase intrinsic MP points
@@ -243,7 +243,7 @@ bool potion_effect(char pot_eff, int pow) {
     // still auto-identifies so we know what the effect is, but it
     // shouldn't require bringing up the descovery screen to do that -- bwr
     if (restore_stat(STAT_ALL, false) == false)
-      mpr("You feel refreshed.");
+      mpr("You feel refreshed.", 0, 0);
     break;
 
   case POT_BERSERK_RAGE:
@@ -251,7 +251,7 @@ bool potion_effect(char pot_eff, int pow) {
     break;
 
   case POT_CURE_MUTATION:
-    mpr("It has a very clean taste.");
+    mpr("It has a very clean taste.", 0, 0);
     for (i = 0; i < 7; i++) {
       if (random2(10) > i)
         delete_mutation(100);
@@ -259,7 +259,7 @@ bool potion_effect(char pot_eff, int pow) {
     break;
 
   case POT_MUTATION:
-    mpr("You feel extremely strange.");
+    mpr("You feel extremely strange.", 0, 0);
     for (i = 0; i < 3; i++) {
       mutate(100, false);
     }
@@ -279,10 +279,10 @@ void unwield_item(char unw) {
     if (is_fixed_artefact(you.inv[unw])) {
       switch (you.inv[unw].special) {
       case SPWPN_SINGING_SWORD:
-        mpr("The Singing Sword sighs.");
+        mpr("The Singing Sword sighs.", 0, 0);
         break;
       case SPWPN_WRATH_OF_TROG:
-        mpr("You feel less violent.");
+        mpr("You feel less violent.", 0, 0);
         break;
       case SPWPN_SCYTHE_OF_CURSES:
       case SPWPN_STAFF_OF_OLGREB:
@@ -308,7 +308,7 @@ void unwield_item(char unw) {
 
     if (brand != SPWPN_NORMAL) {
       char str_pass[ITEMNAME_SIZE];
-      in_name(unw, DESC_CAP_YOUR, str_pass);
+      in_name(unw, DESC_CAP_YOUR, str_pass, false);
       strcpy(info, str_pass);
 
       switch (brand) {
@@ -335,12 +335,12 @@ void unwield_item(char unw) {
         break;
 
       case SPWPN_PROTECTION:
-        mpr("You feel less protected.");
+        mpr("You feel less protected.", 0, 0);
         you.redraw_armour_class = 1;
         break;
 
       case SPWPN_VAMPIRICISM:
-        mpr("You feel the strange hunger wane.");
+        mpr("You feel the strange hunger wane.", 0, 0);
         break;
 
         /* case 8: draining
@@ -367,7 +367,7 @@ void unwield_item(char unw) {
       if (you.duration[DUR_WEAPON_BRAND]) {
         you.duration[DUR_WEAPON_BRAND] = 0;
         set_item_ego_type(you.inv[unw], OBJ_WEAPONS, SPWPN_NORMAL);
-        mpr("Your branding evaporates.");
+        mpr("Your branding evaporates.", 0, 0);
       }
     } // end if
   }
@@ -394,25 +394,25 @@ void unwear_armour(char unw) {
 
   switch (get_armour_ego_type(you.inv[unw])) {
   case SPARM_RUNNING:
-    mpr("You feel rather sluggish.");
+    mpr("You feel rather sluggish.", 0, 0);
     break;
 
   case SPARM_FIRE_RESISTANCE:
-    mpr("\"Was it this warm in here before?\"");
+    mpr("\"Was it this warm in here before?\"", 0, 0);
     break;
 
   case SPARM_COLD_RESISTANCE:
-    mpr("You catch a bit of a chill.");
+    mpr("You catch a bit of a chill.", 0, 0);
     break;
 
   case SPARM_POISON_RESISTANCE:
     if (!player_res_poison())
-      mpr("You feel less healthy.");
+      mpr("You feel less healthy.", 0, 0);
     break;
 
   case SPARM_SEE_INVISIBLE:
     if (!player_see_invis())
-      mpr("You feel less perceptive.");
+      mpr("You feel less perceptive.", 0, 0);
     break;
 
   case SPARM_DARKNESS: // I do not understand this {dlb}
@@ -433,7 +433,7 @@ void unwear_armour(char unw) {
     break;
 
   case SPARM_PONDEROUSNESS:
-    mpr("That put a bit of spring back into your step.");
+    mpr("That put a bit of spring back into your step.", 0, 0);
     // you.speed -= 2;
     break;
 
@@ -444,27 +444,27 @@ void unwear_armour(char unw) {
     break;
 
   case SPARM_MAGIC_RESISTANCE:
-    mpr("You feel less resistant to magic.");
+    mpr("You feel less resistant to magic.", 0, 0);
     break;
 
   case SPARM_PROTECTION:
-    mpr("You feel less protected.");
+    mpr("You feel less protected.", 0, 0);
     break;
 
   case SPARM_STEALTH:
-    mpr("You feel less stealthy.");
+    mpr("You feel less stealthy.", 0, 0);
     break;
 
   case SPARM_RESISTANCE:
-    mpr("You feel hot and cold all over.");
+    mpr("You feel hot and cold all over.", 0, 0);
     break;
 
   case SPARM_POSITIVE_ENERGY:
-    mpr("You feel vulnerable.");
+    mpr("You feel vulnerable.", 0, 0);
     break;
 
   case SPARM_ARCHMAGI:
-    mpr("You feel strangely numb.");
+    mpr("You feel strangely numb.", 0, 0);
     break;
   }
 

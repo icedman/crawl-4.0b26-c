@@ -1343,7 +1343,7 @@ int items(int allow_uniques, // not just true-false,
       if ((you.level_type != LEVEL_ABYSS &&
            you.level_type != LEVEL_PANDEMONIUM) &&
           one_chance_in(50)) {
-        icky = find_okay_unrandart(OBJ_ARMOUR);
+        icky = find_okay_unrandart(OBJ_ARMOUR, OBJ_RANDOM);
         if (icky != -1) {
           quant = 1;
           make_item_unrandart(mitm[p], icky);
@@ -1986,7 +1986,7 @@ int items(int allow_uniques, // not just true-false,
     if (item_level > 2 && you.level_type != LEVEL_ABYSS &&
         you.level_type != LEVEL_PANDEMONIUM &&
         random2(2000) <= 100 + (item_level * 3) && one_chance_in(20)) {
-      icky = find_okay_unrandart(OBJ_JEWELLERY);
+      icky = find_okay_unrandart(OBJ_JEWELLERY, OBJ_RANDOM);
 
       if (icky != -1) {
         quant = 1;
@@ -7728,7 +7728,7 @@ static void build_lake(unsigned char lake_type) // mv
   y1 = 5 + random2(GYM - 30);
   x2 = x1 + 4 + random2(16);
   y2 = y1 + 8 + random2(12);
-  // mpr("lake");
+  // mpr("lake", 0, 0);
 
   for (j = y1; j < y2; j++) {
     if (coinflip())

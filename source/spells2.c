@@ -82,7 +82,7 @@ unsigned char detect_items(int pow) {
   unsigned char items_found = 0;
   const int map_radius = 8 + random2(8) + pow;
 
-  mpr("You detect items!");
+  mpr("You detect items!", 0, 0);
 
   for (int i = you.x_pos - map_radius; i < you.x_pos + map_radius; i++) {
     for (int j = you.y_pos - map_radius; j < you.y_pos + map_radius; j++) {
@@ -105,7 +105,7 @@ unsigned char detect_creatures(int pow) {
   unsigned char creatures_found = 0;
   const int map_radius = 8 + random2(8) + pow;
 
-  mpr("You detect creatures!");
+  mpr("You detect creatures!", 0, 0);
 
   for (int i = you.x_pos - map_radius; i < you.x_pos + map_radius; i++) {
     for (int j = you.y_pos - map_radius; j < you.y_pos + map_radius; j++) {
@@ -194,7 +194,7 @@ int corpse_rot(int power) {
   }
 
   if (you.species != SP_MUMMY) // josh declares mummies cannot smell {dlb}
-    mpr("You smell decay.");
+    mpr("You smell decay.", 0, 0);
 
   // should make zombies decay into skeletons
 
@@ -260,11 +260,11 @@ int animate_dead(int power, int corps_beh, int corps_hit, int actual) {
     return number_raised;
 
   if (number_raised > 0) {
-    mpr("The dead are walking!");
+    mpr("The dead are walking!", 0, 0);
     // else
-    //   mpr("The dark energy consumes the dead!"); - no, this
+    //   mpr("The dark energy consumes the dead!", 0, 0); - no, this
     //  means that no corpses were found. Better to say:
-    //  mpr("You receive no reply.");
+    //  mpr("You receive no reply.", 0, 0);
     // jmf: Why do I have to get an uninformative message when some random
     // jmf: monster fails to do something?
     //  IMHO there's too much noise already.
@@ -284,7 +284,7 @@ int animate_a_corpse(int axps, int ayps, int corps_beh, int corps_hit,
     return 0;
   else if (raise_corpse(igrd[axps][ayps], axps, ayps, corps_beh, corps_hit, 1) >
            0) {
-    mpr("The dead are walking!");
+    mpr("The dead are walking!", 0, 0);
   }
 
   return 0;
@@ -327,7 +327,7 @@ void cast_twisted(int power, int corps_beh, int corps_hit) {
   unsigned char rotted = 0;
 
   if (igrd[you.x_pos][you.y_pos] == NON_ITEM) {
-    mpr("There's nothing here!");
+    mpr("There's nothing here!", 0, 0);
     return;
   }
 
@@ -353,7 +353,7 @@ void cast_twisted(int power, int corps_beh, int corps_hit) {
 
 #if DEBUG_DIAGNOSTICS
   snprintf(info, INFO_SIZE, "Mass for abomination: %d", total_mass);
-  mpr(info, MSGCH_DIAGNOSTICS);
+  mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
   // This is what the old statement pretty much boils down to,
@@ -365,13 +365,13 @@ void cast_twisted(int power, int corps_beh, int corps_hit) {
 
 #if DEBUG_DIAGNOSTICS
   snprintf(info, INFO_SIZE, "Mass including power bonus: %d", total_mass);
-  mpr(info, MSGCH_DIAGNOSTICS);
+  mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
   if (total_mass < 400 + roll_dice_num_size(2, 500) ||
       num_corpses < (coinflip() ? 3 : 2)) {
-    mpr("The spell fails.");
-    mpr("The corpses collapse into a pulpy mess.");
+    mpr("The spell fails.", 0, 0);
+    mpr("The corpses collapse into a pulpy mess.", 0, 0);
     return;
   }
 
@@ -389,9 +389,9 @@ void cast_twisted(int power, int corps_beh, int corps_hit) {
                            corps_hit, colour);
 
   if (mon == -1)
-    mpr("The corpses collapse into a pulpy mess.");
+    mpr("The corpses collapse into a pulpy mess.", 0, 0);
   else {
-    mpr("The heap of corpses melds into an agglomeration of writhing flesh!");
+    mpr("The heap of corpses melds into an agglomeration of writhing flesh!", 0, 0);
     if (type_resurr == MONS_ABOMINATION_LARGE) {
       menv[mon].hit_dice = 8 + total_mass / ((colour == LIGHTRED) ? 500
                                              : (colour == RED)    ? 1000
@@ -589,7 +589,7 @@ bool restore_stat(unsigned char which_stat, bool suppress_msg) {
 void turn_undead(int pow) {
   struct monsters *monster;
 
-  mpr("You attempt to repel the undead.");
+  mpr("You attempt to repel the undead.", 0, 0);
 
   for (int tu = 0; tu < MAX_MONSTERS; tu++) {
     monster = &menv[tu];
@@ -625,7 +625,7 @@ void turn_undead(int pow) {
 void holy_word(int pow) {
   struct monsters *monster;
 
-  mpr("You speak a Word of immense power!");
+  mpr("You speak a Word of immense power!", 0, 0);
 
   // doubt this will ever happen, but it's here as a safety -- bwr
   if (pow > 300)
@@ -662,7 +662,7 @@ void holy_word(int pow) {
 void cast_toxic_radiance(void) {
   struct monsters *monster;
 
-  mpr("You radiate a sickly green light!");
+  mpr("You radiate a sickly green light!", 0, 0);
 
   show_green = GREEN;
   viewwindow(1, false);
@@ -671,10 +671,10 @@ void cast_toxic_radiance(void) {
 
   // determine whether the player is hit by the radiance: {dlb}
   if (you.invis) {
-    mpr("The light passes straight through your body.");
+    mpr("The light passes straight through your body.", 0, 0);
   } else if (!player_res_poison()) {
-    mpr("You feel rather sick.");
-    poison_player(2);
+    mpr("You feel rather sick.", 0, 0);
+    poison_player(2, false);
   }
 
   // determine which monsters are hit by the radiance: {dlb}
@@ -709,7 +709,7 @@ void cast_refrigeration(int pow) {
 
   const dice_def dam_dice(3, 5 + pow / 10);
 
-  mpr("The heat is drained from your surroundings.");
+  mpr("The heat is drained from your surroundings.", 0, 0);
 
   show_green = LIGHTCYAN;
   viewwindow(1, false);
@@ -721,7 +721,7 @@ void cast_refrigeration(int pow) {
   hurted = check_your_resists(hurted, beam.flavour);
 
   if (hurted > 0) {
-    mpr("You feel very cold.");
+    mpr("You feel very cold.", 0, 0);
     ouch(hurted, 0, KILLED_BY_FREEZING);
 
     // Note: this used to be 12!... and it was also applied even if
@@ -768,7 +768,7 @@ void drain_life(int pow) {
   int hurted = 0;
   struct monsters *monster = 0; // NULL {dlb}
 
-  mpr("You draw life from your surroundings.");
+  mpr("You draw life from your surroundings.", 0, 0);
 
   // Incoming power to this function is skill in INVOCATIONS, so
   // we'll add an assert here to warn anyone who tries to use
@@ -817,7 +817,7 @@ void drain_life(int pow) {
     hp_gain = pow * 2;
 
   if (hp_gain) {
-    mpr("You feel life flooding into your body.");
+    mpr("You feel life flooding into your body.", 0, 0);
     inc_hp(hp_gain, false);
   }
 } // end drain_life()
@@ -829,7 +829,7 @@ int vampiric_drain(int pow) {
   struct dist vmove;
 
 dirc:
-  mpr("Which direction?", MSGCH_PROMPT);
+  mpr("Which direction?", MSGCH_PROMPT, 0);
   direction(vmove, DIR_DIR, TARG_ENEMY);
 
   if (!vmove.isValid) {
@@ -840,12 +840,12 @@ dirc:
   mgr = mgrd[you.x_pos + vmove.dx][you.y_pos + vmove.dy];
 
   if (vmove.dx == 0 && vmove.dy == 0) {
-    mpr("You can't do that.");
+    mpr("You can't do that.", 0, 0);
     goto dirc;
   }
 
   if (mgr == NON_MONSTER) {
-    mpr("There isn't anything there!");
+    mpr("There isn't anything there!", 0, 0);
     return -1;
   }
 
@@ -854,7 +854,7 @@ dirc:
   const int holy = mons_holiness(monster->type);
 
   if (holy == MH_UNDEAD || holy == MH_DEMONIC) {
-    mpr("Aaaarggghhhhh!");
+    mpr("Aaaarggghhhhh!", 0, 0);
     dec_hp(random2avg(39, 2) + 10, false);
     return -1;
   }
@@ -905,7 +905,7 @@ char burn_freeze(int pow, char flavour) {
     pow = 25;
 
   while (mgr == NON_MONSTER) {
-    mpr("Which direction?", MSGCH_PROMPT);
+    mpr("Which direction?", MSGCH_PROMPT, 0);
     direction(bmove, DIR_DIR, TARG_ENEMY);
 
     if (!bmove.isValid) {
@@ -922,7 +922,7 @@ char burn_freeze(int pow, char flavour) {
 
     // Yes, this is strange, but it does maintain the original behaviour
     if (mgr == NON_MONSTER) {
-      mpr("There isn't anything close enough!");
+      mpr("There isn't anything close enough!", 0, 0);
       return -1;
     }
   }
@@ -995,7 +995,7 @@ int summon_elemental(int pow, unsigned char restricted_type,
     numsc = ENCH_ABJ_VI;
 
   for (;;) {
-    mpr("Summon from material in which direction?", MSGCH_PROMPT);
+    mpr("Summon from material in which direction?", MSGCH_PROMPT, 0);
 
     direction(smove, DIR_DIR);
 
@@ -1010,9 +1010,9 @@ int summon_elemental(int pow, unsigned char restricted_type,
     targ_y = you.y_pos + dir_y;
 
     if (mgrd[targ_x][targ_y] != NON_MONSTER)
-      mpr("Not there!");
+      mpr("Not there!", 0, 0);
     else if (dir_x == 0 && dir_y == 0)
-      mpr("You can't summon an elemental from yourself!");
+      mpr("You can't summon an elemental from yourself!", 0, 0);
     else
       break;
   }
@@ -1075,7 +1075,7 @@ int summon_elemental(int pow, unsigned char restricted_type,
                                   targ_y, MHITYOU, 250);
 
     if (summ_success >= 0)
-      mpr("The elemental doesn't seem to appreciate being summoned.");
+      mpr("The elemental doesn't seem to appreciate being summoned.", 0, 0);
   } else {
     summ_success = create_monster(type_summoned, numsc, BEH_FRIENDLY, targ_x,
                                   targ_y, you.pet_target, 250);
@@ -1153,12 +1153,12 @@ void summon_scorpions(int pow) {
     if (random2(pow) <= 3) {
       if (create_monster(MONS_SCORPION, ENCH_ABJ_III, BEH_HOSTILE, you.x_pos,
                          you.y_pos, MHITYOU, 250) != -1) {
-        mpr("A scorpion appears. It doesn't look very happy.");
+        mpr("A scorpion appears. It doesn't look very happy.", 0, 0);
       }
     } else {
       if (create_monster(MONS_SCORPION, ENCH_ABJ_III, BEH_FRIENDLY, you.x_pos,
                          you.y_pos, you.pet_target, 250) != -1) {
-        mpr("A scorpion appears.");
+        mpr("A scorpion appears.", 0, 0);
       }
     }
   }
@@ -1173,34 +1173,34 @@ void summon_ice_beast_etc(int pow, int ibc) {
 
   switch (ibc) {
   case MONS_ICE_BEAST:
-    mpr("A chill wind blows around you.");
+    mpr("A chill wind blows around you.", 0, 0);
     break;
 
   case MONS_IMP:
-    mpr("A beastly little devil appears in a puff of flame.");
+    mpr("A beastly little devil appears in a puff of flame.", 0, 0);
     break;
 
   case MONS_WHITE_IMP:
-    mpr("A beastly little devil appears in a puff of frigid air.");
+    mpr("A beastly little devil appears in a puff of frigid air.", 0, 0);
     break;
 
   case MONS_SHADOW_IMP:
-    mpr("A shadowy apparition takes form in the air.");
+    mpr("A shadowy apparition takes form in the air.", 0, 0);
     break;
 
   case MONS_ANGEL:
-    mpr("You open a gate to the realm of Zin!");
+    mpr("You open a gate to the realm of Zin!", 0, 0);
     break;
 
   case MONS_DAEVA:
-    mpr("You are momentarily dazzled by a brilliant golden light.");
+    mpr("You are momentarily dazzled by a brilliant golden light.", 0, 0);
     break;
 
   default:
-    mpr("A demon appears!");
+    mpr("A demon appears!", 0, 0);
     if (random2(pow) < 4) {
       beha = BEH_HOSTILE;
-      mpr("It doesn't look very happy.");
+      mpr("It doesn't look very happy.", 0, 0);
     }
     break;
   }
@@ -1288,7 +1288,7 @@ void summon_undead(int pow) {
   int numsc = 1 + random2(pow) / 30 + random2(pow) / 30;
   numsc = stepdown_value(numsc, 2, 2, 6, 8); // see stuff.cc {dlb}
 
-  mpr("You call on the undead to aid you!");
+  mpr("You call on the undead to aid you!", 0, 0);
 
   for (int scount = 0; scount < numsc; scount++) {
     temp_rand = random2(25);
@@ -1300,12 +1300,12 @@ void summon_undead(int pow) {
     if (random2(pow) < 6) {
       if (create_monster(thing_called, ENCH_ABJ_V, BEH_HOSTILE, you.x_pos,
                          you.y_pos, MHITYOU, 250) != -1) {
-        mpr("You sense a hostile presence.");
+        mpr("You sense a hostile presence.", 0, 0);
       }
     } else {
       if (create_monster(thing_called, ENCH_ABJ_V, BEH_FRIENDLY, you.x_pos,
                          you.y_pos, you.pet_target, 250) != -1) {
-        mpr("An insubstantial figure forms in the air.");
+        mpr("An insubstantial figure forms in the air.", 0, 0);
       }
     }
   } // end for loop
@@ -1323,7 +1323,7 @@ void summon_things(int pow) {
   int numsc = 2 + (random2(pow) / 10) + (random2(pow) / 10);
 
   if (one_chance_in(3) && !lose_stat(STAT_INTELLIGENCE, 1, true))
-    mpr("Your call goes unanswered.");
+    mpr("Your call goes unanswered.", 0, 0);
   else {
     numsc = stepdown_value(numsc, 2, 2, 6, -1);
 

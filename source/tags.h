@@ -35,7 +35,7 @@ void marshallShort(struct tagHeader th, short data);
 void marshallLong(struct tagHeader th, long data);
 void marshallFloat(struct tagHeader th, float data);
 void marshallBoolean(struct tagHeader th, bool data);
-void marshallString(struct tagHeader th, char *data, int maxSize = 0);
+void marshallString(struct tagHeader th, char *data, int maxSize /* = 0 */);
 
 // last updated 22jan2001 {gdl}
 /* ***********************************************************************
@@ -55,7 +55,7 @@ time_t parse_date_string(char[20]);
 /* ***********************************************************************
  * called from: acr
  * *********************************************************************** */
-void tag_init(long largest_tag = 50000);
+void tag_init(long largest_tag /* = 50000 */);
 
 // last updated 22jan2001 {gdl}
 /* ***********************************************************************

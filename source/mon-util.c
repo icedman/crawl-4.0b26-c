@@ -358,7 +358,7 @@ bool check_mons_resist_magic(struct monsters *monster, int pow) {
   snprintf(info, INFO_SIZE, "Power: %d, monster's MR: %d, target: %d, roll: %d",
            pow, mrs, mrchance, mrch2);
 
-  mpr(info, MSGCH_DIAGNOSTICS);
+  mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
   return ((mrch2 < mrchance) ? true : false);
@@ -1304,7 +1304,7 @@ int mons_del_ench(struct monsters *mon, unsigned int ench, unsigned int ench2,
 
   if (ench == ENCH_FEAR) {
     if (!quiet)
-      simple_monster_message(mon, " seems to regain its courage.");
+      simple_monster_message(mon, " seems to regain its courage.", MSGCH_PLAIN, 0);
 
     // reevaluate behaviour
     behaviour_event(mon, ME_EVAL);
@@ -1312,7 +1312,7 @@ int mons_del_ench(struct monsters *mon, unsigned int ench, unsigned int ench2,
 
   if (ench == ENCH_CONFUSION) {
     if (!quiet)
-      simple_monster_message(mon, " seems less confused.");
+      simple_monster_message(mon, " seems less confused.", MSGCH_PLAIN, 0);
 
     // reevaluate behaviour
     behaviour_event(mon, ME_EVAL);
@@ -1334,7 +1334,7 @@ int mons_del_ench(struct monsters *mon, unsigned int ench, unsigned int ench2,
 
   if (ench == ENCH_CHARM) {
     if (!quiet)
-      simple_monster_message(mon, " is no longer charmed.");
+      simple_monster_message(mon, " is no longer charmed.", MSGCH_PLAIN, 0);
 
     // reevaluate behaviour
     behaviour_event(mon, ME_EVAL);
@@ -1342,22 +1342,22 @@ int mons_del_ench(struct monsters *mon, unsigned int ench, unsigned int ench2,
 
   if (ench == ENCH_BACKLIGHT_I) {
     if (!quiet)
-      simple_monster_message(mon, " stops glowing.");
+      simple_monster_message(mon, " stops glowing.", MSGCH_PLAIN, 0);
   }
 
   if (ench == ENCH_STICKY_FLAME_I || ench == ENCH_YOUR_STICKY_FLAME_I) {
     if (!quiet)
-      simple_monster_message(mon, " stops burning.");
+      simple_monster_message(mon, " stops burning.", MSGCH_PLAIN, 0);
   }
 
   if (ench == ENCH_POISON_I || ench == ENCH_YOUR_POISON_I) {
     if (!quiet)
-      simple_monster_message(mon, " looks more healthy.");
+      simple_monster_message(mon, " looks more healthy.", MSGCH_PLAIN, 0);
   }
 
   if (ench == ENCH_YOUR_ROT_I) {
     if (!quiet)
-      simple_monster_message(mon, " is no longer rotting.");
+      simple_monster_message(mon, " is no longer rotting.", MSGCH_PLAIN, 0);
   }
 
   return (ret_val);

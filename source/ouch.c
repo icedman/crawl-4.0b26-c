@@ -83,14 +83,14 @@ int check_your_resists(int hurted, int flavour) {
 
 #if DEBUG_DIAGNOSTICS
   snprintf(info, INFO_SIZE, "checking resistance: flavour=%d", flavour);
-  mpr(info, MSGCH_DIAGNOSTICS);
+  mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
   if (flavour == BEAM_FIRE || flavour == BEAM_LAVA ||
       flavour == BEAM_HELLFIRE || flavour == BEAM_EXPLOSION ||
       flavour == BEAM_FRAG) {
     if (you.duration[DUR_CONDENSATION_SHIELD] > 0) {
-      mpr("Your icy shield dissipates!", MSGCH_DURATION);
+      mpr("Your icy shield dissipates!", MSGCH_DURATION, 0);
       you.duration[DUR_CONDENSATION_SHIELD] = 0;
       you.redraw_armour_class = 1;
     }
@@ -103,7 +103,7 @@ int check_your_resists(int hurted, int flavour) {
       canned_msg(MSG_YOU_RESIST);
       hurted /= (1 + (resist * resist));
     } else if (resist < 0) {
-      mpr("It burns terribly!");
+      mpr("It burns terribly!", 0, 0);
       hurted *= 15;
       hurted /= 10;
     }
@@ -115,7 +115,7 @@ int check_your_resists(int hurted, int flavour) {
       canned_msg(MSG_YOU_RESIST);
       hurted /= (1 + (resist * resist));
     } else if (resist < 0) {
-      mpr("You feel a terrible chill!");
+      mpr("You feel a terrible chill!", 0, 0);
       hurted *= 15;
       hurted /= 10;
     }
@@ -149,7 +149,7 @@ int check_your_resists(int hurted, int flavour) {
     if (!resist)
       poison_player(6 + random2(3), true);
     else {
-      mpr("You partially resist.");
+      mpr("You partially resist.", 0, 0);
       hurted /= 2;
 
       if (!you.is_undead)
@@ -171,10 +171,10 @@ int check_your_resists(int hurted, int flavour) {
     resist = player_res_cold();
 
     if (resist > 0) {
-      mpr("You partially resist.");
+      mpr("You partially resist.", 0, 0);
       hurted /= 2;
     } else if (resist < 0) {
-      mpr("You feel a painful chill!");
+      mpr("You feel a painful chill!", 0, 0);
       hurted *= 13;
       hurted /= 10;
     }
@@ -184,10 +184,10 @@ int check_your_resists(int hurted, int flavour) {
     resist = player_res_fire();
 
     if (resist > 1) {
-      mpr("You partially resist.");
+      mpr("You partially resist.", 0, 0);
       hurted /= (1 + resist);
     } else if (resist < 0) {
-      mpr("It burns terribly!");
+      mpr("It burns terribly!", 0, 0);
       hurted *= 15;
       hurted /= 10;
     }
@@ -220,7 +220,7 @@ void splash_with_acid(char acid_strength) {
   }
 
   if (dam) {
-    mpr("The acid burns!");
+    mpr("The acid burns!", 0, 0);
     ouch(dam, 0, KILLED_BY_ACID);
   }
 } // end splash_with_acid()
@@ -252,7 +252,7 @@ void item_corrode(char itco) {
   // early return for "oRC and cloak/preservation {dlb}:
   if (wearing_amulet(AMU_RESIST_CORROSION) && !one_chance_in(10)) {
 #if DEBUG_DIAGNOSTICS
-    mpr("Amulet protects.", MSGCH_DIAGNOSTICS);
+    mpr("Amulet protects.", MSGCH_DIAGNOSTICS, 0);
 #endif
     return;
   }
@@ -349,7 +349,7 @@ void scrolls_burn(char burn_strength, char target_class) {
 
   if (wearing_amulet(AMU_CONSERVATION) && !one_chance_in(10)) {
 #if DEBUG_DIAGNOSTICS
-    mpr("Amulet conserves.", MSGCH_DIAGNOSTICS);
+    mpr("Amulet conserves.", MSGCH_DIAGNOSTICS, 0);
 #endif
     return;
   }
@@ -375,18 +375,18 @@ void scrolls_burn(char burn_strength, char target_class) {
 
   if (burn_no == 1) {
     if (target_class == OBJ_SCROLLS)
-      mpr("A scroll you are carrying catches fire!");
+      mpr("A scroll you are carrying catches fire!", 0, 0);
     else if (target_class == OBJ_POTIONS)
-      mpr("A potion you are carrying freezes and shatters!");
+      mpr("A potion you are carrying freezes and shatters!", 0, 0);
     else if (target_class == OBJ_FOOD)
-      mpr("Some of your food is covered with spores!");
+      mpr("Some of your food is covered with spores!", 0, 0);
   } else if (burn_no > 1) {
     if (target_class == OBJ_SCROLLS)
-      mpr("Some of the scrolls you are carrying catch fire!");
+      mpr("Some of the scrolls you are carrying catch fire!", 0, 0);
     else if (target_class == OBJ_POTIONS)
-      mpr("Some of the potions you are carrying freeze and shatter!");
+      mpr("Some of the potions you are carrying freeze and shatter!", 0, 0);
     else if (target_class == OBJ_FOOD)
-      mpr("Some of your food is covered with spores!");
+      mpr("Some of your food is covered with spores!", 0, 0);
   }
   /* burn_no could be 0 */
 }
@@ -403,7 +403,7 @@ void lose_level(void) {
 
   snprintf(info, INFO_SIZE, "You are now a level %d %s!", you.experience_level,
            you.class_name);
-  mpr(info, MSGCH_WARN);
+  mpr(info, MSGCH_WARN, 0);
 
   // Constant value to avoid grape jelly trick... see level_change() for
   // where these HPs and MPs are given back.  -- bwr
@@ -430,7 +430,7 @@ void drain_exp(void) {
   }
 
   if (protection >= 3 || you.is_undead) {
-    mpr("You fully resist.");
+    mpr("You fully resist.", 0, 0);
     return;
   }
 
@@ -449,12 +449,12 @@ void drain_exp(void) {
   exp_drained /= 100;
 
   if (protection > 0) {
-    mpr("You partially resist.");
+    mpr("You partially resist.", 0, 0);
     exp_drained -= (protection * exp_drained) / 3;
   }
 
   if (exp_drained > 0) {
-    mpr("You feel drained.");
+    mpr("You feel drained.", 0, 0);
     you.experience -= exp_drained;
     you.exp_available -= exp_drained;
 
@@ -463,7 +463,7 @@ void drain_exp(void) {
 
 #if DEBUG_DIAGNOSTICS
     snprintf(info, INFO_SIZE, "You lose %ld experience points.", exp_drained);
-    mpr(info, MSGCH_DIAGNOSTICS);
+    mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
     you.redraw_experience = 1;
@@ -487,7 +487,7 @@ void ouch(int dam, int death_source, char death_type, const char *aux) {
   if (dam > 300) {
     snprintf(info, INFO_SIZE, "Potential bug: Unexpectedly high damage = %d",
              dam);
-    mpr(info, MSGCH_DANGER);
+    mpr(info, MSGCH_DANGER, 0);
     return;
   }
 
@@ -525,11 +525,11 @@ void ouch(int dam, int death_source, char death_type, const char *aux) {
     // Even if we have low HP messages off, we'll still give a
     // big hit warning (in this case, a hit for half our HPs) -- bwr
     if (dam > 0 && you.hp_max <= dam * 2)
-      mpr("Ouch!  That really hurt!", MSGCH_DANGER);
+      mpr("Ouch!  That really hurt!", MSGCH_DANGER, 0);
 
     if (you.hp > 0 && Options.hp_warning &&
         you.hp <= (you.hp_max * Options.hp_warning) / 100) {
-      mpr("* * * LOW HITPOINT WARNING * * *", MSGCH_DANGER);
+      mpr("* * * LOW HITPOINT WARNING * * *", MSGCH_DANGER, 0);
     }
 
     if (you.hp > 0)
@@ -544,16 +544,16 @@ void ouch(int dam, int death_source, char death_type, const char *aux) {
 
 #if DEBUG_DIAGNOSTICS
       snprintf(info, INFO_SIZE, "Damage: %d; Hit points: %d", dam, you.hp);
-      mpr(info, MSGCH_DIAGNOSTICS);
+      mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif // DEBUG_DIAGNOSTICS
 
-      if (!yesno("Die?", false)) {
+      if (!yesno("Die?", false, true)) {
         set_hp(you.hp_max, false);
         return;
       }
 #else  // !def USE_OPTIONAL_WIZARD_DEATH
-      mpr("Since you're a debugger, I'll let you live.");
-      mpr("Be more careful next time, okay?");
+      mpr("Since you're a debugger, I'll let you live.", 0);
+      mpr("Be more careful next time, okay?", 0);
 
       set_hp(you.hp_max, false);
       return;
@@ -835,7 +835,7 @@ void end_game(struct scorefile_entry se) {
 
   // death message
   if (dead) {
-    mpr("You die...");    // insert player name here? {dlb}
+    mpr("You die...", 0, 0);    // insert player name here? {dlb}
     viewwindow(1, false); // don't do this for leaving/winning characters
   }
   more();
@@ -853,7 +853,7 @@ void end_game(struct scorefile_entry se) {
   clrscr();
 
   if (!dump_char("morgue.txt", !dead))
-    mpr("Char dump unsuccessful! Sorry about that.");
+    mpr("Char dump unsuccessful! Sorry about that.", 0, 0);
 #if DEBUG_DIAGNOSTICS
   // jmf: switched logic and moved "success" message to debug-only
   else

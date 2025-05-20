@@ -85,9 +85,9 @@ bool item_not_ident(const struct item_def item, unsigned long flags) {
   return (!(item.flags & flags));
 }
 
-void do_curse_item(struct item_def item) { item.self->flags |= ISFLAG_CURSED; }
+void do_curse_item(struct item_def item) { if (item.self) item.self->flags |= ISFLAG_CURSED; }
 
-void do_uncurse_item(struct item_def item) { item.self->flags &= (~ISFLAG_CURSED); }
+void do_uncurse_item(struct item_def item) { if (item.self) item.self->flags &= (~ISFLAG_CURSED); }
 
 void set_ident_flags(struct item_def item, unsigned long flags) {
   item.flags |= flags;
@@ -230,6 +230,7 @@ bool set_item_ego_type(struct item_def item, int item_type, int ego_type) {
   if (item.base_type == item_type && !is_random_artefact(item) &&
       !is_fixed_artefact(item)) {
     item.special = ego_type;
+    item.self->special = ego_type;
     return (true);
   }
 

@@ -118,7 +118,7 @@ void tag_followers(void) {
 #if DEBUG_DIAGNOSTICS
       snprintf(info, INFO_SIZE, "%s is marked for following.",
                ptr_monam(fmenv, DESC_CAP_THE));
-      mpr(info, MSGCH_DIAGNOSTICS);
+      mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
     }
   }
@@ -442,34 +442,34 @@ void canned_msg(unsigned char which_message) {
     break;
 
   case MSG_NOTHING_HAPPENS:
-    mpr("Nothing appears to happen.");
+    mpr("Nothing appears to happen.", 0, 0);
     break;
   case MSG_YOU_RESIST:
-    mpr("You resist.");
+    mpr("You resist.", 0, 0);
     break;
   case MSG_TOO_BERSERK:
-    mpr("You are too berserk!");
+    mpr("You are too berserk!", 0, 0);
     break;
   case MSG_NOTHING_CARRIED:
-    mpr("You aren't carrying anything.");
+    mpr("You aren't carrying anything.", 0, 0);
     break;
   case MSG_CANNOT_DO_YET:
-    mpr("You can't do that yet.");
+    mpr("You can't do that yet.", 0, 0);
     break;
   case MSG_OK:
-    mpr("Okay, then.");
+    mpr("Okay, then.", 0);
     break;
   case MSG_UNTHINKING_ACT:
-    mpr("Why would you want to do that?");
+    mpr("Why would you want to do that?", 0, 0);
     break;
   case MSG_SPELL_FIZZLES:
-    mpr("The spell fizzles.");
+    mpr("The spell fizzles.", 0, 0);
     break;
   case MSG_HUH:
-    mpr("Huh?");
+    mpr("Huh?", 0, 0);
     break;
   case MSG_EMPTY_HANDED:
-    mpr("You are now empty-handed.");
+    mpr("You are now empty-handed.", 0, 0);
     break;
   }
 
@@ -482,7 +482,7 @@ bool yesno(const char *str, bool safe, bool clear_after) {
   unsigned char tmp;
 
   for (;;) {
-    mpr(str, MSGCH_PROMPT);
+    mpr(str, MSGCH_PROMPT, 0);
 
     tmp = (unsigned char)getch();
 
@@ -499,7 +499,7 @@ bool yesno(const char *str, bool safe, bool clear_after) {
     else if (tmp == 'Y')
       return true;
     else
-      mpr("[Y]es or [N]o only, please.");
+      mpr("[Y]es or [N]o only, please.", 0);
   }
 } // end yesno()
 

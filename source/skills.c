@@ -353,7 +353,7 @@ static void exercise2(char exsk) {
   #if DEBUG_DIAGNOSTICS
       snprintf( info, INFO_SIZE, "Exercised %s * %d for %d xp.",
                skill_name(exsk), skill_inc, skill_change );
-      mpr( info, MSGCH_DIAGNOSTICS );
+      mpr(info, MSGCH_DIAGNOSTICS, 0);
   #endif
   */
 
@@ -362,7 +362,7 @@ static void exercise2(char exsk) {
     strcpy(info, "Your ");
     strcat(info, skill_name(exsk));
     strcat(info, " skill increases!");
-    mpr(info, MSGCH_INTRINSIC_GAIN);
+    mpr(info, MSGCH_INTRINSIC_GAIN, 0);
 
     you.skills[exsk]++;
 
@@ -401,7 +401,7 @@ static void exercise2(char exsk) {
 
     if ((exsk == SK_SPELLCASTING) &&
         (you.skills[exsk] == 1 && best_spell == SK_SPELLCASTING)) {
-      mpr("You're starting to get the hang of this magic thing.");
+      mpr("You're starting to get the hang of this magic thing.", 0, 0);
     }
 
     if (best != old_best_skill || old_best_skill == exsk) {

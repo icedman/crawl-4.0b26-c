@@ -295,37 +295,37 @@ int main(int argc, char *argv[]) {
     // name is metioned, else the message might be confusing.
     switch (you.religion) {
     case GOD_ZIN:
-      simple_god_message(" says: Spread the light, my child.");
+      simple_god_message(" says: Spread the light, my child.", GOD_NO_GOD);
       break;
     case GOD_SHINING_ONE:
-      simple_god_message(" says: Smite the infidels!");
+      simple_god_message(" says: Smite the infidels!", GOD_NO_GOD);
       break;
     case GOD_KIKUBAAQUDGHA:
     case GOD_YREDELEMNUL:
     case GOD_NEMELEX_XOBEH:
-      simple_god_message(" says: Welcome...");
+      simple_god_message(" says: Welcome...", GOD_NO_GOD);
       break;
     case GOD_XOM:
       if (game_start)
-        simple_god_message(" says: A new plaything!");
+        simple_god_message(" says: A new plaything!", GOD_NO_GOD);
       break;
     case GOD_VEHUMET:
       god_speaks(you.religion, "Let it end in hellfire!");
       break;
     case GOD_OKAWARU:
-      simple_god_message(" says: Welcome, disciple.");
+      simple_god_message(" says: Welcome, disciple.", GOD_NO_GOD);
       break;
     case GOD_MAKHLEB:
       god_speaks(you.religion, "Blood and souls for Makhleb!");
       break;
     case GOD_SIF_MUNA:
-      simple_god_message(" whispers: I know many secrets...");
+      simple_god_message(" whispers: I know many secrets...", GOD_NO_GOD);
       break;
     case GOD_TROG:
-      simple_god_message(" says: Kill them all!");
+      simple_god_message(" says: Kill them all!", GOD_NO_GOD);
       break;
     case GOD_ELYVILON:
-      simple_god_message(" says: Go forth and aid the weak!");
+      simple_god_message(" says: Go forth and aid the weak!", GOD_NO_GOD);
       break;
     default:
       break;
@@ -374,7 +374,7 @@ static void handle_wizard_command(void) {
     mpr("If you continue, your game will not be scored!", MSGCH_WARN, 0);
 #endif
 
-    if (!yesno("Do you really want to enter wizard mode?", false))
+    if (!yesno("Do you really want to enter wizard mode?", false, true))
       return;
 
     you.wizard = true;
@@ -423,7 +423,7 @@ static void handle_wizard_command(void) {
 
   case 'v':
     // this command isn't very exciting... feel free to replace
-    i = prompt_invent_item("Value of which item?", -1);
+    i = prompt_invent_item("Value of which item?", -1, true, true, true, '\0', NULL);
     if (i == PROMPT_ABORT || !is_random_artefact(you.inv[i])) {
       canned_msg(MSG_OK);
       break;
@@ -434,7 +434,7 @@ static void handle_wizard_command(void) {
     break;
 
   case '+':
-    i = prompt_invent_item("Make an artefact out of which item?", -1);
+    i = prompt_invent_item("Make an artefact out of which item?", -1, true, true, true, '\0', NULL);
     if (i == PROMPT_ABORT) {
       canned_msg(MSG_OK);
       break;
@@ -1583,7 +1583,7 @@ get_keyin_again:
 
   case 'S':
   case CMD_SAVE_GAME:
-    if (yesno("Save game and exit?", false))
+    if (yesno("Save game and exit?", false, true))
       save_game(true);
     break;
 
@@ -1651,7 +1651,7 @@ get_keyin_again:
 #if 0
     // too annoying for regular diagnostics
     snprintf( info, INFO_SIZE, "stealth: %d", stealth );
-    mpr( info, MSGCH_DIAGNOSTICS );
+    mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
   if (you.special_wield != SPWLD_NONE)
@@ -1698,17 +1698,17 @@ get_keyin_again:
       ouch((((random2avg(9, 2) + 1) * you.time_taken) /
             (1 + (res_fire * res_fire))) /
                10,
-           0, KILLED_BY_BURNING);
+           0, KILLED_BY_BURNING, 0);
     }
 
     if (res_fire <= 0) {
       ouch(((random2avg(9, 2) + 1) * you.time_taken) / 10, 0,
-           KILLED_BY_BURNING);
+           KILLED_BY_BURNING, 0);
     }
 
     if (res_fire < 0) {
       ouch(((random2avg(9, 2) + 1) * you.time_taken) / 10, 0,
-           KILLED_BY_BURNING);
+           KILLED_BY_BURNING, 0);
     }
 
     if (you.duration[DUR_CONDENSATION_SHIELD] > 0) {
@@ -1783,7 +1783,7 @@ get_keyin_again:
     char str_pass[ITEMNAME_SIZE];
 
     set_item_ego_type(you.inv[wpn], OBJ_WEAPONS, SPWPN_NORMAL);
-    in_name(wpn, DESC_CAP_YOUR, str_pass);
+    in_name(wpn, DESC_CAP_YOUR, str_pass, false);
     strncpy(info, str_pass, INFO_SIZE);
 
     switch (temp_effect) {
@@ -1820,7 +1820,7 @@ get_keyin_again:
     }
 
     // you.attribute[ATTR_WEAPON_BRAND] = 0;
-    mpr(info, MSGCH_DURATION);
+    mpr(info, MSGCH_DURATION, 0);
     you.wield_change = true;
   }
 
@@ -1909,7 +1909,7 @@ get_keyin_again:
 
     if (player_res_cold() < 0) {
       mpr("You feel very cold.", 0, 0);
-      ouch(2 + random2avg(13, 2), 0, KILLED_BY_FREEZING);
+      ouch(2 + random2avg(13, 2), 0, KILLED_BY_FREEZING, 0);
     }
   } else if (you.duration[DUR_CONDENSATION_SHIELD] == 1) {
     you.duration[DUR_CONDENSATION_SHIELD] = 0;
@@ -1987,7 +1987,7 @@ get_keyin_again:
     // jmf: use you.max_hp instead? or would that be too evil?
     you.duration[DUR_INFECTED_SHUGGOTH_SEED] = 0;
     mpr("A horrible thing bursts from your chest!", MSGCH_WARN, 0);
-    ouch(1 + you.hp / 2, 0, KILLED_BY_SHUGGOTH);
+    ouch(1 + you.hp / 2, 0, KILLED_BY_SHUGGOTH, 0);
     make_shuggoth(you.x_pos, you.y_pos, 1 + you.hp / 2);
   }
 
@@ -2089,7 +2089,7 @@ get_keyin_again:
     you.confusing_touch--;
   else if (you.confusing_touch == 1) {
     snprintf(info, INFO_SIZE, "Your %s stop glowing.", your_hand(true));
-    mpr(info, MSGCH_DURATION);
+    mpr(info, MSGCH_DURATION, 0);
     you.confusing_touch = 0;
   }
 
@@ -2141,7 +2141,7 @@ get_keyin_again:
       you.rotting = 0;
     else if (random2(20) <= (you.rotting - 1)) {
       mpr("You feel your flesh rotting away.", MSGCH_WARN, 0);
-      ouch(1, 0, KILLED_BY_ROTTING);
+      ouch(1, 0, KILLED_BY_ROTTING, 0);
       rot_hp(1);
       you.rotting--;
     }
@@ -2155,7 +2155,7 @@ get_keyin_again:
   if (you.species == SP_GHOUL) {
     if (one_chance_in(400)) {
       mpr("You feel your flesh rotting away.", MSGCH_WARN, 0);
-      ouch(1, 0, KILLED_BY_ROTTING);
+      ouch(1, 0, KILLED_BY_ROTTING, 0);
       rot_hp(1);
 
       if (you.rotting > 0)
@@ -2168,19 +2168,19 @@ get_keyin_again:
   if (you.poison > 0) {
     if (random2(5) <= (you.poison - 1)) {
       if (you.poison > 10 && random2(you.poison) >= 8) {
-        ouch(random2(10) + 5, 0, KILLED_BY_POISON);
+        ouch(random2(10) + 5, 0, KILLED_BY_POISON, 0);
         mpr("You feel extremely sick.", MSGCH_DANGER, 0);
       } else if (you.poison > 5 && coinflip()) {
-        ouch((coinflip() ? 3 : 2), 0, KILLED_BY_POISON);
+        ouch((coinflip() ? 3 : 2), 0, KILLED_BY_POISON, 0);
         mpr("You feel very sick.", MSGCH_WARN, 0);
       } else {
         // the poison running through your veins.");
-        ouch(1, 0, KILLED_BY_POISON);
+        ouch(1, 0, KILLED_BY_POISON, 0);
         mpr("You feel sick.", 0, 0);
       }
 
       if ((you.hp == 1 && one_chance_in(3)) || one_chance_in(8))
-        reduce_poison_player(1);
+        reduce_poison_player(1, false);
     }
   }
 
@@ -2212,7 +2212,8 @@ get_keyin_again:
 
   // XXX: using an int tmp to fix the fact that hit_points_regeneration
   // is only an unsigned char and is thus likely to overflow. -- bwr
-  int tmp = static_cast<int>(you.hit_points_regeneration);
+  // int tmp = static_cast<int>(you.hit_points_regeneration);
+  int tmp = you.hit_points_regeneration;
 
   if (you.hp < you.hp_max && !you.disease && !you.deaths_door)
     tmp += player_regen();
@@ -2228,11 +2229,13 @@ get_keyin_again:
   }
 
   ASSERT(tmp >= 0 && tmp < 100);
-  you.hit_points_regeneration = static_cast<unsigned char>(tmp);
+  you.hit_points_regeneration = tmp;
+  // static_cast<unsigned char>(tmp);
 
   // XXX: Doing the same as the above, although overflow isn't an
   // issue with magic point regeneration, yet. -- bwr
-  tmp = static_cast<int>(you.magic_points_regeneration);
+  // tmp = static_cast<int>(you.magic_points_regeneration);
+  tmp = you.magic_points_regeneration;
 
   if (you.magic_points < you.max_magic_points)
     tmp += 7 + you.max_magic_points / 2;
@@ -2248,7 +2251,7 @@ get_keyin_again:
   }
 
   ASSERT(tmp >= 0 && tmp < 100);
-  you.magic_points_regeneration = static_cast<unsigned char>(tmp);
+  you.magic_points_regeneration = tmp; // static_cast<unsigned char>(tmp);
 
   viewwindow(1, true);
 
@@ -2281,7 +2284,7 @@ get_keyin_again:
 
       weird_colours(random2(256), wc);
       snprintf(info, INFO_SIZE, "The silver statue's eyes glow %s.", wc);
-      mpr(info, MSGCH_WARN);
+      mpr(info, MSGCH_WARN, 0);
 
       create_monster(
           summon_any_demon((coinflip() ? DEMON_COMMON : DEMON_LESSER)),
@@ -2314,7 +2317,7 @@ get_keyin_again:
 
     if (you.hunger <= 100) {
       mpr("You have starved to death.", MSGCH_FOOD, 0);
-      ouch(-9999, 0, KILLED_BY_STARVATION);
+      ouch(-9999, 0, KILLED_BY_STARVATION, 0);
     }
   }
 
@@ -2778,7 +2781,7 @@ break_out:
         merfolk_start_swimming();
       }
     } else if (targ_grid != DNGN_SHALLOW_WATER) {
-      bool enter = yesno("Do you really want to step there?", false);
+      bool enter = yesno("Do you really want to step there?", false, true);
 
       if (enter) {
         fall_into_a_pool(false, targ_grid);

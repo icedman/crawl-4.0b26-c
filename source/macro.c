@@ -394,7 +394,7 @@ void macro_add_query(void) {
   else if (input == 'm')
     keymap = false;
   else {
-    mpr("Aborting.");
+    mpr("Aborting.", 0, 0);
     return;
   }
 
@@ -404,7 +404,7 @@ void macro_add_query(void) {
   snprintf(info, INFO_SIZE,
            "Input %s trigger key: ", (keymap ? "keymap" : "macro"));
 
-  mpr(info, MSGCH_PROMPT);
+  mpr(info, MSGCH_PROMPT, 0);
   keyseq key = getch_mul();
 
   cprintf("%s" EOL, (vtostr(key)).c_str()); // echo key to screen
@@ -413,7 +413,7 @@ void macro_add_query(void) {
     snprintf(info, INFO_SIZE, "Current Action: %s",
              (vtostr(mapref[key])).c_str());
 
-    mpr(info, MSGCH_WARN);
+    mpr(info, MSGCH_WARN, 0);
     mpr("Do you wish to (r)edefine, (c)lear, or (a)bort?", MSGCH_PROMPT);
 
     input = getch();
@@ -422,16 +422,16 @@ void macro_add_query(void) {
 
     input = tolower(input);
     if (input == 'a' || input == ESCAPE) {
-      mpr("Aborting.");
+      mpr("Aborting.", 0, 0);
       return;
     } else if (input == 'c') {
-      mpr("Cleared.");
+      mpr("Cleared.", 0, 0);
       macro_del(mapref, key);
       return;
     }
   }
 
-  mpr("Input Macro Action: ", MSGCH_PROMPT);
+  mpr("Input Macro Action: ", MSGCH_PROMPT, 0);
 
   // Using getch_mul() here isn't very useful...  We'd like the
   // flexibility to define multicharacter macros without having

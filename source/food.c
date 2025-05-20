@@ -115,10 +115,10 @@ void set_hunger(int new_hunger_level, bool suppress_msg) {
 
 void weapon_switch(int targ) {
   if (targ == -1) {
-    mpr("You switch back to your bare hands.");
+    mpr("You switch back to your bare hands.", 0, 0);
   } else {
     char buff[80];
-    in_name(targ, DESC_NOCAP_A, buff);
+    in_name(targ, DESC_NOCAP_A, buff, 0);
 
     char let = index_to_letter(targ);
 
@@ -163,12 +163,12 @@ bool butchery(void) {
        you.mutation[MUT_CLAWS]);
 
   if (igrd[you.x_pos][you.y_pos] == NON_ITEM) {
-    mpr("There isn't anything here!");
+    mpr("There isn't anything here!", 0, 0);
     return (false);
   }
 
   if (player_is_levitating() && !wearing_amulet(AMU_CONTROLLED_FLIGHT)) {
-    mpr("You can't reach the floor from up here.");
+    mpr("You can't reach the floor from up here.", 0, 0);
     return (false);
   }
 
@@ -191,7 +191,7 @@ bool butchery(void) {
 
       // mv: check for berserk first
       if (you.berserker) {
-        mpr("You are too berserk to search for a butchering knife!");
+        mpr("You are too berserk to search for a butchering knife!", 0, 0);
         return (false);
       }
 
@@ -210,7 +210,7 @@ bool butchery(void) {
             // must be known to be uncursed weapon
             && you.inv[swap_slot].base_type == OBJ_WEAPONS &&
             item_known_uncursed(you.inv[swap_slot])) {
-          mpr("Switching to your swap slot weapon.");
+          mpr("Switching to your swap slot weapon.", 0, 0);
           wpn_switch = true;
           wield_weapon(true);
         }
@@ -220,7 +220,7 @@ bool butchery(void) {
       // call wield_weapon() in the "prompt the user" way...
       if (!wpn_switch) {
         // prompt for new weapon
-        mpr("What would you like to use?", MSGCH_PROMPT);
+        mpr("What would you like to use?", MSGCH_PROMPT, 0);
         wield_weapon(false);
 
         // let's see if the user did something...
@@ -259,9 +259,9 @@ bool butchery(void) {
   // Final checks and clue-giving...
   if (!barehand_butcher && you.equip[EQ_WEAPON] == -1) {
     if (you.equip[EQ_GLOVES] == -1)
-      mpr("What, with your bare hands?");
+      mpr("What, with your bare hands?", 0, 0);
     else
-      mpr("You can't use your claws with your gloves on!");
+      mpr("You can't use your claws with your gloves on!", 0, 0);
 
     // Switching back to avoid possible bug where player can use
     // this to switch weapons in zero time.
@@ -270,7 +270,7 @@ bool butchery(void) {
 
     return (false);
   } else if (!can_butcher) {
-    mpr("Maybe you should try using a sharper implement.");
+    mpr("Maybe you should try using a sharper implement.", 0, 0);
 
     // Switching back to avoid possible bug where player can use
     // this to switch weapons in zero time.
@@ -315,7 +315,7 @@ bool butchery(void) {
     it_name(igrd[you.x_pos][you.y_pos], DESC_NOCAP_A, str_pass);
     strcat(info, str_pass);
     strcat(info, "\?");
-    mpr(info, MSGCH_PROMPT);
+    mpr(info, MSGCH_PROMPT, 0);
 
     unsigned char keyin = getch();
 
@@ -336,9 +336,9 @@ bool butchery(void) {
     last_item = NON_ITEM;
 
     if (barehand_butcher)
-      mpr("You start tearing the corpse apart.");
+      mpr("You start tearing the corpse apart.", 0, 0);
     else
-      mpr("You start hacking away.");
+      mpr("You start hacking away.", 0, 0);
 
     if (you.duration[DUR_PRAYER] &&
         (you.religion == GOD_OKAWARU || you.religion == GOD_MAKHLEB ||
@@ -376,7 +376,7 @@ bool butchery(void) {
       it_name(o, DESC_NOCAP_A, str_pass);
       strcat(info, str_pass);
       strcat(info, "\?");
-      mpr(info, MSGCH_PROMPT);
+      mpr(info, MSGCH_PROMPT, 0);
 
       keyin = getch();
       if (keyin == 0) {
@@ -395,9 +395,9 @@ bool butchery(void) {
         item_got = o;
 
         if (barehand_butcher)
-          mpr("You start tearing the corpse apart.");
+          mpr("You start tearing the corpse apart.", 0, 0);
         else
-          mpr("You start hacking away.");
+          mpr("You start hacking away.", 0, 0);
 
         if (you.duration[DUR_PRAYER] &&
             (you.religion == GOD_OKAWARU || you.religion == GOD_MAKHLEB ||
@@ -439,7 +439,7 @@ bool butchery(void) {
     } // end "for k" loop
   }
 
-  mpr("There isn't anything to dissect here.");
+  mpr("There isn't anything to dissect here.", 0, 0);
 
   if (wpn_switch && !new_cursed)
     weapon_switch(old_weapon);
@@ -451,12 +451,12 @@ void eat_food(void) {
   int which_inventory_slot;
 
   if (you.is_undead == US_UNDEAD) {
-    mpr("You can't eat.");
+    mpr("You can't eat.", 0, 0);
     return;
   }
 
   if (you.hunger >= 11000) {
-    mpr("You're too full to eat anything.");
+    mpr("You're too full to eat anything.", 0, 0);
     return;
   }
 
@@ -481,7 +481,7 @@ void eat_food(void) {
   // this conditional can later be merged into food::can_ingest() when
   // expanded to handle more than just OBJ_FOOD 16mar200 {dlb}
   if (you.inv[which_inventory_slot].base_type != OBJ_FOOD) {
-    mpr("You can't eat that!");
+    mpr("You can't eat that!", 0, 0);
     return;
   }
 
@@ -534,10 +534,10 @@ static bool food_change(bool suppress_message) {
     if (suppress_message == false) {
       switch (you.hunger_state) {
       case HS_STARVING:
-        mpr("You are starving!", MSGCH_FOOD);
+        mpr("You are starving!", MSGCH_FOOD, 0);
         break;
       case HS_HUNGRY:
-        mpr("You are feeling hungry.", MSGCH_FOOD);
+        mpr("You are feeling hungry.", MSGCH_FOOD, 0);
         break;
       default:
         break;
@@ -599,7 +599,7 @@ static bool eat_from_floor(void) {
     it_name(o, DESC_NOCAP_A, str_pass);
     snprintf(info, INFO_SIZE, "Eat %s%s?",
              (mitm[o].quantity > 1) ? "one of " : "", str_pass);
-    mpr(info, MSGCH_PROMPT);
+    mpr(info, MSGCH_PROMPT, 0);
 
     unsigned char keyin = tolower(getch());
 
@@ -650,12 +650,12 @@ static void eat_chunk(int chunk_effect) {
   } else {
     switch (chunk_effect) {
     case CE_MUTAGEN_RANDOM:
-      mpr("This meat tastes really weird.");
+      mpr("This meat tastes really weird.", 0, 0);
       mutate(100);
       break;
 
     case CE_MUTAGEN_BAD:
-      mpr("This meat tastes *really* weird.");
+      mpr("This meat tastes *really* weird.", 0, 0);
       give_bad_mutation();
       break;
 
@@ -665,13 +665,13 @@ static void eat_chunk(int chunk_effect) {
       break;
 
     case CE_POISONOUS:
-      mpr("Yeeuch - this meat is poisonous!");
+      mpr("Yeeuch - this meat is poisonous!", 0, 0);
       poison_player(3 + random2(4));
       break;
 
     case CE_ROTTEN:
     case CE_CONTAMINATED:
-      mpr("There is something wrong with this meat.");
+      mpr("There is something wrong with this meat.", 0, 0);
       disease_player(50 + random2(100));
       break;
 
@@ -695,31 +695,31 @@ static void ghoul_eat_flesh(int chunk_effect) {
   bool healed = false;
 
   if (chunk_effect != CE_ROTTEN && chunk_effect != CE_CONTAMINATED) {
-    mpr("This raw flesh tastes good.");
+    mpr("This raw flesh tastes good.", 0, 0);
 
     if (!one_chance_in(5))
       healed = true;
 
     if (player_rotted() && !one_chance_in(3)) {
-      mpr("You feel more resilient.");
+      mpr("You feel more resilient.", 0, 0);
       unrot_hp(1);
     }
   } else {
     if (chunk_effect == CE_ROTTEN)
-      mpr("This rotting flesh tastes delicious!");
+      mpr("This rotting flesh tastes delicious!", 0, 0);
     else // CE_CONTAMINATED
-      mpr("This flesh tastes delicious!");
+      mpr("This flesh tastes delicious!", 0, 0);
 
     healed = true;
 
     if (player_rotted() && !one_chance_in(4)) {
-      mpr("You feel more resilient.");
+      mpr("You feel more resilient.", 0, 0);
       unrot_hp(1);
     }
   }
 
   if (you.strength < you.max_strength && one_chance_in(5)) {
-    mpr("You feel your strength returning.");
+    mpr("You feel your strength returning.", 0, 0);
     you.strength++;
     you.redraw_strength = 1;
   }
@@ -839,14 +839,14 @@ static void eating(unsigned char item_class, int item_type) {
 
     // next, let's take care of messaging {dlb}:
     if (how_carnivorous > 0 && carnivore_modifier < 0)
-      mpr("Blech - you need meat!");
+      mpr("Blech - you need meat!", 0, 0);
     else if (how_herbivorous > 0 && herbivore_modifier < 0)
-      mpr("Blech - you need greens!");
+      mpr("Blech - you need greens!", 0, 0);
 
     if (how_herbivorous < 1) {
       switch (item_type) {
       case FOOD_MEAT_RATION:
-        mpr("That meat ration really hit the spot!");
+        mpr("That meat ration really hit the spot!", 0, 0);
         break;
       case FOOD_BEEF_JERKY:
         strcpy(info, "That beef jerky was ");
@@ -862,7 +862,7 @@ static void eating(unsigned char item_class, int item_type) {
     if (how_carnivorous < 1) {
       switch (item_type) {
       case FOOD_BREAD_RATION:
-        mpr("That bread ration really hit the spot!");
+        mpr("That bread ration really hit the spot!", 0, 0);
         break;
       case FOOD_PEAR:
       case FOOD_APPLE:
@@ -875,10 +875,10 @@ static void eating(unsigned char item_class, int item_type) {
         mpr(info, 0, 0);
         break;
       case FOOD_CHOKO:
-        mpr("That choko was very bland.");
+        mpr("That choko was very bland.", 0, 0);
         break;
       case FOOD_SNOZZCUMBER:
-        mpr("That snozzcumber tasted truly putrid!");
+        mpr("That snozzcumber tasted truly putrid!", 0, 0);
         break;
       case FOOD_ORANGE:
         strcpy(info, "That orange was delicious!");
@@ -893,22 +893,22 @@ static void eating(unsigned char item_class, int item_type) {
         mpr(info, 0, 0);
         break;
       case FOOD_STRAWBERRY:
-        mpr("That strawberry was delicious!");
+        mpr("That strawberry was delicious!", 0, 0);
         break;
       case FOOD_RAMBUTAN:
-        mpr("That rambutan was delicious!");
+        mpr("That rambutan was delicious!", 0, 0);
         break;
       case FOOD_LEMON:
-        mpr("That lemon was rather sour... But delicious nonetheless!");
+        mpr("That lemon was rather sour... But delicious nonetheless!", 0, 0);
         break;
       case FOOD_GRAPE:
-        mpr("That grape was delicious!");
+        mpr("That grape was delicious!", 0, 0);
         break;
       case FOOD_SULTANA:
-        mpr("That sultana was delicious! (but very small)");
+        mpr("That sultana was delicious! (but very small)", 0, 0);
         break;
       case FOOD_LYCHEE:
-        mpr("That lychee was delicious!");
+        mpr("That lychee was delicious!", 0, 0);
         break;
       default:
         break;
@@ -917,10 +917,10 @@ static void eating(unsigned char item_class, int item_type) {
 
     switch (item_type) {
     case FOOD_HONEYCOMB:
-      mpr("That honeycomb was delicious.");
+      mpr("That honeycomb was delicious.", 0, 0);
       break;
     case FOOD_ROYAL_JELLY:
-      mpr("That royal jelly was delicious!");
+      mpr("That royal jelly was delicious!", 0, 0);
       restore_stat(STAT_ALL, false);
       break;
     case FOOD_PIZZA:
@@ -961,7 +961,7 @@ static void eating(unsigned char item_class, int item_type) {
       mpr(info, 0, 0);
       break;
     case FOOD_SAUSAGE:
-      mpr("That sausage was delicious!");
+      mpr("That sausage was delicious!", 0, 0);
       break;
     default:
       break;
@@ -1028,7 +1028,7 @@ static bool can_ingest(int what_isit, int kindof_thing, bool suppress_msg) {
       if (ur_carnivorous) {
         survey_says = false;
         if (!suppress_msg)
-          mpr("Sorry, you're a carnivore.");
+          mpr("Sorry, you're a carnivore.", 0, 0);
       } else
         survey_says = true;
       break;
@@ -1037,11 +1037,11 @@ static bool can_ingest(int what_isit, int kindof_thing, bool suppress_msg) {
       if (ur_herbivorous) {
         survey_says = false;
         if (!suppress_msg)
-          mpr("You can't eat raw meat!");
+          mpr("You can't eat raw meat!", 0, 0);
       } else if (!ur_chunkslover) {
         survey_says = false;
         if (!suppress_msg)
-          mpr("You aren't quite hungry enough to eat that!");
+          mpr("You aren't quite hungry enough to eat that!", 0, 0);
       } else
         survey_says = true;
       break;

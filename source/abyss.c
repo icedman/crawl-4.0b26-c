@@ -253,7 +253,7 @@ void area_shift(void)
 
   for (unsigned int mcount = 0; mcount < 15; mcount++) {
     mons_place(RANDOM_MONSTER, BEH_HOSTILE, MHITNOT, false, 1, 1, LEVEL_ABYSS,
-               PROX_AWAY_FROM_PLAYER); // PROX_ANYWHERE?
+               PROX_AWAY_FROM_PLAYER, 250); // PROX_ANYWHERE?
   }
 }
 

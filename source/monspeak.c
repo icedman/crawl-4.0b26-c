@@ -97,7 +97,7 @@ bool mons_speaks(struct monsters *monster) {
                        : " says something but you don't hear anything.");
     } // end switch silenced monster's behaviour
 
-    mpr(info, MSGCH_TALK);
+    mpr(info, MSGCH_TALK, 0);
     return true;
   } // end silenced monster
 
@@ -637,7 +637,7 @@ bool mons_speaks(struct monsters *monster) {
       case 1:
       case 2:
         strcat(info, " wildly gestures.");
-        mpr(info, MSGCH_MONSTER_SPELL);
+        mpr(info, MSGCH_MONSTER_SPELL, 0);
         if (coinflip())
           canned_msg(MSG_NOTHING_HAPPENS);
         else
@@ -648,7 +648,7 @@ bool mons_speaks(struct monsters *monster) {
       case 4:
       case 5:
         strcat(info, " mumbles some strange words.");
-        mpr(info, MSGCH_MONSTER_SPELL);
+        mpr(info, MSGCH_MONSTER_SPELL, 0);
         if (coinflip())
           canned_msg(MSG_NOTHING_HAPPENS);
         else
@@ -664,7 +664,7 @@ bool mons_speaks(struct monsters *monster) {
         break;
 
       case 8:
-        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL);
+        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL, 0);
 
         strcat(info, " becomes transparent for a moment.");
         msg_type = MSGCH_MONSTER_ENCHANT;
@@ -676,7 +676,7 @@ bool mons_speaks(struct monsters *monster) {
         break;
 
       case 10:
-        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL);
+        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL, 0);
 
         strcat(info, " glows brightly for a moment.");
         msg_type = MSGCH_MONSTER_ENCHANT;
@@ -699,7 +699,7 @@ bool mons_speaks(struct monsters *monster) {
 
       case 14:
         strcat(info, " casts a spell.");
-        mpr(info, MSGCH_MONSTER_SPELL);
+        mpr(info, MSGCH_MONSTER_SPELL, 0);
 
         strcpy(info, m_name);
         strcat(info, " becomes larger for a moment.");
@@ -708,7 +708,7 @@ bool mons_speaks(struct monsters *monster) {
 
       case 15:
         strcat(info, " casts a spell.");
-        mpr(info, MSGCH_MONSTER_SPELL);
+        mpr(info, MSGCH_MONSTER_SPELL, 0);
 
         strcpy(info, m_name);
         strcat(info, "'s fingertips starts to glow.");
@@ -727,7 +727,7 @@ bool mons_speaks(struct monsters *monster) {
 
       case 18:
         strcat(info, " casts a spell.");
-        mpr(info, MSGCH_MONSTER_SPELL);
+        mpr(info, MSGCH_MONSTER_SPELL, 0);
         canned_msg(MSG_YOU_RESIST);
         return (true);
       }
@@ -797,7 +797,7 @@ bool mons_speaks(struct monsters *monster) {
         break;
 
       case 9:
-        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL);
+        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL, 0);
 
         strcat(info, "'s eyes starts to glow with a red light. ");
         msg_type = MSGCH_MONSTER_ENCHANT;
@@ -811,7 +811,7 @@ bool mons_speaks(struct monsters *monster) {
         break;
 
       case 12:
-        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL);
+        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL, 0);
 
         strcat(info, " is suddenly surrounded by pale blue light.");
         msg_type = MSGCH_MONSTER_ENCHANT;
@@ -822,7 +822,7 @@ bool mons_speaks(struct monsters *monster) {
         break;
 
       case 14:
-        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL);
+        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL, 0);
 
         strcat(info, " is suddenly surrounded by pale green light.");
         msg_type = MSGCH_MONSTER_ENCHANT;
@@ -991,8 +991,8 @@ bool mons_speaks(struct monsters *monster) {
 
       case 12:
         strcat(info, " stares at you.");
-        mpr(info, MSGCH_MONSTER_SPELL);
-        mpr("You feel cold.", MSGCH_WARN);
+        mpr(info, MSGCH_MONSTER_SPELL, 0);
+        mpr("You feel cold.", MSGCH_WARN, 0);
         return (true);
 
       case 13:
@@ -1165,7 +1165,7 @@ bool mons_speaks(struct monsters *monster) {
 
       case 7:
         strcat(info, " points at you.");
-        mpr(info, MSGCH_MONSTER_SPELL);
+        mpr(info, MSGCH_MONSTER_SPELL, 0);
         canned_msg(MSG_YOU_RESIST);
         return (true);
 
@@ -1501,7 +1501,7 @@ bool mons_speaks(struct monsters *monster) {
         break;
 
       case 5:
-        simple_monster_message(monster, " casts a spell", MSGCH_MONSTER_SPELL);
+        simple_monster_message(monster, " casts a spell", MSGCH_MONSTER_SPELL, 0);
 
         strcat(info, "'s hands started to glow with soft light.");
         msg_type = MSGCH_MONSTER_ENCHANT;
@@ -1676,7 +1676,7 @@ bool mons_speaks(struct monsters *monster) {
         break;
 
       case 4:
-        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL);
+        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL, 0);
 
         strcat(info, " is surrounded with aura of power.");
         msg_type = MSGCH_MONSTER_ENCHANT;
@@ -1702,7 +1702,7 @@ bool mons_speaks(struct monsters *monster) {
         break;
 
       case 11:
-        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL);
+        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL, 0);
 
         strcat(info, " becomes transparent for a moment.");
         msg_type = MSGCH_MONSTER_ENCHANT;
@@ -1714,7 +1714,7 @@ bool mons_speaks(struct monsters *monster) {
         break;
 
       case 13:
-        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL);
+        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL, 0);
 
         strcat(info, "'s hands start to glow.");
         msg_type = MSGCH_MONSTER_ENCHANT;
@@ -1722,8 +1722,8 @@ bool mons_speaks(struct monsters *monster) {
 
       case 14:
         strcat(info, " screams, \"Ergichanteg reztahaw!\"");
-        mpr(info, MSGCH_MONSTER_SPELL);
-        mpr("You feel really bad.", MSGCH_WARN);
+        mpr(info, MSGCH_MONSTER_SPELL, 0);
+        mpr("You feel really bad.", MSGCH_WARN, 0);
         return (true);
 
       case 15:
@@ -1738,20 +1738,20 @@ bool mons_speaks(struct monsters *monster) {
 
       case 18:
         strcat(info, " gestures.");
-        mpr(info, MSGCH_MONSTER_SPELL);
-        mpr("You feel doomed.", MSGCH_WARN);
+        mpr(info, MSGCH_MONSTER_SPELL, 0);
+        mpr("You feel doomed.", MSGCH_WARN, 0);
         return (true);
 
       case 19:
         strcat(info, " gestures.");
-        mpr(info, MSGCH_MONSTER_SPELL);
-        mpr("You feel weakened.", MSGCH_WARN);
+        mpr(info, MSGCH_MONSTER_SPELL, 0);
+        mpr("You feel weakened.", MSGCH_WARN, 0);
         return (true);
 
       case 20:
         strcat(info, " throws some purple powder towards you.");
-        mpr(info, MSGCH_MONSTER_SPELL);
-        mpr("You feel cursed.", MSGCH_WARN);
+        mpr(info, MSGCH_MONSTER_SPELL, 0);
+        mpr("You feel cursed.", MSGCH_WARN, 0);
         return (true);
 
       case 21:
@@ -2027,8 +2027,8 @@ bool mons_speaks(struct monsters *monster) {
       case 11:
       case 12:
         strcat(info, " roars horribly.");
-        mpr(info, MSGCH_TALK);
-        mpr("You are afraid.", MSGCH_WARN);
+        mpr(info, MSGCH_TALK, 0);
+        mpr("You are afraid.", MSGCH_WARN, 0);
         return (true);
       }
       break; // end Xtahua
@@ -2055,20 +2055,20 @@ bool mons_speaks(struct monsters *monster) {
 
       case 5:
         strcat(info, " stares at you.");
-        mpr(info, MSGCH_MONSTER_SPELL);
-        mpr("You feel drained.", MSGCH_WARN);
+        mpr(info, MSGCH_MONSTER_SPELL, 0);
+        mpr("You feel drained.", MSGCH_WARN, 0);
         return (true);
 
       case 6:
         strcat(info, " stares at you.");
-        mpr(info, MSGCH_MONSTER_SPELL);
-        mpr("You feel weakened.", MSGCH_WARN);
+        mpr(info, MSGCH_MONSTER_SPELL, 0);
+        mpr("You feel weakened.", MSGCH_WARN, 0);
         return (true);
 
       case 7:
         strcat(info, " stares at you.");
-        mpr(info, MSGCH_MONSTER_SPELL);
-        mpr("You feel troubled.", MSGCH_WARN);
+        mpr(info, MSGCH_MONSTER_SPELL, 0);
+        mpr("You feel troubled.", MSGCH_WARN, 0);
         return (true);
 
       case 8:
@@ -2084,8 +2084,8 @@ bool mons_speaks(struct monsters *monster) {
 
       case 11:
         strcat(info, " casts a spell.");
-        mpr(info, MSGCH_MONSTER_SPELL);
-        mpr("Your equipment suddenly seems to weigh more.", MSGCH_WARN);
+        mpr(info, MSGCH_MONSTER_SPELL, 0);
+        mpr("Your equipment suddenly seems to weigh more.", MSGCH_WARN, 0);
         return (true);
 
       case 12:
@@ -2097,20 +2097,20 @@ bool mons_speaks(struct monsters *monster) {
 
       case 14:
         strcat(info, " casts a spell.");
-        mpr(info, MSGCH_MONSTER_SPELL);
+        mpr(info, MSGCH_MONSTER_SPELL, 0);
         canned_msg(MSG_YOU_RESIST);
         return (true);
 
       case 15:
         strcat(info, " casts a spell.");
-        mpr(info, MSGCH_MONSTER_SPELL);
-        mpr("Suddenly you are surrounded with pale green light.", MSGCH_WARN);
+        mpr(info, MSGCH_MONSTER_SPELL, 0);
+        mpr("Suddenly you are surrounded with pale green light.", MSGCH_WARN, 0);
         return (true);
 
       case 16:
         strcat(info, " casts a spell.");
-        mpr(info, MSGCH_MONSTER_SPELL);
-        mpr("You have terrible head-ache.", MSGCH_WARN);
+        mpr(info, MSGCH_MONSTER_SPELL, 0);
+        mpr("You have terrible head-ache.", MSGCH_WARN, 0);
         return (true);
 
       case 17:
@@ -2132,7 +2132,7 @@ bool mons_speaks(struct monsters *monster) {
         strcat(info, " says, \"You can never win.\"");
         break;
       case 23:
-        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL);
+        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL, 0);
 
         strcat(info, " speeds up.");
         msg_type = MSGCH_MONSTER_ENCHANT;
@@ -2142,7 +2142,7 @@ bool mons_speaks(struct monsters *monster) {
 
     case MONS_DEATH_COB:
       if (one_chance_in(2000)) {
-        mpr("The death cob makes a corny joke.", MSGCH_TALK);
+        mpr("The death cob makes a corny joke.", MSGCH_TALK, 0);
         return (true);
       }
       return (false);
@@ -2188,6 +2188,6 @@ bool mons_speaks(struct monsters *monster) {
     } // end monster->type - monster type switch
   } // end default
 
-  mpr(info, msg_type);
+  mpr(info, msg_type, 0);
   return true;
 } // end mons_speaks = end of routine

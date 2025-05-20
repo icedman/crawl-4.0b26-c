@@ -476,7 +476,7 @@ static void dump_inventory(bool show_prices) {
           if (is_valid_item(you.inv[j]) && you.inv[j].base_type == i) {
             APPEND_DESCRIPTION(" ");
 
-            in_name(j, DESC_INVENTORY_EQUIP, st_pass);
+            in_name(j, DESC_INVENTORY_EQUIP, st_pass, false);
             APPEND_DESCRIPTION(st_pass);
 
             inv_count--;
@@ -820,7 +820,7 @@ bool dump_char(const char fname[30], bool show_prices) // $$$ a try block?
 #if DEBUG_DIAGNOSTICS
   strcpy(info, "File name: ");
   strcat(info, file_name);
-  mpr(info, MSGCH_DIAGNOSTICS);
+  mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
   if (handle != NULL) {
@@ -844,7 +844,7 @@ bool dump_char(const char fname[30], bool show_prices) // $$$ a try block?
     fclose(handle);
     succeeded = true;
   } else
-    mpr("Error opening file.");
+    mpr("Error opening file.", 0, 0);
 
   return (succeeded);
 } // end dump_char()

@@ -49,7 +49,7 @@ void cast_selective_amnesia(bool force) {
   unsigned char keyin = 0;
 
   if (you.spell_no == 0)
-    mpr("You don't know any spells."); // re: sif muna {dlb}
+    mpr("You don't know any spells.", 0, 0); // re: sif muna {dlb}
   else {
     // query - conditional ordering is important {dlb}:
     for (;;) {
@@ -78,12 +78,12 @@ void cast_selective_amnesia(bool force) {
     const int slot = get_spell_slot_by_letter(keyin);
 
     if (spell == SPELL_NO_SPELL)
-      mpr("You don't know that spell.");
+      mpr("You don't know that spell.", 0, 0);
     else {
       if (!force && (you.religion != GOD_SIF_MUNA &&
                      random2(you.skills[SK_SPELLCASTING]) <
                          random2(spell_difficulty(spell)))) {
-        mpr("Oops! This spell sure is a blunt instrument.");
+        mpr("Oops! This spell sure is a blunt instrument.", 0, 0);
         forget_map(20 + random2(50));
       } else {
         ep_gain = spell_mana(spell);
@@ -92,7 +92,7 @@ void cast_selective_amnesia(bool force) {
         if (ep_gain > 0) {
           inc_mp(ep_gain, false);
           mpr("The spell releases its latent energy back to you as "
-              "it unravels.");
+              "it unravels.", 0, 0);
         }
       }
     }
@@ -128,7 +128,7 @@ bool remove_curse(bool suppress_msg) {
   // messaging output {dlb}:
   if (!suppress_msg) {
     if (success)
-      mpr("You feel as if something is helping you.");
+      mpr("You feel as if something is helping you.", 0, 0);
     else
       canned_msg(MSG_NOTHING_HAPPENS);
   }
@@ -155,7 +155,7 @@ bool detect_curse(bool suppress_msg) {
   // messaging output {dlb}:
   if (!suppress_msg) {
     if (success)
-      mpr("You sense the presence of curses on your possessions.");
+      mpr("You sense the presence of curses on your possessions.", 0, 0);
     else
       canned_msg(MSG_NOTHING_HAPPENS);
   }
@@ -168,7 +168,7 @@ bool cast_smiting(int power) {
   struct dist beam;
   struct monsters *monster = 0; // NULL {dlb}
 
-  mpr("Smite whom?", MSGCH_PROMPT);
+  mpr("Smite whom?", MSGCH_PROMPT, 0);
 
   direction(beam, DIR_TARGET, TARG_ENEMY);
 
@@ -201,7 +201,7 @@ bool airstrike(int power) {
   struct monsters *monster = 0; // NULL {dlb}
   int hurted = 0;
 
-  mpr("Strike whom?", MSGCH_PROMPT);
+  mpr("Strike whom?", MSGCH_PROMPT, 0);
 
   direction(beam, DIR_TARGET, TARG_ENEMY);
 
@@ -244,14 +244,14 @@ bool cast_bone_shards(int power) {
       you.inv[you.equip[EQ_WEAPON]].base_type != OBJ_CORPSES) {
     canned_msg(MSG_SPELL_FIZZLES);
   } else if (you.inv[you.equip[EQ_WEAPON]].sub_type != CORPSE_SKELETON)
-    mpr("The corpse collapses into a mass of pulpy flesh.");
+    mpr("The corpse collapses into a mass of pulpy flesh.", 0, 0);
   else if (spell_direction(spelld, beam) != -1) {
     // practical max of 100 * 15 + 3000 = 4500
     // actual max of    200 * 15 + 3000 = 6000
     power *= 15;
     power += mons_weight(you.inv[you.equip[EQ_WEAPON]].plus);
 
-    mpr("The skeleton explodes into sharp fragments of bone!");
+    mpr("The skeleton explodes into sharp fragments of bone!", 0, 0);
 
     dec_inv_item_quantity(you.equip[EQ_WEAPON], 1);
     zapping(ZAP_BONE_SHARDS, power, beam);
@@ -270,11 +270,11 @@ void sublimation(int power) {
       you.inv[you.equip[EQ_WEAPON]].sub_type != FOOD_CHUNK) {
     if (you.deaths_door) {
       mpr("A conflicting enchantment prevents the spell from "
-          "coming into effect.");
+          "coming into effect.", 0, 0);
     } else if (!enough_hp(2, true)) {
-      mpr("Your attempt to draw power from your own body fails.");
+      mpr("Your attempt to draw power from your own body fails.", 0, 0);
     } else {
-      mpr("You draw magical energy from your own body!");
+      mpr("You draw magical energy from your own body!", 0, 0);
 
       while (you.magic_points < you.max_magic_points && you.hp > 1) {
         inc_mp(1, false);
@@ -290,8 +290,8 @@ void sublimation(int power) {
       }
     }
   } else {
-    mpr("The chunk of flesh you are holding crumbles to dust.");
-    mpr("A flood of magical energy pours into your mind!");
+    mpr("The chunk of flesh you are holding crumbles to dust.", 0, 0);
+    mpr("A flood of magical energy pours into your mind!", 0, 0);
 
     inc_mp(7 + random2(7), false);
 
@@ -351,10 +351,10 @@ void simulacrum(int power) {
       strcat(info, "before you!");
       mpr(info, 0, 0);
     } else
-      mpr("You feel cold for a second.");
+      mpr("You feel cold for a second.", 0, 0);
   } else {
     mpr("You need to wield a piece of raw flesh for this spell "
-        "to be effective!");
+        "to be effective!", 0, 0);
   }
 } // end sublimation()
 
@@ -421,7 +421,7 @@ void dancing_weapon(int pow, bool force_hostile) {
   return;
 
 failed_spell:
-  mpr("Your weapon vibrates crazily for a second.");
+  mpr("Your weapon vibrates crazily for a second.", 0, 0);
 } // end dancing_weapon()
 
 static bool monster_on_level(int monster) {
@@ -495,25 +495,25 @@ bool allow_control_teleport(bool silent) {
 
   // Tell the player why if they have teleport control.
   if (!ret && you.attribute[ATTR_CONTROL_TELEPORT] && !silent)
-    mpr("A powerful magic prevents control of your teleportation.");
+    mpr("A powerful magic prevents control of your teleportation.", 0, 0);
 
   return ret;
 } // end allow_control_teleport()
 
 void you_teleport(void) {
   if (scan_randarts(RAP_PREVENT_TELEPORTATION))
-    mpr("You feel a weird sense of stasis.");
+    mpr("You feel a weird sense of stasis.", 0, 0);
   else if (you.duration[DUR_TELEPORT]) {
-    mpr("You feel strangely stable.");
+    mpr("You feel strangely stable.", 0, 0);
     you.duration[DUR_TELEPORT] = 0;
   } else {
-    mpr("You feel strangely unstable.");
+    mpr("You feel strangely unstable.", 0, 0);
 
     you.duration[DUR_TELEPORT] = 3 + random2(3);
 
     if (you.level_type == LEVEL_ABYSS && !one_chance_in(5)) {
       mpr("You have a feeling this translocation may take a while to kick "
-          "in...");
+          "in...", 0, 0);
       you.duration[DUR_TELEPORT] += 5 + random2(10);
     }
   }
@@ -527,7 +527,7 @@ void you_teleport2(bool allow_control, bool new_abyss_area) {
        allow_control_teleport());
 
   if (scan_randarts(RAP_PREVENT_TELEPORTATION)) {
-    mpr("You feel a strange sense of stasis.");
+    mpr("You feel a strange sense of stasis.", 0, 0);
     return;
   }
 
@@ -555,7 +555,7 @@ void you_teleport2(bool allow_control, bool new_abyss_area) {
 
   if (is_controlled) {
     mpr("You may choose your destination (press '.' or delete to select).");
-    mpr("Expect minor deviation.");
+    mpr("Expect minor deviation.", 0, 0);
     more();
 
     show_map(plox);
@@ -564,7 +564,7 @@ void you_teleport2(bool allow_control, bool new_abyss_area) {
 
 #if DEBUG_DIAGNOSTICS
     snprintf(info, INFO_SIZE, "Target square (%d,%d)", plox[0], plox[1]);
-    mpr(info, MSGCH_DIAGNOSTICS);
+    mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
     plox[0] += random2(3) - 1;
@@ -577,14 +577,14 @@ void you_teleport2(bool allow_control, bool new_abyss_area) {
 
     if (plox[0] < 6 || plox[1] < 6 || plox[0] > (GXM - 5) ||
         plox[1] > (GYM - 5)) {
-      mpr("Nearby solid objects disrupt your rematerialisation!");
+      mpr("Nearby solid objects disrupt your rematerialisation!", 0, 0);
       is_controlled = false;
     }
 
 #if DEBUG_DIAGNOSTICS
     snprintf(info, INFO_SIZE, "Scattered target square (%d,%d)", plox[0],
              plox[1]);
-    mpr(info, MSGCH_DIAGNOSTICS);
+    mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
     if (is_controlled) {
@@ -604,7 +604,7 @@ void you_teleport2(bool allow_control, bool new_abyss_area) {
   } // end "if is_controlled"
 
   if (!is_controlled) {
-    mpr("Your surroundings suddenly seem different.");
+    mpr("Your surroundings suddenly seem different.", 0, 0);
 
     do {
       you.x_pos = 5 + random2(GXM - 10);
@@ -705,7 +705,7 @@ bool entomb(void) {
   }
 
   if (number_built > 0)
-    mpr("Walls emerge from the floor!");
+    mpr("Walls emerge from the floor!", 0, 0);
   else
     canned_msg(MSG_NOTHING_HAPPENS);
 
@@ -753,7 +753,7 @@ bool project_noise(void) {
 
 #if DEBUG_DIAGNOSTICS
   snprintf(info, INFO_SIZE, "Target square (%d,%d)", plox[0], plox[1]);
-  mpr(info, MSGCH_DIAGNOSTICS);
+  mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
   if (!silenced(plox[0], plox[1])) {
@@ -766,7 +766,7 @@ bool project_noise(void) {
 
     if (!silenced(you.x_pos, you.y_pos)) {
       if (!success)
-        mpr("You hear a dull thud.");
+        mpr("You hear a dull thud.", 0, 0);
       else {
         snprintf(info, INFO_SIZE, "You hear a %svoice call your name.",
                  (see_grid(plox[0], plox[1]) ? "distant " : ""));
@@ -847,7 +847,7 @@ bool recall(char type_recalled) {
   }
 
   if (!success)
-    mpr("Nothing appears to have answered your call.");
+    mpr("Nothing appears to have answered your call.", 0, 0);
 
   return (success);
 } // end recall()
@@ -859,9 +859,9 @@ void portal(void) {
   int old_level = you.your_level;
 
   if (!player_in_branch(BRANCH_MAIN_DUNGEON)) {
-    mpr("This spell doesn't work here.");
+    mpr("This spell doesn't work here.", 0, 0);
   } else if (grd[you.x_pos][you.y_pos] != DNGN_FLOOR) {
-    mpr("You must find a clear area in which to cast this spell.");
+    mpr("You must find a clear area in which to cast this spell.", 0, 0);
   } else {
     // the first query {dlb}:
     mpr("Which direction ('<' for up, '>' for down, 'x' to quit)?",
@@ -872,7 +872,7 @@ void portal(void) {
 
       if (keyi == '<') {
         if (you.your_level == 0)
-          mpr("You can't go any further upwards with this spell.");
+          mpr("You can't go any further upwards with this spell.", 0, 0);
         else {
           dir_sign = -1;
           break;
@@ -881,7 +881,7 @@ void portal(void) {
 
       if (keyi == '>') {
         if (you.your_level == 35)
-          mpr("You can't go any further downwards with this spell.");
+          mpr("You can't go any further downwards with this spell.", 0, 0);
         else {
           dir_sign = 1;
           break;
@@ -920,7 +920,7 @@ void portal(void) {
     }
 
     mpr("You fall through a mystic portal, and materialise at the "
-        "foot of a staircase.");
+        "foot of a staircase.", 0);
     more();
 
     you.your_level = target_level - 1;
@@ -937,7 +937,7 @@ bool cast_death_channel(int power) {
   bool success = false;
 
   if (you.duration[DUR_DEATH_CHANNEL] < 30) {
-    mpr("Malign forces permeate your being, awaiting release.");
+    mpr("Malign forces permeate your being, awaiting release.", 0);
 
     you.duration[DUR_DEATH_CHANNEL] += 15 + random2(1 + (power / 3));
 

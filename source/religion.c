@@ -110,7 +110,7 @@ void pray(void) {
   bool success = false;
 
   if (silenced(you.x_pos, you.y_pos)) {
-    mpr("You are unable to make a sound!");
+    mpr("You are unable to make a sound!", 0, 0);
     return;
   }
 
@@ -123,7 +123,7 @@ void pray(void) {
   } else if (grd[you.x_pos][you.y_pos] >= 180 &&
              grd[you.x_pos][you.y_pos] <= 199) {
     if (you.species == SP_DEMIGOD) {
-      mpr("Sorry, a being of your status cannot worship here.");
+      mpr("Sorry, a being of your status cannot worship here.", 0);
       return;
     }
     god_pitch(grd[you.x_pos][you.y_pos] - 179);
@@ -157,7 +157,7 @@ void pray(void) {
 
       Xom_acts(nice, 1 + sever, force);
     } else
-      mpr("Xom ignores you.");
+      mpr("Xom ignores you.", 0, 0);
 
     return;
   }
@@ -195,7 +195,7 @@ void pray(void) {
 
 #if DEBUG_DIAGNOSTICS
   snprintf(info, INFO_SIZE, "piety: %d", you.piety);
-  mpr(info, MSGCH_DIAGNOSTICS);
+  mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
   // Consider a gift if we don't have a timeout and weren't
@@ -582,7 +582,7 @@ okay_try_again:
                  : (temp_rand == 2) ? "Xom's power touches on you for a moment."
                                     : "You hear Xom's maniacal laughter.");
 
-      mpr("Your body is suffused with distortional energy.");
+      mpr("Your body is suffused with distortional energy.", 0, 0);
 
       set_hp(1 + random2(you.hp), false);
       deflate_hp(you.hp_max / 2, true);
@@ -611,7 +611,7 @@ okay_try_again:
         if (random2(sever) > 3)
           drain_exp();
       } else {
-        mpr("A wave of agony tears through your body!");
+        mpr("A wave of agony tears through your body!", 0, 0);
         set_hp(1 + (you.hp / 2), false);
       }
 
@@ -753,7 +753,7 @@ okay_try_again:
       if (grd[you.x_pos][you.y_pos] == DNGN_LAVA ||
           grd[you.x_pos][you.y_pos] == DNGN_DEEP_WATER) {
         // How unfortunate. I'll bet Xom feels sorry for you.
-        mpr("You hear a splash.");
+        mpr("You hear a splash.", 0, 0);
       } else {
         int thing_created = items(1, OBJ_RANDOM, OBJ_RANDOM, true,
                                   you.experience_level * 3, 250);
@@ -806,7 +806,7 @@ okay_try_again:
                  : (temp_rand == 2) ? "Xom's power touches on you for a moment."
                                     : "You hear Xom's maniacal chuckling.");
 
-      mpr("Your body is suffused with distortional energy.");
+      mpr("Your body is suffused with distortional energy.", 0, 0);
 
       set_hp(1 + random2(you.hp), false);
       deflate_hp(you.hp_max / 2, true);
@@ -838,7 +838,7 @@ okay_try_again:
       explosion(beam);
 
       if (you.attribute[ATTR_DIVINE_LIGHTNING_PROTECTION] == 1) {
-        mpr("Your divine protection wanes.");
+        mpr("Your divine protection wanes.", 0, 0);
         you.attribute[ATTR_DIVINE_LIGHTNING_PROTECTION] = 0;
       }
 
@@ -1800,7 +1800,7 @@ void divine_retribution(int god) {
       case 3:
         if (!you.paralysis) {
           dec_penance(GOD_TROG, 3);
-          mpr("You suddenly pass out!", MSGCH_WARN);
+          mpr("You suddenly pass out!", MSGCH_WARN, 0);
           you.paralysis = 2 + random2(6);
         }
         break;
@@ -1809,7 +1809,7 @@ void divine_retribution(int god) {
       case 5:
         if (you.slow < 90) {
           dec_penance(GOD_TROG, 1);
-          mpr("You suddenly feel exhausted!", MSGCH_WARN);
+          mpr("You suddenly feel exhausted!", MSGCH_WARN, 0);
           you.exhausted = 100;
           slow_player(100);
         }
@@ -1822,7 +1822,7 @@ void divine_retribution(int god) {
     //     fire magic. -- bwr
     case 5:
       dec_penance(GOD_TROG, 2);
-      mpr("You feel Trog's fiery rage upon you!", MSGCH_WARN);
+      mpr("You feel Trog's fiery rage upon you!", MSGCH_WARN, 0);
       miscast_effect(SPTYP_FIRE, 8 + you.experience_level, random2avg(98, 3),
                      100, "the fiery rage of Trog");
       break;
@@ -1898,7 +1898,7 @@ void divine_retribution(int god) {
     case 8:
       if (you.magic_points) {
         dec_mp(100); // this should zero it.
-        mpr("You suddenly feel drained of magical energy!", MSGCH_WARN);
+        mpr("You suddenly feel drained of magical energy!", MSGCH_WARN, 0);
       }
       break;
 
@@ -1907,7 +1907,7 @@ void divine_retribution(int god) {
       // a duration of one round, thus potentially exposing
       // the player to real danger.
       antimagic();
-      mpr("You sense a dampening of magic.", MSGCH_WARN);
+      mpr("You sense a dampening of magic.", MSGCH_WARN, 0);
       break;
     }
     break;
@@ -1923,7 +1923,7 @@ void divine_retribution(int god) {
       confuse_player(3 + random2(10));
     else {
       if (you.slow < 90) {
-        mpr("The divine experience leaves you feeling exhausted!", MSGCH_WARN);
+        mpr("The divine experience leaves you feeling exhausted!", MSGCH_WARN, 0);
 
         slow_player(random2(20));
       }
@@ -1941,7 +1941,7 @@ void excommunication(void) {
   you.piety = 0;
   redraw_skill(you.your_name, player_title());
 
-  mpr("You have lost your religion!");
+  mpr("You have lost your religion!", 0, 0);
   more();
 
   switch (old_god) {
@@ -2014,7 +2014,7 @@ void altar_prayer(void) {
     }
   }
 
-  mpr("You kneel at the altar and pray.");
+  mpr("You kneel at the altar and pray.", 0, 0);
 
   if (you.religion == GOD_SHINING_ONE || you.religion == GOD_XOM)
     return;
@@ -2124,12 +2124,12 @@ void god_pitch(unsigned char which_god) {
   snprintf(info, INFO_SIZE, "Do you wish to %sjoin this religion?",
            (you.worshipped[which_god]) ? "re" : "");
 
-  if (!yesno(info)) {
+  if (!yesno(info, true, true)) {
     redraw_screen();
     return;
   }
 
-  if (!yesno("Are you sure?")) {
+  if (!yesno("Are you sure?", true, true)) {
     redraw_screen();
     return;
   }

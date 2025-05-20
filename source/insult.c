@@ -47,12 +47,12 @@ void imp_taunt(struct monsters *mons) {
   // XXX: Not pretty, but stops truncation...
   if (strlen(mon_name) + 11 + strlen(buff) >= 79) {
     snprintf(info, INFO_SIZE, "%s shouts:", mon_name);
-    mpr(info, MSGCH_TALK);
+    mpr(info, MSGCH_TALK, 0);
 
-    mpr(buff, MSGCH_TALK);
+    mpr(buff, MSGCH_TALK, 0);
   } else {
     snprintf(info, INFO_SIZE, "%s shouts, \"%s\"", mon_name, buff);
-    mpr(info, MSGCH_TALK);
+    mpr(info, MSGCH_TALK, 0);
   }
 }
 
@@ -100,12 +100,12 @@ void demon_taunt(struct monsters *mons) {
   // XXX: Not pretty, but stops truncation...
   if (strlen(mon_name) + strlen(voice) + strlen(buff) + 5 >= 79) {
     snprintf(info, INFO_SIZE, "%s %s:", mon_name, voice);
-    mpr(info, MSGCH_TALK);
+    mpr(info, MSGCH_TALK, 0);
 
-    mpr(buff, MSGCH_TALK);
+    mpr(buff, MSGCH_TALK, 0);
   } else {
     snprintf(info, INFO_SIZE, "%s %s, \"%s\"", mon_name, voice, buff);
-    mpr(info, MSGCH_TALK);
+    mpr(info, MSGCH_TALK, 0);
   }
 }
 

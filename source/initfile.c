@@ -686,7 +686,7 @@ void get_system_environment(void) {
 static const char *cmd_ops[] = {"scores", "name", "race", "class",   "pizza",
                                 "plain",  "dir",  "rc",   "tscores", "vscores"};
 
-const int num_cmd_ops = 10;
+#define num_cmd_ops 10
 bool arg_seen[num_cmd_ops];
 
 bool parse_args(int argc, char **argv, bool rc_only) {

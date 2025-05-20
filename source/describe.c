@@ -5978,7 +5978,8 @@ void describe_monsters(int class_described, unsigned char which_mons) {
 
       char buff[ITEMNAME_SIZE];
 
-      item_def item = mitm[menv[which_mons].inv[i]];
+      struct item_def item = mitm[menv[which_mons].inv[i]];
+      item.self = NULL;
       set_ident_flags(item, ISFLAG_IDENT_MASK);
 
       item_name(item, DESC_NOCAP_A, buff);

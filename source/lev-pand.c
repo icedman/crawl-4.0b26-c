@@ -178,5 +178,5 @@ void pandemonium_mons(void) {
       pan_mons = random2(NUM_MONSTERS); // was random2(400) {dlb}
     } while (!mons_pan(pan_mons));
   }
-  mons_place(pan_mons, BEH_HOSTILE, MHITNOT, false, 50, 50, LEVEL_PANDEMONIUM);
+  mons_place(pan_mons, BEH_HOSTILE, MHITNOT, false, 50, 50, LEVEL_PANDEMONIUM, PROX_ANYWHERE, 250);
 } // end pandemonium_mons()

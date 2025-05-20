@@ -47,18 +47,18 @@ void blink(void) {
 
   // yes, there is a logic to this ordering {dlb}:
   if (scan_randarts(RAP_PREVENT_TELEPORTATION))
-    mpr("You feel a weird sense of stasis.");
+    mpr("You feel a weird sense of stasis.", 0, 0);
   else if (you.level_type == LEVEL_ABYSS && !one_chance_in(3))
-    mpr("The power of the Abyss keeps you in your place!");
+    mpr("The power of the Abyss keeps you in your place!", 0, 0);
   else if (you.conf)
     random_blink(false);
   else if (!allow_control_teleport(true)) {
-    mpr("A powerful magic interferes with your control of the blink.");
+    mpr("A powerful magic interferes with your control of the blink.", 0, 0);
     random_blink(false);
   } else {
     // query for location {dlb}:
     for (;;) {
-      mpr("Blink to where?", MSGCH_PROMPT);
+      mpr("Blink to where?", MSGCH_PROMPT, 0);
 
       direction(beam, DIR_TARGET);
 
@@ -71,13 +71,13 @@ void blink(void) {
         break;
       else {
         mesclr();
-        mpr("You can't blink there!");
+        mpr("You can't blink there!", 0, 0);
       }
     }
 
     if (grd[beam.tx][beam.ty] <= DNGN_LAST_SOLID_TILE ||
         mgrd[beam.tx][beam.ty] != NON_MONSTER) {
-      mpr("Oops! Maybe something was there already.");
+      mpr("Oops! Maybe something was there already.", 0, 0);
       random_blink(false);
     } else if (you.level_type == LEVEL_ABYSS) {
       abyss_teleport(false);
@@ -104,25 +104,25 @@ void random_blink(bool allow_partial_control) {
   bool succ = false;
 
   if (scan_randarts(RAP_PREVENT_TELEPORTATION))
-    mpr("You feel a weird sense of stasis.");
+    mpr("You feel a weird sense of stasis.", 0, 0);
   else if (you.level_type == LEVEL_ABYSS && !one_chance_in(3)) {
-    mpr("The power of the Abyss keeps you in your place!");
-  } else if (!random_near_space(you.x_pos, you.y_pos, tx, ty)) {
-    mpr("You feel jittery for a moment.");
+    mpr("The power of the Abyss keeps you in your place!", 0, 0);
+  } else if (!random_near_space(you.x_pos, you.y_pos, &tx, &ty, false, true)) {
+    mpr("You feel jittery for a moment.", 0, 0);
   }
 
 #ifdef USE_SEMI_CONTROLLED_BLINK
   // jmf: add back control, but effect is cast_semi_controlled_blink(pow)
   else if (you.attribute[ATTR_CONTROL_TELEPORT] && !you.conf &&
-           allow_partial_control && allow_control_teleport()) {
-    mpr("You may select the general direction of your translocation.");
+           allow_partial_control && allow_control_teleport(false)) {
+    mpr("You may select the general direction of your translocation.", 0, 0);
     cast_semi_controlled_blink(100);
     succ = true;
   }
 #endif
 
   else {
-    mpr("You blink.");
+    mpr("You blink.", 0, 0);
 
     succ = true;
     you.x_pos = tx;
@@ -145,7 +145,7 @@ void random_blink(bool allow_partial_control) {
 void fireball(int power) {
   struct dist fire_ball;
 
-  mpr(STD_DIRECTION_PROMPT, MSGCH_PROMPT);
+  mpr(STD_DIRECTION_PROMPT, MSGCH_PROMPT, 0);
 
   message_current_target();
 
@@ -171,7 +171,7 @@ void cast_fire_storm(int powc) {
   struct bolt beam;
   struct dist targ;
 
-  mpr("Where?");
+  mpr("Where?", 0, 0);
 
   direction(targ, DIR_TARGET, TARG_ENEMY);
 
@@ -199,7 +199,7 @@ void cast_fire_storm(int powc) {
   beam.damage = calc_dice(6, 15 + powc);
 
   explosion(beam);
-  mpr("A raging storm of fire appears!");
+  mpr("A raging storm of fire appears!", 0, 0);
 
   viewwindow(1, false);
 } // end cast_fire_storm()
@@ -228,7 +228,7 @@ void identify(int power) {
 
     // output identified item
     in_name(item_slot, DESC_INVENTORY_EQUIP, str_pass);
-    mpr(str_pass);
+    mpr(str_pass, 0, 0);
 
     if (item_slot == you.equip[EQ_WEAPON])
       you.wield_change = true;
@@ -244,9 +244,9 @@ void conjure_flame(int pow) {
 
   for (;;) {
     if (done_first_message)
-      mpr("Where would you like to place the cloud?", MSGCH_PROMPT);
+      mpr("Where would you like to place the cloud?", MSGCH_PROMPT, 0);
     else {
-      mpr("You cast a flaming cloud spell! But where?", MSGCH_PROMPT);
+      mpr("You cast a flaming cloud spell! But where?", MSGCH_PROMPT, 0);
       done_first_message = true;
     }
 
@@ -258,14 +258,14 @@ void conjure_flame(int pow) {
     }
 
     if (!see_grid(spelld.tx, spelld.ty)) {
-      mpr("You can't see that place!");
+      mpr("You can't see that place!", 0, 0);
       continue;
     }
 
     if (grd[spelld.tx][spelld.ty] <= DNGN_LAST_SOLID_TILE ||
         mgrd[spelld.tx][spelld.ty] != NON_MONSTER ||
         env.cgrid[spelld.tx][spelld.ty] != EMPTY_CLOUD) {
-      mpr("There's already something there!");
+      mpr("There's already something there!", 0, 0);
       continue;
     }
 
@@ -284,7 +284,7 @@ void stinking_cloud(int pow) {
   struct dist spelld;
   struct bolt beem;
 
-  mpr(STD_DIRECTION_PROMPT, MSGCH_PROMPT);
+  mpr(STD_DIRECTION_PROMPT, MSGCH_PROMPT, 0);
 
   message_current_target();
 
@@ -322,7 +322,7 @@ void stinking_cloud(int pow) {
 void cast_big_c(int pow, char cty) {
   struct dist cdis;
 
-  mpr("Where do you want to put it?", MSGCH_PROMPT);
+  mpr("Where do you want to put it?", MSGCH_PROMPT, 0);
   direction(cdis, DIR_TARGET, TARG_ENEMY);
 
   if (!cdis.isValid) {
@@ -342,7 +342,7 @@ static char healing_spell(int healed) {
   struct monsters *monster = 0; // NULL {dlb}
   struct dist bmove;
 
-  mpr("Which direction?", MSGCH_PROMPT);
+  mpr("Which direction?", MSGCH_PROMPT, 0);
   direction(bmove, DIR_DIR, TARG_FRIEND);
 
   if (!bmove.isValid) {
@@ -353,13 +353,13 @@ static char healing_spell(int healed) {
   mgr = mgrd[you.x_pos + bmove.dx][you.y_pos + bmove.dy];
 
   if (bmove.dx == 0 && bmove.dy == 0) {
-    mpr("You are healed.");
+    mpr("You are healed.", 0, 0);
     inc_hp(healed, false);
     return 1;
   }
 
   if (mgr == NON_MONSTER) {
-    mpr("There isn't anything there!");
+    mpr("There isn't anything there!", 0, 0);
     return -1;
   }
 
@@ -414,9 +414,9 @@ bool cast_revivification(int power) {
   if (you.hp == you.hp_max)
     canned_msg(MSG_NOTHING_HAPPENS);
   else if (you.hp_max < 21)
-    mpr("You lack the resilience to cast this spell.");
+    mpr("You lack the resilience to cast this spell.", 0, 0);
   else {
-    mpr("Your body is healed in an amazingly painful way.");
+    mpr("Your body is healed in an amazingly painful way.", 0, 0);
 
     loss = 2;
     for (loopy = 0; loopy < 9; loopy++) {
@@ -442,7 +442,7 @@ void cast_cure_poison(int mabil) {
 } // end cast_cure_poison()
 
 void purification(void) {
-  mpr("You feel purified!");
+  mpr("You feel purified!", 0, 0);
 
   you.poison = 0;
   you.rotting = 0;
@@ -463,12 +463,12 @@ int allowed_deaths_door_hp(void) {
 
 void cast_deaths_door(int pow) {
   if (you.is_undead)
-    mpr("You're already dead!");
+    mpr("You're already dead!", 0, 0);
   else if (you.deaths_door)
-    mpr("Your appeal for an extension has been denied.");
+    mpr("Your appeal for an extension has been denied.", 0, 0);
   else {
-    mpr("You feel invincible!");
-    mpr("You seem to hear sand running through an hourglass...");
+    mpr("You feel invincible!", 0, 0);
+    mpr("You seem to hear sand running through an hourglass...", 0, 0);
 
     set_hp(allowed_deaths_door_hp(), false);
     deflate_hp(you.hp_max, false);
@@ -486,7 +486,7 @@ void cast_deaths_door(int pow) {
 void abjuration(int pow) {
   struct monsters *monster = 0; // NULL {dlb}
 
-  mpr("Send 'em back where they came from!");
+  mpr("Send 'em back where they came from!", 0, 0);
 
   for (int ab = 0; ab < MAX_MONSTERS; ab++) {
     monster = &menv[ab];
@@ -648,7 +648,7 @@ void extension(int pow) {
     if (you.fire_shield > 50)
       you.fire_shield = 50;
 
-    mpr("Your ring of flames roars with new vigour!");
+    mpr("Your ring of flames roars with new vigour!", 0, 0);
   }
 
   if (!(you.duration[DUR_WEAPON_BRAND] < 1 ||
@@ -675,7 +675,7 @@ void extension(int pow) {
     cast_resist_poison(pow);
 
   if (you.duration[DUR_TRANSFORMATION]) {
-    mpr("Your transformation has been extended.");
+    mpr("Your transformation has been extended.", 0, 0);
     you.duration[DUR_TRANSFORMATION] += random2(pow);
     if (you.duration[DUR_TRANSFORMATION] > 100)
       you.duration[DUR_TRANSFORMATION] = 100;
@@ -704,25 +704,25 @@ void extension(int pow) {
 void ice_armour(int pow, bool extending) {
   if (!player_light_armour()) {
     if (!extending)
-      mpr("You are wearing too much armour.");
+      mpr("You are wearing too much armour.", 0, 0);
 
     return;
   }
 
   if (you.duration[DUR_STONEMAIL] || you.duration[DUR_STONESKIN]) {
     if (!extending)
-      mpr("The spell conflicts with another spell still in effect.");
+      mpr("The spell conflicts with another spell still in effect.", 0, 0);
 
     return;
   }
 
   if (you.duration[DUR_ICY_ARMOUR])
-    mpr("Your icy armour thickens.");
+    mpr("Your icy armour thickens.", 0, 0);
   else {
     if (you.attribute[ATTR_TRANSFORMATION] == TRAN_ICE_BEAST)
-      mpr("Your icy body feels more resilient.");
+      mpr("Your icy body feels more resilient.", 0, 0);
     else
-      mpr("A film of ice covers your body!");
+      mpr("A film of ice covers your body!", 0, 0);
 
     you.redraw_armour_class = 1;
   }
@@ -737,17 +737,17 @@ void stone_scales(int pow) {
   int dur_change = 0;
 
   if (you.duration[DUR_ICY_ARMOUR] || you.duration[DUR_STONESKIN]) {
-    mpr("The spell conflicts with another spell still in effect.");
+    mpr("The spell conflicts with another spell still in effect.", 0, 0);
     return;
   }
 
   if (you.duration[DUR_STONEMAIL])
-    mpr("Your scaly armour looks firmer.");
+    mpr("Your scaly armour looks firmer.", 0, 0);
   else {
     if (you.attribute[ATTR_TRANSFORMATION] == TRAN_STATUE)
-      mpr("Your stone body feels more resilient.");
+      mpr("Your stone body feels more resilient.", 0, 0);
     else
-      mpr("A set of stone scales covers your body!");
+      mpr("A set of stone scales covers your body!", 0, 0);
 
     you.redraw_evasion = 1;
     you.redraw_armour_class = 1;
@@ -764,7 +764,7 @@ void stone_scales(int pow) {
 } // end stone_scales()
 
 void missile_prot(int pow) {
-  mpr("You feel protected from missiles.");
+  mpr("You feel protected from missiles.", 0, 0);
 
   you.duration[DUR_REPEL_MISSILES] += 8 + roll_dice_num_size(2, pow);
 
@@ -773,7 +773,7 @@ void missile_prot(int pow) {
 } // end missile_prot()
 
 void deflection(int pow) {
-  mpr("You feel very safe from missiles.");
+  mpr("You feel very safe from missiles.", 0, 0);
 
   you.duration[DUR_DEFLECT_MISSILES] += 15 + random2(pow);
 
@@ -783,7 +783,7 @@ void deflection(int pow) {
 
 void cast_regen(int pow) {
   // if (pow > 150) pow = 150;
-  mpr("Your skin crawls.");
+  mpr("Your skin crawls.", 0, 0);
 
   you.duration[DUR_REGENERATION] += 5 + roll_dice_num_size(2, pow / 3 + 1);
 
@@ -798,15 +798,15 @@ void cast_swiftness(int power) {
 
   if (player_in_water()) {
     if (you.species == SP_MERFOLK)
-      mpr("This spell will not benefit you while you're swimming!");
+      mpr("This spell will not benefit you while you're swimming!", 0, 0);
     else
-      mpr("This spell will not benefit you while you're in water!");
+      mpr("This spell will not benefit you while you're in water!", 0, 0);
 
     return;
   }
 
   if (!you.duration[DUR_SWIFTNESS] && player_movement_speed() <= 6) {
-    mpr("You can't move any more quickly.");
+    mpr("You can't move any more quickly.", 0, 0);
     return;
   }
 
@@ -830,9 +830,9 @@ void cast_fly(int power) {
   int dur_change = 25 + random2(power) + random2(power);
 
   if (!player_is_levitating())
-    mpr("You fly up into the air.");
+    mpr("You fly up into the air.", 0, 0);
   else
-    mpr("You feel more buoyant.");
+    mpr("You feel more buoyant.", 0, 0);
 
   if (you.levitation + dur_change > 100)
     you.levitation = 100;
@@ -853,7 +853,7 @@ void cast_fly(int power) {
 void cast_insulation(int power) {
   int dur_incr = 10 + random2(power);
 
-  mpr("You feel insulated.");
+  mpr("You feel insulated.", 0, 0);
 
   if (dur_incr + you.duration[DUR_INSULATION] > 100)
     you.duration[DUR_INSULATION] = 100;
@@ -864,7 +864,7 @@ void cast_insulation(int power) {
 void cast_resist_poison(int power) {
   int dur_incr = 10 + random2(power);
 
-  mpr("You feel resistant to poison.");
+  mpr("You feel resistant to poison.", 0, 0);
 
   if (dur_incr + you.duration[DUR_RESIST_POISON] > 100)
     you.duration[DUR_RESIST_POISON] = 100;
@@ -878,7 +878,7 @@ void cast_teleport_control(int power) {
   if (you.duration[DUR_CONTROL_TELEPORT] == 0)
     you.attribute[ATTR_CONTROL_TELEPORT]++;
 
-  mpr("You feel in control.");
+  mpr("You feel in control.", 0, 0);
 
   if (dur_incr + you.duration[DUR_CONTROL_TELEPORT] >= 50)
     you.duration[DUR_CONTROL_TELEPORT] = 50;
@@ -892,7 +892,7 @@ void cast_ring_of_flames(int power) {
   if (you.fire_shield > 50)
     you.fire_shield = 50;
 
-  mpr("The air around you leaps into flame!");
+  mpr("The air around you leaps into flame!", 0, 0);
 
   manage_fire_shield();
 } // end cast_ring_of_flames()
@@ -914,16 +914,16 @@ bool cast_sure_blade(int power) {
   bool success = false;
 
   if (you.equip[EQ_WEAPON] == -1)
-    mpr("You aren't wielding a weapon!");
+    mpr("You aren't wielding a weapon!", 0, 0);
   else if (weapon_skill(you.inv[you.equip[EQ_WEAPON]].base_type,
                         you.inv[you.equip[EQ_WEAPON]].sub_type) !=
            SK_SHORT_BLADES) {
-    mpr("You cannot bond with this weapon.");
+    mpr("You cannot bond with this weapon.", 0, 0);
   } else {
     if (!you.sure_blade)
-      mpr("You become one with your weapon.");
+      mpr("You become one with your weapon.", 0, 0);
     else if (you.sure_blade < 25)
-      mpr("Your bond becomes stronger.");
+      mpr("Your bond becomes stronger.", 0, 0);
 
     you.sure_blade += 8 + (random2(power) / 10);
 

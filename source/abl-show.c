@@ -533,7 +533,7 @@ bool activate_ability(void)
     break;
 
   case ABIL_MAPPING: // Gnome + sense surrounds mut
-    mpr("You sense your surroundings.");
+    mpr("You sense your surroundings.", 0, 0);
 
     magic_mapping(3 + roll_dice_num_size(2, you.experience_level) +
                       you.mutation[MUT_MAPPING] * 10,
@@ -586,37 +586,37 @@ bool activate_ability(void)
       break;
 
     case ABIL_BREATHE_FROST:
-      mpr("You exhale a wave of freezing cold.");
+      mpr("You exhale a wave of freezing cold.", 0, 0);
       zapping(ZAP_BREATHE_FROST, you.experience_level, beam);
       break;
 
     case ABIL_BREATHE_POISON:
-      mpr("You exhale a blast of poison gas.");
+      mpr("You exhale a blast of poison gas.", 0, 0);
       zapping(ZAP_BREATHE_POISON, you.experience_level, beam);
       break;
 
     case ABIL_BREATHE_LIGHTNING:
-      mpr("You spit a bolt of lightning.");
+      mpr("You spit a bolt of lightning.", 0, 0);
       zapping(ZAP_LIGHTNING, (you.experience_level * 2), beam);
       break;
 
     case ABIL_SPIT_ACID:
-      mpr("You spit acid.");
+      mpr("You spit acid.", 0, 0);
       zapping(ZAP_BREATHE_ACID, you.experience_level, beam);
       break;
 
     case ABIL_BREATHE_POWER:
-      mpr("You spit a bolt of incandescent energy.");
+      mpr("You spit a bolt of incandescent energy.", 0, 0);
       zapping(ZAP_BREATHE_POWER, you.experience_level, beam);
       break;
 
     case ABIL_BREATHE_STICKY_FLAME:
-      mpr("You spit a glob of burning liquid.");
+      mpr("You spit a glob of burning liquid.", 0, 0);
       zapping(ZAP_STICKY_FLAME, you.experience_level, beam);
       break;
 
     case ABIL_BREATHE_STEAM:
-      mpr("You exhale a blast of scalding steam.");
+      mpr("You exhale a blast of scalding steam.", 0, 0);
       zapping(ZAP_BREATHE_STEAM, you.experience_level, beam);
       break;
     }
@@ -641,7 +641,7 @@ bool activate_ability(void)
 
   case ABIL_EVOKE_BERSERK: // amulet of rage, randarts
     if (you.hunger_state < HS_SATIATED) {
-      mpr("You're too hungry to berserk.");
+      mpr("You're too hungry to berserk.", 0, 0);
       return (false);
     }
 
@@ -654,7 +654,7 @@ bool activate_ability(void)
     cast_fly(you.experience_level * 4);
 
     if (you.experience_level > 14) {
-      mpr("You feel very comfortable in the air.");
+      mpr("You feel very comfortable in the air.", 0, 0);
       you.levitation = 100;
       you.duration[DUR_CONTROLLED_FLIGHT] = 100;
     }
@@ -662,10 +662,10 @@ bool activate_ability(void)
 
   case ABIL_FLY_II: // Fly (Draconians, or anything else with wings)
     if (you.exhausted) {
-      mpr("You're too exhausted to fly.");
+      mpr("You're too exhausted to fly.", 0, 0);
       return (false);
     } else if (you.burden_state != BS_UNENCUMBERED) {
-      mpr("You're carrying too much weight to fly.");
+      mpr("You're carrying too much weight to fly.", 0, 0);
       return (false);
     } else {
       cast_fly(you.experience_level * 2);
@@ -690,7 +690,7 @@ bool activate_ability(void)
 
   case ABIL_TORMENT:
     if (you.is_undead) {
-      mpr("The unliving cannot use this ability.");
+      mpr("The unliving cannot use this ability.", 0, 0);
       return (false);
     }
 
@@ -712,7 +712,7 @@ bool activate_ability(void)
 
   case ABIL_TO_PANDEMONIUM:
     if (you.level_type == LEVEL_PANDEMONIUM) {
-      mpr("You're already here.");
+      mpr("You're already here.", 0, 0);
       return (false);
     }
 
@@ -720,7 +720,7 @@ bool activate_ability(void)
     break;
 
   case ABIL_CHANNELING:
-    mpr("You channel some magical energy.");
+    mpr("You channel some magical energy.", 0, 0);
     inc_mp(1 + random2(5), false);
     break;
 
@@ -747,7 +747,7 @@ bool activate_ability(void)
 
   case ABIL_EVOKE_TURN_INVISIBLE: // ring, randarts, darkness items
     if (you.hunger_state < HS_SATIATED) {
-      mpr("You're too hungry to turn invisible.");
+      mpr("You're too hungry to turn invisible.", 0, 0);
       return (false);
     }
 
@@ -757,7 +757,7 @@ bool activate_ability(void)
     break;
 
   case ABIL_EVOKE_TURN_VISIBLE:
-    mpr("You feel less transparent.");
+    mpr("You feel less transparent.", 0, 0);
     you.invis = 1;
     break;
 
@@ -767,12 +767,12 @@ bool activate_ability(void)
     break;
 
   case ABIL_EVOKE_STOP_LEVITATING:
-    mpr("You feel heavy.");
+    mpr("You feel heavy.", 0, 0);
     you.levitation = 1;
     break;
 
   case ABIL_END_TRANSFORMATION:
-    mpr("You feel almost normal.");
+    mpr("You feel almost normal.", 0, 0);
     you.duration[DUR_TRANSFORMATION] = 2;
     break;
 
@@ -782,7 +782,7 @@ bool activate_ability(void)
     turn_undead(you.piety);
 
     if (!you.duration[DUR_REPEL_UNDEAD])
-      mpr("You feel a holy aura protecting you.");
+      mpr("You feel a holy aura protecting you.", 0, 0);
 
     you.duration[DUR_REPEL_UNDEAD] +=
         8 + roll_dice_num_size(2, 2 * you.skills[SK_INVOCATIONS]);
@@ -801,10 +801,10 @@ bool activate_ability(void)
     break;
 
   case ABIL_ZIN_PESTILENCE:
-    mpr("You call forth a swarm of pestilential beasts!");
+    mpr("You call forth a swarm of pestilential beasts!", 0, 0);
 
     if (!summon_swarm(you.skills[SK_INVOCATIONS] * 8, false, true))
-      mpr("Nothing seems to have answered your call.");
+      mpr("Nothing seems to have answered your call.", 0, 0);
 
     exercise(SK_INVOCATIONS, 2 + random2(4));
     break;
@@ -870,7 +870,7 @@ bool activate_ability(void)
     break;
 
   case ABIL_YRED_ANIMATE_CORPSE:
-    mpr("You call on the dead to walk for you...");
+    mpr("You call on the dead to walk for you...", 0, 0);
 
     animate_a_corpse(you.x_pos, you.y_pos, BEH_FRIENDLY, you.pet_target,
                      CORPSE_BODY);
@@ -884,7 +884,7 @@ bool activate_ability(void)
     break;
 
   case ABIL_YRED_ANIMATE_DEAD:
-    mpr("You call on the dead to walk for you...");
+    mpr("You call on the dead to walk for you...", 0, 0);
 
     animate_dead(1 + you.skills[SK_INVOCATIONS], BEH_FRIENDLY, you.pet_target,
                  1);
@@ -903,7 +903,7 @@ bool activate_ability(void)
     break;
 
   case ABIL_VEHUMET_CHANNEL_ENERGY:
-    mpr("You channel some magical energy.");
+    mpr("You channel some magical energy.", 0, 0);
 
     inc_mp(1 + random2(you.skills[SK_INVOCATIONS] / 4 + 2), false);
     exercise(SK_INVOCATIONS, 1 + random2(3));
@@ -999,7 +999,7 @@ bool activate_ability(void)
 
     case 7:
       you.attribute[ATTR_DIVINE_LIGHTNING_PROTECTION] = 1;
-      mpr("Makhleb hurls a blast of lightning!");
+      mpr("Makhleb hurls a blast of lightning!", 0, 0);
 
       // make a divine lightning bolt...
       beam.beam_source = NON_MONSTER;
@@ -1019,7 +1019,7 @@ bool activate_ability(void)
       explosion(beam);
 
       // protection down
-      mpr("Your divine protection wanes.");
+      mpr("Your divine protection wanes.", 0, 0);
       you.attribute[ATTR_DIVINE_LIGHTNING_PROTECTION] = 0;
       break;
     }
@@ -1037,7 +1037,7 @@ bool activate_ability(void)
   case ABIL_TROG_BERSERK:
     // Trog abilities don't use or train invocations.
     if (you.hunger_state < HS_SATIATED) {
-      mpr("You're too hungry to berserk.");
+      mpr("You're too hungry to berserk.", 0, 0);
       return (false);
     }
 
@@ -1125,7 +1125,7 @@ bool activate_ability(void)
 
   case ABIL_TORMENT_II:
     if (you.is_undead) {
-      mpr("The unliving cannot use this ability.");
+      mpr("The unliving cannot use this ability.", 0, 0);
       return (false);
     }
 
@@ -1147,8 +1147,8 @@ bool activate_ability(void)
     break;
 
   case ABIL_RENOUNCE_RELIGION:
-    if (yesno("Really renounce your faith, foregoing its fabulous benefits?") &&
-        yesno("Are you sure you won't change your mind later?")) {
+    if (yesno("Really renounce your faith, foregoing its fabulous benefits?", true, true) &&
+        yesno("Are you sure you won't change your mind later?", true, true)) {
       excommunication();
     } else {
       canned_msg(MSG_OK);
@@ -1156,7 +1156,7 @@ bool activate_ability(void)
     break;
 
   default:
-    mpr("Sorry, you can't do that.");
+    mpr("Sorry, you can't do that.", 0);
     break;
   }
 
@@ -1170,7 +1170,7 @@ bool activate_ability(void)
   snprintf(info, INFO_SIZE, "Cost: mp=%d; hp=%d; food=%d; piety=%d",
            abil.mp_cost, abil.hp_cost, food_cost, piety_cost);
 
-  mpr(info, MSGCH_DIAGNOSTICS);
+  mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
   if (abil.mp_cost) {

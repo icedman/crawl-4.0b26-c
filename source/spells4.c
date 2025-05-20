@@ -282,7 +282,7 @@ static int shatter_items(int x, int y, int pow, int garbage) {
 
   if (broke_stuff) {
     if (!silenced(x, y) && !silenced(you.x_pos, you.y_pos))
-      mpr("You hear glass break.");
+      mpr("You hear glass break.", 0, 0);
 
     return 1;
   }
@@ -303,7 +303,7 @@ static int shatter_walls(int x, int y, int pow, int garbage) {
   switch (grd[x][y]) {
   case DNGN_SECRET_DOOR:
     if (see_grid(x, y))
-      mpr("A secret door shatters!");
+      mpr("A secret door shatters!", 0, 0);
     grd[x][y] = DNGN_FLOOR;
     stuff = DEBRIS_WOOD;
     chance = 100;
@@ -312,7 +312,7 @@ static int shatter_walls(int x, int y, int pow, int garbage) {
   case DNGN_CLOSED_DOOR:
   case DNGN_OPEN_DOOR:
     if (see_grid(x, y))
-      mpr("A door shatters!");
+      mpr("A door shatters!", 0, 0);
     grd[x][y] = DNGN_FLOOR;
     stuff = DEBRIS_WOOD;
     chance = 100;
@@ -394,7 +394,7 @@ void cast_shatter(int pow) {
     break;
 
   case TRAN_BLADE_HANDS: // 2d3 damage
-    mpr("Your scythe-like blades vibrate painfully!");
+    mpr("Your scythe-like blades vibrate painfully!", 0, 0);
     damage = 2 + random2avg(5, 2);
     break;
 
@@ -413,13 +413,13 @@ void cast_shatter(int pow) {
                                       rad, 0);
 
   if (dest && !sil)
-    mpr("Ka-crash!");
+    mpr("Ka-crash!", 0, 0);
 } // end cast_shatter()
 
 // cast_forescry: raises evasion (by 8 currently) via divination
 void cast_forescry(int pow) {
   if (!you.duration[DUR_FORESCRY])
-    mpr("You begin to receive glimpses of the immediate future...");
+    mpr("You begin to receive glimpses of the immediate future...", 0, 0);
 
   you.duration[DUR_FORESCRY] += 5 + random2(pow);
 
@@ -431,9 +431,9 @@ void cast_forescry(int pow) {
 
 void cast_see_invisible(int pow) {
   if (player_see_invis())
-    mpr("Nothing seems to happen.");
+    mpr("Nothing seems to happen.", 0, 0);
   else
-    mpr("Your vision seems to sharpen.");
+    mpr("Your vision seems to sharpen.", 0, 0);
 
   // no message if you already are under the spell
   you.duration[DUR_SEE_INVISIBLE] += 10 + random2(2 + (pow / 2));
@@ -468,7 +468,7 @@ static void cast_detect_magic(int pow)
         found[next] = 0;
     }
 
-    mpr("Which direction?", MSGCH_PROMPT);
+    mpr("Which direction?", MSGCH_PROMPT, 0);
     direction( bmove, DIR_DIR );
 
     if (!bmove.isValid)
@@ -479,7 +479,7 @@ static void cast_detect_magic(int pow)
 
     if (bmove.dx == 0 && bmove.dy == 0)
     {
-        mpr("You detect a divination in progress.");
+        mpr("You detect a divination in progress.", 0, 0);
         return;
     }
 
@@ -531,11 +531,11 @@ static void cast_detect_magic(int pow)
   all_done:
     if (monster)
     {
-        mpr("You detect a morphogenic field, such as a monster might have.");
+        mpr("You detect a morphogenic field, such as a monster might have.", 0);
     }
     if (strong)
     {
-        mpr("You detect very strong enchantments.");
+        mpr("You detect very strong enchantments.", 0, 0);
         return;
     }
     else
@@ -762,7 +762,7 @@ void cast_conjure_ball_lightning(int pow) {
     int tx = -1, ty = -1;
 
     for (int j = 0; j < 10; j++) {
-      if (!random_near_space(you.x_pos, you.y_pos, tx, ty, true, true) &&
+      if (!random_near_space(you.x_pos, you.y_pos, &tx, &ty, true, true) &&
           distance(you.x_pos, you.y_pos, tx, ty) <= 5) {
         break;
       }
@@ -787,7 +787,7 @@ void cast_conjure_ball_lightning(int pow) {
   }
 
   if (summoned)
-    mpr("You create some ball lightning!");
+    mpr("You create some ball lightning!", 0, 0);
   else
     canned_msg(MSG_NOTHING_HAPPENS);
 }
@@ -985,7 +985,7 @@ static int ignite_poison_monsters(int x, int y, int pow, int garbage) {
     snprintf(info, INFO_SIZE, "Dice: %dd%d; Damage: %d", dam_dice.num,
              dam_dice.size, damage);
 
-    mpr(info, MSGCH_DIAGNOSTICS);
+    mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
     if (!player_hurt_monster(mon_index, damage)) {
@@ -1068,7 +1068,7 @@ void cast_ignite_poison(int pow) {
   }
 
   if (acount > 0)
-    mpr("Some ammo you are carrying burns!");
+    mpr("Some ammo you are carrying burns!", 0, 0);
 
   if (pcount > 0) {
     snprintf(info, INFO_SIZE, "%s potion%s you are carrying explode%s!",
@@ -1106,19 +1106,19 @@ void cast_ignite_poison(int pow) {
     const int resist = player_res_fire();
 
     if (resist > 0) {
-      mpr("You feel like your blood is boiling!");
+      mpr("You feel like your blood is boiling!", 0, 0);
       damage = damage / 3;
     } else if (resist < 0) {
       damage *= 3;
-      mpr("The poison in your system burns terribly!");
+      mpr("The poison in your system burns terribly!", 0, 0);
     } else {
-      mpr("The poison in your system burns!");
+      mpr("The poison in your system burns!", 0, 0);
     }
 
     ouch(damage, 0, KILLED_BY_TARGETTING);
 
     if (you.poison > 0) {
-      mpr("You feel that the poison has left your system.");
+      mpr("You feel that the poison has left your system.", 0, 0);
       you.poison = 0;
     }
   }
@@ -1130,7 +1130,7 @@ void cast_ignite_poison(int pow) {
 
 void cast_silence(int pow) {
   if (!you.attribute[ATTR_WAS_SILENCED])
-    mpr("A profound silence engulfs you.");
+    mpr("A profound silence engulfs you.", 0, 0);
 
   you.attribute[ATTR_WAS_SILENCED] = 1;
 
@@ -1152,7 +1152,7 @@ void cast_animate_golem(int pow)
   // must be standing on a pile of <foo> (for foo in: wood, metal, rock, stone)
 
   // Will cost you 5-10% of max_hitpoints, or 20 + some, whichever is more
-  mpr("You imbue the inanimate form with a portion of your life force.");
+  mpr("You imbue the inanimate form with a portion of your life force.", 0, 0);
 
   naughty(NAUGHTY_CREATED_LIFE, 10);
 }
@@ -1169,7 +1169,7 @@ static int discharge_monsters(int x, int y, int pow, int garbage) {
   beam.flavour = BEAM_ELECTRICITY; // used for mons_adjust_flavoured
 
   if (x == you.x_pos && y == you.y_pos) {
-    mpr("You are struck by lightning.");
+    mpr("You are struck by lightning.", 0, 0);
     damage = 3 + random2(5 + pow / 10);
     damage = check_your_resists(damage, BEAM_ELECTRICITY);
     ouch(damage, 0, KILLED_BY_WILD_MAGIC);
@@ -1193,14 +1193,14 @@ static int discharge_monsters(int x, int y, int pow, int garbage) {
   // Recursion to give us chain-lightning -- bwr
   // Low power slight chance added for low power characters -- bwr
   if ((pow >= 10 && !one_chance_in(3)) || (pow >= 3 && one_chance_in(10))) {
-    mpr("The lightning arcs!");
+    mpr("The lightning arcs!", 0, 0);
     pow /= (coinflip() ? 2 : 3);
     damage +=
         apply_random_around_square(discharge_monsters, x, y, true, pow, 1);
   } else if (damage > 0) {
     // Only printed if we did damage, so that the messages in
     // cast_discharge() are clean. -- bwr
-    mpr("The lightning grounds out.");
+    mpr("The lightning grounds out.", 0, 0);
   }
 
   return (damage);
@@ -1215,12 +1215,12 @@ void cast_discharge(int pow) {
 
 #if DEBUG_DIAGNOSTICS
   snprintf(info, INFO_SIZE, "Arcs: %d Damage: %d", num_targs, dam);
-  mpr(info, MSGCH_DIAGNOSTICS);
+  mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
   if (dam == 0) {
     if (coinflip())
-      mpr("The air around you crackles with electrical energy.");
+      mpr("The air around you crackles with electrical energy.", 0, 0);
     else {
       bool plural = coinflip();
       snprintf(info, INFO_SIZE, "%s blue arc%s ground%s harmlessly %s you.",
@@ -1267,7 +1267,7 @@ static int distortion_monsters(int x, int y, int pow, int message) {
     int hp = defender->hit_points;
     int max_hp = defender->max_hit_points;
 
-    mpr("The blink frog basks in the translocular energy.");
+    mpr("The blink frog basks in the translocular energy.", 0, 0);
 
     if (hp < max_hp)
       hp += 1 + random2(1 + pow / 4) + random2(1 + pow / 7);
@@ -1300,7 +1300,7 @@ static int distortion_monsters(int x, int y, int pow, int message) {
     monster_die(defender, KILL_RESET, 0);
     return 1;
   } else if (message) {
-    mpr("Nothing seems to happen.");
+    mpr("Nothing seems to happen.", 0, 0);
     return 1;
   }
 
@@ -1348,7 +1348,7 @@ int disperse_monsters(int x, int y, int pow, int message) {
 void cast_dispersal(int pow) {
   if (apply_area_around_square(disperse_monsters, you.x_pos, you.y_pos, pow) ==
       0) {
-    mpr("There is a brief shimmering in the air around you.");
+    mpr("There is a brief shimmering in the air around you.", 0, 0);
   }
 }
 
@@ -1486,7 +1486,7 @@ static int passwall(int x, int y, int pow, int garbage) {
   // are used for impassable walls... I'm not sure we should
   // even allow statues (should be contiguous rock) -- bwr
   {
-    mpr("That's not a passable wall.");
+    mpr("That's not a passable wall.", 0, 0);
     return 0;
   }
 
@@ -1497,7 +1497,7 @@ static int passwall(int x, int y, int pow, int garbage) {
     // I'm trying to figure proper borders out {dlb}
     // FIXME: dungeon border?
     if (nx > (GXM - 1) || ny > (GYM - 1) || nx < 2 || ny < 2) {
-      mpr("You sense an overwhelming volume of rock.");
+      mpr("You sense an overwhelming volume of rock.", 0, 0);
       return 0;
     }
 
@@ -1519,16 +1519,16 @@ static int passwall(int x, int y, int pow, int garbage) {
   int range = shallow + random2(pow) / 25;
 
   if (howdeep > shallow) {
-    mpr("This rock feels deep.");
+    mpr("This rock feels deep.", 0, 0);
 
-    if (yesno("Try anyway?")) {
+    if (yesno("Try anyway?", true, true)) {
       if (howdeep > range) {
         ouch(1 + you.hp, 0, KILLED_BY_PETRIFICATION);
         // jmf: not return; if wizard, successful transport is option
       }
     } else {
       if (one_chance_in(30))
-        mpr("Wuss.");
+        mpr("Wuss.", 0, 0);
       else
         canned_msg(MSG_OK);
       return 1;
@@ -1570,7 +1570,7 @@ void cast_intoxicate(int pow) {
   potion_effect(POT_CONFUSION, 10 + (100 - pow) / 10);
 
   if (one_chance_in(20) && lose_stat(STAT_INTELLIGENCE, 1 + random2(3)))
-    mpr("Your head spins!");
+    mpr("Your head spins!", 0, 0);
 
   apply_area_visible(intoxicate_monsters, pow);
 } // end cast_intoxicate()
@@ -1741,12 +1741,12 @@ void cast_evaporate(int pow) {
     mpr(info, 0, 0);
     return;
   } else if (you.inv[potion].base_type != OBJ_POTIONS) {
-    mpr("This spell works only on potions!");
+    mpr("This spell works only on potions!", 0, 0);
     canned_msg(MSG_SPELL_FIZZLES);
     return;
   }
 
-  mpr(STD_DIRECTION_PROMPT, MSGCH_PROMPT);
+  mpr(STD_DIRECTION_PROMPT, MSGCH_PROMPT, 0);
 
   message_current_target();
 
@@ -2028,7 +2028,7 @@ void cast_fulsome_distillation(int powc) {
 
   // try to move the potion to the player (for convenience)
   if (move_item_to_player(corpse, 1) != 1) {
-    mpr("Unfortunately, you can't carry it right now!");
+    mpr("Unfortunately, you can't carry it right now!", 0);
   }
 }
 
@@ -2330,7 +2330,7 @@ void cast_fragmentation(int pow) // jmf: ripped idea from airstrike
       goto do_terrain;
     }
 
-    mpr(explode_msg);
+    mpr(explode_msg, 0, 0);
     goto all_done;
   }
 
@@ -2530,7 +2530,7 @@ void cast_twist(int pow) {
 
   // anything there?
   if (mons == NON_MONSTER || targ.isMe) {
-    mpr("There is no monster there!");
+    mpr("There is no monster there!", 0, 0);
     return;
   }
 
@@ -2577,7 +2577,7 @@ void cast_far_strike(int pow) {
 
   // Get the target monster...
   if (mgrd[targ.tx][targ.ty] == NON_MONSTER || targ.isMe) {
-    mpr("There is no monster there!");
+    mpr("There is no monster there!", 0, 0);
     return;
   }
 
@@ -2679,7 +2679,7 @@ void cast_far_strike(int pow) {
 void cast_apportation(int pow) {
   struct dist beam;
 
-  mpr("Pull items from where?");
+  mpr("Pull items from where?", 0, 0);
 
   direction(beam, DIR_TARGET);
 
@@ -2690,7 +2690,7 @@ void cast_apportation(int pow) {
 
   // it's already here!
   if (beam.isMe) {
-    mpr("That's just silly.");
+    mpr("That's just silly.", 0, 0);
     return;
   }
 
@@ -2698,7 +2698,7 @@ void cast_apportation(int pow) {
   const int grid = grd[you.x_pos][you.y_pos];
 
   if (grid == DNGN_LAVA || grid == DNGN_DEEP_WATER) {
-    mpr("That would be silly while over this terrain!");
+    mpr("That would be silly while over this terrain!", 0, 0);
     return;
   }
 
@@ -2713,7 +2713,7 @@ void cast_apportation(int pow) {
   // with snatching runes or the orb (although it can be quite
   // useful for getting items out of statue rooms or the abyss). -- bwr
   if (!see_grid(beam.tx, beam.ty)) {
-    mpr("You cannot see there!");
+    mpr("You cannot see there!", 0, 0);
     return;
   }
 
@@ -2723,13 +2723,13 @@ void cast_apportation(int pow) {
     const int mon = mgrd[beam.tx][beam.ty];
 
     if (mon == NON_MONSTER)
-      mpr("There are no items there.");
+      mpr("There are no items there.", 0, 0);
     else if (mons_is_mimic(menv[mon].type)) {
       snprintf(info, INFO_SIZE, "%s twitches.",
                ptr_monam(&(menv[mon]), DESC_CAP_THE));
       mpr(info, 0, 0);
     } else
-      mpr("This spell does not work on creatures.");
+      mpr("This spell does not work on creatures.", 0, 0);
 
     return;
   }
@@ -2748,7 +2748,7 @@ void cast_apportation(int pow) {
   }
 
   if (max_units <= 0) {
-    mpr("The mass is resisting your pull.");
+    mpr("The mass is resisting your pull.", 0, 0);
     return;
   }
 
@@ -2757,15 +2757,15 @@ void cast_apportation(int pow) {
   if (move_top_item(beam.tx, beam.ty, you.x_pos, you.y_pos)) {
     if (max_units < mitm[item].quantity) {
       mitm[item].quantity = max_units;
-      mpr("You feel that some mass got lost in the cosmic void.");
+      mpr("You feel that some mass got lost in the cosmic void.", 0, 0);
     } else {
-      mpr("Yoink!");
+      mpr("Yoink!", 0, 0);
       snprintf(info, INFO_SIZE, "You pull the item%s to yourself.",
                (mitm[item].quantity > 1) ? "s" : "");
       mpr(info, 0, 0);
     }
   } else
-    mpr("The spell fails.");
+    mpr("The spell fails.", 0, 0);
 }
 
 void cast_sandblast(int pow) {
@@ -2817,27 +2817,27 @@ void cast_shuggoth_seed(int powc) {
   struct dist beam;
   int i;
 
-  mpr("Sow seed in whom?", MSGCH_PROMPT);
+  mpr("Sow seed in whom?", MSGCH_PROMPT, 0);
 
   direction(beam, DIR_TARGET, TARG_ENEMY);
 
   if (!beam.isValid) {
-    mpr("You feel a distant frustration.");
+    mpr("You feel a distant frustration.", 0, 0);
     return;
   }
 
   if (beam.isMe) {
     if (!you.is_undead) {
       you.duration[DUR_INFECTED_SHUGGOTH_SEED] = 10;
-      mpr("A deathly dread twitches in your chest.");
+      mpr("A deathly dread twitches in your chest.", 0, 0);
     } else
-      mpr("You feel a distant frustration.");
+      mpr("You feel a distant frustration.", 0, 0);
   }
 
   i = mgrd[beam.tx][beam.ty];
 
   if (i == NON_MONSTER) {
-    mpr("You feel a distant frustration.");
+    mpr("You feel a distant frustration.", 0, 0);
     return;
   }
 
@@ -2860,7 +2860,7 @@ void cast_condensation_shield(int pow) {
     if (you.duration[DUR_CONDENSATION_SHIELD] > 0)
       you.duration[DUR_CONDENSATION_SHIELD] += 5 + roll_dice_num_size(2, 3);
     else {
-      mpr("A crackling disc of dense vapour forms in the air!");
+      mpr("A crackling disc of dense vapour forms in the air!", 0, 0);
       you.redraw_armour_class = 1;
 
       you.duration[DUR_CONDENSATION_SHIELD] = 10 + roll_dice_num_size(2, pow / 5);
@@ -2913,7 +2913,7 @@ static int quadrant_blink(int x, int y, int pow, int garbage) {
   // for each point (a,b), distance from the line is | la + mb |
 
   for (int tries = pow * pow / 500 + 1; tries > 0; tries--) {
-    if (!random_near_space(you.x_pos, you.y_pos, tx, ty))
+    if (!random_near_space(you.x_pos, you.y_pos, &tx, &ty, false, true))
       return 0;
 
     rx = tx - you.x_pos;
@@ -2950,29 +2950,29 @@ void cast_semi_controlled_blink(int pow) {
 
 void cast_stoneskin(int pow) {
   if (you.is_undead) {
-    mpr("This spell does not affect your undead flesh.");
+    mpr("This spell does not affect your undead flesh.", 0, 0);
     return;
   }
 
   if (you.attribute[ATTR_TRANSFORMATION] != TRAN_NONE &&
       you.attribute[ATTR_TRANSFORMATION] != TRAN_STATUE &&
       you.attribute[ATTR_TRANSFORMATION] != TRAN_BLADE_HANDS) {
-    mpr("This spell does not affect your current form.");
+    mpr("This spell does not affect your current form.", 0, 0);
     return;
   }
 
   if (you.duration[DUR_STONEMAIL] || you.duration[DUR_ICY_ARMOUR]) {
-    mpr("This spell conflicts with another spell still in effect.");
+    mpr("This spell conflicts with another spell still in effect.", 0, 0);
     return;
   }
 
   if (you.duration[DUR_STONESKIN])
-    mpr("Your skin feels harder.");
+    mpr("Your skin feels harder.", 0, 0);
   else {
     if (you.attribute[ATTR_TRANSFORMATION] == TRAN_STATUE)
-      mpr("Your stone body feels more resilient.");
+      mpr("Your stone body feels more resilient.", 0, 0);
     else
-      mpr("Your skin hardens.");
+      mpr("Your skin hardens.", 0, 0);
 
     you.redraw_armour_class = 1;
   }

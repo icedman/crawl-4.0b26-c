@@ -46,7 +46,7 @@ bool remove_equipment(char remove_stuff[8]) {
   if (remove_stuff[EQ_WEAPON] == 1 && you.equip[EQ_WEAPON] != -1) {
     unwield_item(you.equip[EQ_WEAPON]);
     you.equip[EQ_WEAPON] = -1;
-    mpr("You are empty-handed.");
+    mpr("You are empty-handed.", 0, 0);
     you.wield_change = true;
   }
 
@@ -77,7 +77,7 @@ static bool check_for_cursed_equipment(char remove_stuff[8]) {
 
     if (item_cursed(you.inv[you.equip[i]])) {
       mpr("Your cursed equipment won't allow you to complete the "
-          "transformation.");
+          "transformation.", 0, 0);
 
       return (true);
     }
@@ -95,14 +95,14 @@ bool transform(int pow, char which_trans) {
     // form is completely over-riding any other... goes well with
     // the forced transform when entering water)... but merfolk can
     // transform into dragons, because dragons fly. -- bwr
-    mpr("You cannot transform out of your normal form while in water.");
+    mpr("You cannot transform out of your normal form while in water.", 0, 0);
     return (false);
   }
 
   // This must occur before the untransform() and the is_undead check.
   if (you.attribute[ATTR_TRANSFORMATION] == which_trans) {
     if (you.duration[DUR_TRANSFORMATION] < 100) {
-      mpr("You extend your transformation's duration.");
+      mpr("You extend your transformation's duration.", 0, 0);
       you.duration[DUR_TRANSFORMATION] += random2(pow);
 
       if (you.duration[DUR_TRANSFORMATION] > 100)
@@ -110,7 +110,7 @@ bool transform(int pow, char which_trans) {
 
       return (true);
     } else {
-      mpr("You cannot extend your transformation any further!");
+      mpr("You cannot extend your transformation any further!", 0, 0);
       return (false);
     }
   }
@@ -119,7 +119,7 @@ bool transform(int pow, char which_trans) {
     untransform();
 
   if (you.is_undead) {
-    mpr("Your unliving flesh cannot be transformed in this way.");
+    mpr("Your unliving flesh cannot be transformed in this way.", 0, 0);
     return (false);
   }
 
@@ -142,7 +142,7 @@ bool transform(int pow, char which_trans) {
     if (check_for_cursed_equipment(rem_stuff))
       return (false);
 
-    mpr("You turn into a venomous arachnid creature.");
+    mpr("You turn into a venomous arachnid creature.", 0, 0);
     remove_equipment(rem_stuff);
 
     you.attribute[ATTR_TRANSFORMATION] = TRAN_SPIDER;
@@ -158,7 +158,7 @@ bool transform(int pow, char which_trans) {
     return (true);
 
   case TRAN_ICE_BEAST: // also AC +3, cold +3, fire -1, pois +1
-    mpr("You turn into a creature of crystalline ice.");
+    mpr("You turn into a creature of crystalline ice.", 0, 0);
 
     rem_stuff[EQ_CLOAK] = 0;
 
@@ -173,7 +173,7 @@ bool transform(int pow, char which_trans) {
     extra_hp(12); // must occur after attribute set
 
     if (you.duration[DUR_ICY_ARMOUR])
-      mpr("Your new body merges with your icy armour.");
+      mpr("Your new body merges with your icy armour.", 0, 0);
 
     your_sign = 'I';
     your_colour = WHITE;
@@ -188,7 +188,7 @@ bool transform(int pow, char which_trans) {
     if (check_for_cursed_equipment(rem_stuff))
       return (false);
 
-    mpr("Your hands turn into razor-sharp scythe blades.");
+    mpr("Your hands turn into razor-sharp scythe blades.", 0, 0);
     remove_equipment(rem_stuff);
 
     you.attribute[ATTR_TRANSFORMATION] = TRAN_BLADE_HANDS;
@@ -200,11 +200,11 @@ bool transform(int pow, char which_trans) {
 
   case TRAN_STATUE: // also AC +20, ev -5, elec +1, pois +1, neg +1, slow
     if (you.species == SP_GNOME && coinflip())
-      mpr("Look, a garden gnome.  How cute!");
+      mpr("Look, a garden gnome.  How cute!", 0);
     else if (player_genus(GENPC_DWARVEN) && one_chance_in(10))
-      mpr("You inwardly fear your resemblance to a lawn ornament.");
+      mpr("You inwardly fear your resemblance to a lawn ornament.", 0, 0);
     else
-      mpr("You turn into a living statue of rough stone.");
+      mpr("You turn into a living statue of rough stone.", 0, 0);
 
     rem_stuff[EQ_WEAPON] = 0; /* can still hold a weapon */
     rem_stuff[EQ_CLOAK] = 0;
@@ -225,7 +225,7 @@ bool transform(int pow, char which_trans) {
     extra_hp(15); // must occur after attribute set
 
     if (you.duration[DUR_STONEMAIL] || you.duration[DUR_STONESKIN])
-      mpr("Your new body merges with your stone armour.");
+      mpr("Your new body merges with your stone armour.", 0, 0);
 
     your_sign = '8';
     your_colour = LIGHTGREY;
@@ -233,9 +233,9 @@ bool transform(int pow, char which_trans) {
 
   case TRAN_DRAGON: // also AC +10, ev -3, cold -1, fire +2, pois +1, flight
     if (you.species == SP_MERFOLK && player_is_swimming())
-      mpr("You fly out of the water as you turn into a fearsome dragon!");
+      mpr("You fly out of the water as you turn into a fearsome dragon!", 0, 0);
     else
-      mpr("You turn into a fearsome dragon!");
+      mpr("You turn into a fearsome dragon!", 0, 0);
 
     remove_equipment(rem_stuff);
 
@@ -257,16 +257,16 @@ bool transform(int pow, char which_trans) {
     // spec_death +1, and drain attack (if empty-handed)
     if (you.deaths_door) {
       mpr("The transformation conflicts with an enchantment "
-          "already in effect.");
+          "already in effect.", 0, 0);
 
       return (false);
     }
 
-    mpr("Your body is suffused with negative energy!");
+    mpr("Your body is suffused with negative energy!", 0, 0);
 
     // undead cannot regenerate -- bwr
     if (you.duration[DUR_REGENERATION]) {
-      mpr("You stop regenerating.", MSGCH_DURATION);
+      mpr("You stop regenerating.", MSGCH_DURATION, 0);
       you.duration[DUR_REGENERATION] = 0;
     }
 
@@ -291,7 +291,7 @@ bool transform(int pow, char which_trans) {
   case TRAN_AIR:
     // also AC 20, ev +20, regen/2, no hunger, fire -2, cold -2, air +2,
     // pois +1, spec_earth -1
-    mpr("You feel diffuse...");
+    mpr("You feel diffuse...", 0, 0);
 
     remove_equipment(rem_stuff);
 
@@ -310,7 +310,7 @@ bool transform(int pow, char which_trans) {
 
   case TRAN_SERPENT_OF_HELL:
     // also AC +10, ev -5, fire +2, pois +1, life +2, slow
-    mpr("You transform into a huge demonic serpent!");
+    mpr("You transform into a huge demonic serpent!", 0, 0);
 
     remove_equipment(rem_stuff);
 
@@ -352,17 +352,17 @@ void untransform(void) {
 
   switch (old_form) {
   case TRAN_SPIDER:
-    mpr("Your transformation has ended.", MSGCH_DURATION);
+    mpr("Your transformation has ended.", MSGCH_DURATION, 0);
     modify_stat(STAT_DEXTERITY, -5, true);
     break;
 
   case TRAN_BLADE_HANDS:
-    mpr("Your hands revert to their normal proportions.", MSGCH_DURATION);
+    mpr("Your hands revert to their normal proportions.", MSGCH_DURATION, 0);
     you.wield_change = true;
     break;
 
   case TRAN_STATUE:
-    mpr("You revert to your normal fleshy form.", MSGCH_DURATION);
+    mpr("You revert to your normal fleshy form.", MSGCH_DURATION, 0);
     modify_stat(STAT_DEXTERITY, 2, true);
     modify_stat(STAT_STRENGTH, -2, true);
 
@@ -376,7 +376,7 @@ void untransform(void) {
     break;
 
   case TRAN_ICE_BEAST:
-    mpr("You warm up again.", MSGCH_DURATION);
+    mpr("You warm up again.", MSGCH_DURATION, 0);
 
     // Note: if the core goes down, the combined effect soon disappears,
     // but the reverse isn't true. -- bwr
@@ -385,7 +385,7 @@ void untransform(void) {
     break;
 
   case TRAN_DRAGON:
-    mpr("Your transformation has ended.", MSGCH_DURATION);
+    mpr("Your transformation has ended.", MSGCH_DURATION, 0);
     modify_stat(STAT_STRENGTH, -10, true);
 
     if (!player_is_levitating() &&
@@ -393,7 +393,7 @@ void untransform(void) {
          grd[you.x_pos][you.y_pos] == DNGN_DEEP_WATER ||
          grd[you.x_pos][you.y_pos] == DNGN_SHALLOW_WATER)) {
       if (you.species == SP_MERFOLK && grd[you.x_pos][you.y_pos] != DNGN_LAVA) {
-        mpr("You dive into the water and return to your normal form.");
+        mpr("You dive into the water and return to your normal form.", 0, 0);
         merfolk_start_swimming();
       }
 
@@ -403,18 +403,18 @@ void untransform(void) {
     break;
 
   case TRAN_LICH:
-    mpr("You feel yourself come back to life.", MSGCH_DURATION);
+    mpr("You feel yourself come back to life.", MSGCH_DURATION, 0);
     modify_stat(STAT_STRENGTH, -3, true);
     you.is_undead = US_ALIVE;
     break;
 
   case TRAN_AIR:
-    mpr("Your body solidifies.", MSGCH_DURATION);
+    mpr("Your body solidifies.", MSGCH_DURATION, 0);
     modify_stat(STAT_DEXTERITY, -8, true);
     break;
 
   case TRAN_SERPENT_OF_HELL:
-    mpr("Your transformation has ended.", MSGCH_DURATION);
+    mpr("Your transformation has ended.", MSGCH_DURATION, 0);
     modify_stat(STAT_STRENGTH, -13, true);
     break;
   }
@@ -509,7 +509,7 @@ void drop_everything(void) {
   if (inv_count() < 1)
     return;
 
-  mpr("You find yourself unable to carry your possessions!");
+  mpr("You find yourself unable to carry your possessions!", 0, 0);
 
   for (i = 0; i < ENDOFPACK; i++) {
     if (is_valid_item(you.inv[i])) {

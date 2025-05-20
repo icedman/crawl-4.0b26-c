@@ -42,6 +42,8 @@
 #include "tags.h"
 #include "view.h"
 
+#if 0
+
 #include "skills2.h"
 
 #ifdef MULTIUSER
@@ -59,19 +61,19 @@ static int newest_entry = -1;
 
 static FILE *hs_open(const char *mode);
 static void hs_close(FILE *handle, const char *mode);
-static bool hs_read(FILE *scores, struct scorefile_entry &dest);
-static void hs_parse_numeric(char *inbuf, struct scorefile_entry &dest);
-static void hs_parse_string(char *inbuf, struct scorefile_entry &dest);
-static void hs_copy(struct scorefile_entry &dest, struct scorefile_entry &src);
+static bool hs_read(FILE *scores, struct scorefile_entry dest);
+static void hs_parse_numeric(char *inbuf, struct scorefile_entry dest);
+static void hs_parse_string(char *inbuf, struct scorefile_entry dest);
+static void hs_copy(struct scorefile_entry dest, struct scorefile_entry &src);
 static void hs_write(FILE *scores, struct scorefile_entry &entry);
-static void hs_nextstring(char *&inbuf, char *dest);
-static int hs_nextint(char *&inbuf);
-static long hs_nextlong(char *&inbuf);
+static void hs_nextstring(char *inbuf, char *dest);
+static int hs_nextint(char *inbuf);
+static long hs_nextlong(char *inbuf);
 
 // functions dealing with old scorefile entries
-static void hs_parse_generic_1(char *&inbuf, char *outbuf,
+static void hs_parse_generic_1(char *inbuf, char *outbuf,
                                const char *stopvalues);
-static void hs_parse_generic_2(char *&inbuf, char *outbuf,
+static void hs_parse_generic_2(char *inbuf, char *outbuf,
                                const char *continuevalues);
 static void hs_stripblanks(char *buf);
 static void hs_search_death(char *inbuf, struct scorefile_entry se);
@@ -1115,7 +1117,7 @@ void hs_close(FILE *handle, const char *mode) {
 #endif
 }
 
-static void hs_init(struct scorefile_entry &dest) {
+static void hs_init(struct scorefile_entry dest) {
   // simple init
   dest.version = 0;
   dest.release = 0;
@@ -1155,7 +1157,7 @@ static void hs_init(struct scorefile_entry &dest) {
   dest.num_runes = 0;
 }
 
-void hs_copy(struct scorefile_entry &dest, struct scorefile_entry &src) {
+void hs_copy(struct scorefile_entry dest, struct scorefile_entry &src) {
   // simple field copy -- assume src is well constructed.
 
   dest.version = src.version;
@@ -1196,7 +1198,7 @@ void hs_copy(struct scorefile_entry &dest, struct scorefile_entry &src) {
   dest.num_runes = src.num_runes;
 }
 
-bool hs_read(FILE *scores, struct scorefile_entry &dest) {
+bool hs_read(FILE *scores, struct scorefile_entry dest) {
   char inbuf[200];
   int c = EOF;
 
@@ -1231,7 +1233,7 @@ bool hs_read(FILE *scores, struct scorefile_entry &dest) {
   return true;
 }
 
-static void hs_nextstring(char *&inbuf, char *dest) {
+static void hs_nextstring(char *inbuf, char *dest) {
   char *p = dest;
 
   if (*inbuf == '\0') {
@@ -1247,14 +1249,14 @@ static void hs_nextstring(char *&inbuf, char *dest) {
   *p = '\0';
 }
 
-static int hs_nextint(char *&inbuf) {
+static int hs_nextint(char *inbuf) {
   char num[20];
   hs_nextstring(inbuf, num);
 
   return (num[0] == '\0' ? 0 : atoi(num));
 }
 
-static long hs_nextlong(char *&inbuf) {
+static long hs_nextlong(char *inbuf) {
   char num[20];
   hs_nextstring(inbuf, num);
 
@@ -1263,7 +1265,7 @@ static long hs_nextlong(char *&inbuf) {
 
 static int val_char(char digit) { return (digit - '0'); }
 
-static time_t hs_nextdate(char *&inbuf) {
+static time_t hs_nextdate(char *inbuf) {
   char buff[20];
   struct tm date;
 
@@ -1498,7 +1500,7 @@ static void hs_parse_string(char *inbuf, struct scorefile_entry se) {
   se.auxkilldata[0] = '\0';
 }
 
-static void hs_parse_generic_1(char *&inbuf, char *outbuf,
+static void hs_parse_generic_1(char *inbuf, char *outbuf,
                                const char *stopvalues) {
   char *p = outbuf;
 
@@ -1508,7 +1510,7 @@ static void hs_parse_generic_1(char *&inbuf, char *outbuf,
   *p = '\0';
 }
 
-static void hs_parse_generic_2(char *&inbuf, char *outbuf,
+static void hs_parse_generic_2(char *inbuf, char *outbuf,
                                const char *continuevalues) {
   char *p = outbuf;
 
@@ -1697,3 +1699,14 @@ static void hs_search_where(char *inbuf, struct scorefile_entry se) {
   else if (strstr(inbuf, "of the Swamp") != NULL)
     se.branch = BRANCH_SWAMP;
 }
+
+
+#else
+
+void hiscores_new_entry(struct scorefile_entry se) {}
+void hiscores_print_list(int display_count /* = -1 */, int format /*= SCORE_TERSE*/) {}
+void hiscores_format_single(char *buffer, struct scorefile_entry se) {}
+int hiscores_format_single_long(char *buffer, struct scorefile_entry se,
+                                bool verbose /*= false*/) {}
+
+#endif

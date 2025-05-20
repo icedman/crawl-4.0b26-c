@@ -29,7 +29,7 @@
 
 // circular buffer for keeping past messages
 bool Messages_inited = false;
-message_item Store_Message[NUM_STORED_MESSAGES]; // buffer of old messages
+struct message_item Store_Message[NUM_STORED_MESSAGES]; // buffer of old messages
 int Next_Message = 0;                            // end of messages
 
 char Message_Line = 0; // line of next (previous?) message

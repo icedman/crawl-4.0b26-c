@@ -139,7 +139,7 @@ void search_around(void) {
       if (grd[srx][sry] == DNGN_SECRET_DOOR &&
           random2(17) <= 1 + you.skills[SK_TRAPS_DOORS]) {
         grd[srx][sry] = DNGN_CLOSED_DOOR;
-        mpr("You found a secret door!");
+        mpr("You found a secret door!", 0, 0);
         exercise(SK_TRAPS_DOORS, ((coinflip()) ? 2 : 1));
       }
 
@@ -150,7 +150,7 @@ void search_around(void) {
         if (i != -1)
           grd[srx][sry] = trap_category(env.trap[i].type);
 
-        mpr("You found a trap!");
+        mpr("You found a trap!", 0, 0);
       }
     }
   }
@@ -164,7 +164,7 @@ void in_a_cloud(void) {
   int resist;
 
   if (you.duration[DUR_CONDENSATION_SHIELD] > 0) {
-    mpr("Your icy shield dissipates!", MSGCH_DURATION);
+    mpr("Your icy shield dissipates!", MSGCH_DURATION, 0);
     you.duration[DUR_CONDENSATION_SHIELD] = 0;
     you.redraw_armour_class = 1;
   }
@@ -175,7 +175,7 @@ void in_a_cloud(void) {
     if (you.fire_shield)
       return;
 
-    mpr("You are engulfed in roaring flames!");
+    mpr("You are engulfed in roaring flames!", 0, 0);
 
     resist = player_res_fire();
 
@@ -203,7 +203,7 @@ void in_a_cloud(void) {
   case CLOUD_STINK:
   case CLOUD_STINK_MON:
     // If you don't have to breathe, unaffected
-    mpr("You are engulfed in noxious fumes!");
+    mpr("You are engulfed in noxious fumes!", 0, 0);
     if (player_res_poison())
       break;
 
@@ -215,14 +215,14 @@ void in_a_cloud(void) {
            "noxious fumes");
 
     if (1 + random2(27) >= you.experience_level) {
-      mpr("You choke on the stench!");
+      mpr("You choke on the stench!", 0, 0);
       confuse_player((coinflip() ? 3 : 2));
     }
     break;
 
   case CLOUD_COLD:
   case CLOUD_COLD_MON:
-    mpr("You are engulfed in freezing vapours!");
+    mpr("You are engulfed in freezing vapours!", 0, 0);
 
     resist = player_res_cold();
 
@@ -250,11 +250,11 @@ void in_a_cloud(void) {
   case CLOUD_POISON:
   case CLOUD_POISON_MON:
     // If you don't have to breathe, unaffected
-    mpr("You are engulfed in poison gas!");
+    mpr("You are engulfed in poison gas!", 0, 0);
     if (!player_res_poison()) {
       ouch((random2(10) * you.time_taken) / 10, cl, KILLED_BY_CLOUD,
            "poison gas");
-      poison_player(1);
+      poison_player(1, false);
     }
     break;
 
@@ -266,19 +266,19 @@ void in_a_cloud(void) {
   case CLOUD_BLUE_SMOKE_MON:
   case CLOUD_PURP_SMOKE_MON:
   case CLOUD_BLACK_SMOKE_MON:
-    mpr("You are engulfed in a cloud of smoke!");
+    mpr("You are engulfed in a cloud of smoke!", 0, 0);
     break;
 
   case CLOUD_STEAM:
   case CLOUD_STEAM_MON:
-    mpr("You are engulfed in a cloud of scalding steam!");
+    mpr("You are engulfed in a cloud of scalding steam!", 0, 0);
     if (you.species == SP_PALE_DRACONIAN && you.experience_level > 5) {
-      mpr("It doesn't seem to affect you.");
+      mpr("It doesn't seem to affect you.", 0, 0);
       return;
     }
 
     if (!player_equip(EQ_BODY_ARMOUR, ARM_STEAM_DRAGON_ARMOUR)) {
-      mpr("It doesn't seem to affect you.");
+      mpr("It doesn't seem to affect you.", 0, 0);
       return;
     }
 
@@ -291,12 +291,12 @@ void in_a_cloud(void) {
 
   case CLOUD_MIASMA:
   case CLOUD_MIASMA_MON:
-    mpr("You are engulfed in a dark miasma.");
+    mpr("You are engulfed in a dark miasma.", 0, 0);
 
     if (player_prot_life() > random2(3))
       return;
 
-    poison_player(1);
+    poison_player(1, false);
 
     hurted += (random2avg(12, 3) * you.time_taken) / 10; // 3
 
@@ -357,7 +357,7 @@ void up_stairs(void) {
   if ((stair_find < DNGN_STONE_STAIRS_UP_I ||
        stair_find > DNGN_ROCK_STAIRS_UP) &&
       (stair_find < DNGN_RETURN_FROM_ORCISH_MINES || stair_find >= 150)) {
-    mpr("You can't go up here.");
+    mpr("You can't go up here.", 0, 0);
     return;
   }
 
@@ -368,23 +368,23 @@ void up_stairs(void) {
       (stair_find >= DNGN_STONE_STAIRS_UP_I &&
        stair_find <= DNGN_ROCK_STAIRS_UP) &&
       random2(100) > you.dex) {
-    mpr("In your confused state, you trip and fall back down the stairs.");
+    mpr("In your confused state, you trip and fall back down the stairs.", 0);
 
-    ouch(roll_dice(3 + you.burden_state, 5), 0, KILLED_BY_FALLING_DOWN_STAIRS);
+    ouch(roll_dice_num_size(3 + you.burden_state, 5), 0, KILLED_BY_FALLING_DOWN_STAIRS, 0);
 
     you.turn_is_over = 1;
     return;
   }
 
   if (you.burden_state == BS_OVERLOADED) {
-    mpr("You are carrying too much to climb upwards.");
+    mpr("You are carrying too much to climb upwards.", 0, 0);
     you.turn_is_over = 1;
     return;
   }
 
   if (you.your_level == 0 &&
-      !yesno("Are you sure you want to leave the Dungeon?", false)) {
-    mpr("Alright, then stay!");
+      !yesno("Are you sure you want to leave the Dungeon?", false, true)) {
+    mpr("Alright, then stay!", 0);
     return;
   }
 
@@ -403,23 +403,23 @@ void up_stairs(void) {
   int i = 0;
 
   if (you.your_level < 0) {
-    mpr("You have escaped!");
+    mpr("You have escaped!", 0, 0);
 
     for (i = 0; i < ENDOFPACK; i++) {
       if (is_valid_item(you.inv[i]) && you.inv[i].base_type == OBJ_ORBS) {
-        ouch(-9999, 0, KILLED_BY_WINNING);
+        ouch(-9999, 0, KILLED_BY_WINNING, 0);
       }
     }
 
-    ouch(-9999, 0, KILLED_BY_LEAVING);
+    ouch(-9999, 0, KILLED_BY_LEAVING, 0);
   }
 
-  mpr("Entering...");
+  mpr("Entering...", 0, 0);
   you.prev_targ = MHITNOT;
   you.pet_target = MHITNOT;
 
   if (player_in_branch(BRANCH_VESTIBULE_OF_HELL)) {
-    mpr("Thank you for visiting Hell. Please come again soon.");
+    mpr("Thank you for visiting Hell. Please come again soon.", 0, 0);
     you.where_are_you = BRANCH_MAIN_DUNGEON;
     you.your_level = you.hell_exit;
     stair_find = DNGN_STONE_STAIRS_UP_I;
@@ -437,26 +437,26 @@ void up_stairs(void) {
   case DNGN_RETURN_FROM_VAULTS:
   case DNGN_RETURN_FROM_TEMPLE:
   case DNGN_RETURN_FROM_ZOT:
-    mpr("Welcome back to the Dungeon!");
+    mpr("Welcome back to the Dungeon!", 0, 0);
     you.where_are_you = BRANCH_MAIN_DUNGEON;
     break;
   case DNGN_RETURN_FROM_SLIME_PITS:
   case DNGN_RETURN_FROM_SNAKE_PIT:
   case DNGN_RETURN_FROM_SWAMP:
-    mpr("Welcome back to the Lair of Beasts!");
+    mpr("Welcome back to the Lair of Beasts!", 0, 0);
     you.where_are_you = BRANCH_LAIR;
     break;
   case DNGN_RETURN_FROM_CRYPT:
   case DNGN_RETURN_FROM_HALL_OF_BLADES:
-    mpr("Welcome back to the Vaults!");
+    mpr("Welcome back to the Vaults!", 0, 0);
     you.where_are_you = BRANCH_VAULTS;
     break;
   case DNGN_RETURN_FROM_TOMB:
-    mpr("Welcome back to the Crypt!");
+    mpr("Welcome back to the Crypt!", 0, 0);
     you.where_are_you = BRANCH_CRYPT;
     break;
   case DNGN_RETURN_FROM_ELVEN_HALLS:
-    mpr("Welcome back to the Orcish Mines!");
+    mpr("Welcome back to the Orcish Mines!", 0, 0);
     you.where_are_you = BRANCH_ORCISH_MINES;
     break;
   }
@@ -465,11 +465,11 @@ void up_stairs(void) {
 
   if (player_is_levitating()) {
     if (you.duration[DUR_CONTROLLED_FLIGHT])
-      mpr("You fly upwards.");
+      mpr("You fly upwards.", 0, 0);
     else
-      mpr("You float upwards... And bob straight up to the ceiling!");
+      mpr("You float upwards... And bob straight up to the ceiling!", 0, 0);
   } else
-    mpr("You climb upwards.");
+    mpr("You climb upwards.", 0, 0);
 
   load(stair_taken, LOAD_ENTER_LEVEL, was_a_labyrinth, old_level, old_where);
 
@@ -482,7 +482,7 @@ void up_stairs(void) {
   viewwindow(1, true);
 
   if (you.skills[SK_TRANSLOCATIONS] > 0 && !allow_control_teleport(true))
-    mpr("You sense a powerful magical force warping space.", MSGCH_WARN);
+    mpr("You sense a powerful magical force warping space.", MSGCH_WARN, 0);
 } // end up_stairs()
 
 void down_stairs(bool remove_stairs, int old_level) {
@@ -497,8 +497,8 @@ void down_stairs(bool remove_stairs, int old_level) {
 
 #ifdef SHUT_LABYRINTH
   if (stair_find == DNGN_ENTER_LABYRINTH) {
-    mpr("Sorry, this section of the dungeon is closed for fumigation.");
-    mpr("Try again next release.");
+    mpr("Sorry, this section of the dungeon is closed for fumigation.", 0);
+    mpr("Try again next release.", 0, 0);
     return;
   }
 #endif
@@ -511,24 +511,24 @@ void down_stairs(bool remove_stairs, int old_level) {
        stair_find != DNGN_STONE_ARCH) &&
       !(stair_find >= DNGN_ENTER_ORCISH_MINES &&
         stair_find < DNGN_RETURN_FROM_ORCISH_MINES)) {
-    mpr("You can't go down here!");
+    mpr("You can't go down here!", 0, 0);
     return;
   }
 
   if (stair_find >= DNGN_ENTER_LABYRINTH &&
       stair_find <= DNGN_ROCK_STAIRS_DOWN &&
       player_in_branch(BRANCH_VESTIBULE_OF_HELL)) {
-    mpr("A mysterious force prevents you from descending the staircase.");
+    mpr("A mysterious force prevents you from descending the staircase.", 0, 0);
     return;
   } /* down stairs in vestibule are one-way */
 
   if (stair_find == DNGN_STONE_ARCH) {
-    mpr("You can't go down here!");
+    mpr("You can't go down here!", 0, 0);
     return;
   }
 
   if (player_is_levitating() && !wearing_amulet(AMU_CONTROLLED_FLIGHT)) {
-    mpr("You're floating high up above the floor!");
+    mpr("You're floating high up above the floor!", 0, 0);
     return;
   }
 
@@ -545,7 +545,7 @@ void down_stairs(bool remove_stairs, int old_level) {
     if (num_runes < NUMBER_OF_RUNES_NEEDED) {
       switch (NUMBER_OF_RUNES_NEEDED) {
       case 1:
-        mpr("You need a Rune to enter this place.");
+        mpr("You need a Rune to enter this place.", 0, 0);
         break;
 
       default:
@@ -569,7 +569,7 @@ void down_stairs(bool remove_stairs, int old_level) {
     you.level_type = LEVEL_DUNGEON;
   }
 
-  mpr("Entering...");
+  mpr("Entering...", 0, 0);
   you.prev_targ = MHITNOT;
   you.pet_target = MHITNOT;
 
@@ -577,8 +577,8 @@ void down_stairs(bool remove_stairs, int old_level) {
     you.where_are_you = BRANCH_VESTIBULE_OF_HELL;
     you.hell_exit = you.your_level;
 
-    mpr("Welcome to Hell!");
-    mpr("Please enjoy your stay.");
+    mpr("Welcome to Hell!", 0, 0);
+    mpr("Please enjoy your stay.", 0, 0);
 
     more();
 
@@ -707,7 +707,7 @@ void down_stairs(bool remove_stairs, int old_level) {
 #if DEBUG_DIAGNOSTICS
     strcpy(info, "Deleting: ");
     strcat(info, del_file);
-    mpr(info, MSGCH_DIAGNOSTICS);
+    mpr(info, MSGCH_DIAGNOSTICS, 0);
     more();
 #endif
   }
@@ -715,7 +715,7 @@ void down_stairs(bool remove_stairs, int old_level) {
   if (stair_find == DNGN_EXIT_ABYSS || stair_find == DNGN_EXIT_PANDEMONIUM) {
     leave_abyss_pan = true;
     mpr("You pass through the gate, and find yourself at the top of a "
-        "staircase.");
+        "staircase.", 0);
     more();
   }
 
@@ -723,11 +723,11 @@ void down_stairs(bool remove_stairs, int old_level) {
       (stair_find >= DNGN_STONE_STAIRS_DOWN_I &&
        stair_find <= DNGN_ROCK_STAIRS_DOWN) &&
       random2(100) > you.dex) {
-    mpr("In your confused state, you trip and fall down the stairs.");
+    mpr("In your confused state, you trip and fall down the stairs.", 0);
 
     // Nastier than when climbing stairs, but you'll aways get to
     // your destination, -- bwr
-    ouch(roll_dice(6 + you.burden_state, 10), 0, KILLED_BY_FALLING_DOWN_STAIRS);
+    ouch(roll_dice_num_size(6 + you.burden_state, 10), 0, KILLED_BY_FALLING_DOWN_STAIRS, 0);
   }
 
   if (you.level_type == LEVEL_DUNGEON)
@@ -748,25 +748,25 @@ void down_stairs(bool remove_stairs, int old_level) {
 
   switch (you.level_type) {
   case LEVEL_LABYRINTH:
-    mpr("You enter a dark and forbidding labyrinth.");
+    mpr("You enter a dark and forbidding labyrinth.", 0, 0);
     break;
 
   case LEVEL_ABYSS:
-    mpr("You enter the Abyss!");
-    mpr("To return, you must find a gate leading back.");
+    mpr("You enter the Abyss!", 0, 0);
+    mpr("To return, you must find a gate leading back.", 0);
     break;
 
   case LEVEL_PANDEMONIUM:
     if (old_level_type == LEVEL_PANDEMONIUM)
-      mpr("You pass into a different region of Pandemonium.");
+      mpr("You pass into a different region of Pandemonium.", 0, 0);
     else {
-      mpr("You enter the halls of Pandemonium!");
-      mpr("To return, you must find a gate leading back.");
+      mpr("You enter the halls of Pandemonium!", 0, 0);
+      mpr("To return, you must find a gate leading back.", 0);
     }
     break;
 
   default:
-    mpr("You climb downwards.");
+    mpr("You climb downwards.", 0, 0);
     break;
   }
 
@@ -830,7 +830,7 @@ void down_stairs(bool remove_stairs, int old_level) {
   viewwindow(1, true);
 
   if (you.skills[SK_TRANSLOCATIONS] > 0 && !allow_control_teleport(true))
-    mpr("You sense a powerful magical force warping space.", MSGCH_WARN);
+    mpr("You sense a powerful magical force warping space.", MSGCH_WARN, 0);
 } // end down_stairs()
 
 void new_level(void) {
@@ -1161,29 +1161,29 @@ void handle_traps(char trt, int i, bool trap_known) {
     break;
 
   case TRAP_TELEPORT:
-    mpr("You enter a teleport trap!");
+    mpr("You enter a teleport trap!", 0, 0);
 
     if (scan_randarts(RAP_PREVENT_TELEPORTATION))
-      mpr("You feel a weird sense of stasis.");
+      mpr("You feel a weird sense of stasis.", 0, 0);
     else
-      you_teleport2(true);
+      you_teleport2(true, false);
     break;
 
   case TRAP_AMNESIA:
-    mpr("You feel momentarily disoriented.");
+    mpr("You feel momentarily disoriented.", 0, 0);
     if (!wearing_amulet(AMU_CLARITY))
       forget_map(random2avg(100, 2));
     break;
 
   case TRAP_BLADE:
     if (trap_known && one_chance_in(3))
-      mpr("You avoid triggering a blade trap.");
+      mpr("You avoid triggering a blade trap.", 0, 0);
     else if (random2limit(player_evasion(), 40) + (random2(you.dex) / 3) +
                  (trap_known ? 3 : 0) >
              8) {
-      mpr("A huge blade swings just past you!");
+      mpr("A huge blade swings just past you!", 0, 0);
     } else {
-      mpr("A huge blade swings out and slices into you!");
+      mpr("A huge blade swings out and slices into you!", 0, 0);
       ouch((you.your_level * 2) + random2avg(29, 2) - random2(1 + player_AC()),
            0, KILLED_BY_TRAP, " blade");
     }
@@ -1214,18 +1214,18 @@ void disarm_trap(struct dist &disa) {
     }
 
     if (i == MAX_TRAPS - 1) {
-      mpr("Error - couldn't find that trap.");
+      mpr("Error - couldn't find that trap.", 0, 0);
       return;
     }
   }
 
   if (trap_category(env.trap[i].type) == DNGN_TRAP_MAGICAL) {
-    mpr("You can't disarm that trap.");
+    mpr("You can't disarm that trap.", 0, 0);
     return;
   }
 
   if (random2(you.skills[SK_TRAPS_DOORS] + 2) <= random2(you.your_level + 5)) {
-    mpr("You failed to disarm the trap.");
+    mpr("You failed to disarm the trap.", 0, 0);
 
     you.turn_is_over = 1;
 
@@ -1241,7 +1241,7 @@ void disarm_trap(struct dist &disa) {
     return;
   }
 
-  mpr("You have disarmed the trap.");
+  mpr("You have disarmed the trap.", 0, 0);
 
   struct bolt beam;
 
@@ -1388,16 +1388,16 @@ void fall_into_a_pool(bool place, unsigned char terrain) {
     const int resist = player_res_fire();
 
     if (resist <= 0) {
-      mpr("The lava burns you to a cinder!");
-      ouch(-9999, 0, KILLED_BY_LAVA);
+      mpr("The lava burns you to a cinder!", 0, 0);
+      ouch(-9999, 0, KILLED_BY_LAVA, 0);
     } else {
       // should boost # of bangs per damage in the future {dlb}
-      mpr("The lava burns you!");
-      ouch((10 + random2avg(100, 2)) / resist, 0, KILLED_BY_LAVA);
+      mpr("The lava burns you!", 0, 0);
+      ouch((10 + random2avg(100, 2)) / resist, 0, KILLED_BY_LAVA, 0);
     }
 
     if (you.duration[DUR_CONDENSATION_SHIELD] > 0) {
-      mpr("Your icy shield dissipates!", MSGCH_DURATION);
+      mpr("Your icy shield dissipates!", MSGCH_DURATION, 0);
       you.duration[DUR_CONDENSATION_SHIELD] = 0;
       you.redraw_armour_class = 1;
     }
@@ -1418,11 +1418,11 @@ void fall_into_a_pool(bool place, unsigned char terrain) {
   } else {
     // that is, don't display following when fall from levitating
     if (!place)
-      mpr("You try to escape, but your burden drags you down!");
+      mpr("You try to escape, but your burden drags you down!", 0);
   }
 
   if (escape) {
-    mpr("You manage to scramble free!");
+    mpr("You manage to scramble free!", 0, 0);
 
     if (terrain == DNGN_LAVA)
       scrolls_burn(10, OBJ_SCROLLS);
@@ -1430,12 +1430,12 @@ void fall_into_a_pool(bool place, unsigned char terrain) {
     return;
   }
 
-  mpr("You drown...");
+  mpr("You drown...", 0, 0);
 
   if (terrain == DNGN_LAVA)
-    ouch(-9999, 0, KILLED_BY_LAVA);
+    ouch(-9999, 0, KILLED_BY_LAVA, 0);
   else if (terrain == DNGN_DEEP_WATER)
-    ouch(-9999, 0, KILLED_BY_WATER);
+    ouch(-9999, 0, KILLED_BY_WATER, 0);
 
   // Okay, so you don't trigger a trap when you scramble onto it.
   // I really can't be bothered right now.
@@ -1494,28 +1494,28 @@ void weird_colours(unsigned char coll, char wc[30]) {
 bool go_berserk(bool intentional) {
   if (you.berserker) {
     if (intentional)
-      mpr("You're already berserk!");
+      mpr("You're already berserk!", 0, 0);
     // or else you won't notice -- no message here.
     return false;
   }
 
   if (you.exhausted) {
     if (intentional)
-      mpr("You're too exhausted to go berserk.");
+      mpr("You're too exhausted to go berserk.", 0, 0);
     // or else they won't notice -- no message here
     return false;
   }
 
   if (you.is_undead) {
     if (intentional)
-      mpr("You cannot raise a blood rage in your lifeless body.");
+      mpr("You cannot raise a blood rage in your lifeless body.", 0, 0);
     // or else you won't notice -- no message here
     return false;
   }
 
-  mpr("A red film seems to cover your vision as you go berserk!");
-  mpr("You feel yourself moving faster!");
-  mpr("You feel mighty!");
+  mpr("A red film seems to cover your vision as you go berserk!", 0, 0);
+  mpr("You feel yourself moving faster!", 0, 0);
+  mpr("You feel mighty!", 0, 0);
 
   you.berserker += 20 + random2avg(19, 2);
 

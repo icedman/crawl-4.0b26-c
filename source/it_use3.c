@@ -189,7 +189,7 @@ void special_wielded(void) {
 
   case SPWLD_HUM:
     if (makes_noise) {
-      in_name(wpn, DESC_CAP_YOUR, str_pass);
+      in_name(wpn, DESC_CAP_YOUR, str_pass, false);
       strcpy(info, str_pass);
       strcat(info, " lets out a weird humming sound.");
       mpr(info, 0, 0);
@@ -198,7 +198,7 @@ void special_wielded(void) {
 
   case SPWLD_CHIME:
     if (makes_noise) {
-      in_name(wpn, DESC_CAP_YOUR, str_pass);
+      in_name(wpn, DESC_CAP_YOUR, str_pass, false);
       strcpy(info, str_pass);
       strcat(info, " chimes like a gong.");
       mpr(info, 0, 0);
@@ -207,12 +207,12 @@ void special_wielded(void) {
 
   case SPWLD_BECKON:
     if (makes_noise)
-      mpr("You hear a voice call your name.");
+      mpr("You hear a voice call your name.", 0, 0);
     break;
 
   case SPWLD_SHOUT:
     if (makes_noise)
-      mpr("You hear a shout.");
+      mpr("You hear a shout.", 0, 0);
     break;
 
   // case SPWLD_PRUNE:
@@ -237,7 +237,7 @@ static void reaching_weapon_attack(void) {
   int x_middle, y_middle;
   int skill;
 
-  mpr("Attack whom?", MSGCH_PROMPT);
+  mpr("Attack whom?", MSGCH_PROMPT, 0);
 
   direction(beam, DIR_TARGET, TARG_ENEMY);
   if (!beam.isValid)
@@ -252,9 +252,9 @@ static void reaching_weapon_attack(void) {
   y_distance = abs(beam.ty - you.y_pos);
 
   if (x_distance > 2 || y_distance > 2)
-    mpr("Your weapon cannot reach that far!");
+    mpr("Your weapon cannot reach that far!", 0, 0);
   else if (mgrd[beam.tx][beam.ty] == NON_MONSTER) {
-    mpr("You attack empty space.");
+    mpr("You attack empty space.", 0, 0);
   } else {
     /* BCR - Added a check for monsters in the way.  Only checks cardinal
      *       directions.  Knight moves are ignored.  Assume the weapon
@@ -277,14 +277,14 @@ static void reaching_weapon_attack(void) {
                              you.inv[you.equip[EQ_WEAPON]].sub_type);
 
         if ((5 + (3 * skill)) > random2(100)) {
-          mpr("You reach to attack!");
+          mpr("You reach to attack!", 0, 0);
           you_attack(mgrd[beam.tx][beam.ty], false);
         } else {
-          mpr("You could not reach far enough!");
+          mpr("You could not reach far enough!", 0, 0);
           you_attack(mgrd[x_middle][y_middle], false);
         }
       } else {
-        mpr("You reach to attack!");
+        mpr("You reach to attack!", 0, 0);
         you_attack(mgrd[beam.tx][beam.ty], false);
       }
     } else {
@@ -314,7 +314,7 @@ bool evoke_wielded(void) {
     canned_msg(MSG_TOO_BERSERK);
     return (false);
   } else if (wield == -1) {
-    mpr("You aren't wielding anything!");
+    mpr("You aren't wielding anything!", 0, 0);
     return (false);
   }
 
@@ -335,7 +335,7 @@ bool evoke_wielded(void) {
           break;
         }
 
-        mpr("You feel the staff feeding on your energy!");
+        mpr("You feel the staff feeding on your energy!", 0, 0);
 
         dec_hp(5 + random2avg(19, 2), false);
         dec_mp(2 + random2avg(5, 2));
@@ -371,9 +371,9 @@ bool evoke_wielded(void) {
 
           if (good_summon) {
             if (spell_casted == MONS_FIEND)
-              mpr("\"Your arrogance condemns you, mortal!\"");
+              mpr("\"Your arrogance condemns you, mortal!\"", 0);
             else
-              mpr("The Sceptre summons one of its servants.");
+              mpr("The Sceptre summons one of its servants.", 0, 0);
           }
 
           did_work = true;
@@ -420,7 +420,7 @@ bool evoke_wielded(void) {
           break;
         }
 
-        mpr("Magical energy flows into your mind!");
+        mpr("Magical energy flows into your mind!", 0, 0);
 
         inc_mp(3 + random2(5) + you.skills[SK_EVOCATIONS] / 3, false);
         make_hungry(50, false);
@@ -446,7 +446,7 @@ bool evoke_wielded(void) {
     } else if (you.inv[wield].sub_type == STAFF_CHANNELING) {
       if (you.magic_points < you.max_magic_points &&
           you.skills[SK_EVOCATIONS] >= random2(30)) {
-        mpr("You channel some magical energy.");
+        mpr("You channel some magical energy.", 0, 0);
         inc_mp(1 + random2(3), false);
         make_hungry(50, false);
         pract = (one_chance_in(5) ? 1 : 0);
@@ -456,7 +456,7 @@ bool evoke_wielded(void) {
           set_ident_flags(you.inv[you.equip[EQ_WEAPON]], ISFLAG_KNOW_TYPE);
 
           strcpy(info, "You are wielding ");
-          in_name(you.equip[EQ_WEAPON], DESC_NOCAP_A, str_pass);
+          in_name(you.equip[EQ_WEAPON], DESC_NOCAP_A, str_pass, false);
           strcat(info, str_pass);
           strcat(info, ".");
 
@@ -512,7 +512,7 @@ bool evoke_wielded(void) {
     case MISC_HORN_OF_GERYON:
       // Note: This assumes that the Vestibule has not been changed.
       if (player_in_branch(BRANCH_VESTIBULE_OF_HELL)) {
-        mpr("You produce a weird and mournful sound.");
+        mpr("You produce a weird and mournful sound.", 0, 0);
 
         for (count_x = 0; count_x < GXM; count_x++) {
           for (count_y = 0; count_y < GYM; count_y++) {
@@ -539,11 +539,11 @@ bool evoke_wielded(void) {
         }
 
         if (opened_gates) {
-          mpr("Your way has been unbarred.");
+          mpr("Your way has been unbarred.", 0, 0);
           pract = 1;
         }
       } else {
-        mpr("You produce a hideous howling noise!");
+        mpr("You produce a hideous howling noise!", 0, 0);
         pract = (one_chance_in(3) ? 1 : 0);
         create_monster(MONS_BEAST, ENCH_ABJ_IV, BEH_HOSTILE, you.x_pos,
                        you.y_pos, MHITYOU, 250);
@@ -593,11 +593,11 @@ bool evoke_wielded(void) {
     case MISC_PORTABLE_ALTAR_OF_NEMELEX:
       if (player_in_branch(BRANCH_ECUMENICAL_TEMPLE)) {
         mpr("Don't you think this level already has more than "
-            "enough altars?");
+            "enough altars?", 0, 0);
       } else if (grd[you.x_pos][you.y_pos] != DNGN_FLOOR)
-        mpr("You need a clear area to place this item.");
+        mpr("You need a clear area to place this item.", 0, 0);
       else {
-        mpr("You unfold the altar and place it on the floor.");
+        mpr("You unfold the altar and place it on the floor.", 0, 0);
         grd[you.x_pos][you.y_pos] = DNGN_ALTAR_NEMELEX_XOBEH;
         dec_inv_item_quantity(you.equip[EQ_WEAPON], 1);
       }
@@ -627,13 +627,13 @@ static bool efreet_flask(void) {
   const int behaviour =
       ((you.skills[SK_EVOCATIONS] > random2(20)) ? BEH_FRIENDLY : BEH_HOSTILE);
 
-  mpr("You open the flask...");
+  mpr("You open the flask...", 0, 0);
 
   dec_inv_item_quantity(you.equip[EQ_WEAPON], 1);
 
   if (create_monster(MONS_EFREET, ENCH_ABJ_V, behaviour, you.x_pos, you.y_pos,
                      MHITYOU, 250) != -1) {
-    mpr("...and a huge efreet comes out.");
+    mpr("...and a huge efreet comes out.", 0, 0);
 
     mpr((behaviour == BEH_FRIENDLY) ? "\"Thank you for releasing me!\""
                                     : "It howls insanely!");
@@ -647,22 +647,22 @@ static bool ball_of_seeing(void) {
   int use = 0;
   bool ret = false;
 
-  mpr("You gaze into the crystal ball.");
+  mpr("You gaze into the crystal ball.", 0, 0);
 
   use = ((!you.conf) ? random2(you.skills[SK_EVOCATIONS] * 6) : random2(5));
 
   if (use < 2) {
     lose_stat(STAT_INTELLIGENCE, 1);
   } else if (use < 5 && enough_mp(1, true)) {
-    mpr("You feel power drain from you!");
+    mpr("You feel power drain from you!", 0, 0);
     set_mp(0, false);
   } else if (use < 10) {
     confuse_player(10 + random2(10), false);
   } else if (use < 15 || you.level_type == LEVEL_LABYRINTH ||
              you.level_type == LEVEL_ABYSS || coinflip()) {
-    mpr("You see nothing.");
+    mpr("You see nothing.", 0, 0);
   } else {
-    mpr("You see a map of your surroundings!");
+    mpr("You see a map of your surroundings!", 0, 0);
     magic_mapping(15, 50 + random2(you.skills[SK_EVOCATIONS]));
     ret = true;
   }
@@ -682,11 +682,11 @@ static bool disc_of_storms(void) {
   if (player_res_electricity() || (random2(100) < fail_rate))
     canned_msg(MSG_NOTHING_HAPPENS);
   else if (random2(100) < fail_rate)
-    mpr("The disc glows for a moment, then fades.");
+    mpr("The disc glows for a moment, then fades.", 0);
   else if (random2(100) < fail_rate)
-    mpr("Little bolts of electricity crackle over the disc.");
+    mpr("Little bolts of electricity crackle over the disc.", 0, 0);
   else {
-    mpr("The disc erupts in an explosion of electricity!");
+    mpr("The disc erupts in an explosion of electricity!", 0, 0);
 
     disc_count = roll_dice_num_size(2, 1 + you.skills[SK_EVOCATIONS] / 7);
 
@@ -732,18 +732,18 @@ void tome_of_power(char sc_read_2) {
 
   you.turn_is_over = 1;
 
-  if (!yesno("Read it?"))
+  if (!yesno("Read it?", true, true))
     return;
 
   set_ident_flags(you.inv[sc_read_2], ISFLAG_IDENT_MASK);
 
   if (you.mutation[MUT_BLURRY_VISION] > 0 &&
       random2(4) < you.mutation[MUT_BLURRY_VISION]) {
-    mpr("The page is too blurry for you to read.");
+    mpr("The page is too blurry for you to read.", 0, 0);
     return;
   }
 
-  mpr("You find yourself reciting the magical words!");
+  mpr("You find yourself reciting the magical words!", 0, 0);
   exercise(SK_EVOCATIONS, 1);
 
   temp_rand = random2(50) + random2(you.skills[SK_EVOCATIONS] / 3);
@@ -756,19 +756,19 @@ void tome_of_power(char sc_read_2) {
   case 7:
   case 8:
   case 9:
-    mpr("A cloud of weird smoke pours from the book's pages!");
+    mpr("A cloud of weird smoke pours from the book's pages!", 0, 0);
     big_cloud(CLOUD_GREY_SMOKE + random2(3), you.x_pos, you.y_pos, 20,
               10 + random2(8));
     return;
   case 1:
   case 14:
-    mpr("A cloud of choking fumes pours from the book's pages!");
+    mpr("A cloud of choking fumes pours from the book's pages!", 0, 0);
     big_cloud(CLOUD_POISON, you.x_pos, you.y_pos, 20, 7 + random2(5));
     return;
 
   case 2:
   case 13:
-    mpr("A cloud of freezing gas pours from the book's pages!");
+    mpr("A cloud of freezing gas pours from the book's pages!", 0, 0);
     big_cloud(CLOUD_COLD, you.x_pos, you.y_pos, 20, 8 + random2(5));
     return;
 
@@ -776,7 +776,7 @@ void tome_of_power(char sc_read_2) {
   case 11:
   case 12:
     if (one_chance_in(5)) {
-      mpr("The book disappears in a mighty explosion!");
+      mpr("The book disappears in a mighty explosion!", 0, 0);
       dec_inv_item_quantity(sc_read_2, 1);
     }
 
@@ -801,8 +801,8 @@ void tome_of_power(char sc_read_2) {
   case 10:
     if (create_monster(MONS_ABOMINATION_SMALL, ENCH_ABJ_VI, BEH_HOSTILE,
                        you.x_pos, you.y_pos, MHITYOU, 250) != -1) {
-      mpr("A horrible Thing appears!");
-      mpr("It doesn't look too friendly.");
+      mpr("A horrible Thing appears!", 0, 0);
+      mpr("It doesn't look too friendly.", 0, 0);
     }
     return;
   }
@@ -848,7 +848,7 @@ void skill_manual(char sc_read_2) {
 
   you.turn_is_over = 1;
 
-  if (!yesno("Read it?"))
+  if (!yesno("Read it?", true, true))
     return;
 
   strcpy(info, "You read about ");
@@ -859,10 +859,10 @@ void skill_manual(char sc_read_2) {
   exercise(you.inv[sc_read_2].plus, 500);
 
   if (one_chance_in(10)) {
-    mpr("The book crumbles into dust.");
+    mpr("The book crumbles into dust.", 0, 0);
     dec_inv_item_quantity(sc_read_2, 1);
   } else {
-    mpr("The book looks somewhat more worn.");
+    mpr("The book looks somewhat more worn.", 0, 0);
   }
 } // end skill_manual()
 
@@ -872,7 +872,7 @@ static bool box_of_beasts(void) {
 
   int ret = false;
 
-  mpr("You open the lid...");
+  mpr("You open the lid...", 0, 0);
 
   if (random2(100) < 60 + you.skills[SK_EVOCATIONS]) {
     temp_rand = random2(11);
@@ -894,14 +894,14 @@ static bool box_of_beasts(void) {
 
     if (create_monster(beasty, ENCH_ABJ_II + random2(4), beh, you.x_pos,
                        you.y_pos, MHITYOU, 250) != -1) {
-      mpr("...and something leaps out!");
+      mpr("...and something leaps out!", 0, 0);
       ret = true;
     }
   } else {
     if (!one_chance_in(6))
-      mpr("...but nothing happens.");
+      mpr("...but nothing happens.", 0, 0);
     else {
-      mpr("...but the box appears empty.");
+      mpr("...but the box appears empty.", 0, 0);
       you.inv[you.equip[EQ_WEAPON]].sub_type = MISC_EMPTY_EBONY_CASKET;
     }
   }
@@ -915,7 +915,7 @@ static bool ball_of_energy(void) {
 
   bool ret = false;
 
-  mpr("You gaze into the crystal ball.");
+  mpr("You gaze into the crystal ball.", 0, 0);
 
   use = ((!you.conf) ? random2(you.skills[SK_EVOCATIONS] * 6) : random2(6));
 
@@ -923,7 +923,7 @@ static bool ball_of_energy(void) {
     lose_stat(STAT_INTELLIGENCE, 1);
   } else if ((use < 4 && enough_mp(1, true)) ||
              you.magic_points == you.max_magic_points) {
-    mpr("You feel your power drain away!");
+    mpr("You feel your power drain away!", 0, 0);
     set_mp(0, false);
   } else if (use < 6) {
     confuse_player(10 + random2(10), false);
@@ -933,10 +933,10 @@ static bool ball_of_energy(void) {
 
     if (random2avg(77 - you.skills[SK_EVOCATIONS] * 2, 4) > proportional ||
         one_chance_in(25)) {
-      mpr("You feel your power drain away!");
+      mpr("You feel your power drain away!", 0, 0);
       set_mp(0, false);
     } else {
-      mpr("You are suffused with power!");
+      mpr("You are suffused with power!", 0, 0);
       inc_mp(6 + roll_dice_num_size(2, you.skills[SK_EVOCATIONS]), false);
 
       ret = true;
@@ -947,8 +947,8 @@ static bool ball_of_energy(void) {
 } // end ball_of_energy()
 
 static bool ball_of_fixation(void) {
-  mpr("You gaze into the crystal ball.");
-  mpr("You are mesmerised by a rainbow of scintillating colours!");
+  mpr("You gaze into the crystal ball.", 0, 0);
+  mpr("You are mesmerised by a rainbow of scintillating colours!", 0, 0);
 
   you.paralysis = 100;
   you.slow = 100;

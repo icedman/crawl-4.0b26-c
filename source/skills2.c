@@ -2340,7 +2340,7 @@ void wield_warning(bool newWeapon) {
         }
       }
 
-      mpr(info, MSGCH_WARN);
+      mpr(info, MSGCH_WARN, 0);
     }
 #endif
     return;
@@ -2372,6 +2372,6 @@ void wield_warning(bool newWeapon) {
   if (shoot_skill > effSkill) {
     strcpy(info, "Your low throwing skill limits the effectiveness of ");
     strcat(info, wepstr);
-    mpr(info, MSGCH_WARN);
+    mpr(info, MSGCH_WARN, 0);
   }
 }

@@ -126,7 +126,7 @@ print_stock:
     cprintf(" - ");
     cprintf(st_pass);
 
-    gp_value = greedy * item_value(mitm[itty], id);
+    gp_value = greedy * item_value(mitm[itty], id, false);
     gp_value /= 10;
     if (gp_value <= 1)
       gp_value = 1;
@@ -219,7 +219,7 @@ purchase:
     goto purchase;
   }
 
-  gp_value = greedy * item_value(mitm[shop_items[ft]], id) / 10;
+  gp_value = greedy * item_value(mitm[shop_items[ft]], id, false) / 10;
 
   if (gp_value > you.gold) {
     shop_print("I'm sorry, you don't seem to have enough money.", 20);
@@ -453,7 +453,7 @@ int randart_value(const struct item_def item) {
   return ((ret > 0) ? ret : 0);
 }
 
-unsigned int item_value(item_def item, char id[4][50], bool ident) {
+unsigned int item_value(struct item_def item, char id[4][50], bool ident) {
   // Note that we pass item in by value, since we want a local
   // copy to mangle as neccessary... maybe that should be fixed,
   // but this function isn't called too often.
@@ -1443,7 +1443,7 @@ void shop(void) {
   }
 
   if (i == MAX_SHOPS) {
-    mpr("Help! Non-existent shop.");
+    mpr("Help! Non-existent shop.", 0, 0);
     return;
   }
 
@@ -1476,7 +1476,7 @@ const char *shop_name(int sx, int sy) {
   }
 
   if (shoppy == MAX_SHOPS) {
-    mpr("Help! Non-existent shop.");
+    mpr("Help! Non-existent shop.", 0, 0);
     return ("Buggy Shop");
   }
 

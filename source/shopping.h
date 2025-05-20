@@ -22,7 +22,7 @@ int randart_value(const struct item_def item);
 
 // ident == true overrides the item ident level and gives the price
 // as if the item was fully id'd
-unsigned int item_value(item_def item, char id[4][50], bool ident = false);
+unsigned int item_value(struct item_def item, char id[4][50], bool ident /* = false */);
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************

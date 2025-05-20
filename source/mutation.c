@@ -1074,7 +1074,7 @@ bool mutate(int which_mutation, bool failMsg) {
   // Undead bodies don't mutate, they fall apart. -- bwr
   if (you.is_undead) {
     if (force_mutation || (wearing_amulet(AMU_RESIST_MUTATION) && coinflip())) {
-      mpr("Your body decomposes!");
+      mpr("Your body decomposes!", 0, 0);
 
       if (coinflip())
         lose_stat(STAT_RANDOM, 1);
@@ -1087,7 +1087,7 @@ bool mutate(int which_mutation, bool failMsg) {
     }
 
     if (failMsg)
-      mpr("You feel odd for a moment.");
+      mpr("You feel odd for a moment.", 0, 0);
 
     return (false);
   }
@@ -1095,7 +1095,7 @@ bool mutate(int which_mutation, bool failMsg) {
   if (wearing_amulet(AMU_RESIST_MUTATION) && !force_mutation &&
       !one_chance_in(10)) {
     if (failMsg)
-      mpr("You feel odd for a moment.");
+      mpr("You feel odd for a moment.", 0, 0);
 
     return (false);
   }
@@ -1103,7 +1103,7 @@ bool mutate(int which_mutation, bool failMsg) {
   if (you.mutation[MUT_MUTATION_RESISTANCE] && !force_mutation &&
       (you.mutation[MUT_MUTATION_RESISTANCE] == 3 || !one_chance_in(3))) {
     if (failMsg)
-      mpr("You feel odd for a moment.");
+      mpr("You feel odd for a moment.", 0, 0);
 
     return (false);
   }
@@ -1219,7 +1219,7 @@ bool mutate(int which_mutation, bool failMsg) {
     return false;
 
   // jmf: added some checks for new mutations
-  mpr("You mutate.", MSGCH_MUTATION);
+  mpr("You mutate.", MSGCH_MUTATION, 0);
 
   // find where these things are actually changed
   // -- do not globally force redraw {dlb}
@@ -1265,7 +1265,7 @@ bool mutate(int which_mutation, bool failMsg) {
       return true;
     }
     modify_stat(STAT_STRENGTH, -1, true);
-    mpr(gain_mutation[mutat][0], MSGCH_MUTATION);
+    mpr(gain_mutation[mutat][0], MSGCH_MUTATION, 0);
     break;
 
   case MUT_DOPEY:
@@ -1274,7 +1274,7 @@ bool mutate(int which_mutation, bool failMsg) {
       return true;
     }
     modify_stat(STAT_INTELLIGENCE, -1, true);
-    mpr(gain_mutation[mutat][0], MSGCH_MUTATION);
+    mpr(gain_mutation[mutat][0], MSGCH_MUTATION, 0);
     break;
 
   case MUT_CLUMSY:
@@ -1283,7 +1283,7 @@ bool mutate(int which_mutation, bool failMsg) {
       return true;
     }
     modify_stat(STAT_DEXTERITY, -1, true);
-    mpr(gain_mutation[mutat][0], MSGCH_MUTATION);
+    mpr(gain_mutation[mutat][0], MSGCH_MUTATION, 0);
     break;
 
   case MUT_REGENERATION:
@@ -1293,7 +1293,7 @@ bool mutate(int which_mutation, bool failMsg) {
       while (delete_mutation(MUT_SLOW_METABOLISM))
         ;
     }
-    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION);
+    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION, 0);
     break;
 
   case MUT_ACUTE_VISION:
@@ -1303,7 +1303,7 @@ bool mutate(int which_mutation, bool failMsg) {
       while (delete_mutation(MUT_BLURRY_VISION))
         ;
     }
-    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION);
+    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION, 0);
     break;
 
   case MUT_CARNIVOROUS:
@@ -1311,7 +1311,7 @@ bool mutate(int which_mutation, bool failMsg) {
       delete_mutation(MUT_HERBIVOROUS);
       return true;
     }
-    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION);
+    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION, 0);
     break;
 
   case MUT_HERBIVOROUS:
@@ -1319,11 +1319,11 @@ bool mutate(int which_mutation, bool failMsg) {
       delete_mutation(MUT_CARNIVOROUS);
       return true;
     }
-    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION);
+    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION, 0);
     break;
 
   case MUT_SHOCK_RESISTANCE:
-    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION);
+    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION, 0);
     break;
 
   case MUT_FAST_METABOLISM:
@@ -1331,7 +1331,7 @@ bool mutate(int which_mutation, bool failMsg) {
       delete_mutation(MUT_SLOW_METABOLISM);
       return true;
     }
-    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION);
+    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION, 0);
     break;
 
   case MUT_SLOW_METABOLISM:
@@ -1340,16 +1340,16 @@ bool mutate(int which_mutation, bool failMsg) {
       return true;
     }
     // if (you.mutation[mutat] == 0 || you.mutation[mutat] == 2)
-    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION);
+    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION, 0);
     break;
 
   case MUT_TELEPORT_CONTROL:
     you.attribute[ATTR_CONTROL_TELEPORT]++;
-    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION);
+    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION, 0);
     break;
 
   case MUT_HOOVES: // jmf: like horns
-    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION);
+    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION, 0);
     if (you.equip[EQ_BOOTS] != -1) {
       // FixedVector < char, 8 > removed;
       char removed[8];
@@ -1364,7 +1364,7 @@ bool mutate(int which_mutation, bool failMsg) {
     break;
 
   case MUT_CLAWS:
-    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION);
+    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION, 0);
 
     // gloves aren't prevented until level three
     if (you.mutation[mutat] >= 3 && you.equip[EQ_GLOVES] != -1) {
@@ -1382,7 +1382,7 @@ bool mutate(int which_mutation, bool failMsg) {
 
   case MUT_HORNS: // horns force your helmet off
   {
-    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION);
+    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION, 0);
 
     if (you.equip[EQ_HELMET] != -1 && you.inv[you.equip[EQ_HELMET]].plus2 > 1) {
       break; // horns don't push caps/wizard hats off
@@ -1406,7 +1406,7 @@ bool mutate(int which_mutation, bool failMsg) {
     }
     modify_stat(STAT_STRENGTH, 1, true);
     modify_stat(STAT_DEXTERITY, -1, true);
-    mpr(gain_mutation[mutat][0], MSGCH_MUTATION);
+    mpr(gain_mutation[mutat][0], MSGCH_MUTATION, 0);
     break;
 
   case MUT_FLEXIBLE_WEAK:
@@ -1416,7 +1416,7 @@ bool mutate(int which_mutation, bool failMsg) {
     }
     modify_stat(STAT_STRENGTH, -1, true);
     modify_stat(STAT_DEXTERITY, 1, true);
-    mpr(gain_mutation[mutat][0], MSGCH_MUTATION);
+    mpr(gain_mutation[mutat][0], MSGCH_MUTATION, 0);
     break;
 
   case MUT_FRAIL:
@@ -1424,7 +1424,7 @@ bool mutate(int which_mutation, bool failMsg) {
       delete_mutation(MUT_ROBUST);
       return true;
     }
-    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION);
+    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION, 0);
     you.mutation[mutat]++;
     calc_hp();
     return true;
@@ -1434,7 +1434,7 @@ bool mutate(int which_mutation, bool failMsg) {
       delete_mutation(MUT_FRAIL);
       return true;
     }
-    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION);
+    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION, 0);
     you.mutation[mutat]++;
     calc_hp();
     return true;
@@ -1444,14 +1444,14 @@ bool mutate(int which_mutation, bool failMsg) {
     modify_stat(STAT_DEXTERITY, -1, true);
     // deliberate fall-through
   default:
-    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION);
+    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION, 0);
     break;
 
   case MUT_GREY2_SCALES:
     if (you.mutation[mutat] != 1)
       modify_stat(STAT_DEXTERITY, -1, true);
 
-    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION);
+    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION, 0);
     break;
 
   case MUT_METALLIC_SCALES:
@@ -1460,7 +1460,7 @@ bool mutate(int which_mutation, bool failMsg) {
     else
       modify_stat(STAT_DEXTERITY, -1, true);
 
-    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION);
+    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION, 0);
     break;
 
   case MUT_RED2_SCALES:
@@ -1468,7 +1468,7 @@ bool mutate(int which_mutation, bool failMsg) {
     if (you.mutation[mutat] != 0)
       modify_stat(STAT_DEXTERITY, -1, true);
 
-    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION);
+    mpr(gain_mutation[mutat][you.mutation[mutat]], MSGCH_MUTATION, 0);
     break;
   }
 
@@ -1495,7 +1495,7 @@ int how_mutated(void) {
 
 #if DEBUG_DIAGNOSTICS
   snprintf(info, INFO_SIZE, "levels: %d", j);
-  mpr(info, MSGCH_DIAGNOSTICS);
+  mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
   return (j);
@@ -1507,7 +1507,7 @@ bool delete_mutation(char which_mutation) {
 
   if (you.mutation[MUT_MUTATION_RESISTANCE] > 1 &&
       (you.mutation[MUT_MUTATION_RESISTANCE] == 3 || coinflip())) {
-    mpr("You feel rather odd for a moment.");
+    mpr("You feel rather odd for a moment.", 0, 0);
     return false;
   }
 
@@ -1530,22 +1530,22 @@ bool delete_mutation(char which_mutation) {
   if (you.demon_pow[mutat] >= you.mutation[mutat])
     return false;
 
-  mpr("You mutate.", MSGCH_MUTATION);
+  mpr("You mutate.", MSGCH_MUTATION, 0);
 
   switch (mutat) {
   case MUT_STRONG:
     modify_stat(STAT_STRENGTH, -1, true);
-    mpr(lose_mutation[mutat][0], MSGCH_MUTATION);
+    mpr(lose_mutation[mutat][0], MSGCH_MUTATION, 0);
     break;
 
   case MUT_CLEVER:
     modify_stat(STAT_INTELLIGENCE, -1, true);
-    mpr(lose_mutation[mutat][0], MSGCH_MUTATION);
+    mpr(lose_mutation[mutat][0], MSGCH_MUTATION, 0);
     break;
 
   case MUT_AGILE:
     modify_stat(STAT_DEXTERITY, -1, true);
-    mpr(lose_mutation[mutat][0], MSGCH_MUTATION);
+    mpr(lose_mutation[mutat][0], MSGCH_MUTATION, 0);
     break;
 
   case MUT_WEAK:
@@ -1562,43 +1562,43 @@ bool delete_mutation(char which_mutation) {
     break;
 
   case MUT_SHOCK_RESISTANCE:
-    mpr(lose_mutation[mutat][you.mutation[mutat] - 1], MSGCH_MUTATION);
+    mpr(lose_mutation[mutat][you.mutation[mutat] - 1], MSGCH_MUTATION, 0);
     break;
 
   case MUT_FAST_METABOLISM:
-    mpr(lose_mutation[mutat][you.mutation[mutat] - 1], MSGCH_MUTATION);
+    mpr(lose_mutation[mutat][you.mutation[mutat] - 1], MSGCH_MUTATION, 0);
     break;
 
   case MUT_SLOW_METABOLISM:
-    mpr(lose_mutation[mutat][you.mutation[mutat] - 1], MSGCH_MUTATION);
+    mpr(lose_mutation[mutat][you.mutation[mutat] - 1], MSGCH_MUTATION, 0);
     break;
 
   case MUT_TELEPORT_CONTROL:
     you.attribute[ATTR_CONTROL_TELEPORT]--;
-    mpr(lose_mutation[mutat][you.mutation[mutat] - 1], MSGCH_MUTATION);
+    mpr(lose_mutation[mutat][you.mutation[mutat] - 1], MSGCH_MUTATION, 0);
     break;
 
   case MUT_STRONG_STIFF:
     modify_stat(STAT_STRENGTH, -1, true);
     modify_stat(STAT_DEXTERITY, 1, true);
-    mpr(lose_mutation[mutat][0], MSGCH_MUTATION);
+    mpr(lose_mutation[mutat][0], MSGCH_MUTATION, 0);
     break;
 
   case MUT_FLEXIBLE_WEAK:
     modify_stat(STAT_STRENGTH, 1, true);
     modify_stat(STAT_DEXTERITY, -1, true);
-    mpr(lose_mutation[mutat][0], MSGCH_MUTATION);
+    mpr(lose_mutation[mutat][0], MSGCH_MUTATION, 0);
     break;
 
   case MUT_FRAIL:
-    mpr(lose_mutation[mutat][0], MSGCH_MUTATION);
+    mpr(lose_mutation[mutat][0], MSGCH_MUTATION, 0);
     if (you.mutation[mutat] > 0)
       you.mutation[mutat]--;
     calc_hp();
     return true;
 
   case MUT_ROBUST:
-    mpr(lose_mutation[mutat][0], MSGCH_MUTATION);
+    mpr(lose_mutation[mutat][0], MSGCH_MUTATION, 0);
     if (you.mutation[mutat] > 0)
       you.mutation[mutat]--;
     calc_hp();
@@ -1609,13 +1609,13 @@ bool delete_mutation(char which_mutation) {
     modify_stat(STAT_DEXTERITY, 1, true);
 
   default:
-    mpr(lose_mutation[mutat][you.mutation[mutat] - 1], MSGCH_MUTATION);
+    mpr(lose_mutation[mutat][you.mutation[mutat] - 1], MSGCH_MUTATION, 0);
     break;
 
   case MUT_GREY2_SCALES:
     if (you.mutation[mutat] != 2)
       modify_stat(STAT_DEXTERITY, 1, true);
-    mpr(lose_mutation[mutat][you.mutation[mutat] - 1], MSGCH_MUTATION);
+    mpr(lose_mutation[mutat][you.mutation[mutat] - 1], MSGCH_MUTATION, 0);
     break;
 
   case MUT_METALLIC_SCALES:
@@ -1624,7 +1624,7 @@ bool delete_mutation(char which_mutation) {
     else
       modify_stat(STAT_DEXTERITY, 1, true);
 
-    mpr(lose_mutation[mutat][you.mutation[mutat] - 1], MSGCH_MUTATION);
+    mpr(lose_mutation[mutat][you.mutation[mutat] - 1], MSGCH_MUTATION, 0);
     break;
 
   case MUT_RED2_SCALES:
@@ -1632,7 +1632,7 @@ bool delete_mutation(char which_mutation) {
     if (you.mutation[mutat] != 1)
       modify_stat(STAT_DEXTERITY, 1, true);
 
-    mpr(lose_mutation[mutat][you.mutation[mutat] - 1], MSGCH_MUTATION);
+    mpr(lose_mutation[mutat][you.mutation[mutat] - 1], MSGCH_MUTATION, 0);
     break;
 
   case MUT_BREATHE_POISON:
@@ -1732,7 +1732,7 @@ void demonspawn(void) {
 
   you.attribute[ATTR_NUM_DEMONIC_POWERS]++;
 
-  mpr("Your demonic ancestry asserts itself...", MSGCH_INTRINSIC_GAIN);
+  mpr("Your demonic ancestry asserts itself...", MSGCH_INTRINSIC_GAIN, 0);
 
   // Merged the demonspawn lists into a single loop.  Now a high level
   // character can potentially get mutations from the low level list if
@@ -1990,7 +1990,7 @@ void demonspawn(void) {
     modify_stat(STAT_STRENGTH, 1, true);
     modify_stat(STAT_INTELLIGENCE, 1, true);
     modify_stat(STAT_DEXTERITY, 1, true);
-    mpr("You feel much better now.", MSGCH_INTRINSIC_GAIN);
+    mpr("You feel much better now.", MSGCH_INTRINSIC_GAIN, 0);
   }
 } // end demonspawn()
 

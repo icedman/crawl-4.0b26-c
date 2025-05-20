@@ -96,7 +96,7 @@ struct dice_def {
   // dice_def(n, s) : num(n), size(s) {};
 };
 
-#define make_dice_def(n, s) { n, s }
+#define make_dice_def(d, n, s) { d.num = n; d.size = s; }
 
 // output from direction() function:
 struct dist {

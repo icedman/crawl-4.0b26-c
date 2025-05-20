@@ -116,7 +116,7 @@ void wield_weapon(bool auto_wield) {
   // or if the swap slot is empty.
   if (!auto_wield || !is_valid_item(you.inv[item_slot])) {
     item_slot = prompt_invent_item("Wield which item (- for none)?",
-                                   OBJ_WEAPONS, true, true, true, '-');
+                                   OBJ_WEAPONS, true, true, true, '-', NULL);
 
     if (item_slot == PROMPT_ABORT) {
       canned_msg(MSG_OK);
@@ -213,8 +213,8 @@ void wield_weapon(bool auto_wield) {
   // any oddness on wielding taken care of here
   wield_effects(item_slot, true);
 
-  in_name(item_slot, DESC_INVENTORY_EQUIP, str_pass);
-  mpr(str_pass);
+  in_name(item_slot, DESC_INVENTORY_EQUIP, str_pass, false);
+  mpr(str_pass, 0, 0);
 
   // warn player about low str/dex or throwing skill
   wield_warning();
@@ -468,7 +468,7 @@ bool armour_prompt(const char *mesg, int *index) {
   else if (you.berserker)
     canned_msg(MSG_TOO_BERSERK);
   else {
-    slot = prompt_invent_item(mesg, OBJ_ARMOUR);
+    slot = prompt_invent_item(mesg, OBJ_ARMOUR, true, true, true, '\0', NULL);
 
     if (slot != PROMPT_ABORT) {
       *index = slot;
@@ -742,7 +742,7 @@ bool takeoff_armour(int item) {
   if (item_cursed(you.inv[item])) {
     for (int loopy = EQ_CLOAK; loopy <= EQ_BODY_ARMOUR; loopy++) {
       if (item == you.equip[loopy]) {
-        in_name(item, DESC_CAP_YOUR, info);
+        in_name(item, DESC_CAP_YOUR, info, false);
         strcat(info, " is stuck to your body!");
         mpr(info, 0, 0);
         return false;
@@ -842,7 +842,7 @@ void throw_anything(void) {
     return;
   }
 
-  throw_slot = prompt_invent_item("Throw which item?", OBJ_MISSILES);
+  throw_slot = prompt_invent_item("Throw which item?", OBJ_MISSILES, true, true, true, '\0', NULL);
   if (throw_slot == PROMPT_ABORT) {
     canned_msg(MSG_OK);
     return;
@@ -975,7 +975,7 @@ void shoot_thing(void) {
     return;
   }
 
-  in_name(item, DESC_INVENTORY_EQUIP, str_pass);
+  in_name(item, DESC_INVENTORY_EQUIP, str_pass, false);
   snprintf(info, INFO_SIZE, "Firing: %s", str_pass);
   mpr(info, 0, 0);
 
@@ -1000,12 +1000,13 @@ static void throw_it(struct bolt pbolt, int throw_2) {
   bool thrown = false;                    // item is sensible thrown item
 
   // Making a copy of the item: changed only for venom launchers
-  item_def item = you.inv[throw_2];
+  struct item_def item = you.inv[throw_2];
+  item.self = NULL;
   item.quantity = 1;
 
   char str_pass[ITEMNAME_SIZE];
 
-  mpr(STD_DIRECTION_PROMPT, MSGCH_PROMPT);
+  mpr(STD_DIRECTION_PROMPT, MSGCH_PROMPT, 0);
 
   message_current_target();
 
@@ -1360,7 +1361,7 @@ static void throw_it(struct bolt pbolt, int throw_2) {
       set_ident_flags(you.inv[you.equip[EQ_WEAPON]], ISFLAG_KNOW_PLUSES);
 
       strcpy(info, "You are wielding ");
-      in_name(you.equip[EQ_WEAPON], DESC_NOCAP_A, str_pass);
+      in_name(you.equip[EQ_WEAPON], DESC_NOCAP_A, str_pass, false);
       strcat(info, str_pass);
       strcat(info, ".");
       mpr(info, 0, 0);
@@ -1478,10 +1479,11 @@ static void throw_it(struct bolt pbolt, int throw_2) {
   else
     pbolt.hit = baseHit - random2avg(0 - (exHitBonus - 1), 2);
 
-  if (exDamBonus >= 0)
-    pbolt.damage = dice_def(1, baseDam + random2(exDamBonus + 1));
-  else
-    pbolt.damage = dice_def(1, baseDam - random2(0 - (exDamBonus - 1)));
+  if (exDamBonus >= 0) {
+    make_dice_def(pbolt.damage, 1, baseDam + random2(exDamBonus + 1));
+  } else {
+    make_dice_def(pbolt.damage, 1, baseDam - random2(0 - (exDamBonus - 1)));
+  }
 
   // only add bonuses if we're throwing something sensible
   if (thrown || launched || wepClass == OBJ_WEAPONS) {
@@ -1553,7 +1555,7 @@ void puton_ring(void) {
   }
 
   item_slot =
-      prompt_invent_item("Put on which piece of jewellery?", OBJ_JEWELLERY);
+      prompt_invent_item("Put on which piece of jewellery?", OBJ_JEWELLERY, true, true, true, '\0', NULL);
 
   if (item_slot == PROMPT_ABORT) {
     canned_msg(MSG_OK);
@@ -1736,8 +1738,8 @@ void puton_ring(void) {
   // cursed or not, we know that since we've put the ring on
   set_ident_flags(you.inv[item_slot], ISFLAG_KNOW_CURSE);
 
-  in_name(item_slot, DESC_INVENTORY_EQUIP, str_pass);
-  mpr(str_pass);
+  in_name(item_slot, DESC_INVENTORY_EQUIP, str_pass, false);
+  mpr(str_pass, 0, 0);
 } // end puton_ring()
 
 void remove_ring(void) {
@@ -1780,7 +1782,7 @@ void remove_ring(void) {
 
   if (hand_used == 10) {
     int equipn =
-        prompt_invent_item("Remove which piece of jewellery?", OBJ_JEWELLERY);
+        prompt_invent_item("Remove which piece of jewellery?", OBJ_JEWELLERY, true, true, true, '\0', NULL);
 
     if (equipn == PROMPT_ABORT) {
       canned_msg(MSG_OK);
@@ -1824,7 +1826,7 @@ void remove_ring(void) {
   }
 
   strcpy(info, "You remove ");
-  in_name(you.equip[hand_used + 7], DESC_NOCAP_YOUR, str_pass);
+  in_name(you.equip[hand_used + 7], DESC_NOCAP_YOUR, str_pass, false);
 
   strcat(info, str_pass);
   strcat(info, ".");
@@ -1925,7 +1927,7 @@ void zap_wand(void) {
     return;
   }
 
-  item_slot = prompt_invent_item("Zap which item?", OBJ_WANDS);
+  item_slot = prompt_invent_item("Zap which item?", OBJ_WANDS, true, true, true, '\0', NULL);
   if (item_slot == PROMPT_ABORT) {
     canned_msg(MSG_OK);
     return;
@@ -1948,7 +1950,7 @@ void zap_wand(void) {
     }
   }
 
-  mpr(STD_DIRECTION_PROMPT, MSGCH_PROMPT);
+  mpr(STD_DIRECTION_PROMPT, MSGCH_PROMPT, 0);
   message_current_target();
 
   direction(zap_wand, DIR_NONE, targ_mode);
@@ -1999,8 +2001,8 @@ void zap_wand(void) {
       set_ident_type(you.inv[item_slot].base_type, you.inv[item_slot].sub_type,
                      ID_KNOWN_TYPE);
 
-      in_name(item_slot, DESC_INVENTORY_EQUIP, str_pass);
-      mpr(str_pass);
+      in_name(item_slot, DESC_INVENTORY_EQUIP, str_pass, false);
+      mpr(str_pass, 0, 0);
 
       // update if wielding
       if (you.equip[EQ_WEAPON] == item_slot)
@@ -2019,7 +2021,7 @@ void zap_wand(void) {
        you.skills[SK_EVOCATIONS] > 5 + random2(15))) {
     if (item_not_ident(you.inv[item_slot], ISFLAG_KNOW_PLUSES)) {
       mpr("Your skill with magical items lets you calculate the power of this "
-          "device...");
+          "device...", 0, 0);
     }
 
     snprintf(info, INFO_SIZE, "This wand has %d charge%s left.",
@@ -2060,7 +2062,7 @@ void drink(void) {
     return;
   }
 
-  item_slot = prompt_invent_item("Drink which item?", OBJ_POTIONS);
+  item_slot = prompt_invent_item("Drink which item?", OBJ_POTIONS, true, true, true, '\0', NULL);
   if (item_slot == PROMPT_ABORT) {
     canned_msg(MSG_OK);
     return;
@@ -2094,14 +2096,14 @@ bool drink_fountain(void) {
 
   switch (grd[you.x_pos][you.y_pos]) {
   case DNGN_BLUE_FOUNTAIN:
-    if (!yesno("Drink from the fountain?"))
+    if (!yesno("Drink from the fountain?", true, true))
       return false;
 
     mpr("You drink the pure, clear water.", 0);
     break;
 
   case DNGN_SPARKLING_FOUNTAIN:
-    if (!yesno("Drink from the sparkling fountain?"))
+    if (!yesno("Drink from the sparkling fountain?", true, true))
       return false;
 
     mpr("You drink the sparkling water.", 0, 0);
@@ -2211,7 +2213,7 @@ static bool affix_weapon_enchantment(void) {
     mpr(info, 0, 0);
 
     beam.type = SYM_BURST;
-    beam.damage = dice_def(3, 10);
+    make_dice_def(beam.damage, 3, 10);
     beam.flavour = 2;
     beam.target_x = you.x_pos;
     beam.target_y = you.y_pos;
@@ -2302,7 +2304,7 @@ static bool enchant_weapon(int which_stat, bool quiet) {
   if (!affected) {
     if (item_cursed(you.inv[you.equip[EQ_WEAPON]])) {
       if (!quiet) {
-        in_name(you.equip[EQ_WEAPON], DESC_CAP_YOUR, str_pass);
+        in_name(you.equip[EQ_WEAPON], DESC_CAP_YOUR, str_pass, false);
         strcpy(info, str_pass);
         strcat(info, " glows silver for a moment.");
         mpr(info, 0, 0);
@@ -2320,7 +2322,7 @@ static bool enchant_weapon(int which_stat, bool quiet) {
   }
 
   // vVvVv    This is *here* (as opposed to lower down) for a reason!
-  in_name(wpn, DESC_CAP_YOUR, str_pass);
+  in_name(wpn, DESC_CAP_YOUR, str_pass, false);
   strcpy(info, str_pass);
 
   do_uncurse_item(you.inv[wpn]);
@@ -2366,7 +2368,7 @@ static bool enchant_armour(void) {
                        you.inv[nthing].sub_type == ARM_GOLD_DRAGON_HIDE ||
                        you.inv[nthing].sub_type == ARM_SWAMP_DRAGON_HIDE ||
                        you.inv[nthing].sub_type == ARM_TROLL_HIDE)) {
-    in_name(you.equip[EQ_BODY_ARMOUR], DESC_CAP_YOUR, str_pass);
+    in_name(you.equip[EQ_BODY_ARMOUR], DESC_CAP_YOUR, str_pass, false);
     strcpy(info, str_pass);
     strcat(info, " glows purple and changes!");
     mpr(info, 0, 0);
@@ -2411,7 +2413,7 @@ static bool enchant_armour(void) {
   // even if not affected, it may be uncursed.
   if (!affected) {
     if (item_cursed(item)) {
-      in_name(you.equip[affected], DESC_CAP_YOUR, str_pass);
+      in_name(you.equip[affected], DESC_CAP_YOUR, str_pass, false);
       strcpy(info, str_pass);
       strcat(info, " glows silver for a moment.");
       mpr(info, 0, 0);
@@ -2431,7 +2433,8 @@ static bool enchant_armour(void) {
   mpr(info, 0, 0);
 
   item.plus++;
-  *item.self = item;
+  // TODO - review!
+  item->self = (item.plus + 1);
 
   do_uncurse_item(item);
   you.redraw_armour_class = 1;
@@ -2499,7 +2502,7 @@ void read_scroll(void) {
     return;
   }
 
-  int item_slot = prompt_invent_item("Read which item?", OBJ_SCROLLS);
+  int item_slot = prompt_invent_item("Read which item?", OBJ_SCROLLS, true, true, true, '\0', NULL);
   if (item_slot == PROMPT_ABORT) {
     canned_msg(MSG_OK);
     return;
@@ -2635,7 +2638,7 @@ void read_scroll(void) {
     mpr("The scroll explodes in your hands!", 0, 0);
 
     beam.type = SYM_BURST;
-    beam.damage = dice_def(3, 10);
+    make_dice_def(beam.damage, 3, 10);
     // unsure about this    // BEAM_EXPLOSION instead? {dlb}
     beam.flavour = BEAM_FIRE;
     beam.target_x = you.x_pos;
@@ -2668,7 +2671,7 @@ void read_scroll(void) {
       canned_msg(MSG_NOTHING_HAPPENS);
       id_the_scroll = false;
     } else {
-      in_name(nthing, DESC_CAP_YOUR, str_pass);
+      in_name(nthing, DESC_CAP_YOUR, str_pass, false);
       strcpy(info, str_pass);
       strcat(info, " glows black for a moment.");
       mpr(info, 0, 0);
@@ -2690,7 +2693,7 @@ void read_scroll(void) {
   case SCR_ENCHANT_WEAPON_III:
     if (you.equip[EQ_WEAPON] != -1) {
       if (!affix_weapon_enchantment()) {
-        in_name(you.equip[EQ_WEAPON], DESC_CAP_YOUR, str_pass);
+        in_name(you.equip[EQ_WEAPON], DESC_CAP_YOUR, str_pass, false);
         strcpy(info, str_pass);
         strcat(info, " glows bright yellow for a while.");
         mpr(info, 0, 0);
@@ -2724,7 +2727,7 @@ void read_scroll(void) {
       break;
     }
 
-    in_name(nthing, DESC_CAP_YOUR, str_pass);
+    in_name(nthing, DESC_CAP_YOUR, str_pass, false);
 
     strcpy(info, str_pass);
     strcat(info, " emits a brilliant flash of light!");
@@ -2780,7 +2783,7 @@ void read_scroll(void) {
     }
 
     // make the name _before_ we curse it
-    in_name(you.equip[affected], DESC_CAP_YOUR, str_pass);
+    in_name(you.equip[affected], DESC_CAP_YOUR, str_pass, false);
     do_curse_item(you.inv[you.equip[affected]]);
 
     strcpy(info, str_pass);
@@ -2799,7 +2802,7 @@ void read_scroll(void) {
 } // end read_scroll()
 
 void original_name(void) {
-  int item_slot = prompt_invent_item("Examine which item?", -1);
+  int item_slot = prompt_invent_item("Examine which item?", -1, true, true, true, '\0', NULL);
   if (item_slot == PROMPT_ABORT) {
     canned_msg(MSG_OK);
     return;

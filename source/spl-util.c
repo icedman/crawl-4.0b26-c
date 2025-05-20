@@ -419,7 +419,7 @@ int apply_random_around_square(int (*func)(int, int, int, int), int targ_x,
 int apply_one_neighbouring_square(int (*func)(int, int, int, int), int power) {
   struct dist bmove;
 
-  mpr("Which direction? [ESC to cancel]", MSGCH_PROMPT);
+  mpr("Which direction? [ESC to cancel]", MSGCH_PROMPT, 0);
   direction(bmove, DIR_DIR, TARG_ENEMY);
 
   if (!bmove.isValid) {
@@ -614,7 +614,7 @@ char spell_direction(struct dist spelld, struct bolt pbolt, int rstrict,
   if (rstrict == DIR_TARGET)
     mpr("Choose a target (+/- for next/prev monster)", MSGCH_PROMPT);
   else
-    mpr(STD_DIRECTION_PROMPT, MSGCH_PROMPT);
+    mpr(STD_DIRECTION_PROMPT, MSGCH_PROMPT, 0);
 
   message_current_target();
 
@@ -705,7 +705,7 @@ int spell_type2skill(unsigned int spelltype) {
     snprintf(buffer, sizeof(buffer),
              "spell_type2skill: called with spelltype %d", spelltype);
 
-    mpr(buffer);
+    mpr(buffer, 0, 0);
     return (-1);
   }
 } // end spell_type2skill()

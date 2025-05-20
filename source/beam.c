@@ -102,7 +102,7 @@ void zapping(char ztype, int power, struct bolt pbolt) {
 
 #if DEBUG_DIAGNOSTICS
   snprintf(info, INFO_SIZE, "zapping:  power=%d", power);
-  mpr(info, MSGCH_DIAGNOSTICS);
+  mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
   // GDL: note that rangeMax is set to 0, which means that max range is
@@ -113,7 +113,7 @@ void zapping(char ztype, int power, struct bolt pbolt) {
   pbolt.range = 8 + random2(5); // default for "0" beams (I think)
   pbolt.rangeMax = 0;
   pbolt.hit = 0;                 // default for "0" beams (I think)
-  pbolt.damage = make_dice_def(1, 0); // default for "0" beams (I think)
+  make_dice_def(pbolt.damage, 1, 0); // default for "0" beams (I think)
   pbolt.type = 0;                // default for "0" beams
   pbolt.flavour = BEAM_MAGIC;    // default for "0" beams
   pbolt.ench_power = power;
@@ -139,7 +139,8 @@ void zapping(char ztype, int power, struct bolt pbolt) {
 } // end zapping()
 
 struct dice_def calc_dice(int num_dice, int max_damage) {
-  struct dice_def ret = make_dice_def(num_dice, 0);
+  struct dice_def ret;
+   make_dice_def(ret, num_dice, 0);
 
   if (num_dice <= 1) {
     ret.num = 1;
@@ -420,7 +421,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     strcpy(pbolt.beam_name, "force bolt");
     pbolt.colour = BLACK;
     pbolt.range = 8 + random2(5);
-    pbolt.damage = make_dice_def(1, 5); // dam: 5
+    make_dice_def(pbolt.damage, 1, 5); // dam: 5
     pbolt.hit = 8 + power / 10;    // 25: 10
     pbolt.type = SYM_SPACE;
     pbolt.flavour = BEAM_MMISSILE; // unresistable
@@ -431,7 +432,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     strcpy(pbolt.beam_name, "magic dart");
     pbolt.colour = LIGHTMAGENTA;
     pbolt.range = random2(5) + 8;
-    pbolt.damage = make_dice_def(1, 3 + power / 5); // 25: 1d8
+    make_dice_def(pbolt.damage, 1, 3 + power / 5); // 25: 1d8
     pbolt.hit = 1500;                          // hits always
     pbolt.type = SYM_ZAP;
     pbolt.flavour = BEAM_MMISSILE; // unresistable
@@ -442,7 +443,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     strcpy(pbolt.beam_name, "sting");
     pbolt.colour = GREEN;
     pbolt.range = 8 + random2(5);
-    pbolt.damage = make_dice_def(1, 3 + power / 5); // 25: 1d8
+    make_dice_def(pbolt.damage, 1, 3 + power / 5); // 25: 1d8
     pbolt.hit = 8 + power / 5;                 // 25: 13
     pbolt.type = SYM_ZAP;
     pbolt.flavour = BEAM_POISON; // extra damage
@@ -454,7 +455,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     strcpy(pbolt.beam_name, "zap");
     pbolt.colour = LIGHTCYAN;
     pbolt.range = 6 + random2(8);                       // extended in beam
-    pbolt.damage = make_dice_def(1, 3 + random2(power) / 2); // 25: 1d11
+    make_dice_def(pbolt.damage, 1, 3 + random2(power) / 2); // 25: 1d11
     pbolt.hit = 8 + power / 7;                          // 25: 11
     pbolt.type = SYM_ZAP;
     pbolt.flavour = BEAM_ELECTRICITY; // beams & reflects
@@ -467,7 +468,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     strcpy(pbolt.beam_name, "0");
     pbolt.flavour = BEAM_DISINTEGRATION;
     pbolt.range = 7 + random2(8);
-    pbolt.damage = make_dice_def(1, 4 + power / 5); // 25: 1d9
+    make_dice_def(pbolt.damage, 1, 4 + power / 5); // 25: 1d9
     pbolt.ench_power *= 3;
     break;
 
@@ -475,7 +476,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     strcpy(pbolt.beam_name, "0");
     pbolt.flavour = BEAM_PAIN;
     pbolt.range = 7 + random2(8);
-    pbolt.damage = make_dice_def(1, 4 + power / 5); // 25: 1d9
+    make_dice_def(pbolt.damage, 1, 4 + power / 5); // 25: 1d9
     pbolt.ench_power *= 7;
     pbolt.ench_power /= 2;
     break;
@@ -488,7 +489,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     if (pbolt.range > 4)
       pbolt.range = 4;
 
-    pbolt.damage = make_dice_def(1, 8 + power / 4); // 25: 1d14
+    make_dice_def(pbolt.damage, 1, 8 + power / 4); // 25: 1d14
     pbolt.hit = 7 + power / 6;                 // 25: 11
     pbolt.type = SYM_BOLT;
     pbolt.flavour = BEAM_FIRE;
@@ -508,7 +509,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
 
     pbolt.colour = BROWN;
     pbolt.range = (random2(power) > random2(30)) ? 2 : 1;
-    pbolt.damage = make_dice_def(1, 8 + power / 4); // 25: 1d14
+    make_dice_def(pbolt.damage, 1, 8 + power / 4); // 25: 1d14
     pbolt.hit = 8 + power / 5;                 // 25: 13
     pbolt.type = SYM_BOLT;
     pbolt.flavour = BEAM_FRAG; // extra AC resist
@@ -524,7 +525,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     if (pbolt.range > 4)
       pbolt.range = 4;
 
-    pbolt.damage = make_dice_def(2, 4 + power / 3); // 25: 2d12
+    make_dice_def(pbolt.damage, 2, 4 + power / 3); // 25: 2d12
     pbolt.hit = 13 + power / 10;               // 25: 15
     pbolt.type = SYM_BOLT;
     pbolt.flavour = BEAM_FRAG; // extra AC resist
@@ -541,7 +542,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     // Basic function is power * 15 + mass...  with the largest
     // available mass (3000) we get a power of 4500 at a power
     // level of 100 (for 3d20).
-    pbolt.damage = make_dice_def(3, 2 + (power / 250));
+    make_dice_def(pbolt.damage, 3, 2 + (power / 250));
     pbolt.hit = 8 + (power / 100); // max hit: 53
     pbolt.type = SYM_ZAP;
     pbolt.flavour = BEAM_MAGIC; // unresisted
@@ -554,7 +555,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     strcpy(pbolt.beam_name, "puff of flame");
     pbolt.colour = RED;
     pbolt.range = 8 + random2(5);
-    pbolt.damage = make_dice_def(2, 4 + power / 10); // 25: 2d6  50: 2d9
+    make_dice_def(pbolt.damage, 2, 4 + power / 10); // 25: 2d6  50: 2d9
     pbolt.hit = 8 + power / 10;                 // 25: 10   50: 13
     pbolt.type = SYM_ZAP;
     pbolt.flavour = BEAM_FIRE;
@@ -566,7 +567,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     strcpy(pbolt.beam_name, "puff of frost");
     pbolt.colour = WHITE;
     pbolt.range = 8 + random2(5);
-    pbolt.damage = make_dice_def(2, 4 + power / 10); // 25: 2d6  50: 2d9
+    make_dice_def(pbolt.damage, 2, 4 + power / 10); // 25: 2d6  50: 2d9
     pbolt.hit = 8 + power / 10;                 // 50: 10   50: 13
     pbolt.type = SYM_ZAP;
     pbolt.flavour = BEAM_COLD;
@@ -578,7 +579,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     strcpy(pbolt.beam_name, "stone arrow");
     pbolt.colour = LIGHTGREY;
     pbolt.range = 8 + random2(5);
-    pbolt.damage = make_dice_def(2, 4 + power / 8); // 25: 2d7  50: 2d10
+    make_dice_def(pbolt.damage, 2, 4 + power / 8); // 25: 2d7  50: 2d10
     pbolt.hit = 5 + power / 10;                // 25: 6    50: 7
     pbolt.type = SYM_MISSILE;
     pbolt.flavour = BEAM_MMISSILE; // unresistable
@@ -590,7 +591,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     strcpy(pbolt.beam_name, "sticky flame"); // extra damage
     pbolt.colour = RED;
     pbolt.range = 8 + random2(5);
-    pbolt.damage = make_dice_def(2, 3 + power / 12); // 50: 2d7  100: 2d11
+    make_dice_def(pbolt.damage, 2, 3 + power / 12); // 50: 2d7  100: 2d11
     pbolt.hit = 11 + power / 10;                // 50: 16   100: 21
     pbolt.type = SYM_ZAP;
     pbolt.flavour = BEAM_FIRE;
@@ -843,7 +844,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     if (pbolt.range > 9)
       pbolt.range = 9;
 
-    pbolt.damage = make_dice_def(1, 4 + power / 2); // max dam: 25
+    make_dice_def(pbolt.damage, 1, 4 + power / 2); // max dam: 25
     pbolt.hit = 5 + random2(1 + power / 3);    // max hit: 19
     pbolt.type = SYM_ZAP;
     pbolt.flavour = BEAM_POISON;
@@ -859,7 +860,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     if (pbolt.range > 9)
       pbolt.range = 9;
 
-    pbolt.damage = make_dice_def(3, 4 + power / 3); // max dam: 60
+    make_dice_def(pbolt.damage, 3, 4 + power / 3); // max dam: 60
     pbolt.hit = 8 + random2(1 + power / 3);    // max hit: 25
     pbolt.type = SYM_ZAP;
     pbolt.flavour = BEAM_FIRE;
@@ -877,7 +878,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     if (pbolt.range > 9)
       pbolt.range = 9;
 
-    pbolt.damage = make_dice_def(3, 4 + power / 3); // max dam: 39
+    make_dice_def(pbolt.damage, 3, 4 + power / 3); // max dam: 39
     pbolt.hit = 8 + random2(1 + power / 3);
     pbolt.type = SYM_ZAP;
     pbolt.flavour = BEAM_COLD;
@@ -895,7 +896,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     if (pbolt.range > 9)
       pbolt.range = 9;
 
-    pbolt.damage = make_dice_def(3, 3 + power / 3); // max dam: 36
+    make_dice_def(pbolt.damage, 3, 3 + power / 3); // max dam: 36
     pbolt.hit = 5 + random2(1 + power / 3);
     pbolt.type = SYM_ZAP;
     pbolt.flavour = BEAM_ACID;
@@ -913,7 +914,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     if (pbolt.range > 9)
       pbolt.range = 9;
 
-    pbolt.damage = make_dice_def(3, 2 + power / 6); // max dam: 18
+    make_dice_def(pbolt.damage, 3, 2 + power / 6); // max dam: 18
     pbolt.hit = 6 + random2(1 + power / 3);
     pbolt.type = SYM_ZAP;
     pbolt.flavour = BEAM_POISON;
@@ -938,7 +939,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     if (pbolt.range > 9)
       pbolt.range = 9;
 
-    pbolt.damage = make_dice_def(3, 3 + power / 3); // max dam: 36
+    make_dice_def(pbolt.damage, 3, 3 + power / 3); // max dam: 36
     pbolt.hit = 5 + random2(1 + power / 3);
     pbolt.type = SYM_ZAP;
     pbolt.flavour = BEAM_MMISSILE; // unresistable
@@ -956,7 +957,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     if (pbolt.range > 9)
       pbolt.range = 9;
 
-    pbolt.damage = make_dice_def(3, 4 + power / 5); // max dam: 27
+    make_dice_def(pbolt.damage, 3, 4 + power / 5); // max dam: 27
     pbolt.hit = 10 + random2(1 + power / 5);
     pbolt.type = SYM_ZAP;
     pbolt.flavour = BEAM_FIRE;
@@ -998,7 +999,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
   case ZAP_HEALING:
     strcpy(pbolt.beam_name, "0");
     pbolt.flavour = BEAM_HEALING;
-    pbolt.damage = make_dice_def(1, 7 + power / 3);
+    make_dice_def(pbolt.damage, 1, 7 + power / 3);
     // pbolt.isBeam = true;
     break;
 
@@ -1088,7 +1089,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     strcpy(pbolt.beam_name, "debugging ray");
     pbolt.colour = random_colour();
     pbolt.range = 7 + random2(10);
-    pbolt.damage = make_dice_def(1500, 1); // dam: 1500
+    make_dice_def(pbolt.damage, 1500, 1); // dam: 1500
     pbolt.hit = 1500;                 // hit: 1500
     pbolt.type = SYM_DEBUG;
     pbolt.flavour = BEAM_MMISSILE; // unresistable
@@ -1100,7 +1101,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     strcpy(pbolt.beam_name, "buggy beam");
     pbolt.colour = random_colour();
     pbolt.range = 7 + random2(10);
-    pbolt.damage = make_dice_def(1, 0);
+    make_dice_def(pbolt.damage, 1, 0);
     pbolt.hit = 60;
     pbolt.type = SYM_DEBUG;
     pbolt.flavour = BEAM_MMISSILE; // unresistable
@@ -1162,7 +1163,7 @@ void fire_beam(struct bolt pbolt, struct item_def *item) {
            pbolt.target_x, pbolt.target_y, pbolt.type, pbolt.colour,
            pbolt.flavour, pbolt.hit, pbolt.damage.num, pbolt.damage.size);
 
-  mpr(info, MSGCH_DIAGNOSTICS);
+  mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
   // init
@@ -1651,7 +1652,7 @@ bool mass_enchantment(int wh_enchant, int pow, int origin) {
   for (i = 0; i < MAX_MONSTERS; i++) {
     monster = &menv[i];
 
-    if (monster->type == -1 || !mons_near(monster))
+    if (monster->type == -1 || !mons_near(monster, MHITYOU))
       continue;
 
     // assuming that the only mass charm is control undead:
@@ -1720,7 +1721,7 @@ bool mass_enchantment(int wh_enchant, int pow, int origin) {
    returns MON_AFFECTED in all other cases (already enchanted, etc)
  */
 int mons_ench_f2(struct monsters *monster, struct bolt pbolt) {
-  bool is_near = mons_near(monster); // single caluclation permissible {dlb}
+  bool is_near = mons_near(monster, MHITYOU); // single caluclation permissible {dlb}
   char buff[ITEMNAME_SIZE];
 
   switch (pbolt.flavour) /* put in magic resistance */
@@ -1763,7 +1764,7 @@ int mons_ench_f2(struct monsters *monster, struct bolt pbolt) {
   case BEAM_HEALING: /* 2 = healing */
     if (heal_monster(monster, 5 + roll_dice(pbolt.damage), false)) {
       if (monster->hit_points == monster->max_hit_points) {
-        if (simple_monster_message(monster, "'s wounds heal themselves!", MSGCH_PLAIN, 0, MSGCH_PLAIN, 0))
+        if (simple_monster_message(monster, "'s wounds heal themselves!", MSGCH_PLAIN, 0))
           pbolt.obviousEffect = true;
       } else {
         if (simple_monster_message(monster, " is healed somewhat.", MSGCH_PLAIN, 0))
@@ -1823,7 +1824,7 @@ int mons_ench_f2(struct monsters *monster, struct bolt pbolt) {
     if (mons_add_ench(monster, ENCH_INVIS)) {
       // Can't use simple_monster_message here, since it checks
       // for visibility of the monster (and its now invisible) -- bwr
-      if (mons_near(monster)) {
+      if (mons_near(monster, MHITYOU)) {
         snprintf(info, INFO_SIZE, "%s flickers %s", buff,
                  player_see_invis() ? "for a moment." : "and vanishes!");
         mpr(info, 0, 0);
@@ -2696,10 +2697,10 @@ static void affect_items(struct bolt beam, int x, int y) {
 static void beam_ouch(int dam, struct bolt beam) {
   // The order of this is important.
   if (YOU_KILL(beam.thrower) && !beam.aux_source) {
-    ouch(dam, 0, KILLED_BY_TARGETTING);
+    ouch(dam, 0, KILLED_BY_TARGETTING, 0);
   } else if (MON_KILL(beam.thrower)) {
     if (beam.flavour == BEAM_SPORE)
-      ouch(dam, beam.beam_source, KILLED_BY_SPORE);
+      ouch(dam, beam.beam_source, KILLED_BY_SPORE, 0);
     else
       ouch(dam, beam.beam_source, KILLED_BY_BEAM, beam.aux_source);
   } else // KILL_MISC || (YOU_KILL && aux_source)
@@ -2962,7 +2963,7 @@ static int affect_player(struct bolt beam) {
   snprintf(info, INFO_SIZE, "Player damage: rolled=%d; after AC=%d", roll,
            hurted);
 
-  mpr(info, MSGCH_DIAGNOSTICS);
+  mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
   if (you.equip[EQ_BODY_ARMOUR] != -1) {
@@ -2982,7 +2983,7 @@ static int affect_player(struct bolt beam) {
       beam.flavour != BEAM_POISON_ARROW && !player_res_poison()) {
     if (hurted || (strstr(beam.beam_name, "needle") != NULL &&
                    random2(100) < 90 - (3 * player_AC()))) {
-      poison_player(1 + random2(3));
+      poison_player(1 + random2(3), false);
     }
   }
 
@@ -3014,7 +3015,7 @@ static int affect_player(struct bolt beam) {
 
 #if DEBUG_DIAGNOSTICS
   snprintf(info, INFO_SIZE, "Damage: %d", hurted);
-  mpr(info, MSGCH_DIAGNOSTICS);
+  mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
   beam_ouch(hurted, beam);
@@ -3140,7 +3141,7 @@ static int affect_monster(struct bolt beam, struct monsters *mon) {
              "Monster: %s; Damage: pre-AC: %d; post-AC: %d; post-resist: %d",
              ptr_monam(mon, DESC_PLAIN), hurt, old_hurt, hurt_final);
 
-    mpr(info, MSGCH_DIAGNOSTICS);
+    mpr(info, MSGCH_DIAGNOSTICS, 0);
   }
 #endif
 
@@ -3345,7 +3346,7 @@ static int affect_monster_enchantment(struct bolt beam, struct monsters *mon) {
     snprintf(info, INFO_SIZE, "HD: %d; pow: %d", mon->hit_dice,
              beam.ench_power);
 
-    mpr(info, MSGCH_DIAGNOSTICS);
+    mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
     if (check_mons_resist_magic(mon, beam.ench_power))
@@ -3365,7 +3366,7 @@ static int affect_monster_enchantment(struct bolt beam, struct monsters *mon) {
     snprintf(info, INFO_SIZE, "HD: %d; pow: %d", mon->hit_dice,
              beam.ench_power);
 
-    mpr(info, MSGCH_DIAGNOSTICS);
+    mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
     if (mon->hit_dice * 4 >= random2(beam.ench_power))
@@ -3657,7 +3658,7 @@ void explosion(struct bolt beam, bool hole_in_the_middle) {
            beam.target_x, beam.target_y, beam.type, beam.colour, beam.flavour,
            beam.hit, beam.damage.num, beam.damage.size);
 
-  mpr(info, MSGCH_DIAGNOSTICS);
+  mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
   // for now, we don't support explosions greater than 9 radius

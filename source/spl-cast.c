@@ -518,7 +518,7 @@ bool cast_a_spell(void) {
   char unthing = 0;
 
   if (!you.spell_no) {
-    mpr("You don't know any spells.");
+    mpr("You don't know any spells.", 0, 0);
     return (false);
   }
 
@@ -528,7 +528,7 @@ bool cast_a_spell(void) {
   }
 
   if (silenced(you.x_pos, you.y_pos)) {
-    mpr("You cannot cast spells when silenced!");
+    mpr("You cannot cast spells when silenced!", 0, 0);
     return (false);
   }
 
@@ -562,7 +562,7 @@ bool cast_a_spell(void) {
   spc = (int)keyin;
 
   if (!isalpha(spc)) {
-    mpr("You don't know that spell.");
+    mpr("You don't know that spell.", 0, 0);
     return (false);
   }
 
@@ -571,18 +571,18 @@ bool cast_a_spell(void) {
   spc2 = letter_to_index(spc);
 
   if (spell == SPELL_NO_SPELL) {
-    mpr("You don't know that spell.");
+    mpr("You don't know that spell.", 0, 0);
     return (false);
   }
 
   if (spell_mana(spell) > you.magic_points) {
-    mpr("You don't have enough magic to cast that spell.");
+    mpr("You don't have enough magic to cast that spell.", 0, 0);
     return (false);
   }
 
   if (you.is_undead != US_UNDEAD &&
       (you.hunger_state < HS_HUNGRY || you.hunger <= spell_hunger(spell))) {
-    mpr("You don't have the energy to cast that spell.");
+    mpr("You don't have the energy to cast that spell.", 0, 0);
     return (false);
   }
 
@@ -721,7 +721,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     }
 
     if (spfl < spell_fail(spc2)) {
-      mpr("You miscast the spell.");
+      mpr("You miscast the spell.", 0, 0);
       flush_input_buffer(FLUSH_ON_FAILURE);
 
       if (you.religion == GOD_SIF_MUNA &&
@@ -762,7 +762,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
   }
 
   if (you.is_undead && spell_typematch(spc2, SPTYP_HOLY)) {
-    mpr("You can't use this type of magic!");
+    mpr("You can't use this type of magic!", 0, 0);
     return (false); // XXX: still gets trained!
   }
 
@@ -771,7 +771,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
   // to be extended here. -- bwr
   if (spc2 != SPELL_NECROMUTATION &&
       undead_cannot_memorise(spc2, you.is_undead)) {
-    mpr("You cannot cast that spell in your current form!");
+    mpr("You cannot cast that spell in your current form!", 0, 0);
     return (false); // XXX: still gets trained!
   }
 
@@ -779,7 +779,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
   // it from being a no-brainer... this isn't much, but its a start -- bwr
   if (you.duration[DUR_CONDENSATION_SHIELD] > 0 &&
       spell_typematch(spc2, SPTYP_FIRE)) {
-    mpr("Your icy shield dissipates!", MSGCH_DURATION);
+    mpr("Your icy shield dissipates!", MSGCH_DURATION, 0);
     you.duration[DUR_CONDENSATION_SHIELD] = 0;
     you.redraw_armour_class = 1;
   }
@@ -806,7 +806,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
 
 #if DEBUG_DIAGNOSTICS
   snprintf(info, INFO_SIZE, "Spell #%d, power=%d", spc2, powc);
-  mpr(info, MSGCH_DIAGNOSTICS);
+  mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
   switch (spc2) {
@@ -824,7 +824,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
 
   case SPELL_CREATE_NOISE: // unused, the player can shout to do this - bwr
     if (!silenced(you.x_pos, you.y_pos)) {
-      mpr("You hear a voice call your name!");
+      mpr("You hear a voice call your name!", 0, 0);
       noisy(25, you.x_pos, you.y_pos);
     }
     break;
@@ -873,7 +873,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     //
     if (!you.attribute[ATTR_DELAYED_FIREBALL]) {
       // okay, this message is weak but functional -- bwr
-      mpr("You feel magically charged.");
+      mpr("You feel magically charged.", 0, 0);
       you.attribute[ATTR_DELAYED_FIREBALL] = 1;
     } else {
       canned_msg(MSG_NOTHING_HAPPENS);
@@ -931,7 +931,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
       return (false);
 
     if (spd.isMe) {
-      mpr("Sorry, it doesn't work like that.");
+      mpr("Sorry, it doesn't work like that.", 0);
       return (false);
     }
     zapping(ZAP_POLYMORPH_OTHER, powc, beam);
@@ -1030,7 +1030,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
       return (false);
 
     if (spd.isMe) {
-      mpr("Sorry, it doesn't work like that.");
+      mpr("Sorry, it doesn't work like that.", 0);
       return (false);
     }
     // teleport creature (I think)
@@ -1167,11 +1167,11 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
 
   case SPELL_MAGIC_MAPPING:
     if (you.level_type == LEVEL_LABYRINTH || you.level_type == LEVEL_ABYSS)
-      mpr("You feel momentarily disoriented.");
+      mpr("You feel momentarily disoriented.", 0, 0);
     else if (you.level_type == LEVEL_PANDEMONIUM)
-      mpr("Your Earth magic cannot map Pandemonium.");
+      mpr("Your Earth magic cannot map Pandemonium.", 0, 0);
     else {
-      mpr("You feel aware of your surroundings.");
+      mpr("You feel aware of your surroundings.", 0, 0);
       powc = stepdown_value(powc, 10, 10, 40, 45);
       magic_mapping(5 + powc, 50 + random2avg(powc * 2, 2));
     }
@@ -1182,14 +1182,14 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
       return (false);
 
     if (spd.isMe) {
-      mpr("Sorry, it doesn't work like that.");
+      mpr("Sorry, it doesn't work like that.", 0);
       return (false);
     }
     zapping(ZAP_HEALING, powc, beam);
     break;
 
   case SPELL_ANIMATE_DEAD:
-    mpr("You call on the dead to walk for you.");
+    mpr("You call on the dead to walk for you.", 0, 0);
     animate_dead(powc + 1, BEH_FRIENDLY, you.pet_target, 1);
     break;
 
@@ -1209,7 +1209,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_ANIMATE_SKELETON:
-    mpr("You attempt to give life to the dead...");
+    mpr("You attempt to give life to the dead...", 0, 0);
     animate_a_corpse(you.x_pos, you.y_pos, BEH_FRIENDLY, you.pet_target,
                      CORPSE_SKELETON);
     break;
@@ -1366,12 +1366,12 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_SUMMON_DEMON:
-    mpr("You open a gate to Pandemonium!");
+    mpr("You open a gate to Pandemonium!", 0, 0);
     summon_ice_beast_etc(powc, summon_any_demon(DEMON_COMMON));
     break;
 
   case SPELL_DEMONIC_HORDE:
-    mpr("You open a gate to Pandemonium!");
+    mpr("You open a gate to Pandemonium!", 0, 0);
     dem_hor2 = 3 + random2(5);
     for (dem_hor = 0; dem_hor < 4 + dem_hor2; dem_hor++) {
       summon_ice_beast_etc(powc, summon_any_demon(DEMON_LESSER));
@@ -1379,12 +1379,12 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_SUMMON_GREATER_DEMON:
-    mpr("You open a gate to Pandemonium!");
+    mpr("You open a gate to Pandemonium!", 0, 0);
 
     dem_hor = ((random2(powc) <= 5) ? BEH_HOSTILE : BEH_CHARMED);
 
     if (dem_hor == BEH_CHARMED)
-      mpr("You don't feel so good about this...");
+      mpr("You don't feel so good about this...", 0, 0);
 
     create_monster(summon_any_demon(DEMON_GREATER), ENCH_ABJ_V, dem_hor,
                    you.x_pos, you.y_pos, MHITYOU, 250);
@@ -1500,17 +1500,17 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
   case SPELL_ALTER_SELF:
     if (!enough_hp(you.hp_max / 2, true)) {
       mpr("Your body is in too poor a condition "
-          "for this spell to function.");
+          "for this spell to function.", 0, 0);
 
       return (false);
     }
 
-    mpr("Your body is suffused with transfigurative energy!");
+    mpr("Your body is suffused with transfigurative energy!", 0, 0);
 
     set_hp(1 + random2(you.hp), false);
 
     if (!mutate(100, false))
-      mpr("Odd... you don't feel any different.");
+      mpr("Odd... you don't feel any different.", 0, 0);
     break;
 
   case SPELL_DEBUGGING_RAY:
@@ -1586,7 +1586,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
 
   case SPELL_SYMBOL_OF_TORMENT:
     if (you.is_undead || you.mutation[MUT_TORMENT_RESISTANCE]) {
-      mpr("To torment others, one must first know what torment means. ");
+      mpr("To torment others, one must first know what torment means. ", 0);
       return (false);
     }
     torment(you.x_pos, you.y_pos);
@@ -1623,7 +1623,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_SHADOW_CREATURES:
-    mpr("Wisps of shadow whirl around you...");
+    mpr("Wisps of shadow whirl around you...", 0, 0);
     create_monster(RANDOM_MONSTER, ENCH_ABJ_II, BEH_FRIENDLY, you.x_pos,
                    you.y_pos, you.pet_target, 250);
     break;
@@ -1688,7 +1688,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   case SPELL_DETECT_MAGIC:
-    mpr("FIXME: implement!");
+    mpr("FIXME: implement!", 0, 0);
     break;
 
   case SPELL_DETECT_SECRET_DOORS:
@@ -1815,7 +1815,7 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
     break;
 
   default:
-    mpr("Invalid spell!");
+    mpr("Invalid spell!", 0, 0);
     break;
   } // end switch
 
@@ -1932,7 +1932,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
 #if DEBUG_DIAGNOSTICS
   snprintf(info, INFO_SIZE, "Sptype: %d, failure1: %d, failure2: %d", sp_type,
            old_fail, spec_effect);
-  mpr(info, MSGCH_DIAGNOSTICS);
+  mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
   if (force_effect != 100)
@@ -1949,7 +1949,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         break;
 
       case 1:
-        mpr("The air around you crackles with energy!");
+        mpr("The air around you crackles with energy!", 0, 0);
         break;
 
       case 2:
@@ -1958,19 +1958,19 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         mpr(info, 0, 0);
         break;
       case 3:
-        mpr("You feel a strange surge of energy!");
+        mpr("You feel a strange surge of energy!", 0, 0);
         break;
       case 4:
-        mpr("You are momentarily dazzled by a flash of light!");
+        mpr("You are momentarily dazzled by a flash of light!", 0, 0);
         break;
       case 5:
-        mpr("Strange energies run through your body.");
+        mpr("Strange energies run through your body.", 0, 0);
         break;
       case 6:
-        mpr("Your skin tingles.");
+        mpr("Your skin tingles.", 0, 0);
         break;
       case 7:
-        mpr("Your skin glows momentarily.");
+        mpr("Your skin glows momentarily.", 0, 0);
         break;
       case 8:
         canned_msg(MSG_NOTHING_HAPPENS);
@@ -1978,9 +1978,9 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
       case 9:
         // josh declares mummies cannot smell {dlb}
         if (you.species != SP_MUMMY)
-          mpr("You smell something strange.");
+          mpr("You smell something strange.", 0, 0);
         else
-          mpr("Your bandages flutter.");
+          mpr("Your bandages flutter.", 0, 0);
       }
       break;
 
@@ -1993,7 +1993,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         big_cloud(CLOUD_GREY_SMOKE, you.x_pos, you.y_pos, 20, 7 + random2(7));
         break;
       case 1:
-        mpr("A wave of violent energy washes through your body!");
+        mpr("A wave of violent energy washes through your body!", 0, 0);
         ouch(6 + random2avg(7, 2), 0, KILLED_BY_WILD_MAGIC, cause);
         break;
       }
@@ -2002,11 +2002,11 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
     case 2: // rather less harmless stuff
       switch (random2(2)) {
       case 0:
-        mpr("Energy rips through your body!");
+        mpr("Energy rips through your body!", 0, 0);
         ouch(9 + random2avg(17, 2), 0, KILLED_BY_WILD_MAGIC, cause);
         break;
       case 1:
-        mpr("You are caught in a violent explosion!");
+        mpr("You are caught in a violent explosion!", 0, 0);
         beam.type = SYM_BURST;
         beam.damage = dice_def(3, 12);
         beam.flavour = BEAM_MISSILE; // unsure about this
@@ -2029,11 +2029,11 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
     case 3: // considerably less harmless stuff
       switch (random2(2)) {
       case 0:
-        mpr("You are blasted with magical energy!");
+        mpr("You are blasted with magical energy!", 0, 0);
         ouch(12 + random2avg(29, 2), 0, KILLED_BY_WILD_MAGIC, cause);
         break;
       case 1:
-        mpr("There is a sudden explosion of magical energy!");
+        mpr("There is a sudden explosion of magical energy!", 0, 0);
         beam.type = SYM_BURST;
         beam.damage = dice_def(3, 20);
         beam.flavour = BEAM_MISSILE; // unsure about this
@@ -2063,34 +2063,34 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         mpr(info, 0, 0);
         break;
       case 1:
-        mpr("The air around you crackles with energy!");
+        mpr("The air around you crackles with energy!", 0, 0);
         break;
       case 2:
-        mpr("Multicolored lights dance before your eyes!");
+        mpr("Multicolored lights dance before your eyes!", 0, 0);
         break;
       case 3:
-        mpr("You feel a strange surge of energy!");
+        mpr("You feel a strange surge of energy!", 0, 0);
         break;
       case 4:
-        mpr("Waves of light ripple over your body.");
+        mpr("Waves of light ripple over your body.", 0, 0);
         break;
       case 5:
-        mpr("Strange energies run through your body.");
+        mpr("Strange energies run through your body.", 0, 0);
         break;
       case 6:
-        mpr("Your skin tingles.");
+        mpr("Your skin tingles.", 0, 0);
         break;
       case 7:
-        mpr("Your skin glows momentarily.");
+        mpr("Your skin glows momentarily.", 0, 0);
         break;
       case 8:
         canned_msg(MSG_NOTHING_HAPPENS);
         break;
       case 9:
         if (!silenced(you.x_pos, you.y_pos))
-          mpr("You hear something strange.");
+          mpr("You hear something strange.", 0, 0);
         else if (you.attribute[ATTR_TRANSFORMATION] != TRAN_AIR)
-          mpr("Your skull vibrates slightly.");
+          mpr("Your skull vibrates slightly.", 0, 0);
         else
           canned_msg(MSG_NOTHING_HAPPENS);
         break;
@@ -2113,7 +2113,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
       case 0:
       case 1:
       case 2:
-        mpr("You sense a malignant aura.");
+        mpr("You sense a malignant aura.", 0, 0);
         curse_an_item(0, 0);
         break;
       case 3:
@@ -2135,7 +2135,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
           loopj = random2(3);
         } while (loopj != 0);
 
-        mpr("You sense an overwhelmingly malignant aura!");
+        mpr("You sense an overwhelmingly malignant aura!", 0, 0);
         break;
       case 1:
         potion_effect(POT_PARALYSIS, 10);
@@ -2144,7 +2144,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         potion_effect(POT_CONFUSION, 10);
         break;
       case 3:
-        mpr("You feel saturated with unharnessed energies!");
+        mpr("You feel saturated with unharnessed energies!", 0, 0);
         you.magic_contamination += random2avg(19, 3);
         break;
       }
@@ -2157,34 +2157,34 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
     case 0: // harmless messages only
       switch (random2(10)) {
       case 0:
-        mpr("Space warps around you.");
+        mpr("Space warps around you.", 0, 0);
         break;
       case 1:
-        mpr("The air around you crackles with energy!");
+        mpr("The air around you crackles with energy!", 0, 0);
         break;
       case 2:
-        mpr("You feel a wrenching sensation.");
+        mpr("You feel a wrenching sensation.", 0, 0);
         break;
       case 3:
-        mpr("You feel a strange surge of energy!");
+        mpr("You feel a strange surge of energy!", 0, 0);
         break;
       case 4:
-        mpr("You spin around.");
+        mpr("You spin around.", 0, 0);
         break;
       case 5:
-        mpr("Strange energies run through your body.");
+        mpr("Strange energies run through your body.", 0, 0);
         break;
       case 6:
-        mpr("Your skin tingles.");
+        mpr("Your skin tingles.", 0, 0);
         break;
       case 7:
-        mpr("The world appears momentarily distorted!");
+        mpr("The world appears momentarily distorted!", 0, 0);
         break;
       case 8:
         canned_msg(MSG_NOTHING_HAPPENS);
         break;
       case 9:
-        mpr("You feel uncomfortable.");
+        mpr("You feel uncomfortable.", 0, 0);
         break;
       }
       break;
@@ -2194,17 +2194,17 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
       case 0:
       case 1:
       case 2:
-        mpr("You are caught in a localised field of spatial distortion.");
+        mpr("You are caught in a localised field of spatial distortion.", 0, 0);
         ouch(4 + random2avg(9, 2), 0, KILLED_BY_WILD_MAGIC, cause);
         break;
       case 3:
       case 4:
-        mpr("Space bends around you!");
+        mpr("Space bends around you!", 0, 0);
         random_blink(false);
         ouch(4 + random2avg(7, 2), 0, KILLED_BY_WILD_MAGIC, cause);
         break;
       case 5:
-        mpr("Space twists in upon itself!");
+        mpr("Space twists in upon itself!", 0, 0);
         create_monster(MONS_SPATIAL_VORTEX, ENCH_ABJ_III, BEH_HOSTILE,
                        you.x_pos, you.y_pos, MHITYOU, 250);
         break;
@@ -2216,15 +2216,15 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
       case 0:
       case 1:
       case 2:
-        mpr("You are caught in a strong localised spatial distortion.");
+        mpr("You are caught in a strong localised spatial distortion.", 0, 0);
         ouch(9 + random2avg(23, 2), 0, KILLED_BY_WILD_MAGIC, cause);
         break;
       case 3:
       case 4:
-        mpr("Space warps around you!");
+        mpr("Space warps around you!", 0, 0);
 
         if (one_chance_in(3))
-          you_teleport2(true);
+          you_teleport2(true, false);
         else
           random_blink(false);
 
@@ -2232,7 +2232,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         potion_effect(POT_CONFUSION, 40);
         break;
       case 5:
-        mpr("Space twists in upon itself!");
+        mpr("Space twists in upon itself!", 0, 0);
 
         for (loopj = 0; loopj < 2 + random2(3); loopj++) {
           create_monster(MONS_SPATIAL_VORTEX, ENCH_ABJ_III, BEH_HOSTILE,
@@ -2240,7 +2240,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         }
         break;
       case 6:
-        mpr("You are cast into the Abyss!");
+        mpr("You are cast into the Abyss!", 0, 0);
         more();
         banished(DNGN_ENTER_ABYSS); // sends you to the abyss
         break;
@@ -2252,23 +2252,23 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
       switch (random2(4)) {
       case 0:
         mpr("You are caught in an extremely strong localised spatial "
-            "distortion!");
+            "distortion!", 0, 0);
         ouch(15 + random2avg(29, 2), 0, KILLED_BY_WILD_MAGIC, cause);
         break;
       case 1:
-        mpr("Space warps crazily around you!");
-        you_teleport2(true);
+        mpr("Space warps crazily around you!", 0, 0);
+        you_teleport2(true, false);
 
         ouch(9 + random2avg(17, 2), 0, KILLED_BY_WILD_MAGIC, cause);
         potion_effect(POT_CONFUSION, 60);
         break;
       case 2:
-        mpr("You are cast into the Abyss!");
+        mpr("You are cast into the Abyss!", 0, 0);
         more();
         banished(DNGN_ENTER_ABYSS); // sends you to the abyss
         break;
       case 3:
-        mpr("You feel saturated with unharnessed energies!");
+        mpr("You feel saturated with unharnessed energies!", 0, 0);
         you.magic_contamination += random2avg(19, 3);
         break;
       }
@@ -2281,37 +2281,37 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
     case 0: // harmless messages only
       switch (random2(10)) {
       case 0:
-        mpr("Shadowy shapes form in the air around you, then vanish.");
+        mpr("Shadowy shapes form in the air around you, then vanish.", 0);
         break;
       case 1:
         if (!silenced(you.x_pos, you.y_pos))
-          mpr("You hear strange voices.");
+          mpr("You hear strange voices.", 0, 0);
         else
-          mpr("You feel momentarily dizzy.");
+          mpr("You feel momentarily dizzy.", 0, 0);
         break;
       case 2:
-        mpr("Your head hurts.");
+        mpr("Your head hurts.", 0, 0);
         break;
       case 3:
-        mpr("You feel a strange surge of energy!");
+        mpr("You feel a strange surge of energy!", 0, 0);
         break;
       case 4:
-        mpr("Your brain hurts!");
+        mpr("Your brain hurts!", 0, 0);
         break;
       case 5:
-        mpr("Strange energies run through your body.");
+        mpr("Strange energies run through your body.", 0, 0);
         break;
       case 6:
-        mpr("The world appears momentarily distorted.");
+        mpr("The world appears momentarily distorted.", 0, 0);
         break;
       case 7:
-        mpr("Space warps around you.");
+        mpr("Space warps around you.", 0, 0);
         break;
       case 8:
         canned_msg(MSG_NOTHING_HAPPENS);
         break;
       case 9:
-        mpr("Distant voices call out to you!");
+        mpr("Distant voices call out to you!", 0, 0);
         break;
       }
       break;
@@ -2321,12 +2321,12 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
       case 0: // identical to translocation
       case 1:
       case 2:
-        mpr("You are caught in a localised spatial distortion.");
+        mpr("You are caught in a localised spatial distortion.", 0, 0);
         ouch(5 + random2avg(9, 2), 0, KILLED_BY_WILD_MAGIC, cause);
         break;
 
       case 3:
-        mpr("Space twists in upon itself!");
+        mpr("Space twists in upon itself!", 0, 0);
         create_monster(MONS_SPATIAL_VORTEX, ENCH_ABJ_III, BEH_HOSTILE,
                        you.x_pos, you.y_pos, MHITYOU, 250);
         break;
@@ -2336,7 +2336,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         if (create_monster(summon_any_demon(DEMON_LESSER), ENCH_ABJ_V,
                            BEH_HOSTILE, you.x_pos, you.y_pos, MHITYOU,
                            250) != -1) {
-          mpr("Something appears in a flash of light!");
+          mpr("Something appears in a flash of light!", 0, 0);
         }
         break;
       }
@@ -2344,7 +2344,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
     case 2: // more bad
       switch (random2(6)) {
       case 0:
-        mpr("Space twists in upon itself!");
+        mpr("Space twists in upon itself!", 0, 0);
 
         for (loopj = 0; loopj < 2 + random2(3); loopj++) {
           create_monster(MONS_SPATIAL_VORTEX, ENCH_ABJ_III, BEH_HOSTILE,
@@ -2357,14 +2357,14 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         if (create_monster(summon_any_demon(DEMON_COMMON), ENCH_ABJ_V,
                            BEH_HOSTILE, you.x_pos, you.y_pos, MHITYOU,
                            250) != -1) {
-          mpr("Something forms out of thin air!");
+          mpr("Something forms out of thin air!", 0, 0);
         }
         break;
 
       case 3:
       case 4:
       case 5:
-        mpr("A chorus of chattering voices calls out to you!");
+        mpr("A chorus of chattering voices calls out to you!", 0, 0);
         create_monster(summon_any_demon(DEMON_LESSER), ENCH_ABJ_V, BEH_HOSTILE,
                        you.x_pos, you.y_pos, MHITYOU, 250);
 
@@ -2389,19 +2389,19 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
       case 0:
         if (create_monster(MONS_ABOMINATION_SMALL, 0, BEH_HOSTILE, you.x_pos,
                            you.y_pos, MHITYOU, 250) != -1) {
-          mpr("Something forms out of thin air.");
+          mpr("Something forms out of thin air.", 0, 0);
         }
         break;
 
       case 1:
         if (create_monster(summon_any_demon(DEMON_GREATER), 0, BEH_HOSTILE,
                            you.x_pos, you.y_pos, MHITYOU, 250) != -1) {
-          mpr("You sense a hostile presence.");
+          mpr("You sense a hostile presence.", 0, 0);
         }
         break;
 
       case 2:
-        mpr("Something turns its malign attention towards you...");
+        mpr("Something turns its malign attention towards you...", 0, 0);
 
         create_monster(summon_any_demon(DEMON_COMMON), ENCH_ABJ_III,
                        BEH_HOSTILE, you.x_pos, you.y_pos, MHITYOU, 250);
@@ -2416,7 +2416,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         break;
 
       case 3:
-        mpr("You are cast into the Abyss!");
+        mpr("You are cast into the Abyss!", 0, 0);
         banished(DNGN_ENTER_ABYSS);
         break;
       }
@@ -2429,38 +2429,38 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
     case 0: // just a harmless message
       switch (random2(10)) {
       case 0:
-        mpr("Weird images run through your mind.");
+        mpr("Weird images run through your mind.", 0, 0);
         break;
       case 1:
         if (!silenced(you.x_pos, you.y_pos))
-          mpr("You hear strange voices.");
+          mpr("You hear strange voices.", 0, 0);
         else
-          mpr("Your nose twitches.");
+          mpr("Your nose twitches.", 0, 0);
         break;
       case 2:
-        mpr("Your head hurts.");
+        mpr("Your head hurts.", 0, 0);
         break;
       case 3:
-        mpr("You feel a strange surge of energy!");
+        mpr("You feel a strange surge of energy!", 0, 0);
         break;
       case 4:
-        mpr("Your brain hurts!");
+        mpr("Your brain hurts!", 0, 0);
         break;
       case 5:
-        mpr("Strange energies run through your body.");
+        mpr("Strange energies run through your body.", 0, 0);
         break;
       case 6:
-        mpr("Everything looks hazy for a moment.");
+        mpr("Everything looks hazy for a moment.", 0, 0);
         break;
       case 7:
         mpr("You seem to have forgotten something, but you can't remember what "
-            "it was!");
+            "it was!", 0);
         break;
       case 8:
         canned_msg(MSG_NOTHING_HAPPENS);
         break;
       case 9:
-        mpr("You feel uncomfortable.");
+        mpr("You feel uncomfortable.", 0, 0);
         break;
       }
       break;
@@ -2468,7 +2468,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
     case 1: // more annoying things
       switch (random2(2)) {
       case 0:
-        mpr("You feel slightly disoriented.");
+        mpr("You feel slightly disoriented.", 0, 0);
         forget_map(10 + random2(10));
         break;
       case 1:
@@ -2481,14 +2481,14 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
       switch (random2(2)) {
       case 0:
         if (you.is_undead)
-          mpr("You suddenly recall your previous life!");
+          mpr("You suddenly recall your previous life!", 0, 0);
         else if (lose_stat(STAT_INTELLIGENCE, 1 + random2(3)))
-          mpr("You have damaged your brain!");
+          mpr("You have damaged your brain!", 0, 0);
         else
-          mpr("You have a terrible headache.");
+          mpr("You have a terrible headache.", 0, 0);
         break;
       case 1:
-        mpr("You feel lost.");
+        mpr("You feel lost.", 0, 0);
         forget_map(40 + random2(40));
         break;
       }
@@ -2503,16 +2503,16 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
                            : "You get a splitting headache.");
         break;
       case 1:
-        mpr("You feel completely lost.");
+        mpr("You feel completely lost.", 0, 0);
         forget_map(100);
         break;
       case 2:
         if (you.is_undead)
-          mpr("You suddenly recall your previous life.");
+          mpr("You suddenly recall your previous life.", 0, 0);
         else if (lose_stat(STAT_INTELLIGENCE, 3 + random2(3)))
-          mpr("You have damaged your brain!");
+          mpr("You have damaged your brain!", 0, 0);
         else
-          mpr("You have a terrible headache.");
+          mpr("You have a terrible headache.", 0, 0);
         break;
       }
 
@@ -2535,37 +2535,37 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
       case 0:
         // mummies cannot smell {dlb}
         if (you.species != SP_MUMMY)
-          mpr("You smell decay.");
+          mpr("You smell decay.", 0, 0);
         break;
       case 1:
         if (!silenced(you.x_pos, you.y_pos))
-          mpr("You hear strange and distant voices.");
+          mpr("You hear strange and distant voices.", 0, 0);
         else
-          mpr("You feel homesick.");
+          mpr("You feel homesick.", 0, 0);
         break;
       case 2:
-        mpr("Pain shoots through your body.");
+        mpr("Pain shoots through your body.", 0, 0);
         break;
       case 3:
-        mpr("Your bones ache.");
+        mpr("Your bones ache.", 0, 0);
         break;
       case 4:
-        mpr("The world around you seems to dim momentarily.");
+        mpr("The world around you seems to dim momentarily.", 0, 0);
         break;
       case 5:
-        mpr("Strange energies run through your body.");
+        mpr("Strange energies run through your body.", 0, 0);
         break;
       case 6:
-        mpr("You shiver with cold.");
+        mpr("You shiver with cold.", 0, 0);
         break;
       case 7:
-        mpr("You sense a malignant aura.");
+        mpr("You sense a malignant aura.", 0, 0);
         break;
       case 8:
         canned_msg(MSG_NOTHING_HAPPENS);
         break;
       case 9:
-        mpr("You feel very uncomfortable.");
+        mpr("You feel very uncomfortable.", 0, 0);
         break;
       }
       break;
@@ -2574,20 +2574,20 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
       switch (random2(3)) {
       case 0:
         if (you.is_undead) {
-          mpr("You feel weird for a moment.");
+          mpr("You feel weird for a moment.", 0, 0);
           break;
         }
-        mpr("Pain shoots through your body!");
+        mpr("Pain shoots through your body!", 0, 0);
         ouch(5 + random2avg(15, 2), 0, KILLED_BY_WILD_MAGIC, cause);
         break;
       case 1:
-        mpr("You feel horribly lethargic.");
+        mpr("You feel horribly lethargic.", 0, 0);
         potion_effect(POT_SLOWING, 15);
         break;
       case 2:
         // josh declares mummies cannot smell {dlb}
         if (you.species != SP_MUMMY) {
-          mpr("You smell decay."); // identical to a harmless message
+          mpr("You smell decay.", 0, 0); // identical to a harmless message
           you.rotting++;
         }
         break;
@@ -2597,7 +2597,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
     case 2: // much nastier
       switch (random2(3)) {
       case 0:
-        mpr("Flickering shadows surround you.");
+        mpr("Flickering shadows surround you.", 0, 0);
 
         create_monster(MONS_SHADOW, ENCH_ABJ_II, BEH_HOSTILE, you.x_pos,
                        you.y_pos, MHITYOU, 250);
@@ -2621,10 +2621,10 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
 
       case 2:
         if (you.is_undead) {
-          mpr("You feel weird for a moment.");
+          mpr("You feel weird for a moment.", 0, 0);
           break;
         }
-        mpr("You convulse helplessly as pain tears through your body!");
+        mpr("You convulse helplessly as pain tears through your body!", 0, 0);
         ouch(15 + random2avg(23, 2), 0, KILLED_BY_WILD_MAGIC, cause);
         break;
       }
@@ -2634,16 +2634,16 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
       switch (random2(6)) {
       case 0:
         if (you.is_undead) {
-          mpr("Something just walked over your grave. No, really!");
+          mpr("Something just walked over your grave. No, really!", 0);
           break;
         }
-        mpr("Your body is wracked with pain!");
+        mpr("Your body is wracked with pain!", 0, 0);
 
         dec_hp((you.hp / 2) - 1, false);
         break;
 
       case 1:
-        mpr("You are engulfed in negative energy!");
+        mpr("You are engulfed in negative energy!", 0, 0);
 
         if (!player_prot_life()) {
           drain_exp();
@@ -2656,7 +2656,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
 
       case 3:
         if (you.is_undead) {
-          mpr("You feel terrible.");
+          mpr("You feel terrible.", 0, 0);
           break;
         }
 
@@ -2666,14 +2666,14 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
       case 4:
         if (create_monster(MONS_SOUL_EATER, ENCH_ABJ_IV, BEH_HOSTILE, you.x_pos,
                            you.y_pos, MHITYOU, 250) != -1) {
-          mpr("Something reaches out for you...");
+          mpr("Something reaches out for you...", 0, 0);
         }
         break;
 
       case 5:
         if (create_monster(MONS_REAPER, ENCH_ABJ_IV, BEH_HOSTILE, you.x_pos,
                            you.y_pos, MHITYOU, 250) != -1) {
-          mpr("Death has come for you...");
+          mpr("Death has come for you...", 0, 0);
         }
         break;
       }
@@ -2690,25 +2690,25 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         mpr(info, 0, 0);
         break;
       case 1:
-        mpr("The air around you crackles with energy!");
+        mpr("The air around you crackles with energy!", 0, 0);
         break;
       case 2:
-        mpr("Multicolored lights dance before your eyes!");
+        mpr("Multicolored lights dance before your eyes!", 0, 0);
         break;
       case 3:
-        mpr("You feel a strange surge of energy!");
+        mpr("You feel a strange surge of energy!", 0, 0);
         break;
       case 4:
-        mpr("Waves of light ripple over your body.");
+        mpr("Waves of light ripple over your body.", 0, 0);
         break;
       case 5:
-        mpr("Strange energies run through your body.");
+        mpr("Strange energies run through your body.", 0, 0);
         break;
       case 6:
-        mpr("Your skin tingles.");
+        mpr("Your skin tingles.", 0, 0);
         break;
       case 7:
-        mpr("Your skin glows momentarily.");
+        mpr("Your skin glows momentarily.", 0, 0);
         break;
       case 8:
         canned_msg(MSG_NOTHING_HAPPENS);
@@ -2716,7 +2716,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
       case 9:
         // mummies cannot smell
         if (you.species != SP_MUMMY)
-          mpr("You smell something strange.");
+          mpr("You smell something strange.", 0, 0);
         break;
       }
       break;
@@ -2724,7 +2724,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
     case 1: // slightly annoying
       switch (random2(2)) {
       case 0:
-        mpr("Your body is twisted painfully.");
+        mpr("Your body is twisted painfully.", 0, 0);
         ouch(1 + random2avg(11, 2), 0, KILLED_BY_WILD_MAGIC, cause);
         break;
       case 1:
@@ -2736,11 +2736,11 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
     case 2: // much more annoying
       switch (random2(4)) {
       case 0:
-        mpr("Your body is twisted very painfully!");
+        mpr("Your body is twisted very painfully!", 0, 0);
         ouch(3 + random2avg(23, 2), 0, KILLED_BY_WILD_MAGIC, cause);
         break;
       case 1:
-        mpr("You feel saturated with unharnessed energies!");
+        mpr("You feel saturated with unharnessed energies!", 0, 0);
         you.magic_contamination += random2avg(19, 3);
         break;
       case 2:
@@ -2756,20 +2756,20 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
 
       switch (random2(3)) {
       case 0:
-        mpr("Your body is flooded with distortional energies!");
+        mpr("Your body is flooded with distortional energies!", 0, 0);
         you.magic_contamination += random2avg(35, 3);
 
         ouch(3 + random2avg(18, 2), 0, KILLED_BY_WILD_MAGIC, cause);
         break;
 
       case 1:
-        mpr("You feel very strange.");
+        mpr("You feel very strange.", 0, 0);
         delete_mutation(100);
         ouch(5 + random2avg(23, 2), 0, KILLED_BY_WILD_MAGIC, cause);
         break;
 
       case 2:
-        mpr("Your body is distorted in a weirdly horrible way!");
+        mpr("Your body is distorted in a weirdly horrible way!", 0, 0);
         failMsg = !give_bad_mutation();
         if (coinflip())
           give_bad_mutation(false, failMsg);
@@ -2790,7 +2790,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         mpr(info, 0, 0);
         break;
       case 1:
-        mpr("The air around you burns with energy!");
+        mpr("The air around you burns with energy!", 0, 0);
         break;
       case 2:
         snprintf(info, INFO_SIZE, "Wisps of smoke drift from your %s.",
@@ -2798,30 +2798,30 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         mpr(info, 0, 0);
         break;
       case 3:
-        mpr("You feel a strange surge of energy!");
+        mpr("You feel a strange surge of energy!", 0, 0);
         break;
       case 4:
         // mummies cannot smell
         if (you.species != SP_MUMMY)
-          mpr("You smell smoke.");
+          mpr("You smell smoke.", 0, 0);
         break;
       case 5:
-        mpr("Heat runs through your body.");
+        mpr("Heat runs through your body.", 0, 0);
         break;
       case 6:
-        mpr("You feel uncomfortably hot.");
+        mpr("You feel uncomfortably hot.", 0, 0);
         break;
       case 7:
-        mpr("Lukewarm flames ripple over your body.");
+        mpr("Lukewarm flames ripple over your body.", 0, 0);
         break;
       case 8:
         canned_msg(MSG_NOTHING_HAPPENS);
         break;
       case 9:
         if (!silenced(you.x_pos, you.y_pos))
-          mpr("You hear a sizzling sound.");
+          mpr("You hear a sizzling sound.", 0, 0);
         else
-          mpr("You feel like you have heartburn.");
+          mpr("You feel like you have heartburn.", 0, 0);
         break;
       }
       break;
@@ -2837,7 +2837,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         break;
 
       case 1:
-        mpr("Flames sear your flesh.");
+        mpr("Flames sear your flesh.", 0, 0);
         scrolls_burn(3, OBJ_SCROLLS);
 
         if (player_res_fire() < 0) {
@@ -2850,7 +2850,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
     case 2: // rather less harmless stuff
       switch (random2(2)) {
       case 0:
-        mpr("You are blasted with fire.");
+        mpr("You are blasted with fire.", 0, 0);
 
         ouch(check_your_resists(5 + random2avg(29, 2), 2), 0,
              KILLED_BY_WILD_MAGIC, cause);
@@ -2859,7 +2859,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         break;
 
       case 1:
-        mpr("You are caught a fiery explosion!");
+        mpr("You are caught a fiery explosion!", 0, 0);
 
         beam.type = SYM_BURST;
         beam.damage = dice_def(3, 14);
@@ -2881,7 +2881,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
     case 3: // considerably less harmless stuff
       switch (random2(3)) {
       case 0:
-        mpr("You are blasted with searing flames!");
+        mpr("You are blasted with searing flames!", 0, 0);
 
         ouch(check_your_resists(9 + random2avg(33, 2), 2), 0,
              KILLED_BY_WILD_MAGIC, cause);
@@ -2889,7 +2889,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         scrolls_burn(10, OBJ_SCROLLS);
         break;
       case 1:
-        mpr("There is a sudden and violent explosion of flames!");
+        mpr("There is a sudden and violent explosion of flames!", 0, 0);
 
         beam.type = SYM_BURST;
         beam.damage = dice_def(3, 20);
@@ -2907,7 +2907,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         break;
 
       case 2:
-        mpr("You are covered in liquid fire!");
+        mpr("You are covered in liquid fire!", 0, 0);
         you.duration[DUR_LIQUID_FLAMES] += random2avg(7, 3) + 1;
         break;
       }
@@ -2920,10 +2920,10 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
     case 0: // just a harmless message
       switch (random2(10)) {
       case 0:
-        mpr("You shiver with cold.");
+        mpr("You shiver with cold.", 0, 0);
         break;
       case 1:
-        mpr("A chill runs through your body.");
+        mpr("A chill runs through your body.", 0, 0);
         break;
       case 2:
         snprintf(info, INFO_SIZE, "Wisps of condensation drift from your %s.",
@@ -2931,7 +2931,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         mpr(info, 0, 0);
         break;
       case 3:
-        mpr("You feel a strange surge of energy!");
+        mpr("You feel a strange surge of energy!", 0, 0);
         break;
       case 4:
         snprintf(info, INFO_SIZE, "Your %s feel numb with cold.",
@@ -2939,22 +2939,22 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         mpr(info, 0, 0);
         break;
       case 5:
-        mpr("A chill runs through your body.");
+        mpr("A chill runs through your body.", 0, 0);
         break;
       case 6:
-        mpr("You feel uncomfortably cold.");
+        mpr("You feel uncomfortably cold.", 0, 0);
         break;
       case 7:
-        mpr("Frost covers your body.");
+        mpr("Frost covers your body.", 0, 0);
         break;
       case 8:
         canned_msg(MSG_NOTHING_HAPPENS);
         break;
       case 9:
         if (!silenced(you.x_pos, you.y_pos))
-          mpr("You hear a crackling sound.");
+          mpr("You hear a crackling sound.", 0, 0);
         else
-          mpr("A snowflake lands on your nose.");
+          mpr("A snowflake lands on your nose.", 0, 0);
         break;
       }
       break;
@@ -2962,10 +2962,10 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
     case 1: // a bit less harmless stuff
       switch (random2(2)) {
       case 0:
-        mpr("You feel extremely cold.");
+        mpr("You feel extremely cold.", 0, 0);
         break;
       case 1:
-        mpr("You are covered in a thin layer of ice");
+        mpr("You are covered in a thin layer of ice", 0, 0);
         scrolls_burn(2, OBJ_POTIONS);
 
         if (player_res_cold() < 0)
@@ -2977,7 +2977,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
     case 2: // rather less harmless stuff
       switch (random2(2)) {
       case 0:
-        mpr("Heat is drained from your body.");
+        mpr("Heat is drained from your body.", 0, 0);
 
         ouch(check_your_resists(5 + random2(6) + random2(7), 3), 0,
              KILLED_BY_WILD_MAGIC, cause);
@@ -2986,7 +2986,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         break;
 
       case 1:
-        mpr("You are caught in an explosion of ice and frost!");
+        mpr("You are caught in an explosion of ice and frost!", 0, 0);
 
         beam.type = SYM_BURST;
         beam.damage = dice_def(3, 11);
@@ -3008,7 +3008,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
     case 3: // less harmless stuff
       switch (random2(2)) {
       case 0:
-        mpr("You are blasted with ice!");
+        mpr("You are blasted with ice!", 0, 0);
 
         ouch(check_your_resists(9 + random2avg(23, 2), 3), 0,
              KILLED_BY_WILD_MAGIC, cause);
@@ -3033,32 +3033,32 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
     case 1:
       switch (random2(10)) {
       case 0:
-        mpr("You feel earthy.");
+        mpr("You feel earthy.", 0, 0);
         break;
       case 1:
-        mpr("You are showered with tiny particles of grit.");
+        mpr("You are showered with tiny particles of grit.", 0, 0);
         break;
       case 2:
         snprintf(info, INFO_SIZE, "Sand pours from your %s.", your_hand(true));
         mpr(info, 0, 0);
         break;
       case 3:
-        mpr("You feel a surge of energy from the ground.");
+        mpr("You feel a surge of energy from the ground.", 0, 0);
         break;
       case 4:
         if (!silenced(you.x_pos, you.y_pos))
-          mpr("You hear a distant rumble.");
+          mpr("You hear a distant rumble.", 0, 0);
         else
-          mpr("You sympathise with the stones.");
+          mpr("You sympathise with the stones.", 0, 0);
         break;
       case 5:
-        mpr("You feel gritty.");
+        mpr("You feel gritty.", 0, 0);
         break;
       case 6:
-        mpr("You feel momentarily lethargic.");
+        mpr("You feel momentarily lethargic.", 0, 0);
         break;
       case 7:
-        mpr("Motes of dust swirl before your eyes.");
+        mpr("Motes of dust swirl before your eyes.", 0, 0);
         break;
       case 8:
         canned_msg(MSG_NOTHING_HAPPENS);
@@ -3079,13 +3079,13 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
       case 0:
         switch (random2(3)) {
         case 0:
-          mpr("You are hit by flying rocks!");
+          mpr("You are hit by flying rocks!", 0, 0);
           break;
         case 1:
-          mpr("You are blasted with sand!");
+          mpr("You are blasted with sand!", 0, 0);
           break;
         case 2:
-          mpr("Rocks fall onto you out of nowhere!");
+          mpr("Rocks fall onto you out of nowhere!", 0, 0);
           break;
         }
 
@@ -3100,7 +3100,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
     case 3: // less harmless stuff
       switch (random2(1)) {
       case 0:
-        mpr("You are caught in an explosion of flying shrapnel!");
+        mpr("You are caught in an explosion of flying shrapnel!", 0, 0);
 
         beam.type = SYM_BURST;
         beam.damage = dice_def(3, 15);
@@ -3132,10 +3132,10 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
     case 0: // just a harmless message
       switch (random2(10)) {
       case 0:
-        mpr("Ouch! You gave yourself an electric shock.");
+        mpr("Ouch! You gave yourself an electric shock.", 0, 0);
         break;
       case 1:
-        mpr("You feel momentarily weightless.");
+        mpr("You feel momentarily weightless.", 0, 0);
         break;
       case 2:
         snprintf(info, INFO_SIZE, "Wisps of vapour drift from your %s.",
@@ -3143,10 +3143,10 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         mpr(info, 0, 0);
         break;
       case 3:
-        mpr("You feel a strange surge of energy!");
+        mpr("You feel a strange surge of energy!", 0, 0);
         break;
       case 4:
-        mpr("You feel electric!");
+        mpr("You feel electric!", 0, 0);
         break;
       case 5:
         snprintf(info, INFO_SIZE,
@@ -3155,14 +3155,14 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         mpr(info, 0, 0);
         break;
       case 6:
-        mpr("You are blasted with air!");
+        mpr("You are blasted with air!", 0, 0);
         break;
       case 7:
         // mummies cannot smell
         if (!silenced(you.x_pos, you.y_pos))
-          mpr("You hear a whooshing sound.");
+          mpr("You hear a whooshing sound.", 0, 0);
         else if (you.species != SP_MUMMY)
-          mpr("You smell ozone.");
+          mpr("You smell ozone.", 0, 0);
         break;
       case 8:
         canned_msg(MSG_NOTHING_HAPPENS);
@@ -3170,9 +3170,9 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
       case 9:
         // mummies cannot smell
         if (!silenced(you.x_pos, you.y_pos))
-          mpr("You hear a crackling sound.");
+          mpr("You hear a crackling sound.", 0, 0);
         else if (you.species != SP_MUMMY)
-          mpr("You smell something musty.");
+          mpr("You smell something musty.", 0, 0);
         break;
       }
       break;
@@ -3180,7 +3180,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
     case 1: // a bit less harmless stuff
       switch (random2(2)) {
       case 0:
-        mpr("There is a short, sharp shower of sparks.");
+        mpr("There is a short, sharp shower of sparks.", 0);
         break;
       case 1:
         snprintf(info, INFO_SIZE, "The wind %s around you!",
@@ -3193,7 +3193,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
     case 2: // rather less harmless stuff
       switch (random2(2)) {
       case 0:
-        mpr("Electricity courses through your body.");
+        mpr("Electricity courses through your body.", 0, 0);
         ouch(check_your_resists(4 + random2avg(9, 2), 5), 0,
              KILLED_BY_WILD_MAGIC, cause);
         break;
@@ -3210,7 +3210,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
     case 3: // less harmless stuff
       switch (random2(2)) {
       case 0:
-        mpr("You are caught in an explosion of electrical discharges!");
+        mpr("You are caught in an explosion of electrical discharges!", 0, 0);
 
         beam.type = SYM_BURST;
         beam.damage = dice_def(3, 8);
@@ -3243,10 +3243,10 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
     case 0: // just a harmless message
       switch (random2(10)) {
       case 0:
-        mpr("You feel mildly nauseous.");
+        mpr("You feel mildly nauseous.", 0, 0);
         break;
       case 1:
-        mpr("You feel slightly ill.");
+        mpr("You feel slightly ill.", 0, 0);
         break;
       case 2:
         snprintf(info, INFO_SIZE, "Wisps of poison gas drift from your %s.",
@@ -3254,28 +3254,28 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         mpr(info, 0, 0);
         break;
       case 3:
-        mpr("You feel a strange surge of energy!");
+        mpr("You feel a strange surge of energy!", 0, 0);
         break;
       case 4:
-        mpr("You feel faint for a moment.");
+        mpr("You feel faint for a moment.", 0, 0);
         break;
       case 5:
-        mpr("You feel sick.");
+        mpr("You feel sick.", 0, 0);
         break;
       case 6:
-        mpr("You feel odd.");
+        mpr("You feel odd.", 0, 0);
         break;
       case 7:
-        mpr("You feel weak for a moment.");
+        mpr("You feel weak for a moment.", 0, 0);
         break;
       case 8:
         canned_msg(MSG_NOTHING_HAPPENS);
         break;
       case 9:
         if (!silenced(you.x_pos, you.y_pos))
-          mpr("You hear a slurping sound.");
+          mpr("You hear a slurping sound.", 0, 0);
         else if (you.species != SP_MUMMY)
-          mpr("You taste almonds.");
+          mpr("You taste almonds.", 0, 0);
         break;
       }
       break;
@@ -3288,7 +3288,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
           return (false);
         }
 
-        mpr("You feel sick.");
+        mpr("You feel sick.", 0, 0);
         poison_player(2 + random2(3));
         break;
 
@@ -3310,12 +3310,12 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
           return (false);
         }
 
-        mpr("You feel very sick.");
+        mpr("You feel very sick.", 0, 0);
         poison_player(3 + random2avg(9, 2));
         break;
 
       case 1:
-        mpr("Noxious gasses pour from your hands!");
+        mpr("Noxious gasses pour from your hands!", 0, 0);
         big_cloud(CLOUD_STINK, you.x_pos, you.y_pos, 20, 8 + random2(5));
         break;
 
@@ -3337,7 +3337,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
           return (false);
         }
 
-        mpr("You feel incredibly sick.");
+        mpr("You feel incredibly sick.", 0, 0);
         poison_player(10 + random2avg(19, 2));
         break;
       case 1:

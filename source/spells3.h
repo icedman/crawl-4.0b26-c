@@ -15,7 +15,7 @@
 /* ***********************************************************************
  * called from: spells1 - spells3
  * *********************************************************************** */
-bool allow_control_teleport(bool silent = false);
+bool allow_control_teleport(bool silent /* = false */);
 
 // updated 24may2000 {dlb}
 /* ***********************************************************************
@@ -117,6 +117,6 @@ void you_teleport(void);
 /* ***********************************************************************
  * called from: ability - acr - decks - effects - fight - misc - spells
  * *********************************************************************** */
-void you_teleport2(bool allow_control, bool new_abyss_area = false);
+void you_teleport2(bool allow_control, bool new_abyss_area /* = false */);
 
 #endif

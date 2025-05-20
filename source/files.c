@@ -318,7 +318,7 @@ void load(unsigned char stair_taken, int load_mode, bool was_a_labyrinth,
 
         if (fmenv->type == MONS_PLAYER_GHOST &&
             fmenv->hit_points < fmenv->max_hit_points / 2) {
-          mpr("The ghost fades into the shadows.");
+          mpr("The ghost fades into the shadows.", 0, 0);
           monster_teleport(fmenv, true);
           continue;
         }
@@ -330,7 +330,7 @@ void load(unsigned char stair_taken, int load_mode, bool was_a_labyrinth,
 #if DEBUG_DIAGNOSTICS
         snprintf(info, INFO_SIZE, "%s is following.",
                  ptr_monam(fmenv, DESC_CAP_THE));
-        mpr(info, MSGCH_DIAGNOSTICS);
+        mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
         foll_class[following] = fmenv->type;
@@ -736,7 +736,7 @@ out_of_foll:
 
 #if DEBUG_DIAGNOSTICS
     snprintf(info, INFO_SIZE, "arrival time: %d", val);
-    mpr(info, MSGCH_DIAGNOSTICS);
+    mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
     if (val > 0) {
@@ -892,7 +892,7 @@ void load_ghost(void) {
 #if DEBUG_DIAGNOSTICS
     snprintf(info, INFO_SIZE, "Ghost file \"%s\" seems to be invalid.",
              cha_fil);
-    mpr(info, MSGCH_DIAGNOSTICS);
+    mpr(info, MSGCH_DIAGNOSTICS, 0);
     more();
 #endif
     return;
@@ -905,7 +905,7 @@ void load_ghost(void) {
     fclose(gfile);
 #if DEBUG_DIAGNOSTICS
     snprintf(info, INFO_SIZE, "Incomplete read of \"%s\".", cha_fil);
-    mpr(info, MSGCH_DIAGNOSTICS);
+    mpr(info, MSGCH_DIAGNOSTICS, 0);
     more();
 #endif
     return;
@@ -914,7 +914,7 @@ void load_ghost(void) {
   fclose(gfile);
 
 #if DEBUG_DIAGNOSTICS
-  mpr("Loaded ghost.", MSGCH_DIAGNOSTICS);
+  mpr("Loaded ghost.", MSGCH_DIAGNOSTICS, 0);
 #endif
 
   // remove bones file - ghosts are hardly permanent.
@@ -1279,7 +1279,7 @@ void save_ghost(bool force) {
   fclose(gfile);
 
 #if DEBUG_DIAGNOSTICS
-  mpr("Saved ghost.", MSGCH_DIAGNOSTICS);
+  mpr("Saved ghost.", MSGCH_DIAGNOSTICS, 0);
 #endif
 
 #ifdef SHARED_FILES_CHMOD_PUBLIC

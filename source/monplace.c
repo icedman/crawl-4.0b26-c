@@ -36,7 +36,7 @@
 #define BIG_BAND 20
 
 static int band_member(int band, int power);
-static int choose_band(int mon_type, int power, int &band_size);
+static int choose_band(int mon_type, int power, int *band_size);
 static int place_monster_aux(int mon_type, char behaviour, int target, int px,
                              int py, int power, int extra,
                              bool first_band_member);
@@ -136,7 +136,7 @@ bool place_monster(int *_id, int mon_type, int power, char behaviour, int target
   band_monsters[0] = mon_type;
 
   if (allow_bands) {
-    int band = choose_band(mon_type, power, band_size);
+    int band = choose_band(mon_type, power, &band_size);
     band_size++;
 
     for (i = 1; i < band_size; i++)
@@ -477,9 +477,9 @@ static int place_monster_aux(int mon_type, char behaviour, int target, int px,
   return (id);
 } // end place_monster_aux()
 
-static int choose_band(int mon_type, int power, int &band_size) {
+static int choose_band(int mon_type, int power, int *_band_size) {
   // init
-  band_size = 0;
+  int band_size = 0;
   int band = BAND_NO_BAND;
 
   switch (mon_type) {
@@ -703,6 +703,7 @@ static int choose_band(int mon_type, int power, int &band_size) {
   if (band_size >= BIG_BAND)
     band_size = BIG_BAND - 1;
 
+  *_band_size = band_size;
   return (band);
 }
 
@@ -1016,7 +1017,7 @@ int mons_place(int mon_type, char behaviour, int target, bool summoned, int px,
     break;
   }
 
-  if (place_monster(mid, mon_type, power, behaviour, target, summoned, px, py,
+  if (place_monster(&mid, mon_type, power, behaviour, target, summoned, px, py,
                     permit_bands, proximity, extra) == false) {
     return (-1);
   }
@@ -1070,7 +1071,7 @@ int create_monster(int cls, int dur, int beha, int cr_x, int cr_y, int hitting,
   // then handle the outcome {dlb}:
   if (summd == -1) {
     if (see_grid(cr_x, cr_y))
-      mpr("You see a puff of smoke.");
+      mpr("You see a puff of smoke.", 0, 0);
   } else {
     struct monsters *const creation = &menv[summd];
 

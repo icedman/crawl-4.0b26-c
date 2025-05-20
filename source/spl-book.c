@@ -1071,7 +1071,7 @@ static bool which_spellbook(int &book, int &spell) {
 
   // Knowing delayed fireball will allow Fireball to be learned for free -bwr
   if (avail_levels < 1 && !player_has_spell(SPELL_DELAYED_FIREBALL)) {
-    mpr("You can't memorise any more spells yet.");
+    mpr("You can't memorise any more spells yet.", 0, 0);
     return (false);
   } else if (inv_count() < 1) {
     canned_msg(MSG_NOTHING_CARRIED);
@@ -1091,7 +1091,7 @@ static bool which_spellbook(int &book, int &spell) {
 
   if (you.inv[book].base_type != OBJ_BOOKS ||
       you.inv[book].sub_type == BOOK_MANUAL) {
-    mpr("That isn't a spellbook!");
+    mpr("That isn't a spellbook!", 0, 0);
     return (false);
   }
 
@@ -1130,7 +1130,7 @@ unsigned char read_book(item_def &book, int action) {
   unsigned char key2 = 0;
 
   if (book.base_type == OBJ_BOOKS && !player_can_read_spellbook(book)) {
-    mpr("This book is beyond your current level of understanding.");
+    mpr("This book is beyond your current level of understanding.", 0, 0);
     more();
     return (0);
   }
@@ -1238,7 +1238,7 @@ bool learn_spell(void) {
   }
 
   if (j == 0) {
-    mpr("You can't use spell magic! I'm afraid it's scrolls only for now.");
+    mpr("You can't use spell magic! I'm afraid it's scrolls only for now.", 0, 0);
     return (false);
   }
 
@@ -1248,7 +1248,7 @@ bool learn_spell(void) {
   if (spell < 'A' || (spell > 'Z' && spell < 'a') || spell > 'z') {
   whatt:
     redraw_screen();
-    mpr("What?");
+    mpr("What?", 0, 0);
     return (false);
   }
 
@@ -1268,26 +1268,26 @@ bool learn_spell(void) {
   // You can always memorise selective amnesia:
   if (you.spell_no == 21 && specspell != SPELL_SELECTIVE_AMNESIA) {
     redraw_screen();
-    mpr("Your head is already too full of spells!");
+    mpr("Your head is already too full of spells!", 0, 0);
     return (false);
   }
 
   if (you.is_undead && spell_typematch(specspell, SPTYP_HOLY)) {
     redraw_screen();
-    mpr("You cannot use this type of magic!");
+    mpr("You cannot use this type of magic!", 0, 0);
     return (false);
   }
 
   if (undead_cannot_memorise(specspell, you.is_undead)) {
     redraw_screen();
-    mpr("You cannot use this spell.");
+    mpr("You cannot use this spell.", 0, 0);
     return (false);
   }
 
   for (i = 0; i < 25; i++) {
     if (you.spells[i] == specspell) {
       redraw_screen();
-      mpr("You already know that spell!");
+      mpr("You already know that spell!", 0, 0);
       you.turn_is_over = 1;
       return (false);
     }
@@ -1297,14 +1297,14 @@ bool learn_spell(void) {
 
   if (player_spell_levels() < levels_needed) {
     redraw_screen();
-    mpr("You can't memorise that many levels of magic yet!");
+    mpr("You can't memorise that many levels of magic yet!", 0, 0);
     you.turn_is_over = 1;
     return (false);
   }
 
   if (you.experience_level < spell_difficulty(specspell)) {
     redraw_screen();
-    mpr("You're too inexperienced to learn that spell!");
+    mpr("You're too inexperienced to learn that spell!", 0, 0);
     you.turn_is_over = 1;
     return (false);
   }
@@ -1365,28 +1365,28 @@ bool learn_spell(void) {
 
   if (you.mutation[MUT_BLURRY_VISION] > 0 &&
       random2(4) < you.mutation[MUT_BLURRY_VISION]) {
-    mpr("The writing blurs into unreadable gibberish.");
+    mpr("The writing blurs into unreadable gibberish.", 0, 0);
     you.turn_is_over = 1;
     return (false);
   }
 
   if (random2(40) + random2(40) + random2(40) < chance) {
     redraw_screen();
-    mpr("You fail to memorise the spell.");
+    mpr("You fail to memorise the spell.", 0, 0);
     you.turn_is_over = 1;
 
     if (you.inv[book].sub_type == BOOK_NECRONOMICON) {
-      mpr("The pages of the Necronomicon glow with a dark malevolence...");
+      mpr("The pages of the Necronomicon glow with a dark malevolence...", 0, 0);
       miscast_effect(SPTYP_NECROMANCY, 8, random2avg(88, 3), 100,
                      "reading the Necronomicon");
     } else if (you.inv[book].sub_type == BOOK_DEMONOLOGY) {
       mpr("This book does not appreciate being disturbed by one of your "
-          "ineptitude!");
+          "ineptitude!", 0, 0);
       miscast_effect(SPTYP_SUMMONING, 7, random2avg(88, 3), 100,
                      "reading the book of Demonology");
     } else if (you.inv[book].sub_type == BOOK_ANNIHILATIONS) {
       mpr("This book does not appreciate being disturbed by one of your "
-          "ineptitude!");
+          "ineptitude!", 0, 0);
       miscast_effect(SPTYP_CONJURATION, 8, random2avg(88, 3), 100,
                      "reading the book of Annihilations");
     }
@@ -1428,7 +1428,7 @@ int staff_spell(int staff) {
 
   if (you.inv[staff].sub_type < STAFF_SMITING ||
       you.inv[staff].sub_type >= STAFF_AIR) {
-    // mpr("That staff has no spells in it.");
+    // mpr("That staff has no spells in it.", 0, 0);
     canned_msg(MSG_NOTHING_HAPPENS);
     return (0);
   }
@@ -1456,7 +1456,7 @@ int staff_spell(int staff) {
              "Evoke which spell from the rod ([a-%c] spell [?*] list)? ",
              'a' + num_spells - 1);
 
-    mpr(info, MSGCH_PROMPT);
+    mpr(info, MSGCH_PROMPT, 0);
     spell = get_ch();
 
     if (spell == '?' || spell == '*')
@@ -1484,7 +1484,7 @@ int staff_spell(int staff) {
   diff = spell_difficulty(specspell);
 
   if (you.magic_points < mana || you.experience_level < diff) {
-    mpr("Your brain hurts!");
+    mpr("Your brain hurts!", 0, 0);
     confuse_player(2 + random2(4));
     you.turn_is_over = 1;
     return (0);
@@ -1506,7 +1506,7 @@ int staff_spell(int staff) {
   return (roll_dice(1, 1 + spell_difficulty(specspell) / 2));
 
 whattt:
-  mpr("What?");
+  mpr("What?", 0, 0);
 
   return (0);
 } // end staff_spell()

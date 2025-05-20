@@ -67,7 +67,7 @@ void mons_trap(struct monsters *monster) {
   if (mons_flies(monster)) {
     if (trap_category(env.trap[which_trap].type) == DNGN_TRAP_MECHANICAL) {
       if (trapKnown)
-        simple_monster_message(monster, " flies safely over a trap.");
+        simple_monster_message(monster, " flies safely over a trap.", MSGCH_PLAIN, 0);
 
       return; // early return {dlb}
     }
@@ -83,42 +83,42 @@ void mons_trap(struct monsters *monster) {
   case TRAP_DART:
     projectileFired = true;
     strcpy(beem.beam_name, " dart");
-    beem.damage = dice_def(1, 4);
+    make_dice_def(beem.damage, 1, 4);
     beem.colour = OBJ_MISSILES;
     beem.type = MI_DART;
     break;
   case TRAP_NEEDLE:
     projectileFired = true;
     strcpy(beem.beam_name, " needle");
-    beem.damage = dice_def(1, 0);
+    make_dice_def(beem.damage, 1, 0);
     beem.colour = OBJ_MISSILES;
     beem.type = MI_NEEDLE;
     break;
   case TRAP_ARROW:
     projectileFired = true;
     strcpy(beem.beam_name, "n arrow");
-    beem.damage = dice_def(1, 7);
+    make_dice_def(beem.damage, 1, 7);
     beem.colour = OBJ_MISSILES;
     beem.type = MI_ARROW;
     break;
   case TRAP_SPEAR:
     projectileFired = true;
     strcpy(beem.beam_name, " spear");
-    beem.damage = dice_def(1, 10);
+    make_dice_def(beem.damage, 1, 10);
     beem.colour = OBJ_WEAPONS;
     beem.type = WPN_SPEAR;
     break;
   case TRAP_BOLT:
     projectileFired = true;
     strcpy(beem.beam_name, " bolt");
-    beem.damage = dice_def(1, 13);
+    make_dice_def(beem.damage, 1, 13);
     beem.colour = OBJ_MISSILES;
     beem.type = MI_BOLT;
     break;
   case TRAP_AXE:
     projectileFired = true;
     strcpy(beem.beam_name, "n axe");
-    beem.damage = dice_def(1, 15);
+    make_dice_def(beem.damage, 1, 15);
     beem.colour = OBJ_WEAPONS;
     beem.type = WPN_HAND_AXE;
     break;
@@ -133,7 +133,7 @@ void mons_trap(struct monsters *monster) {
   // to the player - also, *never* revealed: {dlb}
   case TRAP_AMNESIA:
     if (mons_intel(monster->type) > I_ANIMAL)
-      simple_monster_message(monster, " seems momentarily disoriented.");
+      simple_monster_message(monster, " seems momentarily disoriented.", MSGCH_PLAIN, 0); 
     break;
   // blade traps sometimes fail to trigger altogether,
   // resulting in an "early return" from this f(x) for
@@ -141,13 +141,13 @@ void mons_trap(struct monsters *monster) {
   case TRAP_BLADE:
     if (one_chance_in(5)) {
       if (trapKnown) {
-        simple_monster_message(monster, " fails to trigger a blade trap.");
+        simple_monster_message(monster, " fails to trigger a blade trap.", MSGCH_PLAIN, 0); 
       }
       return; // early return {dlb}
     } else if (random2(monster->evasion) > 8) {
       if (monsterNearby &&
-          !simple_monster_message(monster, " avoids a huge, swinging blade.")) {
-        mpr("A huge blade swings out!");
+          !simple_monster_message(monster, " avoids a huge, swinging blade.", MSGCH_PLAIN, 0)) { 
+        mpr("A huge blade swings out!", 0, 0);
       }
 
       damage_taken = -1; // just to be certain {dlb}
@@ -182,7 +182,7 @@ void mons_trap(struct monsters *monster) {
   case TRAP_ZOT:
     if (monsterNearby) {
       if (one_chance_in(5)) {
-        mpr("The power of Zot is invoked against you!");
+        mpr("The power of Zot is invoked against you!", 0, 0);
         miscast_effect(SPTYP_RANDOM, 10 + random2(30), 75 + random2(100), 0,
                        "the power of Zot");
         return; // early return {dlb}
@@ -302,7 +302,7 @@ void mons_cast(struct monsters *monster, struct bolt pbolt, int spell_cast) {
   snprintf(info, INFO_SIZE, "Mon #%d casts %s (#%d)", monster_index(monster),
            mons_spell_name(spell_cast), spell_cast);
 
-  mpr(info, MSGCH_DIAGNOSTICS);
+  mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
   if (spell_cast == MS_HELLFIRE_BURST || spell_cast == MS_BRAIN_FEED ||
@@ -458,7 +458,7 @@ void mons_cast(struct monsters *monster, struct bolt pbolt, int spell_cast) {
     if (!monsterNearby || mons_friendly(monster))
       return;
 
-    simple_monster_message(monster, " calls on the powers of Hell!");
+    simple_monster_message(monster, " calls on the powers of Hell!", MSGCH_PLAIN, 0); 
 
     torment(monster->x, monster->y);
     return;
@@ -491,33 +491,33 @@ void mons_cast(struct monsters *monster, struct bolt pbolt, int spell_cast) {
     // XXX: Needs expansion, and perhaps different priest/mage flavours.
     switch (random2(7)) {
     case 0:
-      simple_monster_message(monster, " glows brightly for a moment.",
-                             MSGCH_MONSTER_ENCHANT);
+      simple_monster_message(monster, " glows brightly for a moment.", 
+                             MSGCH_MONSTER_ENCHANT, 0);
       break;
     case 1:
-      mpr("You feel troubled.");
+      mpr("You feel troubled.", 0, 0);
       break;
     case 2:
-      mpr("You feel a wave of unholy energy pass over you.");
+      mpr("You feel a wave of unholy energy pass over you.", 0, 0);
       break;
     case 3:
       simple_monster_message(monster, " looks stronger.",
-                             MSGCH_MONSTER_ENCHANT);
+                             MSGCH_MONSTER_ENCHANT, 0);
       break;
     case 4:
       simple_monster_message(monster, " becomes somewhat translucent.",
-                             MSGCH_MONSTER_ENCHANT);
+                             MSGCH_MONSTER_ENCHANT, 0);
       break;
     case 5:
       simple_monster_message(monster, "'s eyes start to glow.",
-                             MSGCH_MONSTER_ENCHANT);
+                             MSGCH_MONSTER_ENCHANT, 0);
       break;
     case 6:
     default:
       if (one_chance_in(20))
         mpr("You resist (whatever that was supposed to do).");
       else
-        mpr("You resist.");
+        mpr("You resist.", 0, 0);
       break;
     }
     return;
@@ -619,14 +619,14 @@ void setup_mons_cast(struct monsters *monster, struct bolt pbolt,
 void monster_teleport(struct monsters *monster, bool instan) {
   if (!instan) {
     if (mons_del_ench(monster, ENCH_TP_I, ENCH_TP_IV)) {
-      simple_monster_message(monster, " seems more stable.");
+      simple_monster_message(monster, " seems more stable.", MSGCH_PLAIN, 0);
     } else
       mons_add_ench(monster, (coinflip() ? ENCH_TP_III : ENCH_TP_IV));
 
     return;
   }
 
-  simple_monster_message(monster, " disappears!");
+  simple_monster_message(monster, " disappears!", MSGCH_PLAIN, 0);
 
   // pick the monster up
   mgrd[monster->x][monster->y] = NON_MONSTER;
@@ -1511,7 +1511,7 @@ static unsigned char monster_abjuration(int pow, bool test) {
   struct monsters *monster = 0; // NULL {dlb}
 
   if (!test)
-    mpr("Send 'em back where they came from!");
+    mpr("Send 'em back where they came from!", 0, 0);
 
   for (int ab = 0; ab < MAX_MONSTERS; ab++) {
     int abjLevel;
@@ -1541,7 +1541,7 @@ static unsigned char monster_abjuration(int pow, bool test) {
     if (abjLevel < ENCH_ABJ_I)
       monster_die(monster, KILL_RESET, 0);
     else {
-      simple_monster_message(monster, " shudders.");
+      simple_monster_message(monster, " shudders.", MSGCH_PLAIN, 0);
       mons_del_ench(monster, ENCH_ABJ_I, ENCH_ABJ_VI);
       mons_add_ench(monster, abjLevel);
     }

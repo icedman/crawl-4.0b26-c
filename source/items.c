@@ -498,7 +498,7 @@ void item_check(char keyin) {
         break;
       case DNGN_ENTER_ABYSS:
         mpr("There is a one-way gate to the infinite horrors of the Abyss "
-            "here.");
+            "here.", 0, 0);
         break;
       case DNGN_STONE_ARCH:
         mpr("There is an empty stone archway here.", 0, 0);
@@ -687,7 +687,7 @@ void item_check(char keyin) {
     while (counter < counter_max) {
       // this is before the strcpy because item_show start at 1, not 0.
       counter++;
-      mpr(item_show[counter]);
+      mpr(item_show[counter], 0, 0);
     }
   }
 
@@ -741,7 +741,7 @@ void pickup(void) {
 
           burden_change();
 
-          in_name(m, DESC_INVENTORY_EQUIP, str_pass);
+          in_name(m, DESC_INVENTORY_EQUIP, str_pass, false);
           strcpy(info, str_pass);
           mpr(info, 0, 0);
           break;
@@ -788,7 +788,7 @@ void pickup(void) {
         }
 
         strcat(info, "\? (y,n,a,q)");
-        mpr(info, MSGCH_PROMPT);
+        mpr(info, MSGCH_PROMPT, 0);
 
         keyin = get_ch();
       }
@@ -932,7 +932,7 @@ int move_item_to_player(int obj, int quant_got, bool quiet) {
         burden_change();
 
         if (!quiet) {
-          in_name(m, DESC_INVENTORY, info);
+          in_name(m, DESC_INVENTORY, info, false);
           mpr(info, 0, 0);
         }
 
@@ -964,7 +964,7 @@ int move_item_to_player(int obj, int quant_got, bool quiet) {
       burden_change();
 
       if (!quiet) {
-        in_name(m, DESC_INVENTORY, info);
+        in_name(m, DESC_INVENTORY, info, false);
         mpr(info, 0, 0);
       }
 
@@ -1551,7 +1551,7 @@ void update_level(double elapsedTime) {
   int mons_total = 0;
 
   snprintf(info, INFO_SIZE, "turns: %d", turns);
-  mpr(info, MSGCH_DIAGNOSTICS);
+  mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
   update_corpses(elapsedTime);
@@ -1609,7 +1609,7 @@ void update_level(double elapsedTime) {
         range, long_time, mon->x, mon->y, mon->foe, mon->target_x,
         mon->target_y, mon->flags);
 
-    mpr(info, MSGCH_DIAGNOSTICS);
+    mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
     if (range <= 0)
@@ -1656,7 +1656,7 @@ void update_level(double elapsedTime) {
 
 #if DEBUG_DIAGNOSTICS
         snprintf(info, INFO_SIZE, "shifted to (%d,%d)", mon->x, mon->y);
-        mpr(info, MSGCH_DIAGNOSTICS);
+        mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
         continue;
       }
@@ -1696,13 +1696,13 @@ void update_level(double elapsedTime) {
 
 #if DEBUG_DIAGNOSTICS
     snprintf(info, INFO_SIZE, "moved to (%d,%d)", mon->x, mon->y);
-    mpr(info, MSGCH_DIAGNOSTICS);
+    mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
   }
 
 #if DEBUG_DIAGNOSTICS
   snprintf(info, INFO_SIZE, "total monsters on level = %d", mons_total);
-  mpr(info, MSGCH_DIAGNOSTICS);
+  mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
   for (i = 0; i < MAX_CLOUDS; i++)
@@ -2001,7 +2001,7 @@ void handle_time(long time_delta) {
       set_ident_flags(you.inv[you.equip[EQ_WEAPON]], ISFLAG_IDENT_MASK);
 
       char str_pass[ITEMNAME_SIZE];
-      in_name(you.equip[EQ_WEAPON], DESC_NOCAP_A, str_pass);
+      in_name(you.equip[EQ_WEAPON], DESC_NOCAP_A, str_pass, false);
       snprintf(info, INFO_SIZE, "You are wielding %s.", str_pass);
       mpr(info, 0, 0);
       more();
@@ -2099,7 +2099,7 @@ void handle_time(long time_delta) {
            : (temp_rand == 6)
                ? "You smell decay. Yum-yum."
                : "Wow! There is something tasty in your inventory."),
-          MSGCH_ROTTEN_MEAT);
+          MSGCH_ROTTEN_MEAT, 0);
       break;
 
     case SP_KOBOLD: // mv: IMO these race aren't so "touchy"
@@ -2111,7 +2111,7 @@ void handle_time(long time_delta) {
            : (temp_rand == 5) ? "You smell rotting flesh."
            : (temp_rand == 6) ? "You smell decay."
                               : "There is something rotten in your inventory."),
-          MSGCH_ROTTEN_MEAT);
+          MSGCH_ROTTEN_MEAT, 0);
       break;
 
     default:
@@ -2121,7 +2121,7 @@ void handle_time(long time_delta) {
            : (temp_rand == 6) ? "You smell decay. Yuk..."
                               : "Ugh! There is something really disgusting in "
                                 "your inventory."),
-          MSGCH_ROTTEN_MEAT);
+          MSGCH_ROTTEN_MEAT, 0);
       break;
     }
   }

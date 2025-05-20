@@ -699,7 +699,7 @@ void you_attack(int monster_attacked, bool unarmed_attacks) {
           random2(100) < you.skills[wpn_skill]) {
         set_ident_flags(you.inv[weapon], ISFLAG_KNOW_PLUSES);
         strcpy(info, "You are wielding ");
-        in_name(weapon, DESC_NOCAP_A, str_pass);
+        in_name(weapon, DESC_NOCAP_A, str_pass, false);
         strcat(info, str_pass);
         strcat(info, ".");
         mpr(info, 0, 0);
@@ -1115,7 +1115,7 @@ void you_attack(int monster_attacked, bool unarmed_attacks) {
         if (item_not_ident(you.inv[weapon], ISFLAG_KNOW_TYPE)) {
           set_ident_flags(you.inv[weapon], ISFLAG_KNOW_TYPE);
           strcpy(info, "You are wielding ");
-          in_name(weapon, DESC_NOCAP_A, str_pass);
+          in_name(weapon, DESC_NOCAP_A, str_pass, false);
           strcat(info, str_pass);
           strcat(info, ".");
           mpr(info, 0, 0);
@@ -1954,7 +1954,7 @@ void monster_attack(int monster_attacking) {
 
       strcat(info, "!");
 
-      mpr(info, MSGCH_PLAIN);
+      mpr(info, MSGCH_PLAIN, 0);
 
       if (hit) {
         if (you.equip[EQ_BODY_ARMOUR] != -1) {
@@ -2008,9 +2008,9 @@ void monster_attack(int monster_attacking) {
           simple_monster_message(attacker, "'s bite was poisonous!", MSGCH_PLAIN, 0);
 
           if (attacker->type == MONS_REDBACK)
-            poison_player(random2avg(9, 2) + 3);
+            poison_player(random2avg(9, 2) + 3, false);
           else
-            poison_player(1);
+            poison_player(1, false);
         }
         break;
 
@@ -2023,9 +2023,9 @@ void monster_attack(int monster_attacking) {
           simple_monster_message(attacker, " stings you!", MSGCH_PLAIN, 0);
 
           if (attacker->type == MONS_BUMBLEBEE)
-            poison_player(random2(3));
+            poison_player(random2(3), false);
           else
-            poison_player(1);
+            poison_player(1, false);
         }
         break;
 
@@ -2097,7 +2097,7 @@ void monster_attack(int monster_attacking) {
       case MONS_POTION_MIMIC:
         if (!player_res_poison() &&
             (one_chance_in(20) || (damage_taken > 2 && one_chance_in(4)))) {
-          poison_player(1);
+          poison_player(1, false);
         }
         break;
 
@@ -2110,7 +2110,7 @@ void monster_attack(int monster_attacking) {
           strcat(info, " stings you!");
           mpr(info, 0, 0);
 
-          poison_player(2);
+          poison_player(2, false);
         }
         break;
 
@@ -2127,7 +2127,7 @@ void monster_attack(int monster_attacking) {
           strcat(info, " poisons you!");
           mpr(info, 0, 0);
 
-          poison_player(1);
+          poison_player(1, false);
         }
         break;
 
@@ -2324,7 +2324,7 @@ void monster_attack(int monster_attacking) {
         strcat(info, " stings you!");
         mpr(info, 0, 0);
 
-        poison_player(1);
+        poison_player(1, false);
         lose_stat(STAT_STRENGTH, 1);
         break;
 
@@ -2513,7 +2513,7 @@ void monster_attack(int monster_attacking) {
                                      ? " is poisoned!"
                                      : "'s weapon is poisoned!", MSGCH_PLAIN, 0);
 
-          poison_player(2);
+          poison_player(2, false);
         }
         break;
 
@@ -2613,7 +2613,7 @@ void monster_attack(int monster_attacking) {
     damage_taken += specdam;
 
     if (damage_taken > 0) {
-      ouch(damage_taken, monster_attacking, KILLED_BY_MONSTER);
+      ouch(damage_taken, monster_attacking, KILLED_BY_MONSTER, 0);
 
       if (you.religion == GOD_XOM && you.hp <= you.hp_max / 3 &&
           one_chance_in(10)) {
@@ -2677,7 +2677,7 @@ bool monsters_fight(int monster_attacking, int monster_attacked) {
     water_attack = true;
   }
 
-  if (mons_near(attacker) && mons_near(defender))
+  if (mons_near(attacker, MHITYOU) && mons_near(defender, MHITYOU))
     sees = true;
 
   // now disturb defender, regardless
@@ -3241,7 +3241,7 @@ bool monsters_fight(int monster_attacking, int monster_attacked) {
 
         case SPWPN_DISTORTION:
           if (one_chance_in(3)) {
-            if (mons_near(defender) && player_monster_visible(defender)) {
+            if (mons_near(defender, MHITYOU) && player_monster_visible(defender)) {
               strcpy(info, "Space bends around ");
               strcat(info, ptr_monam(defender, DESC_NOCAP_THE));
               strcat(info, ".");
@@ -3252,7 +3252,7 @@ bool monsters_fight(int monster_attacking, int monster_attacked) {
             break;
           }
           if (one_chance_in(3)) {
-            if (mons_near(defender) && player_monster_visible(defender)) {
+            if (mons_near(defender, MHITYOU) && player_monster_visible(defender)) {
               strcpy(info, "Space warps horribly around ");
               strcat(info, ptr_monam(defender, DESC_NOCAP_THE));
               strcat(info, "!");

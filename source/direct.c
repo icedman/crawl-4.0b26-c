@@ -171,20 +171,20 @@ void direction(struct dist moves, int restrict, int mode) {
 
   // at this point, we know exactly the input - validate
   if (!(targChosen || dirChosen) || (targChosen &&restrict == DIR_DIR)) {
-    mpr("What an unusual direction.");
+    mpr("What an unusual direction.", 0, 0);
     return;
   }
 
   // special case: they typed a dir key, but they're in target-only mode
   if (dirChosen &&restrict == DIR_TARGET) {
-    mpr(aim_prompt);
+    mpr(aim_prompt, 0, 0);
     look_around(moves, false, dir, mode);
     return;
   }
 
   if (targChosen) {
     if (dir < 2) {
-      mpr(aim_prompt);
+      mpr(aim_prompt, 0, 0);
       moves.prev_target = dir;
       look_around(moves, false, -1, mode);
       if (moves.prev_target != -1) // -1 means they pressed 'p'
@@ -193,7 +193,7 @@ void direction(struct dist moves, int restrict, int mode) {
 
     // chose to aim at previous target.  do we have one?
     if (you.prev_targ == MHITNOT || you.prev_targ == MHITYOU) {
-      mpr("You haven't got a target.");
+      mpr("You haven't got a target.", 0, 0);
       return;
     }
 
@@ -201,7 +201,7 @@ void direction(struct dist moves, int restrict, int mode) {
     struct monsters *montarget = &menv[you.prev_targ];
 
     if (!mons_near(montarget) || !player_monster_visible(montarget)) {
-      mpr("You can't see that creature any more.");
+      mpr("You can't see that creature any more.", 0, 0);
       return;
     } else {
       moves.isValid = true;
@@ -419,7 +419,7 @@ void look_around(struct dist moves, bool justLooking, int first_move,
       // RULE: cannot target what you cannot see
       if (env.show[cx - 8][cy] == 0 && !(cx == 17 && cy == 9)) {
         if (!justLooking)
-          mpr("Sorry, you can't target what you can't see.");
+          mpr("Sorry, you can't target what you can't see.", 0);
         return;
       }
 
@@ -472,7 +472,7 @@ void look_around(struct dist moves, bool justLooking, int first_move,
     cy = newcy;
     mesclr(true);
     if (env.show[cx - 8][cy] == 0 && !(cx == 17 && cy == 9)) {
-      mpr("You can't see that place.");
+      mpr("You can't see that place.", 0, 0);
       continue;
     }
     describe_cell(you.x_pos + cx - 17, you.y_pos + cy - 9);
@@ -613,7 +613,7 @@ static char mons_find(unsigned char xps, unsigned char yps, char mfp[2],
         (mode == TARG_ANY ||
          (mode == TARG_FRIEND && mons_friendly(&menv[targ_mon])) ||
          (mode == TARG_ENEMY && !mons_friendly(&menv[targ_mon])))) {
-      // mpr("Found something!");
+      // mpr("Found something!", 0, 0);
       // more();
       mfp[0] = temp_xps;
       mfp[1] = temp_yps;
@@ -634,13 +634,13 @@ static void describe_cell(int mx, int my) {
 
     if (grd[mx][my] == DNGN_SHALLOW_WATER) {
       if (!player_monster_visible(&menv[i]) && !mons_flies(&menv[i])) {
-        mpr("There is a strange disturbance in the water here.");
+        mpr("There is a strange disturbance in the water here.", 0, 0);
       }
     }
 
 #if DEBUG_DIAGNOSTICS
     if (!player_monster_visible(&menv[i]))
-      mpr("There is a non-visible monster here.", MSGCH_DIAGNOSTICS);
+      mpr("There is a non-visible monster here.", MSGCH_DIAGNOSTICS, 0);
 #else
     if (!player_monster_visible(&menv[i]))
       goto look_clouds;
@@ -811,10 +811,10 @@ look_clouds:
   if (targ_item != NON_ITEM) {
     // If a mimic is on this square, we pretend its the first item -- bwr
     if (mimic_item)
-      mpr("There is something else lying underneath.");
+      mpr("There is something else lying underneath.", 0, 0);
     else {
       if (mitm[targ_item].base_type == OBJ_GOLD) {
-        mpr("A pile of gold coins.");
+        mpr("A pile of gold coins.", 0, 0);
       } else {
         strcpy(info, "You see ");
         it_name(targ_item, DESC_NOCAP_A, str_pass);
@@ -824,85 +824,85 @@ look_clouds:
       }
 
       if (mitm[targ_item].link != NON_ITEM)
-        mpr("There is something else lying underneath.");
+        mpr("There is something else lying underneath.", 0, 0);
     }
   }
 
   switch (grd[mx][my]) {
   case DNGN_STONE_WALL:
-    mpr("A stone wall.");
+    mpr("A stone wall.", 0, 0);
     break;
   case DNGN_ROCK_WALL:
   case DNGN_SECRET_DOOR:
     if (you.level_type == LEVEL_PANDEMONIUM)
-      mpr("A wall of the weird stuff which makes up Pandemonium.");
+      mpr("A wall of the weird stuff which makes up Pandemonium.", 0, 0);
     else
-      mpr("A rock wall.");
+      mpr("A rock wall.", 0, 0);
     break;
   case DNGN_PERMAROCK_WALL:
-    mpr("An unnaturally hard rock wall.");
+    mpr("An unnaturally hard rock wall.", 0, 0);
     break;
   case DNGN_CLOSED_DOOR:
-    mpr("A closed door.");
+    mpr("A closed door.", 0, 0);
     break;
   case DNGN_METAL_WALL:
-    mpr("A metal wall.");
+    mpr("A metal wall.", 0, 0);
     break;
   case DNGN_GREEN_CRYSTAL_WALL:
-    mpr("A wall of green crystal.");
+    mpr("A wall of green crystal.", 0, 0);
     break;
   case DNGN_ORCISH_IDOL:
-    mpr("An orcish idol.");
+    mpr("An orcish idol.", 0, 0);
     break;
   case DNGN_WAX_WALL:
-    mpr("A wall of solid wax.");
+    mpr("A wall of solid wax.", 0, 0);
     break;
   case DNGN_SILVER_STATUE:
-    mpr("A silver statue.");
+    mpr("A silver statue.", 0, 0);
     break;
   case DNGN_GRANITE_STATUE:
-    mpr("A granite statue.");
+    mpr("A granite statue.", 0, 0);
     break;
   case DNGN_ORANGE_CRYSTAL_STATUE:
-    mpr("An orange crystal statue.");
+    mpr("An orange crystal statue.", 0, 0);
     break;
   case DNGN_LAVA:
-    mpr("Some lava.");
+    mpr("Some lava.", 0, 0);
     break;
   case DNGN_DEEP_WATER:
-    mpr("Some deep water.");
+    mpr("Some deep water.", 0, 0);
     break;
   case DNGN_SHALLOW_WATER:
-    mpr("Some shallow water.");
+    mpr("Some shallow water.", 0, 0);
     break;
   case DNGN_UNDISCOVERED_TRAP:
   case DNGN_FLOOR:
-    mpr("Floor.");
+    mpr("Floor.", 0, 0);
     break;
   case DNGN_OPEN_DOOR:
-    mpr("An open door.");
+    mpr("An open door.", 0, 0);
     break;
   case DNGN_ROCK_STAIRS_DOWN:
-    mpr("A rock staircase leading down.");
+    mpr("A rock staircase leading down.", 0, 0);
     break;
   case DNGN_STONE_STAIRS_DOWN_I:
   case DNGN_STONE_STAIRS_DOWN_II:
   case DNGN_STONE_STAIRS_DOWN_III:
-    mpr("A stone staircase leading down.");
+    mpr("A stone staircase leading down.", 0, 0);
     break;
   case DNGN_ROCK_STAIRS_UP:
-    mpr("A rock staircase leading upwards.");
+    mpr("A rock staircase leading upwards.", 0, 0);
     break;
   case DNGN_STONE_STAIRS_UP_I:
   case DNGN_STONE_STAIRS_UP_II:
   case DNGN_STONE_STAIRS_UP_III:
-    mpr("A stone staircase leading up.");
+    mpr("A stone staircase leading up.", 0, 0);
     break;
   case DNGN_ENTER_HELL:
-    mpr("A gateway to hell.");
+    mpr("A gateway to hell.", 0, 0);
     break;
   case DNGN_BRANCH_STAIRS:
-    mpr("A staircase to a branch level.");
+    mpr("A staircase to a branch level.", 0, 0);
     break;
   case DNGN_TRAP_MECHANICAL:
   case DNGN_TRAP_MAGICAL:
@@ -913,7 +913,7 @@ look_clouds:
       }
 
       if (trf == MAX_TRAPS - 1) {
-        mpr("Error - couldn't find that trap.");
+        mpr("Error - couldn't find that trap.", 0, 0);
         error_message_to_player();
         break;
       }
@@ -921,37 +921,37 @@ look_clouds:
 
     switch (env.trap[trf].type) {
     case TRAP_DART:
-      mpr("A dart trap.");
+      mpr("A dart trap.", 0, 0);
       break;
     case TRAP_ARROW:
-      mpr("An arrow trap.");
+      mpr("An arrow trap.", 0, 0);
       break;
     case TRAP_SPEAR:
-      mpr("A spear trap.");
+      mpr("A spear trap.", 0, 0);
       break;
     case TRAP_AXE:
-      mpr("An axe trap.");
+      mpr("An axe trap.", 0, 0);
       break;
     case TRAP_TELEPORT:
-      mpr("A teleportation trap.");
+      mpr("A teleportation trap.", 0, 0);
       break;
     case TRAP_AMNESIA:
-      mpr("An amnesia trap.");
+      mpr("An amnesia trap.", 0, 0);
       break;
     case TRAP_BLADE:
-      mpr("A blade trap.");
+      mpr("A blade trap.", 0, 0);
       break;
     case TRAP_BOLT:
-      mpr("A bolt trap.");
+      mpr("A bolt trap.", 0, 0);
       break;
     case TRAP_ZOT:
-      mpr("A Zot trap.");
+      mpr("A Zot trap.", 0, 0);
       break;
     case TRAP_NEEDLE:
-      mpr("A needle trap.");
+      mpr("A needle trap.", 0, 0);
       break;
     default:
-      mpr("An undefined trap. Huh?");
+      mpr("An undefined trap. Huh?", 0, 0);
       error_message_to_player();
       break;
     }
@@ -960,143 +960,143 @@ look_clouds:
     mpr(shop_name(mx, my));
     break;
   case DNGN_ENTER_LABYRINTH:
-    mpr("A labyrinth entrance.");
+    mpr("A labyrinth entrance.", 0, 0);
     break;
   case DNGN_ENTER_DIS:
-    mpr("A gateway to the Iron City of Dis.");
+    mpr("A gateway to the Iron City of Dis.", 0, 0);
     break;
   case DNGN_ENTER_GEHENNA:
-    mpr("A gateway to Gehenna.");
+    mpr("A gateway to Gehenna.", 0, 0);
     break;
   case DNGN_ENTER_COCYTUS:
-    mpr("A gateway to the freezing wastes of Cocytus.");
+    mpr("A gateway to the freezing wastes of Cocytus.", 0, 0);
     break;
   case DNGN_ENTER_TARTARUS:
-    mpr("A gateway to the decaying netherworld of Tartarus.");
+    mpr("A gateway to the decaying netherworld of Tartarus.", 0, 0);
     break;
   case DNGN_ENTER_ABYSS:
-    mpr("A gateway to the infinite Abyss.");
+    mpr("A gateway to the infinite Abyss.", 0, 0);
     break;
   case DNGN_EXIT_ABYSS:
-    mpr("A gateway leading out of the Abyss.");
+    mpr("A gateway leading out of the Abyss.", 0, 0);
     break;
   case DNGN_STONE_ARCH:
-    mpr("An empty arch of ancient stone.");
+    mpr("An empty arch of ancient stone.", 0, 0);
     break;
   case DNGN_ENTER_PANDEMONIUM:
-    mpr("A gate leading to the halls of Pandemonium.");
+    mpr("A gate leading to the halls of Pandemonium.", 0, 0);
     break;
   case DNGN_EXIT_PANDEMONIUM:
-    mpr("A gate leading out of Pandemonium.");
+    mpr("A gate leading out of Pandemonium.", 0, 0);
     break;
   case DNGN_TRANSIT_PANDEMONIUM:
-    mpr("A gate leading to another region of Pandemonium.");
+    mpr("A gate leading to another region of Pandemonium.", 0, 0);
     break;
   case DNGN_ENTER_ORCISH_MINES:
-    mpr("A staircase to the Orcish Mines.");
+    mpr("A staircase to the Orcish Mines.", 0, 0);
     break;
   case DNGN_ENTER_HIVE:
-    mpr("A staircase to the Hive.");
+    mpr("A staircase to the Hive.", 0, 0);
     break;
   case DNGN_ENTER_LAIR:
-    mpr("A staircase to the Lair.");
+    mpr("A staircase to the Lair.", 0, 0);
     break;
   case DNGN_ENTER_SLIME_PITS:
-    mpr("A staircase to the Slime Pits.");
+    mpr("A staircase to the Slime Pits.", 0, 0);
     break;
   case DNGN_ENTER_VAULTS:
-    mpr("A staircase to the Vaults.");
+    mpr("A staircase to the Vaults.", 0, 0);
     break;
   case DNGN_ENTER_CRYPT:
-    mpr("A staircase to the Crypt.");
+    mpr("A staircase to the Crypt.", 0, 0);
     break;
   case DNGN_ENTER_HALL_OF_BLADES:
-    mpr("A staircase to the Hall of Blades.");
+    mpr("A staircase to the Hall of Blades.", 0, 0);
     break;
   case DNGN_ENTER_ZOT:
-    mpr("A gate to the Realm of Zot.");
+    mpr("A gate to the Realm of Zot.", 0, 0);
     break;
   case DNGN_ENTER_TEMPLE:
-    mpr("A staircase to the Ecumenical Temple.");
+    mpr("A staircase to the Ecumenical Temple.", 0, 0);
     break;
   case DNGN_ENTER_SNAKE_PIT:
-    mpr("A staircase to the Snake Pit.");
+    mpr("A staircase to the Snake Pit.", 0, 0);
     break;
   case DNGN_ENTER_ELVEN_HALLS:
-    mpr("A staircase to the Elven Halls.");
+    mpr("A staircase to the Elven Halls.", 0, 0);
     break;
   case DNGN_ENTER_TOMB:
-    mpr("A staircase to the Tomb.");
+    mpr("A staircase to the Tomb.", 0, 0);
     break;
   case DNGN_ENTER_SWAMP:
-    mpr("A staircase to the Swamp.");
+    mpr("A staircase to the Swamp.", 0, 0);
     break;
   case DNGN_RETURN_FROM_ORCISH_MINES:
   case DNGN_RETURN_FROM_HIVE:
   case DNGN_RETURN_FROM_LAIR:
   case DNGN_RETURN_FROM_VAULTS:
   case DNGN_RETURN_FROM_TEMPLE:
-    mpr("A staircase back to the Dungeon.");
+    mpr("A staircase back to the Dungeon.", 0, 0);
     break;
   case DNGN_RETURN_FROM_SLIME_PITS:
   case DNGN_RETURN_FROM_SNAKE_PIT:
   case DNGN_RETURN_FROM_SWAMP:
-    mpr("A staircase back to the Lair.");
+    mpr("A staircase back to the Lair.", 0, 0);
     break;
   case DNGN_RETURN_FROM_CRYPT:
   case DNGN_RETURN_FROM_HALL_OF_BLADES:
-    mpr("A staircase back to the Vaults.");
+    mpr("A staircase back to the Vaults.", 0, 0);
     break;
   case DNGN_RETURN_FROM_ELVEN_HALLS:
-    mpr("A staircase back to the Mines.");
+    mpr("A staircase back to the Mines.", 0, 0);
     break;
   case DNGN_RETURN_FROM_TOMB:
-    mpr("A staircase back to the Crypt.");
+    mpr("A staircase back to the Crypt.", 0, 0);
     break;
   case DNGN_RETURN_FROM_ZOT:
-    mpr("A gate leading back out of this place.");
+    mpr("A gate leading back out of this place.", 0, 0);
     break;
   case DNGN_ALTAR_ZIN:
-    mpr("A glowing white marble altar of Zin.");
+    mpr("A glowing white marble altar of Zin.", 0, 0);
     break;
   case DNGN_ALTAR_SHINING_ONE:
-    mpr("A glowing golden altar of the Shining One.");
+    mpr("A glowing golden altar of the Shining One.", 0, 0);
     break;
   case DNGN_ALTAR_KIKUBAAQUDGHA:
-    mpr("An ancient bone altar of Kikubaaqudgha.");
+    mpr("An ancient bone altar of Kikubaaqudgha.", 0, 0);
     break;
   case DNGN_ALTAR_YREDELEMNUL:
-    mpr("A basalt altar of Yredelemnul.");
+    mpr("A basalt altar of Yredelemnul.", 0, 0);
     break;
   case DNGN_ALTAR_XOM:
-    mpr("A shimmering altar of Xom.");
+    mpr("A shimmering altar of Xom.", 0, 0);
     break;
   case DNGN_ALTAR_VEHUMET:
-    mpr("A shining altar of Vehumet.");
+    mpr("A shining altar of Vehumet.", 0, 0);
     break;
   case DNGN_ALTAR_OKAWARU:
-    mpr("An iron altar of Okawaru.");
+    mpr("An iron altar of Okawaru.", 0, 0);
     break;
   case DNGN_ALTAR_MAKHLEB:
-    mpr("A burning altar of Makhleb.");
+    mpr("A burning altar of Makhleb.", 0, 0);
     break;
   case DNGN_ALTAR_SIF_MUNA:
-    mpr("A deep blue altar of Sif Muna.");
+    mpr("A deep blue altar of Sif Muna.", 0, 0);
     break;
   case DNGN_ALTAR_TROG:
-    mpr("A bloodstained altar of Trog.");
+    mpr("A bloodstained altar of Trog.", 0, 0);
     break;
   case DNGN_ALTAR_NEMELEX_XOBEH:
-    mpr("A sparkling altar of Nemelex Xobeh.");
+    mpr("A sparkling altar of Nemelex Xobeh.", 0, 0);
     break;
   case DNGN_ALTAR_ELYVILON:
-    mpr("A silver altar of Elyvilon.");
+    mpr("A silver altar of Elyvilon.", 0, 0);
     break;
   case DNGN_BLUE_FOUNTAIN:
-    mpr("A fountain of clear blue water.");
+    mpr("A fountain of clear blue water.", 0, 0);
     break;
   case DNGN_SPARKLING_FOUNTAIN:
-    mpr("A fountain of sparkling water.");
+    mpr("A fountain of sparkling water.", 0, 0);
     break;
   case DNGN_DRY_FOUNTAIN_I:
   case DNGN_DRY_FOUNTAIN_II:
@@ -1104,7 +1104,7 @@ look_clouds:
   case DNGN_DRY_FOUNTAIN_VI:
   case DNGN_DRY_FOUNTAIN_VIII:
   case DNGN_PERMADRY_FOUNTAIN:
-    mpr("A dry fountain.");
+    mpr("A dry fountain.", 0, 0);
     break;
   }
 }

@@ -1552,19 +1552,19 @@ int burden_change(void) {
 
     // this message may have to change, just testing {dlb}
     if (old_burdenstate != you.burden_state)
-      mpr("Your possessions no longer seem quite so burdensome.");
+      mpr("Your possessions no longer seem quite so burdensome.", 0, 0);
   } else if (you.burden < (max_carried * 11) / 12)
   // (you.burden < max_carried - 500)
   {
     you.burden_state = BS_ENCUMBERED;
 
     if (old_burdenstate != you.burden_state)
-      mpr("You are being weighed down by all of your possessions.");
+      mpr("You are being weighed down by all of your possessions.", 0, 0);
   } else {
     you.burden_state = BS_OVERLOADED;
 
     if (old_burdenstate != you.burden_state)
-      mpr("You are being crushed by all of your possessions.");
+      mpr("You are being crushed by all of your possessions.", 0, 0);
   }
 
   return you.burden;
@@ -1583,7 +1583,7 @@ bool you_resist_magic(int power) {
   snprintf(info, INFO_SIZE, "Power: %d, player's MR: %d, target: %d, roll: %d",
            ench_power, player_res_magic(), mrchance, mrch2);
 
-  mpr(info, MSGCH_DIAGNOSTICS);
+  mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
   if (mrch2 < mrchance)
@@ -1615,7 +1615,7 @@ void gain_exp(unsigned int exp_gained) {
 
 #if DEBUG_DIAGNOSTICS
   snprintf(info, INFO_SIZE, "gain_exp: %d", exp_gained);
-  mpr(info, MSGCH_DIAGNOSTICS);
+  mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
   if (you.experience + exp_gained > 8999999)
@@ -1647,7 +1647,7 @@ void level_change(void) {
       snprintf(info, INFO_SIZE, "Welcome back to level %d!",
                you.experience_level);
 
-      mpr(info, MSGCH_INTRINSIC_GAIN);
+      mpr(info, MSGCH_INTRINSIC_GAIN, 0);
       more();
 
       // Gain back the hp and mp we lose in lose_level().  -- bwr
@@ -1658,7 +1658,7 @@ void level_change(void) {
       snprintf(info, INFO_SIZE, "You are now a level %d %s!",
                you.experience_level, you.class_name);
 
-      mpr(info, MSGCH_INTRINSIC_GAIN);
+      mpr(info, MSGCH_INTRINSIC_GAIN, 0);
       more();
 
       int brek = 0;
@@ -1697,7 +1697,7 @@ void level_change(void) {
       case SP_HIGH_ELF:
         if (you.experience_level == 15) {
           // jmf: got Glamour ability
-          mpr("You feel charming!", MSGCH_INTRINSIC_GAIN);
+          mpr("You feel charming!", MSGCH_INTRINSIC_GAIN, 0);
         }
 
         if (you.experience_level % 3)
@@ -1715,7 +1715,7 @@ void level_change(void) {
       case SP_GREY_ELF:
         if (you.experience_level == 5) {
           // jmf: got Glamour ability
-          mpr("You feel charming!", MSGCH_INTRINSIC_GAIN);
+          mpr("You feel charming!", MSGCH_INTRINSIC_GAIN, 0);
           mp_adjust++;
         }
 
@@ -1826,15 +1826,13 @@ void level_change(void) {
 
       case SP_MUMMY:
         if (you.experience_level == 13 || you.experience_level == 26) {
-          mpr("You feel more in touch with the powers of death.",
-              MSGCH_INTRINSIC_GAIN);
+          mpr("You feel more in touch with the powers of death.", MSGCH_INTRINSIC_GAIN, 0);
         }
 
         if (you.experience_level == 13) // level 13 for now -- bwr
         {
           mpr("You can now infuse your body with magic to restore "
-              "decomposition.",
-              MSGCH_INTRINSIC_GAIN);
+              "decomposition.", MSGCH_INTRINSIC_GAIN, 0);
         }
         break;
 
@@ -1849,7 +1847,7 @@ void level_change(void) {
           modify_stat(STAT_RANDOM, 1, false);
 
         if (!(you.experience_level % 3)) {
-          mpr("Your skin feels tougher.", MSGCH_INTRINSIC_GAIN);
+          mpr("Your skin feels tougher.", MSGCH_INTRINSIC_GAIN, 0);
           you.redraw_armour_class = 1;
         }
         break;
@@ -1913,42 +1911,35 @@ void level_change(void) {
         if (you.experience_level == 7) {
           switch (you.species) {
           case SP_RED_DRACONIAN:
-            mpr("Your scales start taking on a fiery red colour.",
-                MSGCH_INTRINSIC_GAIN);
+            mpr("Your scales start taking on a fiery red colour.", MSGCH_INTRINSIC_GAIN, 0);
             break;
           case SP_WHITE_DRACONIAN:
-            mpr("Your scales start taking on an icy white colour.",
-                MSGCH_INTRINSIC_GAIN);
+            mpr("Your scales start taking on an icy white colour.", MSGCH_INTRINSIC_GAIN, 0);
             break;
           case SP_GREEN_DRACONIAN:
-            mpr("Your scales start taking on a green colour.",
-                MSGCH_INTRINSIC_GAIN);
-            mpr("You feel resistant to poison.", MSGCH_INTRINSIC_GAIN);
+            mpr("Your scales start taking on a green colour.", MSGCH_INTRINSIC_GAIN, 0);
+            mpr("You feel resistant to poison.", MSGCH_INTRINSIC_GAIN, 0);
             break;
 
           case SP_GOLDEN_DRACONIAN:
-            mpr("Your scales start taking on a golden yellow colour.",
-                MSGCH_INTRINSIC_GAIN);
+            mpr("Your scales start taking on a golden yellow colour.", MSGCH_INTRINSIC_GAIN, 0);
             break;
           case SP_BLACK_DRACONIAN:
-            mpr("Your scales start turning black.", MSGCH_INTRINSIC_GAIN);
+            mpr("Your scales start turning black.", MSGCH_INTRINSIC_GAIN, 0);
             break;
           case SP_PURPLE_DRACONIAN:
-            mpr("Your scales start taking on a rich purple colour.",
-                MSGCH_INTRINSIC_GAIN);
+            mpr("Your scales start taking on a rich purple colour.", MSGCH_INTRINSIC_GAIN, 0);
             break;
           case SP_MOTTLED_DRACONIAN:
-            mpr("Your scales start taking on a weird mottled pattern.",
-                MSGCH_INTRINSIC_GAIN);
+            mpr("Your scales start taking on a weird mottled pattern.", MSGCH_INTRINSIC_GAIN, 0);
             break;
           case SP_PALE_DRACONIAN:
-            mpr("Your scales start fading to a pale grey colour.",
-                MSGCH_INTRINSIC_GAIN);
+            mpr("Your scales start fading to a pale grey colour.", MSGCH_INTRINSIC_GAIN, 0);
             break;
           case SP_UNK0_DRACONIAN:
           case SP_UNK1_DRACONIAN:
           case SP_UNK2_DRACONIAN:
-            mpr("");
+            mpr("", 0, 0);
             break;
           }
           more();
@@ -1958,14 +1949,13 @@ void level_change(void) {
         if (you.experience_level == 18) {
           switch (you.species) {
           case SP_RED_DRACONIAN:
-            mpr("You feel resistant to fire.", MSGCH_INTRINSIC_GAIN);
+            mpr("You feel resistant to fire.", MSGCH_INTRINSIC_GAIN, 0);
             break;
           case SP_WHITE_DRACONIAN:
-            mpr("You feel resistant to cold.", MSGCH_INTRINSIC_GAIN);
+            mpr("You feel resistant to cold.", MSGCH_INTRINSIC_GAIN, 0);
             break;
           case SP_BLACK_DRACONIAN:
-            mpr("You feel resistant to electrical energy.",
-                MSGCH_INTRINSIC_GAIN);
+            mpr("You feel resistant to electrical energy.", MSGCH_INTRINSIC_GAIN, 0);
             break;
           }
         }
@@ -1974,7 +1964,7 @@ void level_change(void) {
           hp_adjust++;
 
         if (you.experience_level > 7 && !(you.experience_level % 4)) {
-          mpr("Your scales feel tougher.", MSGCH_INTRINSIC_GAIN);
+          mpr("Your scales feel tougher.", MSGCH_INTRINSIC_GAIN, 0);
           you.redraw_armour_class = 1;
           modify_stat(STAT_RANDOM, 1, false);
         }
@@ -1982,7 +1972,7 @@ void level_change(void) {
 
       case SP_GREY_DRACONIAN:
         if (you.experience_level == 7) {
-          mpr("Your scales start turning grey.", MSGCH_INTRINSIC_GAIN);
+          mpr("Your scales start turning grey.", MSGCH_INTRINSIC_GAIN, 0);
           more();
           redraw_screen();
         }
@@ -1994,7 +1984,7 @@ void level_change(void) {
         }
 
         if (you.experience_level > 7 && !(you.experience_level % 2)) {
-          mpr("Your scales feel tougher.", MSGCH_INTRINSIC_GAIN);
+          mpr("Your scales feel tougher.", MSGCH_INTRINSIC_GAIN, 0);
           you.redraw_armour_class = 1;
         }
 
@@ -2139,9 +2129,9 @@ void level_change(void) {
           modify_stat(STAT_RANDOM, 1, false);
 
         if (you.experience_level == 5)
-          mpr("You have gained the ability to fly.", MSGCH_INTRINSIC_GAIN);
+          mpr("You have gained the ability to fly.", MSGCH_INTRINSIC_GAIN, 0);
         else if (you.experience_level == 15)
-          mpr("You can now fly continuously.", MSGCH_INTRINSIC_GAIN);
+          mpr("You can now fly continuously.", MSGCH_INTRINSIC_GAIN, 0);
         break;
 
       case SP_MERFOLK:
@@ -2269,8 +2259,7 @@ int check_stealth(void) {
 void ability_increase(void) {
   unsigned char keyin;
 
-  mpr("Your experience leads to an increase in your attributes!",
-      MSGCH_INTRINSIC_GAIN);
+  mpr("Your experience leads to an increase in your attributes!", MSGCH_INTRINSIC_GAIN, 0);
 
   more();
   mesclr();
@@ -2308,126 +2297,126 @@ get_key:
 
 void display_char_status(void) {
   if (you.is_undead)
-    mpr("You are undead.");
+    mpr("You are undead.", 0, 0);
   else if (you.deaths_door)
-    mpr("You are standing in death's doorway.");
+    mpr("You are standing in death's doorway.", 0, 0);
   else
-    mpr("You are alive.");
+    mpr("You are alive.", 0, 0);
 
   switch (you.attribute[ATTR_TRANSFORMATION]) {
   case TRAN_SPIDER:
-    mpr("You are in spider-form.");
+    mpr("You are in spider-form.", 0, 0);
     break;
   case TRAN_BLADE_HANDS:
-    mpr("You have blades for hands.");
+    mpr("You have blades for hands.", 0, 0);
     break;
   case TRAN_STATUE:
-    mpr("You are a statue.");
+    mpr("You are a statue.", 0, 0);
     break;
   case TRAN_ICE_BEAST:
-    mpr("You are an ice creature.");
+    mpr("You are an ice creature.", 0, 0);
     break;
   case TRAN_DRAGON:
-    mpr("You are in dragon-form.");
+    mpr("You are in dragon-form.", 0, 0);
     break;
   case TRAN_LICH:
-    mpr("You are in lich-form.");
+    mpr("You are in lich-form.", 0, 0);
     break;
   case TRAN_SERPENT_OF_HELL:
-    mpr("You are a huge demonic serpent.");
+    mpr("You are a huge demonic serpent.", 0, 0);
     break;
   case TRAN_AIR:
-    mpr("You are a cloud of diffuse gas.");
+    mpr("You are a cloud of diffuse gas.", 0, 0);
     break;
   }
 
   if (you.duration[DUR_BREATH_WEAPON])
-    mpr("You are short of breath.");
+    mpr("You are short of breath.", 0, 0);
 
   if (you.duration[DUR_REPEL_UNDEAD])
-    mpr("You have a holy aura protecting you from undead.");
+    mpr("You have a holy aura protecting you from undead.", 0, 0);
 
   if (you.duration[DUR_LIQUID_FLAMES])
-    mpr("You are covered in liquid flames.");
+    mpr("You are covered in liquid flames.", 0, 0);
 
   if (you.duration[DUR_ICY_ARMOUR])
-    mpr("You are protected by an icy shield.");
+    mpr("You are protected by an icy shield.", 0, 0);
 
   if (you.duration[DUR_REPEL_MISSILES])
-    mpr("You are protected from missiles.");
+    mpr("You are protected from missiles.", 0, 0);
 
   if (you.duration[DUR_DEFLECT_MISSILES])
-    mpr("You deflect missiles.");
+    mpr("You deflect missiles.", 0, 0);
 
   if (you.duration[DUR_PRAYER])
-    mpr("You are praying.");
+    mpr("You are praying.", 0, 0);
 
   if (you.duration[DUR_REGENERATION])
-    mpr("You are regenerating.");
+    mpr("You are regenerating.", 0, 0);
 
   if (you.duration[DUR_SWIFTNESS])
-    mpr("You can move swiftly.");
+    mpr("You can move swiftly.", 0, 0);
 
   if (you.duration[DUR_INSULATION])
-    mpr("You are insulated.");
+    mpr("You are insulated.", 0, 0);
 
   if (you.duration[DUR_STONEMAIL])
-    mpr("You are covered in scales of stone.");
+    mpr("You are covered in scales of stone.", 0, 0);
 
   if (you.duration[DUR_CONTROLLED_FLIGHT])
-    mpr("You can control your flight.");
+    mpr("You can control your flight.", 0, 0);
 
   if (you.duration[DUR_TELEPORT])
-    mpr("You are about to teleport.");
+    mpr("You are about to teleport.", 0, 0);
 
   if (you.duration[DUR_CONTROL_TELEPORT])
-    mpr("You can control teleportation.");
+    mpr("You can control teleportation.", 0, 0);
 
   if (you.duration[DUR_DEATH_CHANNEL])
-    mpr("You are channeling the dead.");
+    mpr("You are channeling the dead.", 0, 0);
 
   if (you.duration[DUR_FORESCRY]) // jmf: added 19mar2000
-    mpr("You are forewarned.");
+    mpr("You are forewarned.", 0, 0);
 
   if (you.duration[DUR_SILENCE]) // jmf: added 27mar2000
-    mpr("You radiate silence.");
+    mpr("You radiate silence.", 0, 0);
 
   if (you.duration[DUR_INFECTED_SHUGGOTH_SEED]) // jmf: added 19mar2000
-    mpr("You are infected with a shuggoth parasite.");
+    mpr("You are infected with a shuggoth parasite.", 0, 0);
 
   if (you.duration[DUR_STONESKIN])
-    mpr("Your skin is tough as stone.");
+    mpr("Your skin is tough as stone.", 0, 0);
 
   if (you.duration[DUR_SEE_INVISIBLE])
-    mpr("You can see invisible.");
+    mpr("You can see invisible.", 0, 0);
 
   if (you.invis)
-    mpr("You are invisible.");
+    mpr("You are invisible.", 0, 0);
 
   if (you.conf)
-    mpr("You are confused.");
+    mpr("You are confused.", 0, 0);
 
   if (you.paralysis)
-    mpr("You are paralysed.");
+    mpr("You are paralysed.", 0, 0);
 
   if (you.exhausted)
-    mpr("You are exhausted.");
+    mpr("You are exhausted.", 0, 0);
 
   if (you.slow && you.haste)
-    mpr("You are under both slowing and hasting effects.");
+    mpr("You are under both slowing and hasting effects.", 0, 0);
   else if (you.slow)
-    mpr("You are moving very slowly.");
+    mpr("You are moving very slowly.", 0, 0);
   else if (you.haste)
-    mpr("You are moving very quickly.");
+    mpr("You are moving very quickly.", 0, 0);
 
   if (you.might)
-    mpr("You are mighty.");
+    mpr("You are mighty.", 0, 0);
 
   if (you.berserker)
-    mpr("You are possessed by a berserker rage.");
+    mpr("You are possessed by a berserker rage.", 0, 0);
 
   if (player_is_levitating())
-    mpr("You are hovering above the floor.");
+    mpr("You are hovering above the floor.", 0, 0);
 
   if (you.poison) {
     snprintf(info, INFO_SIZE, "You are %s poisoned.",
@@ -2854,7 +2843,7 @@ unsigned long exp_needed(int lev) {
   default:
     if (lev < 13) {
       lev -= 4;
-      level = 10 + 10 * lev + 30 * (static_cast<int>(pow(2.0, lev + 1)));
+      level = 10 + 10 * lev + 30 * ((pow(2.0, lev + 1)));
     } else {
       lev -= 12;
       level = 15500 + 10500 * lev + 3000 * lev * lev;
@@ -2947,7 +2936,7 @@ void modify_stat(unsigned char which_stat, char amount, bool suppress_msg) {
   }
 
   if (!suppress_msg)
-    mpr(info, (amount > 0) ? MSGCH_INTRINSIC_GAIN : MSGCH_WARN);
+    mpr(info, (amount > 0) ? MSGCH_INTRINSIC_GAIN : MSGCH_WARN, 0);
 
   *ptr_stat += amount;
   *ptr_stat_max += amount;
@@ -2991,7 +2980,7 @@ bool enough_hp(int minimum, bool suppress_msg) {
   // We want to at least keep 1 HP -- bwr
   if (you.hp < minimum + 1) {
     if (!suppress_msg)
-      mpr("You haven't enough vitality at the moment.");
+      mpr("You haven't enough vitality at the moment.", 0, 0);
 
     return false;
   }
@@ -3002,7 +2991,7 @@ bool enough_hp(int minimum, bool suppress_msg) {
 bool enough_mp(int minimum, bool suppress_msg) {
   if (you.magic_points < minimum) {
     if (!suppress_msg)
-      mpr("You haven't enough magic at the moment.");
+      mpr("You haven't enough magic at the moment.", 0, 0);
 
     return false;
   }
@@ -3363,7 +3352,7 @@ void contaminate_player(int change, bool statusOnly) {
     snprintf(info, INFO_SIZE, "change: %d  radiation: %d", change,
              change + you.magic_contamination);
 
-    mpr(info, MSGCH_DIAGNOSTICS);
+    mpr(info, MSGCH_DIAGNOSTICS, 0);
   }
 #endif
 
@@ -3449,9 +3438,9 @@ void reduce_poison_player(int amount) {
 
   if (you.poison <= 0) {
     you.poison = 0;
-    mpr("You feel better.", MSGCH_RECOVERY);
+    mpr("You feel better.", MSGCH_RECOVERY, 0);
   } else {
-    mpr("You feel a little better.", MSGCH_RECOVERY);
+    mpr("You feel a little better.", MSGCH_RECOVERY, 0);
   }
 }
 
@@ -3460,7 +3449,7 @@ void confuse_player(int amount, bool resistable) {
     return;
 
   if (resistable && wearing_amulet(AMU_CLARITY)) {
-    mpr("You feel momentarily confused.");
+    mpr("You feel momentarily confused.", 0, 0);
     return;
   }
 
@@ -3487,7 +3476,7 @@ void reduce_confuse_player(int amount) {
 
   if (you.conf <= 0) {
     you.conf = 0;
-    mpr("You feel less confused.");
+    mpr("You feel less confused.", 0, 0);
   }
 }
 
@@ -3496,14 +3485,14 @@ void slow_player(int amount) {
     return;
 
   if (wearing_amulet(AMU_RESIST_SLOW))
-    mpr("You feel momentarily lethargic.");
+    mpr("You feel momentarily lethargic.", 0, 0);
   else if (you.slow >= 100)
-    mpr("You already are as slow as you could be.");
+    mpr("You already are as slow as you could be.", 0, 0);
   else {
     if (you.slow == 0)
-      mpr("You feel yourself slow down.");
+      mpr("You feel yourself slow down.", 0, 0);
     else
-      mpr("You feel as though you will be slow longer.");
+      mpr("You feel as though you will be slow longer.", 0, 0);
 
     you.slow += amount;
 
@@ -3522,7 +3511,7 @@ void dec_slow_player(void) {
     } else
       you.slow--;
   } else if (you.slow == 1) {
-    mpr("You feel yourself speed up.", MSGCH_DURATION);
+    mpr("You feel yourself speed up.", MSGCH_DURATION, 0);
     you.slow = 0;
   }
 }
@@ -3534,14 +3523,14 @@ void haste_player(int amount) {
     return;
 
   if (amu_eff)
-    mpr("Your amulet glows brightly.");
+    mpr("Your amulet glows brightly.", 0, 0);
 
   if (you.haste == 0)
-    mpr("You feel yourself speed up.");
+    mpr("You feel yourself speed up.", 0, 0);
   else if (you.haste > 80 + 20 * amu_eff)
-    mpr("You already have as much speed as you can handle.");
+    mpr("You already have as much speed as you can handle.", 0, 0);
   else {
-    mpr("You feel as though your hastened speed will last longer.");
+    mpr("You feel as though your hastened speed will last longer.", 0, 0);
     contaminate_player(1);
   }
 
@@ -3560,12 +3549,12 @@ void dec_haste_player(void) {
       you.haste--;
 
     if (you.haste == 6) {
-      mpr("Your extra speed is starting to run out.", MSGCH_DURATION);
+      mpr("Your extra speed is starting to run out.", MSGCH_DURATION, 0);
       if (coinflip())
         you.haste--;
     }
   } else if (you.haste == 1) {
-    mpr("You feel yourself slow down.", MSGCH_DURATION);
+    mpr("You feel yourself slow down.", MSGCH_DURATION, 0);
     you.haste = 0;
   }
 }
@@ -3574,7 +3563,7 @@ void disease_player(int amount) {
   if (you.is_undead || amount <= 0)
     return;
 
-  mpr("You feel ill.");
+  mpr("You feel ill.", 0, 0);
 
   const int tmp = you.disease + amount;
   you.disease = (tmp > 210) ? 210 : tmp;
@@ -3591,7 +3580,7 @@ void dec_disease_player(void) {
     }
 
     if (!you.disease)
-      mpr("You feel your health improve.", MSGCH_RECOVERY);
+      mpr("You feel your health improve.", MSGCH_RECOVERY, 0);
   }
 }
 
@@ -3604,7 +3593,7 @@ void rot_player(int amount) {
     // be changed so that they're easier to tell apart. -- bwr
     snprintf(info, INFO_SIZE, "You feel your flesh %s away!",
              (you.rotting) ? "rotting" : "start to rot");
-    mpr(info, MSGCH_WARN);
+    mpr(info, MSGCH_WARN, 0);
 
     you.rotting += amount;
   }

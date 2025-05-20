@@ -22,7 +22,7 @@ struct SBeam {
   int range;
   int rangeMax;
   int hit;
-  dice_def damage;
+  struct dice_def damage;
   int ench_power;
   int type;
   int flavour;
