@@ -874,7 +874,7 @@ static void input(void) {
         keyin = getch_with_command_macros();
       }
 
-      mesclr();
+      mesclr(false);
 
 #ifdef LINUX
       // Kludging running and opening as two character sequences
@@ -1227,7 +1227,7 @@ get_keyin_again:
 
     tag_followers(); // only those beside us right now can follow
     start_delay(DELAY_DESCENDING_STAIRS,
-                1 + (you.burden_state > BS_UNENCUMBERED), you.your_level);
+                1 + (you.burden_state > BS_UNENCUMBERED), you.your_level, 0);
     break;
 
   case 'O':
@@ -1394,7 +1394,7 @@ get_keyin_again:
     mpr("Press '?' for a monster description.", MSGCH_PROMPT, 0);
 
     struct dist lmove;
-    look_around(lmove, true);
+    look_around(lmove, true, -1, TARG_ANY);
     break;
 
   case 's':
@@ -1660,7 +1660,7 @@ get_keyin_again:
   if (one_chance_in(10)) {
     // this is instantaneous
     if (player_teleport() > 0 && one_chance_in(100 / player_teleport()))
-      you_teleport2(true);
+      you_teleport2(true, false);
     else if (you.level_type == LEVEL_ABYSS && one_chance_in(30))
       you_teleport2(false, true); // to new area of the Abyss
   }
@@ -2188,7 +2188,7 @@ get_keyin_again:
     if (you.hp > allowed_deaths_door_hp()) {
       mpr("Your life is in your own hands once again.", MSGCH_DURATION, 0);
       you.paralysis += 5 + random2(5);
-      confuse_player(10 + random2(10));
+      confuse_player(10 + random2(10), true);
       you.hp_max--;
       deflate_hp(you.hp_max, false);
       you.deaths_door = 0;
@@ -2212,7 +2212,7 @@ get_keyin_again:
 
   // XXX: using an int tmp to fix the fact that hit_points_regeneration
   // is only an unsigned char and is thus likely to overflow. -- bwr
-  // int tmp = static_cast<int>(you.hit_points_regeneration);
+  // int tmp = (you.hit_points_regeneration);
   int tmp = you.hit_points_regeneration;
 
   if (you.hp < you.hp_max && !you.disease && !you.deaths_door)
@@ -2234,7 +2234,7 @@ get_keyin_again:
 
   // XXX: Doing the same as the above, although overflow isn't an
   // issue with magic point regeneration, yet. -- bwr
-  // tmp = static_cast<int>(you.magic_points_regeneration);
+  // tmp = (you.magic_points_regeneration);
   tmp = you.magic_points_regeneration;
 
   if (you.magic_points < you.max_magic_points)
@@ -2353,13 +2353,13 @@ get_keyin_again:
       prox = (one_chance_in(10) ? PROX_CLOSE_TO_PLAYER : PROX_ANYWHERE);
 
     mons_place(WANDERING_MONSTER, BEH_HOSTILE, MHITNOT, false, 50, 50,
-               LEVEL_DUNGEON, prox);
+               LEVEL_DUNGEON, prox, 250);
   }
 
   // place Abyss monsters.
   if (you.level_type == LEVEL_ABYSS && one_chance_in(5)) {
     mons_place(WANDERING_MONSTER, BEH_HOSTILE, MHITNOT, false, 50, 50,
-               LEVEL_ABYSS, PROX_ANYWHERE);
+               LEVEL_ABYSS, PROX_ANYWHERE, 250);
   }
 
   // place Pandemonium monsters
@@ -2389,7 +2389,7 @@ static void open_door(char move_x, char move_y) {
 
     const int mon = mgrd[dx][dy];
 
-    if (mon != NON_MONSTER && !mons_has_ench(&menv[mon], ENCH_SUBMERGED)) {
+    if (mon != NON_MONSTER && !mons_has_ench(&menv[mon], ENCH_SUBMERGED, ENCH_NONE)) {
       you_attack(mgrd[dx][dy], true);
       you.turn_is_over = 1;
 
@@ -2411,7 +2411,7 @@ static void open_door(char move_x, char move_y) {
 
   } else {
     mpr("Which direction?", MSGCH_PROMPT, 0);
-    direction(door_move, DIR_DIR);
+    direction(door_move, DIR_DIR, TARG_ANY);
     if (!door_move.isValid)
       return;
 
@@ -2453,7 +2453,7 @@ static void close_door(char door_x, char door_y) {
 
   if (!(door_x || door_y)) {
     mpr("Which direction?", MSGCH_PROMPT, 0);
-    direction(door_move, DIR_DIR);
+    direction(door_move, DIR_DIR, TARG_ANY);
     if (!door_move.isValid)
       return;
   }
@@ -2487,11 +2487,11 @@ static void close_door(char door_x, char door_y) {
         you.dex + (you.skills[SK_TRAPS_DOORS] + you.skills[SK_STEALTH]) / 2;
 
     if (one_chance_in(skill) && !silenced(you.x_pos, you.y_pos)) {
-      mpr("As you close the door, it creaks loudly!", 0);
+      mpr("As you close the door, it creaks loudly!", 0, 0);
       noisy(10, you.x_pos, you.y_pos);
     } else {
       mpr(player_is_levitating() ? "You reach down and close the door."
-                                 : "You close the door.");
+                                 : "You close the door.", MSGCH_PLAIN, 0);
     }
 
     grd[dx][dy] = DNGN_CLOSED_DOOR;
@@ -2573,7 +2573,7 @@ static bool initialise(void) {
     Visible_Statue[i] = 0;
 
   // initialize tag system before we try loading anything!
-  tag_init();
+  tag_init(50000);
 
   // sets up a new game:
   bool newc = new_game();
@@ -2738,7 +2738,7 @@ static void move_player(char move_x, char move_y) {
   if (targ_monst != NON_MONSTER) {
     struct monsters *mon = &menv[targ_monst];
 
-    if (mons_has_ench(mon, ENCH_SUBMERGED))
+    if (mons_has_ench(mon, ENCH_SUBMERGED, ENCH_NONE))
       goto break_out;
 
     // you can swap places with a friendly monster if you

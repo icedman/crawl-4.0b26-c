@@ -371,7 +371,7 @@ bool evoke_wielded(void) {
 
           if (good_summon) {
             if (spell_casted == MONS_FIEND)
-              mpr("\"Your arrogance condemns you, mortal!\"", 0);
+              mpr("\"Your arrogance condemns you, mortal!\"", 0, 0);
             else
               mpr("The Sceptre summons one of its servants.", 0, 0);
           }
@@ -636,7 +636,7 @@ static bool efreet_flask(void) {
     mpr("...and a huge efreet comes out.", 0, 0);
 
     mpr((behaviour == BEH_FRIENDLY) ? "\"Thank you for releasing me!\""
-                                    : "It howls insanely!");
+                                    : "It howls insanely!", MSGCH_PLAIN, 0);
   } else
     canned_msg(MSG_NOTHING_HAPPENS);
 
@@ -652,7 +652,7 @@ static bool ball_of_seeing(void) {
   use = ((!you.conf) ? random2(you.skills[SK_EVOCATIONS] * 6) : random2(5));
 
   if (use < 2) {
-    lose_stat(STAT_INTELLIGENCE, 1);
+    lose_stat(STAT_INTELLIGENCE, 1, false);
   } else if (use < 5 && enough_mp(1, true)) {
     mpr("You feel power drain from you!", 0, 0);
     set_mp(0, false);
@@ -682,7 +682,7 @@ static bool disc_of_storms(void) {
   if (player_res_electricity() || (random2(100) < fail_rate))
     canned_msg(MSG_NOTHING_HAPPENS);
   else if (random2(100) < fail_rate)
-    mpr("The disc glows for a moment, then fades.", 0);
+    mpr("The disc glows for a moment, then fades.", 0, 0);
   else if (random2(100) < fail_rate)
     mpr("Little bolts of electricity crackle over the disc.", 0, 0);
   else {
@@ -795,7 +795,7 @@ void tome_of_power(char sc_read_2) {
     beam.ex_size = 2;
     beam.isTracer = false;
 
-    explosion(beam);
+    explosion(beam, false);
     return;
 
   case 10:
@@ -920,7 +920,7 @@ static bool ball_of_energy(void) {
   use = ((!you.conf) ? random2(you.skills[SK_EVOCATIONS] * 6) : random2(6));
 
   if (use < 2 || you.max_magic_points == 0) {
-    lose_stat(STAT_INTELLIGENCE, 1);
+    lose_stat(STAT_INTELLIGENCE, 1, false);
   } else if ((use < 4 && enough_mp(1, true)) ||
              you.magic_points == you.max_magic_points) {
     mpr("You feel your power drain away!", 0, 0);

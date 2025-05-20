@@ -494,7 +494,7 @@ void item_check(char keyin) {
         break;
       case DNGN_ENTER_LABYRINTH:
         mpr("There is an entrance to a labyrinth here.", 0, 0);
-        mpr("Beware, for starvation awaits!", 0);
+        mpr("Beware, for starvation awaits!", 0, 0);
         break;
       case DNGN_ENTER_ABYSS:
         mpr("There is a one-way gate to the infinite horrors of the Abyss "
@@ -659,7 +659,7 @@ void item_check(char keyin) {
 
     } else {
       char str_pass[ITEMNAME_SIZE];
-      it_name(objl, DESC_NOCAP_A, str_pass);
+      it_name(objl, DESC_NOCAP_A, str_pass, false);
       strcpy(item_show[counter], str_pass);
     }
 
@@ -719,11 +719,11 @@ void pickup(void) {
   if (grd[you.x_pos][you.y_pos] == DNGN_ALTAR_NEMELEX_XOBEH &&
       !player_in_branch(BRANCH_ECUMENICAL_TEMPLE)) {
     if (inv_count() >= ENDOFPACK) {
-      mpr("There is a portable altar here, but you can't carry anything else.", 0);
+      mpr("There is a portable altar here, but you can't carry anything else.", 0, 0);
       return;
     }
 
-    if (yesno("There is a portable altar here. Pick it up?")) {
+    if (yesno("There is a portable altar here. Pick it up?", true, true)) {
       for (m = 0; m < ENDOFPACK; m++) {
         if (!is_valid_item(you.inv[m])) {
           you.inv[m].base_type = OBJ_MISCELLANY;
@@ -758,7 +758,7 @@ void pickup(void) {
     mpr("There are no items here.", 0, 0);
   } else if (mitm[o].link == NON_ITEM) // just one item?
   {
-    num = move_item_to_player(o, mitm[o].quantity);
+    num = move_item_to_player(o, mitm[o].quantity, false);
 
     if (num == -1)
       mpr("You can't carry that many items.", 0, 0);
@@ -783,7 +783,7 @@ void pickup(void) {
           if (mitm[o].quantity > 1)
             strcat(info, "s");
         } else {
-          it_name(o, DESC_NOCAP_A, str_pass);
+          it_name(o, DESC_NOCAP_A, str_pass, false);
           strcat(info, str_pass);
         }
 
@@ -797,7 +797,7 @@ void pickup(void) {
         break;
 
       if (keyin == 'y' || keyin == 'a') {
-        int result = move_item_to_player(o, mitm[o].quantity);
+        int result = move_item_to_player(o, mitm[o].quantity, false);
 
         if (result == 0) {
           mpr("You can't carry that much weight.", 0, 0);
@@ -1127,7 +1127,7 @@ static void drop_gold(unsigned int amount) {
     // place on top.
     i = get_item_slot(10);
     if (i == NON_ITEM) {
-      mpr("Too many items on this level, not dropping the gold.", 0);
+      mpr("Too many items on this level, not dropping the gold.", 0, 0);
       return;
     }
 
@@ -1174,7 +1174,7 @@ void drop(void) {
   } else if (item_dropped == PROMPT_GOT_SPECIAL) // ie '$' for gold
   {
     // drop gold
-    if (quant_drop < 0 || quant_drop > static_cast<int>(you.gold))
+    if (quant_drop < 0 || quant_drop > (you.gold))
       quant_drop = you.gold;
 
     drop_gold(quant_drop);
@@ -1227,11 +1227,11 @@ void drop(void) {
 
   if (!copy_item_to_grid(you.inv[item_dropped], you.x_pos, you.y_pos,
                          quant_drop)) {
-    mpr("Too many items on this level, not dropping the item.", 0);
+    mpr("Too many items on this level, not dropping the item.", 0, 0);
     return;
   }
 
-  quant_name(you.inv[item_dropped], quant_drop, DESC_NOCAP_A, str_pass);
+  quant_name(you.inv[item_dropped], quant_drop, DESC_NOCAP_A, str_pass, false);
   snprintf(info, INFO_SIZE, "You drop %s.", str_pass);
   mpr(info, 0, 0);
 
@@ -1759,7 +1759,7 @@ void handle_time(long time_delta) {
         : (temp_rand == 15) ? "You shiver with fear."
         : (temp_rand == 16) ? "You sense a hostile presence."
                             : "You hear diabolical laughter!",
-        MSGCH_TALK);
+        MSGCH_TALK, 0);
 
     temp_rand = random2(27);
 
@@ -1867,14 +1867,14 @@ void handle_time(long time_delta) {
   } else {
     if (one_chance_in(30)) {
       mpr("Your disease is taking its toll.", MSGCH_WARN, 0);
-      lose_stat(STAT_RANDOM, 1);
+      lose_stat(STAT_RANDOM, 1, false);
     }
   }
 
   // Adjust the player's stats if s/he has the deterioration mutation
   if (you.mutation[MUT_DETERIORATION] &&
       random2(200) <= you.mutation[MUT_DETERIORATION] * 5 - 2) {
-    lose_stat(STAT_RANDOM, 1);
+    lose_stat(STAT_RANDOM, 1, false);
   }
 
   int added_contamination = 0;
@@ -1898,7 +1898,7 @@ void handle_time(long time_delta) {
   if (!you.invis && !you.haste && coinflip())
     added_contamination -= 1;
 
-  contaminate_player(added_contamination);
+  contaminate_player(added_contamination, false);
 
   // only check for badness once every other turn
   if (coinflip()) {
@@ -1927,19 +1927,19 @@ void handle_time(long time_delta) {
         if (boom.ex_size > 9)
           boom.ex_size = 9;
 
-        explosion(boom);
+        explosion(boom, false);
       }
 
       // we want to warp the player,  not do good stuff!
       if (one_chance_in(5))
-        mutate(100);
+        mutate(100, true);
       else
-        give_bad_mutation(coinflip());
+        give_bad_mutation(coinflip(), true);
 
       // we're meaner now,  what with explosions and whatnot,  but
       // we dial down the contamination a little faster if its actually
       // mutating you.  -- GDL
-      contaminate_player(-(random2(you.magic_contamination / 4) + 1));
+      contaminate_player(-(random2(you.magic_contamination / 4) + 1), false);
     }
   }
 
@@ -2178,7 +2178,7 @@ static void autopickup(void) {
     next = mitm[o].link;
 
     if (Options.autopickups & (1L << mitm[o].base_type)) {
-      result = move_item_to_player(o, mitm[o].quantity);
+      result = move_item_to_player(o, mitm[o].quantity, false);
 
       if (result == 0) {
         mpr("You can't carry any more.", 0, 0);

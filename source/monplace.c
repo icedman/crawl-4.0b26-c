@@ -1040,7 +1040,7 @@ int mons_place(int mon_type, char behaviour, int target, bool summoned, int px,
       }
 
       // make summoned being aware of player's presence
-      behaviour_event(creation, ME_ALERT, MHITYOU);
+      behaviour_event(creation, ME_ALERT, MHITYOU, 0, 0);
     }
   }
 
@@ -1094,7 +1094,7 @@ int create_monster(int cls, int dur, int beha, int cr_x, int cr_y, int hitting,
       }
 
       // make summoned being aware of player's presence
-      behaviour_event(creation, ME_ALERT, MHITYOU);
+      behaviour_event(creation, ME_ALERT, MHITYOU, 0, 0);
     }
 
     if (creation->type == MONS_RAKSHASA_FAKE && !one_chance_in(3))

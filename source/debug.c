@@ -370,7 +370,7 @@ static int debug_prompt_for_monster(void) {
   char obj_name[ITEMNAME_SIZE];
   char *ptr;
 
-  mpr("(Hint: 'generated' names, eg 'orc zombie', won't work)", MSGCH_PROMPT);
+  mpr("(Hint: 'generated' names, eg 'orc zombie', won't work)", MSGCH_PROMPT, 0);
   mpr("Which monster by name? ", MSGCH_PROMPT, 0);
   get_input_line(specs, sizeof(specs));
 
@@ -558,7 +558,7 @@ void cast_spec_spell_name(void) {
   }
 
   mpr((one_chance_in(20)) ? "Maybe you should go back to WIZARD school."
-                          : "I couldn't find that spell.");
+                          : "I couldn't find that spell.", MSGCH_PLAIN, 0);
 }
 #endif
 
@@ -668,7 +668,7 @@ void create_spec_object(void) {
 
   for (;;) {
     mpr(") - weapons     ( - missiles  [ - armour  / - wands    ?  - scrolls",
-        MSGCH_PROMPT);
+        MSGCH_PROMPT, 0);
     mpr("= - jewellery   ! - potions   : - books   | - staves   0  - The Orb", MSGCH_PROMPT, 0);
     mpr("} - miscellany  X - corpses   %% - food    $ - gold    ESC - exit", MSGCH_PROMPT, 0);
 
@@ -799,7 +799,7 @@ void create_spec_object(void) {
 
       for (i = 0; i < max_subtype[mitm[thing_created].base_type]; i++) {
         mitm[thing_created].sub_type = i;
-        item_name(mitm[thing_created], DESC_PLAIN, obj_name);
+        item_name(mitm[thing_created], DESC_PLAIN, obj_name, false);
 
         ptr = strstr(strlwr(obj_name), strlwr(specs));
         if (ptr != NULL) {
@@ -835,7 +835,7 @@ void create_spec_object(void) {
 
         for (i = 1; i < 25; i++) {
           mitm[thing_created].special = i;
-          item_name(mitm[thing_created], DESC_PLAIN, obj_name);
+          item_name(mitm[thing_created], DESC_PLAIN, obj_name, false);
 
           ptr = strstr(strlwr(obj_name), strlwr(specs));
           if (ptr != NULL) {
@@ -858,7 +858,7 @@ void create_spec_object(void) {
         if (special_wanted != -1)
           mitm[thing_created].plus = special_wanted;
         else
-          mpr("Sorry, no books on that skill today.", 0);
+          mpr("Sorry, no books on that skill today.", 0, 0);
       }
       break;
 
@@ -914,7 +914,7 @@ void tweak_object(void) {
     void *field_ptr = NULL;
 
     for (;;) {
-      item_name(you.inv[item], DESC_INVENTORY_EQUIP, info);
+      item_name(you.inv[item], DESC_INVENTORY_EQUIP, info, false);
       mpr(info, 0, 0);
 
       mpr("a - plus  b - plus2  c - special  d - quantity  ESC - exit", MSGCH_PROMPT, 0);
@@ -1338,7 +1338,7 @@ void debug_set_skills(void) {
   if (skill == -1)
     mpr("That skill doesn't seem to exist.", 0, 0);
   else {
-    mpr(skill_name(skill));
+    mpr(skill_name(skill), MSGCH_PLAIN, 0);
     int amount = debug_prompt_for_int("To what level? ", true);
 
     if (amount == -1)
@@ -1436,7 +1436,7 @@ bool debug_add_mutation(void) {
 
   // Yeah, the gaining message isn't too good for this... but
   // there isn't an array of simple mutation names. -- bwr
-  mpr("Which mutation (by message when getting mutation)? ", MSGCH_PROMPT);
+  mpr("Which mutation (by message when getting mutation)? ", MSGCH_PROMPT, 0);
   get_input_line(specs, sizeof(specs));
 
   if (specs[0] == '\0')
@@ -1469,7 +1469,7 @@ bool debug_add_mutation(void) {
       success = false;
     } else if (levels > 0) {
       for (int i = 0; i < levels; i++) {
-        if (mutate(mutation))
+        if (mutate(mutation, true))
           success = true;
       }
     } else {
@@ -1493,7 +1493,7 @@ bool debug_add_mutation(void) {
 void debug_get_religion(void) {
   char specs[80];
 
-  mpr("Which god (by name)? ", MSGCH_PROMPT);
+  mpr("Which god (by name)? ", MSGCH_PROMPT, 0);
   get_input_line(specs, sizeof(specs));
 
   if (specs[0] == '\0')

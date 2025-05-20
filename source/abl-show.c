@@ -508,7 +508,7 @@ bool activate_ability(void)
     if (you.duration[DUR_BREATH_WEAPON]) {
       canned_msg(MSG_CANNOT_DO_YET);
       return (false);
-    } else if (spell_direction(abild, beam) == -1) {
+    } else if (spell_direction(abild, beam, DIR_NONE, TARG_ENEMY) == -1) {
       canned_msg(MSG_OK);
       return (false);
     } else {
@@ -563,7 +563,7 @@ bool activate_ability(void)
         Curr_abil[abil_used].which != ABIL_SPIT_ACID) {
       canned_msg(MSG_CANNOT_DO_YET);
       return (false);
-    } else if (spell_direction(abild, beam) == -1) {
+    } else if (spell_direction(abild, beam, DIR_NONE, TARG_ENEMY) == -1) {
       canned_msg(MSG_OK);
       return (false);
     }
@@ -702,7 +702,7 @@ bool activate_ability(void)
     break;
 
   case ABIL_CONTROL_DEMON:
-    if (spell_direction(abild, beam) == -1) {
+    if (spell_direction(abild, beam, DIR_NONE, TARG_ENEMY) == -1) {
       canned_msg(MSG_OK);
       return (false);
     }
@@ -726,7 +726,7 @@ bool activate_ability(void)
 
   case ABIL_THROW_FLAME:
   case ABIL_THROW_FROST:
-    if (spell_direction(abild, beam) == -1) {
+    if (spell_direction(abild, beam, DIR_NONE, TARG_ENEMY) == -1) {
       canned_msg(MSG_OK);
       return (false);
     }
@@ -737,7 +737,7 @@ bool activate_ability(void)
     break;
 
   case ABIL_BOLT_OF_DRAINING:
-    if (spell_direction(abild, beam) == -1) {
+    if (spell_direction(abild, beam, DIR_NONE, TARG_ENEMY) == -1) {
       canned_msg(MSG_OK);
       return (false);
     }
@@ -752,7 +752,7 @@ bool activate_ability(void)
     }
 
     potion_effect(POT_INVISIBILITY, 2 * you.skills[SK_EVOCATIONS] + 5);
-    contaminate_player(1 + random2(3));
+    contaminate_player(1 + random2(3), false);
     exercise(SK_EVOCATIONS, 1);
     break;
 
@@ -825,7 +825,7 @@ bool activate_ability(void)
     break;
 
   case ABIL_TSO_ANNIHILATE_UNDEAD:
-    if (spell_direction(spd, beam) == -1) {
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1) {
       canned_msg(MSG_OK);
       return (false);
     }
@@ -835,7 +835,7 @@ bool activate_ability(void)
     break;
 
   case ABIL_TSO_THUNDERBOLT:
-    if (spell_direction(spd, beam) == -1) {
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1) {
       canned_msg(MSG_OK);
       return (false);
     }
@@ -855,7 +855,7 @@ bool activate_ability(void)
     break;
 
   case ABIL_KIKU_ENSLAVE_UNDEAD:
-    if (spell_direction(spd, beam) == -1) {
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1) {
       canned_msg(MSG_OK);
       return (false);
     }
@@ -927,7 +927,7 @@ bool activate_ability(void)
     break;
 
   case ABIL_MAKHLEB_MINOR_DESTRUCTION:
-    if (spell_direction(spd, beam) == -1) {
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1) {
       canned_msg(MSG_OK);
       return (false);
     }
@@ -965,7 +965,7 @@ bool activate_ability(void)
     break;
 
   case ABIL_MAKHLEB_MAJOR_DESTRUCTION:
-    if (spell_direction(spd, beam) == -1) {
+    if (spell_direction(spd, beam, DIR_NONE, TARG_ENEMY) == -1) {
       canned_msg(MSG_OK);
       return (false);
     }
@@ -1016,7 +1016,7 @@ bool activate_ability(void)
       beam.isTracer = false;
 
       // ... and fire!
-      explosion(beam);
+      explosion(beam, false);
 
       // protection down
       mpr("Your divine protection wanes.", 0, 0);
@@ -1156,7 +1156,7 @@ bool activate_ability(void)
     break;
 
   default:
-    mpr("Sorry, you can't do that.", 0);
+    mpr("Sorry, you can't do that.", 0, 0);
     break;
   }
 

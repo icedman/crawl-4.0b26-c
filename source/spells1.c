@@ -70,7 +70,7 @@ void blink(void) {
       if (see_grid(beam.tx, beam.ty))
         break;
       else {
-        mesclr();
+        mesclr(false);
         mpr("You can't blink there!", 0, 0);
       }
     }

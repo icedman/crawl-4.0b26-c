@@ -23,6 +23,46 @@
       ]
     ]
   ],
+  "mons_adjust_flavoured": [
+    [
+      [
+        "monster",
+        null
+      ],
+      [
+        "pbolt",
+        null
+      ],
+      [
+        "hurted",
+        null
+      ],
+      [
+        "doFlavouredEffects",
+        "true"
+      ]
+    ]
+  ],
+  "poison_monster": [
+    [
+      [
+        "monster",
+        null
+      ],
+      [
+        "fromPlayer",
+        null
+      ],
+      [
+        "levels",
+        "1"
+      ],
+      [
+        "force",
+        "false"
+      ]
+    ]
+  ],
   "start_delay": [
     [
       [
@@ -43,6 +83,58 @@
       ]
     ]
   ],
+  "direction": [
+    [
+      [
+        "moves",
+        null
+      ],
+      [
+        "restricts",
+        "DIR_NONE"
+      ],
+      [
+        "mode",
+        "TARG_ANY"
+      ]
+    ]
+  ],
+  "look_around": [
+    [
+      [
+        "moves",
+        null
+      ],
+      [
+        "justLooking",
+        null
+      ],
+      [
+        "first_move",
+        "-1"
+      ],
+      [
+        "mode",
+        "TARG_ANY"
+      ]
+    ]
+  ],
+  "lose_stat": [
+    [
+      [
+        "which_stat",
+        null
+      ],
+      [
+        "stat_loss",
+        null
+      ],
+      [
+        "force",
+        "false"
+      ]
+    ]
+  ],
   "effective_stat_bonus": [
     [
       [
@@ -60,6 +152,58 @@
       [
         "format",
         "SCORE_TERSE"
+      ]
+    ]
+  ],
+  "prompt_invent_item": [
+    [
+      [
+        "prompt",
+        null
+      ],
+      [
+        "type_expect",
+        null
+      ],
+      [
+        "must_exist",
+        "true"
+      ],
+      [
+        "allow_auto_list",
+        "true"
+      ],
+      [
+        "allow_easy_quit",
+        "true"
+      ],
+      [
+        "other_valid_char",
+        "'\\0'"
+      ],
+      [
+        "count",
+        "NULL"
+      ]
+    ]
+  ],
+  "item_name": [
+    [
+      [
+        "item",
+        null
+      ],
+      [
+        "descrip",
+        null
+      ],
+      [
+        "ITEMNAME_SIZE",
+        null
+      ],
+      [
+        "terse",
+        "false"
       ]
     ]
   ],
@@ -87,6 +231,30 @@
     [
       [
         "inn",
+        null
+      ],
+      [
+        "des",
+        null
+      ],
+      [
+        "ITEMNAME_SIZE",
+        null
+      ],
+      [
+        "terse",
+        "false"
+      ]
+    ]
+  ],
+  "quant_name": [
+    [
+      [
+        "item",
+        null
+      ],
+      [
+        "quant",
         null
       ],
       [
@@ -147,10 +315,226 @@
       ]
     ]
   ],
+  "copy_item_to_grid": [
+    [
+      [
+        "item",
+        null
+      ],
+      [
+        "x_plos",
+        null
+      ],
+      [
+        "y_plos",
+        null
+      ],
+      [
+        "quant_drop",
+        "-1"
+      ]
+    ]
+  ],
   "mpr": [
     [
       [
         "inf",
+        null
+      ],
+      [
+        "channel",
+        "MSGCH_PLAIN"
+      ],
+      [
+        "param",
+        "0"
+      ]
+    ]
+  ],
+  "mons_has_ench": [
+    [
+      [
+        "mon",
+        null
+      ],
+      [
+        "ench",
+        null
+      ],
+      [
+        "ench2",
+        "ENCH_NONE"
+      ]
+    ]
+  ],
+  "mons_del_ench": [
+    [
+      [
+        "mon",
+        null
+      ],
+      [
+        "ench",
+        null
+      ],
+      [
+        "ench2",
+        "ENCH_NONE"
+      ],
+      [
+        "quiet",
+        "false"
+      ]
+    ]
+  ],
+  "mons_place": [
+    [
+      [
+        "mon_type",
+        null
+      ],
+      [
+        "behaviour",
+        null
+      ],
+      [
+        "target",
+        null
+      ],
+      [
+        "summoned",
+        null
+      ],
+      [
+        "px",
+        null
+      ],
+      [
+        "py",
+        null
+      ],
+      [
+        "level_type",
+        "LEVEL_DUNGEON"
+      ],
+      [
+        "proximity",
+        "PROX_ANYWHERE"
+      ],
+      [
+        "extra",
+        "250"
+      ]
+    ]
+  ],
+  "place_monster": [
+    [
+      [
+        "id",
+        null
+      ],
+      [
+        "mon_type",
+        null
+      ],
+      [
+        "power",
+        null
+      ],
+      [
+        "behaviour",
+        null
+      ],
+      [
+        "target",
+        null
+      ],
+      [
+        "summoned",
+        null
+      ],
+      [
+        "px",
+        null
+      ],
+      [
+        "py",
+        null
+      ],
+      [
+        "allow_bands",
+        null
+      ],
+      [
+        "proximity",
+        "PROX_ANYWHERE"
+      ],
+      [
+        "extra",
+        "250"
+      ]
+    ]
+  ],
+  "behaviour_event": [
+    [
+      [
+        "mon",
+        null
+      ],
+      [
+        "event_type",
+        null
+      ],
+      [
+        "src",
+        "MHITNOT"
+      ],
+      [
+        "src_x",
+        "0"
+      ],
+      [
+        "src_y",
+        "0"
+      ]
+    ]
+  ],
+  "random_near_space": [
+    [
+      [
+        "ox",
+        null
+      ],
+      [
+        "oy",
+        null
+      ],
+      [
+        "tx",
+        null
+      ],
+      [
+        "ty",
+        null
+      ],
+      [
+        "allow_adjacent",
+        "false"
+      ],
+      [
+        "restrict_LOS",
+        "true"
+      ]
+    ]
+  ],
+  "simple_monster_message": [
+    [
+      [
+        "monster",
+        null
+      ],
+      [
+        "event",
         null
       ],
       [
@@ -212,6 +596,18 @@
       [
         "aux",
         "0"
+      ]
+    ]
+  ],
+  "player_genus": [
+    [
+      [
+        "which_genus",
+        null
+      ],
+      [
+        "species",
+        "SP_UNKNOWN"
       ]
     ]
   ],
@@ -348,6 +744,50 @@
       [
         "allow_fail",
         "true"
+      ]
+    ]
+  ],
+  "miscast_effect": [
+    [
+      [
+        "sp_type",
+        null
+      ],
+      [
+        "mag_pow",
+        null
+      ],
+      [
+        "mag_fail",
+        null
+      ],
+      [
+        "force_effect",
+        null
+      ],
+      [
+        "cause",
+        "0"
+      ]
+    ]
+  ],
+  "spell_direction": [
+    [
+      [
+        "spelld",
+        null
+      ],
+      [
+        "pbolt",
+        null
+      ],
+      [
+        "rstrict",
+        "DIR_NONE"
+      ],
+      [
+        "mode",
+        "TARG_ENEMY"
       ]
     ]
   ],

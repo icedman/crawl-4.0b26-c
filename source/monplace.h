@@ -33,9 +33,7 @@
  *              2 = don't place the monster near the player
  *              3 = place the monster near stairs (regardless of player pos)
  * *********************************************************************** */
-int mons_place(int mon_type, char behaviour, int target, bool summoned, int px,
-               int py, int level_type /* = LEVEL_DUNGEON */,
-               int proximity /* = PROX_ANYWHERE */, int extra /* = 250 */);
+int mons_place(int mon_type, char behaviour, int target, bool summoned, int px, int py, int level_type /* = LEVEL_DUNGEON */, int proximity /* = PROX_ANYWHERE */, int extra /* = 250 */);
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************
@@ -71,8 +69,6 @@ int summon_any_demon(char demon_class);
  * mons_place().  If you need to put a monster somewhere,  use mons_place().
  * Summoned creatures can be created with create_monster().
  * *********************************************************************** */
-bool place_monster(int *id, int mon_type, int power, char behaviour, int target,
-                   bool summoned, int px, int py, bool allow_bands,
-                   int proximity /* = PROX_ANYWHERE */, int extra /* = 250 */);
+bool place_monster(int *id, int mon_type, int power, char behaviour, int target, bool summoned, int px, int py, bool allow_bands, int proximity /* = PROX_ANYWHERE */, int extra /* = 250 */);
 
 #endif // MONPLACE_H

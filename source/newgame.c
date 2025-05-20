@@ -405,7 +405,7 @@ bool new_game(void) {
   give_items_skills();
 
   // then: adjust hp_max by species {dlb}
-  if (player_genus(GENPC_DRACONIAN, SP_UNKNOWN) || player_genus(GENPC_DWARVEN))
+  if (player_genus(GENPC_DRACONIAN, SP_UNKNOWN) || player_genus(GENPC_DWARVEN, SP_UNKNOWN))
     inc_max_hp(1);
   else {
     switch (you.species) {
@@ -618,7 +618,7 @@ bool new_game(void) {
 
   for (i = 0; i < ENDOFPACK; i++) {
     if (you.inv[i].base_type != OBJ_WEAPONS) {
-      set_ident_type(you.inv[i].base_type, you.inv[i].sub_type, ID_KNOWN_TYPE);
+      set_ident_type(you.inv[i].base_type, you.inv[i].sub_type, ID_KNOWN_TYPE, false);
     }
 
     if (you.inv[i].base_type == OBJ_POTIONS ||
@@ -1911,28 +1911,28 @@ void give_basic_knowledge(int which_job) {
   switch (which_job) {
   case JOB_PRIEST:
   case JOB_PALADIN:
-    set_ident_type(OBJ_POTIONS, POT_HEALING, ID_KNOWN_TYPE);
+    set_ident_type(OBJ_POTIONS, POT_HEALING, ID_KNOWN_TYPE, false);
     break;
 
   case JOB_HEALER:
-    set_ident_type(OBJ_POTIONS, POT_HEALING, ID_KNOWN_TYPE);
-    set_ident_type(OBJ_POTIONS, POT_HEAL_WOUNDS, ID_KNOWN_TYPE);
+    set_ident_type(OBJ_POTIONS, POT_HEALING, ID_KNOWN_TYPE, false);
+    set_ident_type(OBJ_POTIONS, POT_HEAL_WOUNDS, ID_KNOWN_TYPE, false);
     break;
 
   case JOB_ASSASSIN:
   case JOB_STALKER:
   case JOB_VENOM_MAGE:
-    set_ident_type(OBJ_POTIONS, POT_POISON, ID_KNOWN_TYPE);
+    set_ident_type(OBJ_POTIONS, POT_POISON, ID_KNOWN_TYPE, false);
     break;
 
   case JOB_WARPER:
-    set_ident_type(OBJ_SCROLLS, SCR_BLINKING, ID_KNOWN_TYPE);
+    set_ident_type(OBJ_SCROLLS, SCR_BLINKING, ID_KNOWN_TYPE, false);
     break;
 
   case JOB_TRANSMUTER:
-    set_ident_type(OBJ_POTIONS, POT_WATER, ID_KNOWN_TYPE);
-    set_ident_type(OBJ_POTIONS, POT_CONFUSION, ID_KNOWN_TYPE);
-    set_ident_type(OBJ_POTIONS, POT_POISON, ID_KNOWN_TYPE);
+    set_ident_type(OBJ_POTIONS, POT_WATER, ID_KNOWN_TYPE, false);
+    set_ident_type(OBJ_POTIONS, POT_CONFUSION, ID_KNOWN_TYPE, false);
+    set_ident_type(OBJ_POTIONS, POT_POISON, ID_KNOWN_TYPE, false);
     break;
 
   default:
@@ -3142,7 +3142,7 @@ void give_items_skills() {
     if (you.species == SP_OGRE_MAGE) {
       you.inv[0].sub_type = WPN_QUARTERSTAFF;
       you.inv[0].colour = BROWN;
-    } else if (player_genus(GENPC_DWARVEN)) {
+    } else if (player_genus(GENPC_DWARVEN, SP_UNKNOWN)) {
       you.inv[0].sub_type = WPN_HAMMER;
       you.inv[0].colour = CYAN;
     } else {
@@ -3199,7 +3199,7 @@ void give_items_skills() {
     you.skills[SK_SPELLCASTING + random2(3)]++;
     you.skills[SK_SUMMONINGS + random2(5)]++;
 
-    if (player_genus(GENPC_DWARVEN))
+    if (player_genus(GENPC_DWARVEN, SP_UNKNOWN))
       you.skills[SK_MACES_FLAILS] = 1;
     else
       you.skills[SK_SHORT_BLADES] = 1;
@@ -3857,7 +3857,7 @@ void give_items_skills() {
     if (you.species == SP_OGRE_MAGE) {
       you.inv[0].sub_type = WPN_QUARTERSTAFF;
       you.inv[0].colour = BROWN;
-    } else if (player_genus(GENPC_DWARVEN)) {
+    } else if (player_genus(GENPC_DWARVEN, SP_UNKNOWN)) {
       you.inv[0].sub_type = WPN_HAMMER;
       you.inv[0].colour = CYAN;
     }
@@ -3903,7 +3903,7 @@ void give_items_skills() {
         you.inv[0].sub_type = WPN_SPEAR;
 
       you.skills[SK_POLEARMS] = 1;
-    } else if (player_genus(GENPC_DWARVEN)) {
+    } else if (player_genus(GENPC_DWARVEN, SP_UNKNOWN)) {
       you.skills[SK_MACES_FLAILS] = 1;
     } else if (you.char_class == JOB_ENCHANTER && you.species == SP_SPRIGGAN) {
       you.skills[SK_EVOCATIONS] = 1;

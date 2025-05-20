@@ -492,7 +492,7 @@ bool yesno(const char *str, bool safe, bool clear_after) {
     }
 
     if (clear_after)
-      mesclr();
+      mesclr(false);
 
     if (tmp == 'N')
       return false;

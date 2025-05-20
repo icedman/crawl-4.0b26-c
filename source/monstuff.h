@@ -49,8 +49,7 @@ void monster_cleanup(struct monsters *monster);
 /* ***********************************************************************
  * called from: monstuff beam effects fight view
  * *********************************************************************** */
-void behaviour_event(struct monsters *mon, int event_type, int src /* = MHITNOT */,
-                     int src_x /* = 0 */, int src_y /* = 0 */);
+void behaviour_event(struct monsters *mon, int event_type, int src /* = MHITNOT */, int src_x /* = 0 */, int src_y /* = 0 */);
 
 /* ***********************************************************************
  * called from: fight - it_use3 - spells
@@ -67,15 +66,13 @@ void monster_blink(struct monsters *monster);
  * defaults are set up for player blink;  monster blink should call with
  * false, false
  * *********************************************************************** */
-bool random_near_space(int ox, int oy, int *tx, int *ty,
-                       bool allow_adjacent /* = false */, bool restrict_LOS /* = true */);
+bool random_near_space(int ox, int oy, int *tx, int *ty, bool allow_adjacent /* = false */, bool restrict_LOS /* = true */);
 
 /* ***********************************************************************
  * called from: beam - effects - fight - monstuff - mstuff2 - spells1 -
  *              spells2 - spells4
  * *********************************************************************** */
-bool simple_monster_message(struct monsters *monster, const char *event,
-                            int channel /* = MSGCH_PLAIN */, int param /* = 0 */);
+bool simple_monster_message(struct monsters *monster, const char *event, int channel /* = MSGCH_PLAIN */, int param /* = 0 */);
 
 /* ***********************************************************************
  * called from: acr

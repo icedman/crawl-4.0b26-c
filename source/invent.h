@@ -16,11 +16,7 @@
 #define PROMPT_ABORT -1
 #define PROMPT_GOT_SPECIAL -2
 
-int prompt_invent_item(const char *prompt, int type_expect,
-                       bool must_exist /* = true */, bool allow_auto_list /* = true */,
-                       bool allow_easy_quit /* = true */,
-                       const char other_valid_char /* = '\0'*/,
-                       int *const count /*= NULL*/);
+int prompt_invent_item(const char *prompt, int type_expect, bool must_exist /* = true */, bool allow_auto_list /* = true */, bool allow_easy_quit /* = true */, const char other_valid_char /* = '\0'*/, int *const count /*= NULL*/);
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************

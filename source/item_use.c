@@ -217,7 +217,7 @@ void wield_weapon(bool auto_wield) {
   mpr(str_pass, 0, 0);
 
   // warn player about low str/dex or throwing skill
-  wield_warning();
+  wield_warning(true);
 
   // time calculations
   you.time_taken *= 5;
@@ -295,9 +295,9 @@ void wield_effects(int item_wield_2, bool showMsgs) {
           break;
 
         case SPWPN_ORC_SLAYING:
-          mpr((you.species == SP_HILL_ORC)
+          mpr((you.species == SP_HILL_ORC, MSGCH_PLAIN, 0)
                   ? "You feel a sudden desire to commit suicide."
-                  : "You feel a sudden desire to kill orcs!");
+                  : "You feel a sudden desire to kill orcs!", MSGCH_PLAIN, 0);
           break;
 
         case SPWPN_VENOM:
@@ -378,7 +378,7 @@ void wield_effects(int item_wield_2, bool showMsgs) {
         case SPWPN_VAMPIRES_TOOTH:
           // mummies cannot smell, and do not hunger {dlb}
           if (!you.is_undead)
-            mpr("You feel a strange hunger, and smell blood on the air...", 0);
+            mpr("You feel a strange hunger, and smell blood on the air...", 0, 0);
           else
             mpr("You feel strangely empty.", 0, 0);
           break;
@@ -1078,7 +1078,7 @@ static void throw_it(struct bolt pbolt, int throw_2) {
   pbolt.source_y = you.y_pos;
   pbolt.colour = item.colour;
 
-  item_name(item, DESC_PLAIN, str_pass);
+  item_name(item, DESC_PLAIN, str_pass, false);
   strcpy(pbolt.beam_name, str_pass);
 
   pbolt.thrower = KILL_YOU_MISSILE;
@@ -1151,7 +1151,7 @@ static void throw_it(struct bolt pbolt, int throw_2) {
 
         // elves with elven bows
         if (cmp_equip_race(you.inv[you.equip[EQ_WEAPON]], ISFLAG_ELVEN) &&
-            player_genus(GENPC_ELVEN)) {
+            player_genus(GENPC_ELVEN, SP_UNKNOWN)) {
           baseHit += 1;
         }
       }
@@ -1292,7 +1292,7 @@ static void throw_it(struct bolt pbolt, int throw_2) {
     if (bow_brand == SPWPN_VENOM && ammo_brand == SPMSL_NORMAL) {
       // poison brand the ammo
       set_item_ego_type(item, OBJ_MISSILES, SPMSL_POISONED);
-      item_name(item, DESC_PLAIN, str_pass);
+      item_name(item, DESC_PLAIN, str_pass, false);
       strcpy(pbolt.beam_name, str_pass);
     }
 
@@ -1383,7 +1383,7 @@ static void throw_it(struct bolt pbolt, int throw_2) {
     if (wepClass == OBJ_WEAPONS ||
         (wepClass == OBJ_MISSILES && wepType == MI_STONE)) {
       // elves with elven weapons
-      if (cmp_equip_race(item, ISFLAG_ELVEN) && player_genus(GENPC_ELVEN))
+      if (cmp_equip_race(item, ISFLAG_ELVEN) && player_genus(GENPC_ELVEN, SP_UNKNOWN))
         baseHit += 1;
 
       // give an appropriate 'tohit' -
@@ -1514,7 +1514,7 @@ static void throw_it(struct bolt pbolt, int throw_2) {
   else
     strcpy(info, "You throw ");
 
-  item_name(item, DESC_NOCAP_A, str_pass);
+  item_name(item, DESC_NOCAP_A, str_pass, false);
 
   strcat(info, str_pass);
   strcat(info, ".");
@@ -1723,7 +1723,7 @@ void puton_ring(void) {
     use_randart(item_slot);
   else {
     set_ident_type(you.inv[item_slot].base_type, you.inv[item_slot].sub_type,
-                   ident);
+                   ident, false);
   }
 
   if (ident == ID_KNOWN_TYPE)
@@ -1999,7 +1999,7 @@ void zap_wand(void) {
     if (get_ident_type(you.inv[item_slot].base_type,
                        you.inv[item_slot].sub_type) != ID_KNOWN_TYPE) {
       set_ident_type(you.inv[item_slot].base_type, you.inv[item_slot].sub_type,
-                     ID_KNOWN_TYPE);
+                     ID_KNOWN_TYPE, false);
 
       in_name(item_slot, DESC_INVENTORY_EQUIP, str_pass, false);
       mpr(str_pass, 0, 0);
@@ -2010,7 +2010,7 @@ void zap_wand(void) {
     }
   } else {
     set_ident_type(you.inv[item_slot].base_type, you.inv[item_slot].sub_type,
-                   ID_TRIED_TYPE);
+                   ID_TRIED_TYPE, false);
   }
 
   you.inv[item_slot].plus--;
@@ -2077,10 +2077,10 @@ void drink(void) {
     set_ident_flags(you.inv[item_slot], ISFLAG_IDENT_MASK);
 
     set_ident_type(you.inv[item_slot].base_type, you.inv[item_slot].sub_type,
-                   ID_KNOWN_TYPE);
+                   ID_KNOWN_TYPE, false);
   } else {
     set_ident_type(you.inv[item_slot].base_type, you.inv[item_slot].sub_type,
-                   ID_TRIED_TYPE);
+                   ID_TRIED_TYPE, false);
   }
 
   dec_inv_item_quantity(item_slot, 1);
@@ -2099,7 +2099,7 @@ bool drink_fountain(void) {
     if (!yesno("Drink from the fountain?", true, true))
       return false;
 
-    mpr("You drink the pure, clear water.", 0);
+    mpr("You drink the pure, clear water.", 0, 0);
     break;
 
   case DNGN_SPARKLING_FOUNTAIN:
@@ -2224,7 +2224,7 @@ static bool affix_weapon_enchantment(void) {
     beam.ex_size = 2;
     beam.isTracer = false;
 
-    explosion(beam);
+    explosion(beam, false);
     break;
 
   case SPWPN_FREEZING:
@@ -2427,7 +2427,7 @@ static bool enchant_armour(void) {
   }
 
   // vVvVv    This is *here* for a reason!
-  item_name(item, DESC_CAP_YOUR, str_pass);
+  item_name(item, DESC_CAP_YOUR, str_pass, false);
   strcpy(info, str_pass);
   strcat(info, " glows green for a moment.");
   mpr(info, 0, 0);
@@ -2533,14 +2533,14 @@ void read_scroll(void) {
       random2(5) < you.mutation[MUT_BLURRY_VISION]) {
     mpr((you.mutation[MUT_BLURRY_VISION] == 3 && one_chance_in(3))
             ? "This scroll appears to be blank."
-            : "The writing blurs in front of your eyes.");
+            : "The writing blurs in front of your eyes.", MSGCH_PLAIN, 0);
     return;
   }
 
   // decrement and handle inventory if any scroll other than paper {dlb}:
   const int scroll_type = you.inv[item_slot].sub_type;
   if (scroll_type != SCR_PAPER) {
-    mpr("As you read the scroll, it crumbles to dust.", 0);
+    mpr("As you read the scroll, it crumbles to dust.", 0, 0);
     // Actual removal of scroll done afterwards. -- bwr
   }
 
@@ -2650,14 +2650,14 @@ void read_scroll(void) {
     beam.aux_source = "reading a scroll of immolation";
     beam.ex_size = 2;
 
-    explosion(beam);
+    explosion(beam, false);
     break;
 
   case SCR_IDENTIFY:
     set_ident_flags(you.inv[item_slot], ISFLAG_IDENT_MASK);
 
     // important {dlb}
-    set_ident_type(OBJ_SCROLLS, SCR_IDENTIFY, ID_KNOWN_TYPE);
+    set_ident_type(OBJ_SCROLLS, SCR_IDENTIFY, ID_KNOWN_TYPE, false);
 
     identify(-1);
     you.wield_change = true;
@@ -2798,7 +2798,7 @@ void read_scroll(void) {
   }
 
   set_ident_type(OBJ_SCROLLS, scroll_type,
-                 (id_the_scroll) ? ID_KNOWN_TYPE : ID_TRIED_TYPE);
+                 (id_the_scroll) ? ID_KNOWN_TYPE : ID_TRIED_TYPE, false);
 } // end read_scroll()
 
 void original_name(void) {

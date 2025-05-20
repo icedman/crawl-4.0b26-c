@@ -133,7 +133,7 @@ void zapping(char ztype, int power, struct bolt pbolt) {
     noisy(25, you.x_pos, you.y_pos);
   }
 
-  fire_beam(pbolt);
+  fire_beam(pbolt, NULL);
 
   return;
 } // end zapping()
@@ -1678,7 +1678,7 @@ bool mass_enchantment(int wh_enchant, int pow, int origin) {
       continue;
     }
 
-    if (mons_has_ench(monster, wh_enchant))
+    if (mons_has_ench(monster, wh_enchant, ENCH_NONE))
       continue;
 
     if (mons_add_ench(monster, wh_enchant)) {
@@ -1703,7 +1703,7 @@ bool mass_enchantment(int wh_enchant, int pow, int origin) {
 
       // extra check for fear (monster needs to reevaluate behaviour)
       if (wh_enchant == ENCH_FEAR)
-        behaviour_event(monster, ME_SCARE, origin);
+        behaviour_event(monster, ME_SCARE, origin, 0, 0);
     }
   } // end "for i"
 
@@ -1728,7 +1728,7 @@ int mons_ench_f2(struct monsters *monster, struct bolt pbolt) {
   {
   case BEAM_SLOW: /* 0 = slow monster */
     // try to remove haste,  if monster is hasted
-    if (mons_del_ench(monster, ENCH_HASTE)) {
+    if (mons_del_ench(monster, ENCH_HASTE, ENCH_NONE, false)) {
       if (simple_monster_message(monster, " is no longer moving quickly.", MSGCH_PLAIN, 0))
         pbolt.obviousEffect = true;
 
@@ -1745,7 +1745,7 @@ int mons_ench_f2(struct monsters *monster, struct bolt pbolt) {
     return (MON_AFFECTED);
 
   case BEAM_HASTE: // 1 = haste
-    if (mons_del_ench(monster, ENCH_SLOW)) {
+    if (mons_del_ench(monster, ENCH_SLOW, ENCH_NONE, false)) {
       if (simple_monster_message(monster, " is no longer moving slowly.", MSGCH_PLAIN, 0))
         pbolt.obviousEffect = true;
 
@@ -2000,7 +2000,7 @@ void fire_tracer(struct monsters *monster, struct bolt pbolt) {
     pbolt.foeRatio = 25;
 
   // fire!
-  fire_beam(pbolt);
+  fire_beam(pbolt, NULL);
 
   // unset tracer flag (convenience)
   pbolt.isTracer = false;
@@ -2360,7 +2360,7 @@ static int affect(struct bolt beam, int x, int y) {
   // if there is a monster at this location,  affect it
   // submerged monsters aren't really there -- bwr
   int mid = mgrd[x][y];
-  if (mid != NON_MONSTER && !mons_has_ench(&menv[mid], ENCH_SUBMERGED)) {
+  if (mid != NON_MONSTER && !mons_has_ench(&menv[mid], ENCH_SUBMERGED, ENCH_NONE)) {
     if (beam_term_on_target(beam) && !beam.isExplosion)
       return (BEAM_STOP);
 
@@ -2652,7 +2652,7 @@ static void affect_place_explosion_clouds(struct bolt beam, int x, int y) {
 
     if (grd[x][y] == DNGN_FLOOR && mgrd[x][y] == NON_MONSTER &&
         one_chance_in(4)) {
-      mons_place(MONS_FIRE_VORTEX, BEH_HOSTILE, MHITNOT, true, x, y);
+      mons_place(MONS_FIRE_VORTEX, BEH_HOSTILE, MHITNOT, true, x, y, LEVEL_DUNGEON, PROX_ANYWHERE, 250);
     }
   }
 }
@@ -2829,7 +2829,7 @@ static int affect_player(struct bolt beam) {
 
     case BEAM_HASTE:
       potion_effect(POT_SPEED, beam.ench_power);
-      contaminate_player(1);
+      contaminate_player(1, false);
       beam.obviousEffect = true;
       break; // haste
 
@@ -2850,7 +2850,7 @@ static int affect_player(struct bolt beam) {
 
     case BEAM_INVISIBILITY:
       potion_effect(POT_INVISIBILITY, beam.ench_power);
-      contaminate_player(1 + random2(2));
+      contaminate_player(1 + random2(2), false);
       beam.obviousEffect = true;
       break; // invisibility
 
@@ -3042,7 +3042,7 @@ static int affect_monster(struct bolt beam, struct monsters *mon) {
   // check for tracer
   if (beam.isTracer) {
     // check can see other monster
-    if (!beam.canSeeInvis && mons_has_ench(&menv[tid], ENCH_INVIS)) {
+    if (!beam.canSeeInvis && mons_has_ench(&menv[tid], ENCH_INVIS, ENCH_NONE)) {
       // can't see this monster, ignore it
       return 0;
     }
@@ -3071,10 +3071,10 @@ static int affect_monster(struct bolt beam, struct monsters *mon) {
         naughty(NAUGHTY_ATTACK_FRIEND, 5);
 
       behaviour_event(mon, ME_ANNOY,
-                      MON_KILL(beam.thrower) ? beam.beam_source : MHITYOU);
+                      MON_KILL(beam.thrower) ? beam.beam_source : MHITYOU, 0, 0);
     } else {
       behaviour_event(mon, ME_ALERT,
-                      MON_KILL(beam.thrower) ? beam.beam_source : MHITYOU);
+                      MON_KILL(beam.thrower) ? beam.beam_source : MHITYOU, 0, 0);
     }
 
     // !@#*( affect_monster_enchantment() has side-effects on
@@ -3102,14 +3102,14 @@ static int affect_monster(struct bolt beam, struct monsters *mon) {
   }
 
   // BEGIN non-enchantment (could still be tracer)
-  if (mons_has_ench(mon, ENCH_SUBMERGED) && !beam.aimedAtFeet)
+  if (mons_has_ench(mon, ENCH_SUBMERGED, ENCH_NONE) && !beam.aimedAtFeet)
     return (0); // missed me!
 
   // we need to know how much the monster _would_ be hurt by this,  before
   // we decide if it actually hits.
 
   // Roll the damage:
-  hurt = roll_dice_num_size(beam.damage);
+  hurt = roll_dice(beam.damage);
 
   hurt_final = hurt;
 
@@ -3181,18 +3181,18 @@ static int affect_monster(struct bolt beam, struct monsters *mon) {
       // but did you do enough damage to piss them off?
       if (hurt_final > mon->hit_dice / 3) {
         naughty(NAUGHTY_ATTACK_FRIEND, 5);
-        behaviour_event(mon, ME_ANNOY, MHITYOU);
+        behaviour_event(mon, ME_ANNOY, MHITYOU, 0, 0);
       }
     } else {
       behaviour_event(mon, ME_ANNOY,
-                      MON_KILL(beam.thrower) ? beam.beam_source : MHITYOU);
+                      MON_KILL(beam.thrower) ? beam.beam_source : MHITYOU, 0, 0);
     }
   }
 
   // explosions always 'hit'
   if (!beam.isExplosion && beam.hit < random2(mon->evasion)) {
     // if the PLAYER cannot see the monster, don't tell them anything!
-    if (player_monster_visible(&menv[tid]) && mons_near(mon)) {
+    if (player_monster_visible(&menv[tid]) && mons_near(mon, MHITYOU)) {
       strcpy(info, "The ");
       strcat(info, beam.beam_name);
       strcat(info, " misses ");
@@ -3204,7 +3204,7 @@ static int affect_monster(struct bolt beam, struct monsters *mon) {
   }
 
   // the beam hit.
-  if (mons_near(mon)) {
+  if (mons_near(mon, MHITYOU)) {
     strcpy(info, "The ");
     strcat(info, beam.beam_name);
     strcat(info, beam.isExplosion ? " engulfs " : " hits ");
@@ -3231,7 +3231,7 @@ static int affect_monster(struct bolt beam, struct monsters *mon) {
   // note that hurt_final was calculated above, so we don't need it again.
   // just need to apply flavoured specials (since we called with
   // doFlavouredEffects = false above)
-  hurt_final = mons_adjust_flavoured(mon, beam, hurt_final);
+  hurt_final = mons_adjust_flavoured(mon, beam, hurt_final, true);
 
   // now hurt monster
   hurt_monster(mon, hurt_final);
@@ -3241,7 +3241,7 @@ static int affect_monster(struct bolt beam, struct monsters *mon) {
   if (mon->hit_points < 1) {
     monster_die(mon, thrower, beam.beam_source);
   } else {
-    if (thrower == KILL_YOU_MISSILE && mons_near(mon))
+    if (thrower == KILL_YOU_MISSILE && mons_near(mon, MHITYOU))
       print_wounds(mon);
 
     // sticky flame
@@ -3424,7 +3424,7 @@ static int affect_monster_enchantment(struct bolt beam, struct monsters *mon) {
   }
 
   if (beam.flavour == BEAM_SLEEP) {
-    if (mons_has_ench(mon, ENCH_SLEEP_WARY)) // slept recently
+    if (mons_has_ench(mon, ENCH_SLEEP_WARY, ENCH_NONE)) // slept recently
       return (MON_RESIST);
 
     if (mons_holiness(mon->type) != MH_NATURAL) // no unnatural
@@ -3635,7 +3635,7 @@ static void explosion1(struct bolt pbolt) {
   }
 
   pbolt.ex_size = ex_size;
-  explosion(pbolt);
+  explosion(pbolt, false);
 } // end explosion1()
 
 #define MAX_EXPLOSION_RADIUS 9

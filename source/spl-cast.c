@@ -550,7 +550,7 @@ bool cast_a_spell(void) {
         keyin = unthing;
         break;
       } else
-        mesclr();
+        mesclr(false);
     } else {
       break;
     }
@@ -3289,7 +3289,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         }
 
         mpr("You feel sick.", 0, 0);
-        poison_player(2 + random2(3));
+        poison_player(2 + random2(3), false);
         break;
 
       case 1:
@@ -3311,7 +3311,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         }
 
         mpr("You feel very sick.", 0, 0);
-        poison_player(3 + random2avg(9, 2));
+        poison_player(3 + random2avg(9, 2), false);
         break;
 
       case 1:
@@ -3338,7 +3338,7 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         }
 
         mpr("You feel incredibly sick.", 0, 0);
-        poison_player(10 + random2avg(19, 2));
+        poison_player(10 + random2avg(19, 2), false);
         break;
       case 1:
         snprintf(info, INFO_SIZE, "Venomous gasses pour from your %s!",

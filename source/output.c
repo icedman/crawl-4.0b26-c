@@ -127,7 +127,7 @@ void print_stats(void) {
     you.redraw_strength = 0;
 
     if (you.strength < 1)
-      ouch(-9999, 0, KILLED_BY_WEAKNESS);
+      ouch(-9999, 0, KILLED_BY_WEAKNESS, 0);
 
     burden_change();
   }
@@ -157,7 +157,7 @@ void print_stats(void) {
     you.redraw_intelligence = 0;
 
     if (you.intel < 1)
-      ouch(-9999, 0, KILLED_BY_STUPIDITY);
+      ouch(-9999, 0, KILLED_BY_STUPIDITY, 0);
   }
 
   if (you.redraw_dexterity) {
@@ -185,7 +185,7 @@ void print_stats(void) {
     you.redraw_dexterity = 0;
 
     if (you.dex < 1)
-      ouch(-9999, 0, KILLED_BY_CLUMSINESS);
+      ouch(-9999, 0, KILLED_BY_CLUMSINESS, 0);
   }
 
   if (you.redraw_armour_class) {

@@ -42,11 +42,11 @@ void quit_game(void) {
 } // end quit_game()
 
 void version(void) {
-  mpr("This is Dungeon Crawl " VERSION " (Last build " BUILD_DATE ").");
+  mpr("This is Dungeon Crawl " VERSION " (Last build " BUILD_DATE ").", MSGCH_PLAIN, 0);
 } // end version()
 
 void adjust(void) {
-  mpr("Adjust (i)tems, (s)pells, or (a)bilities?", MSGCH_PROMPT);
+  mpr("Adjust (i, MSGCH_PLAIN, 0)tems, (s)pells, or (a)bilities?", MSGCH_PROMPT, 0);
 
   unsigned char keyin = tolower(get_ch());
 

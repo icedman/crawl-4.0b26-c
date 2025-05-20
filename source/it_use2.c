@@ -86,7 +86,7 @@ bool potion_effect(char pot_eff, int pow) {
       mpr("You feel very mighty all of a sudden.", 0, 0);
     else {
       mpr("You still feel pretty mighty.", 0, 0);
-      contaminate_player(1);
+      contaminate_player(1, false);
     }
 
     // conceivable max gain of +184 {dlb}
@@ -103,15 +103,15 @@ bool potion_effect(char pot_eff, int pow) {
   } break;
 
   case POT_GAIN_STRENGTH:
-    mutate(MUT_STRONG);
+    mutate(MUT_STRONG, true);
     break;
 
   case POT_GAIN_DEXTERITY:
-    mutate(MUT_AGILE);
+    mutate(MUT_AGILE, true);
     break;
 
   case POT_GAIN_INTELLIGENCE:
-    mutate(MUT_CLEVER);
+    mutate(MUT_CLEVER, true);
     break;
 
   case POT_LEVITATION:
@@ -144,8 +144,8 @@ bool potion_effect(char pot_eff, int pow) {
 
       mpr(info, 0, 0);
 
-      poison_player(((pot_eff == POT_POISON) ? 1 + random2avg(5, 2)
-                                             : 3 + random2avg(13, 2)));
+      poison_player(((pot_eff == POT_POISON, false) ? 1 + random2avg(5, 2)
+                                             : 3 + random2avg(13, 2)), false);
     }
     break;
 
@@ -169,12 +169,12 @@ bool potion_effect(char pot_eff, int pow) {
     break;
 
   case POT_CONFUSION:
-    confuse_player(3 + random2(8));
+    confuse_player(3 + random2(8), true);
     break;
 
   case POT_INVISIBILITY:
     mpr((!you.invis) ? "You fade into invisibility!"
-                     : "You feel safely hidden away.");
+                     : "You feel safely hidden away.", MSGCH_PLAIN, 0);
 
     // now multiple invisiblity casts aren't as good -- bwr
     if (!you.invis)
@@ -194,7 +194,7 @@ bool potion_effect(char pot_eff, int pow) {
 
   case POT_DEGENERATION:
     mpr("There was something very wrong with that liquid!", 0, 0);
-    lose_stat(STAT_RANDOM, 1 + random2avg(4, 2));
+    lose_stat(STAT_RANDOM, 1 + random2avg(4, 2), false);
     break;
 
   // Don't generate randomly - should be rare and interesting

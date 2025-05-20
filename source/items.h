@@ -81,8 +81,7 @@ void pickup(void);
 /* ***********************************************************************
  * called from: beam - items - transfor
  * *********************************************************************** */
-bool copy_item_to_grid(const struct item_def item, int x_plos, int y_plos,
-                       int quant_drop /* = -1 */); // item.quantity by default
+bool copy_item_to_grid(const struct item_def item, int x_plos, int y_plos, int quant_drop /* = -1 */); // item.quantity by default
 
 // last updated Oct 15, 2000 -- bwr
 /* ***********************************************************************

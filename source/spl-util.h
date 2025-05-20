@@ -70,8 +70,7 @@ int apply_one_neighbouring_square(int (*func)(int, int, int, int), int power);
 int apply_area_within_radius(int (*func)(int, int, int, int), int x, int y,
                              int pow, int radius, int ctype);
 
-char spell_direction(struct dist spelld, struct bolt pbolt,
-                     int rstrict /* = DIR_NONE */, int mode /* = TARG_ENEMY */);
+char spell_direction(struct dist spelld, struct bolt pbolt, int rstrict /* = DIR_NONE */, int mode /* = TARG_ENEMY */);
 
 void apply_area_cloud(int (*func)(int, int, int, int), int x, int y, int pow,
                       int number, int ctype);

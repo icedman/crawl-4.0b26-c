@@ -55,8 +55,7 @@ bool wearing_amulet(char which_am);
 /* ***********************************************************************
  * called from: acr - chardump - describe - newgame - view
  * *********************************************************************** */
-char *species_name(int speci, int level, bool genus /* = false */, bool adj /* = false */,
-                   bool cap /* = true */);
+char *species_name(int speci, int level, bool genus /* = false */, bool adj /* = false */, bool cap /* = true */);
 
 /* ***********************************************************************
  * called from: beam
@@ -288,8 +287,7 @@ void redraw_skill(const char your_name[kNameLen], const char class_name[80]);
  * called from: ability - fight - item_use - mutation - newgame - spells0 -
  *              transfor
  * *********************************************************************** */
-bool player_genus(unsigned char which_genus,
-                  unsigned char species /* = SP_UNKNOWN */);
+bool player_genus(unsigned char which_genus, unsigned char species /* = SP_UNKNOWN */);
 
 /* ***********************************************************************
  * called from: ability - effects - fight - it_use3 - ouch - spell -

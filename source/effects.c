@@ -215,7 +215,7 @@ void direct_effect(struct bolt pbolt) {
     pbolt.hit = 20;
     make_dice_def(pbolt.damage, 3, 20);
     pbolt.aux_source = "burst of hellfire";
-    explosion(pbolt);
+    explosion(pbolt, false);
     break;
 
   case DMNBM_SMITING:
@@ -227,7 +227,7 @@ void direct_effect(struct bolt pbolt) {
 
   case DMNBM_BRAIN_FEED:
     // lose_stat() must come last {dlb}
-    if (one_chance_in(3) && lose_stat(STAT_INTELLIGENCE, 1))
+    if (one_chance_in(3) && lose_stat(STAT_INTELLIGENCE, 1, false))
       mpr("Something feeds on your intellect!", 0, 0);
     else
       mpr("Something tries to feed on your intellect!", 0, 0);
@@ -236,9 +236,9 @@ void direct_effect(struct bolt pbolt) {
   case DMNBM_MUTATION:
     mpr("Strange energies course through your body.", 0, 0);
     if (one_chance_in(5))
-      mutate(100);
+      mutate(100, true);
     else
-      give_bad_mutation();
+      give_bad_mutation(false, true);
     break;
   }
 
@@ -257,7 +257,7 @@ void mons_direct_effect(struct bolt pbolt, int i) {
   int damage_taken = 0;
 
   // annoy the target
-  behaviour_event(monster, ME_ANNOY, i);
+  behaviour_event(monster, ME_ANNOY, i, 0, 0);
 
   switch (pbolt.type) {
   case DMNBM_HELLFIRE:
@@ -266,7 +266,7 @@ void mons_direct_effect(struct bolt pbolt, int i) {
     pbolt.flavour = BEAM_LAVA;
 
     damage_taken = 5 + random2(10) + random2(5);
-    damage_taken = mons_adjust_flavoured(monster, pbolt, damage_taken);
+    damage_taken = mons_adjust_flavoured(monster, pbolt, damage_taken, true);
     break;
 
   case DMNBM_SMITING:
@@ -958,7 +958,7 @@ bool acquirement(unsigned char force_class) {
         break;
 
       default:
-        mesclr();
+        mesclr(false);
         goto query;
       }
 
@@ -1198,7 +1198,7 @@ void yell(void) {
   if (!(you.prev_targ == MHITNOT || you.prev_targ == MHITYOU)) {
     struct monsters *target = &menv[you.prev_targ];
 
-    if (mons_near(target) && player_monster_visible(target)) {
+    if (mons_near(target, MHITYOU) && player_monster_visible(target)) {
       mpr(" p - Order allies to attack your previous target", 0, 0);
       targ_prev = true;
     }
@@ -1230,7 +1230,7 @@ void yell(void) {
     }
 
     if (!targ.isValid || mgrd[targ.tx][targ.ty] == NON_MONSTER) {
-      mpr("Yeah, whatever.", 0);
+      mpr("Yeah, whatever.", 0, 0);
       return;
     }
 

@@ -1059,8 +1059,8 @@ int player_AC(void) {
 
   // get the armour race value that corresponds to the character's race:
   const unsigned long racial_type =
-      ((player_genus(GENPC_DWARVEN))  ? ISFLAG_DWARVEN
-       : (player_genus(GENPC_ELVEN))  ? ISFLAG_ELVEN
+      ((player_genus(GENPC_DWARVEN, SP_UNKNOWN))  ? ISFLAG_DWARVEN
+       : (player_genus(GENPC_ELVEN, SP_UNKNOWN))  ? ISFLAG_ELVEN
        : (you.species == SP_HILL_ORC) ? ISFLAG_ORCISH
                                       : 0);
 
@@ -1496,8 +1496,8 @@ unsigned char player_see_invis(void) {
 // with repect to the players perception, but doesn't do walls or range...
 // to find if the square the monster is in is visible see mons_near().
 bool player_monster_visible(struct monsters *mon) {
-  if (mons_has_ench(mon, ENCH_SUBMERGED) ||
-      (mons_has_ench(mon, ENCH_INVIS) && !player_see_invis())) {
+  if (mons_has_ench(mon, ENCH_SUBMERGED, ENCH_NONE) ||
+      (mons_has_ench(mon, ENCH_INVIS, ENCH_NONE) && !player_see_invis())) {
     return (false);
   }
 
@@ -2262,9 +2262,9 @@ void ability_increase(void) {
   mpr("Your experience leads to an increase in your attributes!", MSGCH_INTRINSIC_GAIN, 0);
 
   more();
-  mesclr();
+  mesclr(false);
 
-  mpr("Increase (S)trength, (I)ntelligence, or (D)exterity? ", MSGCH_PROMPT);
+  mpr("Increase (S)trength, (I)ntelligence, or (D)exterity? ", MSGCH_PROMPT, 0);
 
 get_key:
   keyin = getch();
@@ -2712,7 +2712,7 @@ int species_exp_mod(char species) {
 
   if (player_genus(GENPC_DRACONIAN, SP_UNKNOWN))
     return 14;
-  else if (player_genus(GENPC_DWARVEN))
+  else if (player_genus(GENPC_DWARVEN, SP_UNKNOWN))
     return 13;
   {
     switch (species) {
@@ -3408,7 +3408,7 @@ void contaminate_player(int change, bool statusOnly) {
   snprintf(info, INFO_SIZE, "You feel %s contaminated with magical energies.",
            (change < 0) ? "less" : "more");
 
-  mpr(info, (change > 0) ? MSGCH_WARN : MSGCH_RECOVERY);
+  mpr(info, (change > 0) ? MSGCH_WARN : MSGCH_RECOVERY, 0);
 }
 
 void poison_player(int amount, bool force) {
@@ -3531,7 +3531,7 @@ void haste_player(int amount) {
     mpr("You already have as much speed as you can handle.", 0, 0);
   else {
     mpr("You feel as though your hastened speed will last longer.", 0, 0);
-    contaminate_player(1);
+    contaminate_player(1, false);
   }
 
   you.haste += amount;

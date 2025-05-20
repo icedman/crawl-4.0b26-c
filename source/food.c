@@ -312,7 +312,7 @@ bool butchery(void) {
       (mitm[igrd[you.x_pos][you.y_pos]].base_type == OBJ_CORPSES &&
        mitm[igrd[you.x_pos][you.y_pos]].sub_type == CORPSE_BODY)) {
     strcpy(info, "Butcher ");
-    it_name(igrd[you.x_pos][you.y_pos], DESC_NOCAP_A, str_pass);
+    it_name(igrd[you.x_pos][you.y_pos], DESC_NOCAP_A, str_pass, false);
     strcat(info, str_pass);
     strcat(info, "\?");
     mpr(info, MSGCH_PROMPT, 0);
@@ -373,7 +373,7 @@ bool butchery(void) {
       }
 
       strcpy(info, "Butcher ");
-      it_name(o, DESC_NOCAP_A, str_pass);
+      it_name(o, DESC_NOCAP_A, str_pass, false);
       strcat(info, str_pass);
       strcat(info, "\?");
       mpr(info, MSGCH_PROMPT, 0);
@@ -472,7 +472,7 @@ void eat_food(void) {
     return;
   }
 
-  which_inventory_slot = prompt_invent_item("Eat which item?", OBJ_FOOD);
+  which_inventory_slot = prompt_invent_item("Eat which item?", OBJ_FOOD, true, true, true, '\0', NULL);
   if (which_inventory_slot == PROMPT_ABORT) {
     canned_msg(MSG_OK);
     return;
@@ -596,7 +596,7 @@ static bool eat_from_floor(void) {
     if (mitm[o].base_type != OBJ_FOOD)
       continue;
 
-    it_name(o, DESC_NOCAP_A, str_pass);
+    it_name(o, DESC_NOCAP_A, str_pass, false);
     snprintf(info, INFO_SIZE, "Eat %s%s?",
              (mitm[o].quantity > 1) ? "one of " : "", str_pass);
     mpr(info, MSGCH_PROMPT, 0);
@@ -651,12 +651,12 @@ static void eat_chunk(int chunk_effect) {
     switch (chunk_effect) {
     case CE_MUTAGEN_RANDOM:
       mpr("This meat tastes really weird.", 0, 0);
-      mutate(100);
+      mutate(100, true);
       break;
 
     case CE_MUTAGEN_BAD:
       mpr("This meat tastes *really* weird.", 0, 0);
-      give_bad_mutation();
+      give_bad_mutation(false, true);
       break;
 
     case CE_HCL:
@@ -666,7 +666,7 @@ static void eat_chunk(int chunk_effect) {
 
     case CE_POISONOUS:
       mpr("Yeeuch - this meat is poisonous!", 0, 0);
-      poison_player(3 + random2(4));
+      poison_player(3 + random2(4), false);
       break;
 
     case CE_ROTTEN:

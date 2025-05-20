@@ -169,8 +169,7 @@ void mons_init(unsigned short colour[1000]);
  *              spells4
  * *********************************************************************** */
 // mons_wpn only important for dancing weapons -- bwr
-const char *monam(int mons_num, int mons, bool vis, char desc,
-                  int mons_wpn /* = NON_ITEM */);
+const char *monam(int mons_num, int mons, bool vis, char desc, int mons_wpn /* = NON_ITEM */);
 
 // these front for monam
 const char *ptr_monam(struct monsters *mon, char desc);
@@ -418,11 +417,9 @@ bool mons_aligned(int m1, int m2);
  * *********************************************************************** */
 bool mons_friendly(struct monsters *m);
 
-int mons_has_ench(struct monsters *mon, unsigned int ench,
-                  unsigned int ench2 /* = ENCH_NONE */);
+int mons_has_ench(struct monsters *mon, unsigned int ench, unsigned int ench2 /* = ENCH_NONE */);
 
-int mons_del_ench(struct monsters *mon, unsigned int ench,
-                  unsigned int ench2 /* = ENCH_NONE */, bool quiet /* = false */);
+int mons_del_ench(struct monsters *mon, unsigned int ench, unsigned int ench2 /* = ENCH_NONE */, bool quiet /* = false */);
 
 bool mons_add_ench(struct monsters *mon, unsigned int ench);
 

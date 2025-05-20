@@ -48,7 +48,7 @@ void mons_trap(struct monsters *monster) {
   int temp_rand = 0; // probability determination {dlb}
 
   // single calculation permissible {dlb}
-  bool monsterNearby = mons_near(monster);
+  bool monsterNearby = mons_near(monster, MHITYOU);
 
   // new function call {dlb}
   int which_trap = trap_at_xy(monster->x, monster->y);
@@ -257,7 +257,7 @@ void mons_trap(struct monsters *monster) {
     }
 
     if (apply_poison)
-      poison_monster(monster, false);
+      poison_monster(monster, false, 1, false);
 
     // generate "fallen" projectile, where appropriate: {dlb}
     if (random2(10) < 7) {
@@ -291,7 +291,7 @@ void mons_cast(struct monsters *monster, struct bolt pbolt, int spell_cast) {
   setup_mons_cast(monster, pbolt, spell_cast);
 
   // single calculation permissible {dlb}
-  bool monsterNearby = mons_near(monster);
+  bool monsterNearby = mons_near(monster, MHITYOU);
 
   int sumcount = 0;
   int sumcount2;
@@ -515,7 +515,7 @@ void mons_cast(struct monsters *monster, struct bolt pbolt, int spell_cast) {
     case 6:
     default:
       if (one_chance_in(20))
-        mpr("You resist (whatever that was supposed to do).");
+        mpr("You resist (whatever that was supposed to do).", MSGCH_PLAIN, 0);
       else
         mpr("You resist.", 0, 0);
       break;
@@ -523,7 +523,7 @@ void mons_cast(struct monsters *monster, struct bolt pbolt, int spell_cast) {
     return;
   }
 
-  fire_beam(pbolt);
+  fire_beam(pbolt, NULL);
 } // end mons_cast()
 
 /*
@@ -618,7 +618,7 @@ void setup_mons_cast(struct monsters *monster, struct bolt pbolt,
 
 void monster_teleport(struct monsters *monster, bool instan) {
   if (!instan) {
-    if (mons_del_ench(monster, ENCH_TP_I, ENCH_TP_IV)) {
+    if (mons_del_ench(monster, ENCH_TP_I, ENCH_TP_IV, false)) {
       simple_monster_message(monster, " seems more stable.", MSGCH_PLAIN, 0);
     } else
       mons_add_ench(monster, (coinflip() ? ENCH_TP_III : ENCH_TP_IV));
@@ -938,11 +938,11 @@ bool mons_throw(struct monsters *monster, struct bolt pbolt, int hand_used) {
   } else {
     // build shoot message
     char str_pass[ITEMNAME_SIZE];
-    item_name(item, DESC_NOCAP_A, str_pass);
+    item_name(item, DESC_NOCAP_A, str_pass, false);
     strcat(info, str_pass);
 
     // build beam name
-    item_name(item, DESC_PLAIN, str_pass);
+    item_name(item, DESC_PLAIN, str_pass, false);
     strcpy(pbolt.beam_name, str_pass);
   }
 
@@ -1012,12 +1012,12 @@ void spore_goes_pop(struct monsters *monster) {
     strcpy(info, "The ball lightning explodes!");
   }
 
-  if (mons_near(monster)) {
+  if (mons_near(monster, MHITYOU)) {
     viewwindow(1, false);
     mpr(info, 0, 0);
   }
 
-  explosion(beam);
+  explosion(beam, false);
 } // end spore_goes_pop()
 
 struct SBeam mons_spells(int spell_cast, int power) {
@@ -1518,7 +1518,7 @@ static unsigned char monster_abjuration(int pow, bool test) {
 
     monster = &menv[ab];
 
-    if (monster->type == -1 || !mons_near(monster))
+    if (monster->type == -1 || !mons_near(monster, MHITYOU))
       continue;
 
     if (!mons_friendly(monster))
@@ -1542,7 +1542,7 @@ static unsigned char monster_abjuration(int pow, bool test) {
       monster_die(monster, KILL_RESET, 0);
     else {
       simple_monster_message(monster, " shudders.", MSGCH_PLAIN, 0);
-      mons_del_ench(monster, ENCH_ABJ_I, ENCH_ABJ_VI);
+      mons_del_ench(monster, ENCH_ABJ_I, ENCH_ABJ_VI, false);
       mons_add_ench(monster, abjLevel);
     }
   }

@@ -200,7 +200,7 @@ void direction(struct dist moves, int restrict, int mode) {
     // we have a valid previous target (maybe)
     struct monsters *montarget = &menv[you.prev_targ];
 
-    if (!mons_near(montarget) || !player_monster_visible(montarget)) {
+    if (!mons_near(montarget, MHITYOU) || !player_monster_visible(montarget)) {
       mpr("You can't see that creature any more.", 0, 0);
       return;
     } else {
@@ -419,7 +419,7 @@ void look_around(struct dist moves, bool justLooking, int first_move,
       // RULE: cannot target what you cannot see
       if (env.show[cx - 8][cy] == 0 && !(cx == 17 && cy == 9)) {
         if (!justLooking)
-          mpr("Sorry, you can't target what you can't see.", 0);
+          mpr("Sorry, you can't target what you can't see.", 0, 0);
         return;
       }
 
@@ -656,7 +656,7 @@ static void describe_cell(int mx, int my) {
     if (menv[i].type != MONS_DANCING_WEAPON && mon_wep != NON_ITEM) {
       snprintf(info, INFO_SIZE, "%s is wielding ",
                mons_pronoun(menv[i].type, PRONOUN_CAP));
-      it_name(mon_wep, DESC_NOCAP_A, str_pass);
+      it_name(mon_wep, DESC_NOCAP_A, str_pass, false);
       strcat(info, str_pass);
 
       // 2-headed ogres can wield 2 weapons
@@ -664,7 +664,7 @@ static void describe_cell(int mx, int my) {
            menv[i].type == MONS_ETTIN) &&
           menv[i].inv[MSLOT_MISSILE] != NON_ITEM) {
         strcat(info, " and ");
-        it_name(menv[i].inv[MSLOT_MISSILE], DESC_NOCAP_A, str_pass);
+        it_name(menv[i].inv[MSLOT_MISSILE], DESC_NOCAP_A, str_pass, false);
         strcat(info, str_pass);
         strcat(info, ".");
 
@@ -676,7 +676,7 @@ static void describe_cell(int mx, int my) {
     }
 
     if (mon_arm != NON_ITEM) {
-      it_name(mon_arm, DESC_PLAIN, str_pass);
+      it_name(mon_arm, DESC_PLAIN, str_pass, false);
       snprintf(info, INFO_SIZE, "%s is wearing %s.",
                mons_pronoun(menv[i].type, PRONOUN_CAP), str_pass);
 
@@ -817,7 +817,7 @@ look_clouds:
         mpr("A pile of gold coins.", 0, 0);
       } else {
         strcpy(info, "You see ");
-        it_name(targ_item, DESC_NOCAP_A, str_pass);
+        it_name(targ_item, DESC_NOCAP_A, str_pass, false);
         strcat(info, str_pass);
         strcat(info, " here.");
         mpr(info, 0, 0);
@@ -957,7 +957,7 @@ look_clouds:
     }
     break;
   case DNGN_ENTER_SHOP:
-    mpr(shop_name(mx, my));
+    mpr(shop_name(mx, my), 0, 0);
     break;
   case DNGN_ENTER_LABYRINTH:
     mpr("A labyrinth entrance.", 0, 0);

@@ -1077,9 +1077,9 @@ bool mutate(int which_mutation, bool failMsg) {
       mpr("Your body decomposes!", 0, 0);
 
       if (coinflip())
-        lose_stat(STAT_RANDOM, 1);
+        lose_stat(STAT_RANDOM, 1, false);
       else {
-        ouch(3, 0, KILLED_BY_ROTTING);
+        ouch(3, 0, KILLED_BY_ROTTING, 0);
         rot_hp(roll_dice(1, 3));
       }
 
@@ -1997,13 +1997,13 @@ void demonspawn(void) {
 bool perma_mutate(int which_mut, char how_much) {
   char levels = 0;
 
-  if (mutate(which_mut + 1000))
+  if (mutate(which_mut + 1000, true))
     levels++;
 
-  if (how_much >= 2 && mutate(which_mut + 1000))
+  if (how_much >= 2 && mutate(which_mut + 1000, true))
     levels++;
 
-  if (how_much >= 3 && mutate(which_mut + 1000))
+  if (how_much >= 3 && mutate(which_mut + 1000, true))
     levels++;
 
   you.demon_pow[which_mut] = levels;
@@ -2068,7 +2068,7 @@ bool give_bad_mutation(bool forceMutation, bool failMsg) {
   if (forceMutation)
     which_bad_one += 1000;
 
-  return (mutate(which_bad_one), failMsg);
+  return (mutate(which_bad_one, true), failMsg);
 } // end give_bad_mutation()
 
 // jmf: might be useful somewhere (eg Xom or transmigration effect)
@@ -2154,7 +2154,7 @@ bool give_cosmetic_mutation() {
   } while (how_much == 0 && counter++ < 5000);
 
   if (how_much != 0)
-    return mutate(mutation);
+    return mutate(mutation, true);
   else
     return false;
 } // end give_cosmetic_mutation()

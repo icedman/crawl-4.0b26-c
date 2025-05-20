@@ -216,7 +216,7 @@ void in_a_cloud(void) {
 
     if (1 + random2(27) >= you.experience_level) {
       mpr("You choke on the stench!", 0, 0);
-      confuse_player((coinflip() ? 3 : 2));
+      confuse_player((coinflip() ? 3 : 2), true);
     }
     break;
 
@@ -368,7 +368,7 @@ void up_stairs(void) {
       (stair_find >= DNGN_STONE_STAIRS_UP_I &&
        stair_find <= DNGN_ROCK_STAIRS_UP) &&
       random2(100) > you.dex) {
-    mpr("In your confused state, you trip and fall back down the stairs.", 0);
+    mpr("In your confused state, you trip and fall back down the stairs.", 0, 0);
 
     ouch(roll_dice_num_size(3 + you.burden_state, 5), 0, KILLED_BY_FALLING_DOWN_STAIRS, 0);
 
@@ -384,7 +384,7 @@ void up_stairs(void) {
 
   if (you.your_level == 0 &&
       !yesno("Are you sure you want to leave the Dungeon?", false, true)) {
-    mpr("Alright, then stay!", 0);
+    mpr("Alright, then stay!", 0, 0);
     return;
   }
 
@@ -715,7 +715,7 @@ void down_stairs(bool remove_stairs, int old_level) {
   if (stair_find == DNGN_EXIT_ABYSS || stair_find == DNGN_EXIT_PANDEMONIUM) {
     leave_abyss_pan = true;
     mpr("You pass through the gate, and find yourself at the top of a "
-        "staircase.", 0);
+        "staircase.", 0, 0);
     more();
   }
 
@@ -723,7 +723,7 @@ void down_stairs(bool remove_stairs, int old_level) {
       (stair_find >= DNGN_STONE_STAIRS_DOWN_I &&
        stair_find <= DNGN_ROCK_STAIRS_DOWN) &&
       random2(100) > you.dex) {
-    mpr("In your confused state, you trip and fall down the stairs.", 0);
+    mpr("In your confused state, you trip and fall down the stairs.", 0, 0);
 
     // Nastier than when climbing stairs, but you'll aways get to
     // your destination, -- bwr
@@ -753,7 +753,7 @@ void down_stairs(bool remove_stairs, int old_level) {
 
   case LEVEL_ABYSS:
     mpr("You enter the Abyss!", 0, 0);
-    mpr("To return, you must find a gate leading back.", 0);
+    mpr("To return, you must find a gate leading back.", 0, 0);
     break;
 
   case LEVEL_PANDEMONIUM:
@@ -761,7 +761,7 @@ void down_stairs(bool remove_stairs, int old_level) {
       mpr("You pass into a different region of Pandemonium.", 0, 0);
     else {
       mpr("You enter the halls of Pandemonium!", 0, 0);
-      mpr("To return, you must find a gate leading back.", 0);
+      mpr("To return, you must find a gate leading back.", 0, 0);
     }
     break;
 
@@ -1053,7 +1053,7 @@ static void dart_trap(bool trap_known, int trapped, struct bolt pbolt,
 
     if (poison && random2(100) < 50 - (3 * player_AC()) / 2 &&
         !player_res_poison()) {
-      poison_player(1 + random2(3));
+      poison_player(1 + random2(3), false);
     }
 
     damage_taken = roll_dice(pbolt.damage);
@@ -1192,7 +1192,7 @@ void handle_traps(char trt, int i, bool trap_known) {
   case TRAP_ZOT:
   default:
     mpr((trap_known) ? "You enter the Zot trap."
-                     : "Oh no! You have blundered into a Zot trap!");
+                     : "Oh no! You have blundered into a Zot trap!", MSGCH_PLAIN, 0);
     miscast_effect(SPTYP_RANDOM, random2(30) + you.your_level,
                    75 + random2(100), 3, "a Zot trap");
     break;
@@ -1382,7 +1382,7 @@ void fall_into_a_pool(bool place, unsigned char terrain) {
   mpr(info, 0, 0);
 
   more();
-  mesclr();
+  mesclr(false);
 
   if (terrain == DNGN_LAVA) {
     const int resist = player_res_fire();
@@ -1418,7 +1418,7 @@ void fall_into_a_pool(bool place, unsigned char terrain) {
   } else {
     // that is, don't display following when fall from levitating
     if (!place)
-      mpr("You try to escape, but your burden drags you down!", 0);
+      mpr("You try to escape, but your burden drags you down!", 0, 0);
   }
 
   if (escape) {

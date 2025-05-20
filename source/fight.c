@@ -336,7 +336,7 @@ void you_attack(int monster_attacked, bool unarmed_attacks) {
       your_to_hit += property(you.inv[weapon], PWPN_HIT);
 
       if (cmp_equip_race(you.inv[weapon], ISFLAG_ELVEN) &&
-          player_genus(GENPC_ELVEN)) {
+          player_genus(GENPC_ELVEN, SP_UNKNOWN)) {
         your_to_hit += (coinflip() ? 2 : 1);
       }
     } else if (item_is_staff(you.inv[weapon])) {
@@ -545,7 +545,7 @@ void you_attack(int monster_attacked, bool unarmed_attacks) {
   }
 
   // confused (but not perma-confused)
-  if (mons_has_ench(defender, ENCH_CONFUSION) &&
+  if (mons_has_ench(defender, ENCH_CONFUSION, ENCH_NONE) &&
       !mons_flag(defender->type, M_CONFUSED)) {
     stabAttempt = true;
     stab_bonus = 2;
@@ -681,7 +681,7 @@ void you_attack(int monster_attacked, bool unarmed_attacks) {
         damage_done += random2(3);
 
       if (cmp_equip_race(you.inv[weapon], ISFLAG_DWARVEN) &&
-          player_genus(GENPC_DWARVEN)) {
+          player_genus(GENPC_DWARVEN, SP_UNKNOWN)) {
         damage_done += random2(3);
       }
 
@@ -810,7 +810,7 @@ void you_attack(int monster_attacked, bool unarmed_attacks) {
       damage_done = 0;
 
     // always upset monster regardless of damage
-    behaviour_event(defender, ME_WHACK, MHITYOU);
+    behaviour_event(defender, ME_WHACK, MHITYOU, 0, 0);
 
     if (hurt_monster(defender, damage_done)) {
       if (ur_armed && wpn_skill) {
@@ -872,7 +872,7 @@ void you_attack(int monster_attacked, bool unarmed_attacks) {
 
     // upset only non-sleeping monsters if we missed
     if (defender->behaviour != BEH_SLEEP)
-      behaviour_event(defender, ME_WHACK, MHITYOU);
+      behaviour_event(defender, ME_WHACK, MHITYOU, 0, 0);
 
     if ((your_to_hit + heavy_armour / 2) >= defender->evasion)
       strcpy(info, "Your armour prevents you from hitting ");
@@ -885,7 +885,7 @@ void you_attack(int monster_attacked, bool unarmed_attacks) {
   }
 
   if (hit && damage_done > 0 ||
-      (hit && damage_done < 1 && mons_has_ench(defender, ENCH_INVIS))) {
+      (hit && damage_done < 1 && mons_has_ench(defender, ENCH_INVIS, ENCH_NONE))) {
     strcpy(info, "You ");
     strcat(info, damage_noise);
     strcat(info, " ");
@@ -1074,7 +1074,7 @@ void you_attack(int monster_attacked, bool unarmed_attacks) {
             temp_rand = 30;
 
           if (random2(100) < temp_rand)
-            poison_monster(defender, true);
+            poison_monster(defender, true, 1, false);
           break;
 
         case STAFF_DEATH:
@@ -1224,7 +1224,7 @@ void you_attack(int monster_attacked, bool unarmed_attacks) {
 
       case SPWPN_VENOM:
         if (!one_chance_in(4))
-          poison_monster(defender, true);
+          poison_monster(defender, true, 1, false);
         break;
 
       case SPWPN_DRAINING:
@@ -1624,7 +1624,7 @@ mons_dies:
           mpr(info, 0, 0);
 
           if (brand == SPWPN_VENOM && coinflip())
-            poison_monster(defender, true);
+            poison_monster(defender, true, 1, false);
 
           if (mons_holiness(defender->type) == MH_HOLY)
             done_good(GOOD_KILLED_ANGEL_I, 1);
@@ -1725,7 +1725,7 @@ void monster_attack(int monster_attacking) {
   if (you.pet_target == MHITNOT)
     you.pet_target = monster_attacking;
 
-  if (mons_has_ench(attacker, ENCH_SUBMERGED))
+  if (mons_has_ench(attacker, ENCH_SUBMERGED, ENCH_NONE))
     return;
 
   if (you.duration[DUR_REPEL_UNDEAD] &&
@@ -1948,7 +1948,7 @@ void monster_attack(int monster_attacking) {
           mitm[mmov_x].base_type == OBJ_WEAPONS &&
           !launches_things(mitm[mmov_x].sub_type)) {
         strcat(info, " with ");
-        it_name(mmov_x, DESC_NOCAP_A, str_pass); // was 7
+        it_name(mmov_x, DESC_NOCAP_A, str_pass, false); // was 7
         strcat(info, str_pass);
       }
 
@@ -2157,7 +2157,7 @@ void monster_attack(int monster_attacking) {
 
       case MONS_RED_WASP:
         if (!player_res_poison())
-          poison_player((coinflip() ? 2 : 1));
+          poison_player((coinflip(, false) ? 2 : 1), false);
         // intentional fall-through {dlb}
       case MONS_YELLOW_WASP:
         strcpy(info, ptr_monam(attacker, DESC_CAP_THE));
@@ -2183,7 +2183,7 @@ void monster_attack(int monster_attacking) {
           strcat(info, " stings you!");
           mpr(info, 0, 0);
 
-          poison_player(2 + random2(4));
+          poison_player(2 + random2(4), false);
         }
         // intentional fall-through {dlb}
       case MONS_BROWN_OOZE:
@@ -2284,7 +2284,7 @@ void monster_attack(int monster_attacking) {
       case MONS_SHADOW:
         if (player_prot_life() <= random2(3) &&
             (one_chance_in(20) || (damage_taken > 0 && one_chance_in(3)))) {
-          lose_stat(STAT_STRENGTH, 1);
+          lose_stat(STAT_STRENGTH, 1, false);
         }
         break;
 
@@ -2325,15 +2325,15 @@ void monster_attack(int monster_attacking) {
         mpr(info, 0, 0);
 
         poison_player(1, false);
-        lose_stat(STAT_STRENGTH, 1);
+        lose_stat(STAT_STRENGTH, 1, false);
         break;
 
       case MONS_PULSATING_LUMP:
         if (one_chance_in(3)) {
           if (one_chance_in(5))
-            mutate(100);
+            mutate(100, true);
           else
-            give_bad_mutation();
+            give_bad_mutation(false, true);
         }
         break;
       } // end of switch for special attacks.
@@ -2660,7 +2660,7 @@ bool monsters_fight(int monster_attacking, int monster_attacked) {
     return false;
   }
 
-  if (mons_has_ench(attacker, ENCH_SUBMERGED) && habitat != DNGN_FLOOR &&
+  if (mons_has_ench(attacker, ENCH_SUBMERGED, ENCH_NONE) && habitat != DNGN_FLOOR &&
       habitat != monster_habitat(defender->type)) {
     return false;
   }
@@ -2681,7 +2681,7 @@ bool monsters_fight(int monster_attacking, int monster_attacked) {
     sees = true;
 
   // now disturb defender, regardless
-  behaviour_event(defender, ME_WHACK, monster_attacking);
+  behaviour_event(defender, ME_WHACK, monster_attacking, 0, 0);
 
   char runthru;
 
@@ -2824,7 +2824,7 @@ bool monsters_fight(int monster_attacking, int monster_attacked) {
             mitm[attacker->inv[hand_used]].base_type == OBJ_WEAPONS &&
             !launches_things(mitm[attacker->inv[hand_used]].sub_type)) {
           strcat(info, " with ");
-          it_name(mmov_x, DESC_NOCAP_A, str_pass); // was 7
+          it_name(mmov_x, DESC_NOCAP_A, str_pass, false); // was 7
           strcat(info, str_pass);
         }
 
@@ -2855,7 +2855,7 @@ bool monsters_fight(int monster_attacking, int monster_attacked) {
             strcat(info, ".");
             mpr(info, 0, 0);
           }
-          poison_monster(defender, false);
+          poison_monster(defender, false, 1, false);
         }
         break;
 
@@ -2869,7 +2869,7 @@ bool monsters_fight(int monster_attacking, int monster_attacked) {
             strcat(info, ".");
             mpr(info, 0, 0);
           }
-          poison_monster(defender, false);
+          poison_monster(defender, false, 1, false);
         }
         break;
 
@@ -2919,7 +2919,7 @@ bool monsters_fight(int monster_attacking, int monster_attacked) {
           strcat(info, ".");
           mpr(info, 0, 0);
         }
-        poison_monster(defender, false);
+        poison_monster(defender, false, 1, false);
         //}
         break;
 
@@ -2934,7 +2934,7 @@ bool monsters_fight(int monster_attacking, int monster_attacked) {
       case MONS_SCROLL_MIMIC:
       case MONS_POTION_MIMIC:
         if (one_chance_in(20) || (damage_taken > 2 && one_chance_in(4)))
-          poison_monster(defender, false);
+          poison_monster(defender, false, 1, false);
         break;
 
       case MONS_SHADOW_DRAGON:
@@ -3177,7 +3177,7 @@ bool monsters_fight(int monster_attacking, int monster_attacked) {
         case SPWPN_STAFF_OF_OLGREB:
         case SPWPN_VENOM:
           if (!one_chance_in(3))
-            poison_monster(defender, false);
+            poison_monster(defender, false, 1, false);
           break;
 
           // case 7: // protection

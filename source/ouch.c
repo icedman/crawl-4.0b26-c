@@ -136,7 +136,7 @@ int check_your_resists(int hurted, int flavour) {
     resist = player_res_poison();
 
     if (!resist)
-      poison_player(coinflip() ? 2 : 1);
+      poison_player(coinflip() ? 2 : 1, false);
     else {
       canned_msg(MSG_YOU_RESIST);
       hurted /= 3;
@@ -221,7 +221,7 @@ void splash_with_acid(char acid_strength) {
 
   if (dam) {
     mpr("The acid burns!", 0, 0);
-    ouch(dam, 0, KILLED_BY_ACID);
+    ouch(dam, 0, KILLED_BY_ACID, 0);
   }
 } // end splash_with_acid()
 
@@ -235,7 +235,7 @@ void weapon_acid(char acid_strength) {
     snprintf(info, INFO_SIZE, "Your %s burn!", your_hand(true));
     mpr(info, 0, 0);
 
-    ouch(roll_dice(1, acid_strength), 0, KILLED_BY_ACID);
+    ouch(roll_dice_num_size(1, acid_strength), 0, KILLED_BY_ACID, NULL, 0);
   } else if (random2(20) <= acid_strength) {
     item_corrode(hand_thing);
   }
@@ -318,7 +318,7 @@ void item_corrode(char itco) {
   // handle message output and item damage {dlb}:
   if (!suppress_msg) {
     char str_pass[ITEMNAME_SIZE];
-    in_name(itco, DESC_CAP_YOUR, str_pass);
+    in_name(itco, DESC_CAP_YOUR, str_pass, false);
     strcpy(info, str_pass);
     strcat(info, (it_resists) ? " resists." : " is eaten away!");
     mpr(info, 0, 0);
@@ -396,7 +396,7 @@ void lose_level(void) {
   // because you.experience is unsigned long, if it's going to be -ve
   // must die straightaway.
   if (you.experience_level == 1)
-    ouch(-9999, 0, KILLED_BY_DRAINING);
+    ouch(-9999, 0, KILLED_BY_DRAINING, 0);
 
   you.experience = exp_needed(you.experience_level + 1) - 1;
   you.experience_level--;
@@ -407,7 +407,7 @@ void lose_level(void) {
 
   // Constant value to avoid grape jelly trick... see level_change() for
   // where these HPs and MPs are given back.  -- bwr
-  ouch(4, 0, KILLED_BY_DRAINING);
+  ouch(4, 0, KILLED_BY_DRAINING, 0);
   dec_max_hp(4);
 
   dec_mp(1);
@@ -425,7 +425,7 @@ void drain_exp(void) {
   if (you.duration[DUR_PRAYER] &&
       (you.religion == GOD_ZIN || you.religion == GOD_SHINING_ONE) &&
       random2(150) < you.piety) {
-    simple_god_message(" protects your life force!");
+    simple_god_message(" protects your life force!", GOD_NO_GOD);
     return;
   }
 
@@ -435,7 +435,7 @@ void drain_exp(void) {
   }
 
   if (you.experience == 0)
-    ouch(-9999, 0, KILLED_BY_DRAINING);
+    ouch(-9999, 0, KILLED_BY_DRAINING, 0);
 
   if (you.experience_level == 1) {
     you.experience = 0;
@@ -501,7 +501,7 @@ void ouch(int dam, int death_source, char death_type, const char *aux) {
     case GOD_XOM:
       if (random2(you.hp_max) > you.hp && dam > random2(you.hp) &&
           one_chance_in(5)) {
-        simple_god_message(" protects you from harm!");
+        simple_god_message(" protects you from harm!", GOD_NO_GOD);
         return;
       }
       break;
@@ -513,7 +513,7 @@ void ouch(int dam, int death_source, char death_type, const char *aux) {
     case GOD_YREDELEMNUL:
       if (dam >= you.hp && you.duration[DUR_PRAYER] &&
           random2(you.piety) >= 30) {
-        simple_god_message(" protects you from harm!");
+        simple_god_message(" protects you from harm!", GOD_NO_GOD);
         return;
       }
       break;
@@ -689,7 +689,7 @@ void ouch(int dam, int death_source, char death_type, const char *aux) {
         // Setting this is redundant for dancing weapons, however
         // we do care about the above indentification. -- bwr
         if (monster->type != MONS_DANCING_WEAPON) {
-          it_name(monster->inv[MSLOT_WEAPON], DESC_NOCAP_A, info);
+          it_name(monster->inv[MSLOT_WEAPON], DESC_NOCAP_A, info, false);
           strncpy(se.auxkilldata, info, ITEMNAME_SIZE);
           se.auxkilldata[ITEMNAME_SIZE - 1] = '\0';
         }
@@ -845,7 +845,7 @@ void end_game(struct scorefile_entry se) {
 
   for (i = 0; i < ENDOFPACK; i++) {
     if (you.inv[i].base_type != 0) {
-      set_ident_type(you.inv[i].base_type, you.inv[i].sub_type, ID_KNOWN_TYPE);
+      set_ident_type(you.inv[i].base_type, you.inv[i].sub_type, ID_KNOWN_TYPE, false);
     }
   }
 
@@ -884,7 +884,7 @@ void end_game(struct scorefile_entry se) {
   cprintf(EOL "Best Crawlers -" EOL);
 
   // "- 5" gives us an extra line in case the description wraps on a line.
-  hiscores_print_list(get_number_of_lines() - lines - 5);
+  hiscores_print_list(get_number_of_lines() - lines - 5, SCORE_TERSE);
 
   // just to pause, actual value returned does not matter {dlb}
   get_ch();

@@ -262,8 +262,8 @@ char mons_see_invis(struct monsters *mon) {
 // This does NOT do line of sight!  It checks the targ's visibility
 // with respect to mon's perception, but doesn't do walls or range.
 bool mons_monster_visible(struct monsters *mon, struct monsters *targ) {
-  if (mons_has_ench(targ, ENCH_SUBMERGED) ||
-      (mons_has_ench(targ, ENCH_INVIS) && !mons_see_invis(mon))) {
+  if (mons_has_ench(targ, ENCH_SUBMERGED, ENCH_NONE) ||
+      (mons_has_ench(targ, ENCH_INVIS, ENCH_NONE) && !mons_see_invis(mon))) {
     return (false);
   }
 
@@ -940,7 +940,7 @@ const char *ptr_monam(struct monsters *mon, char desc) {
 
     item_def item;
     get_mimic_item(mon, item);
-    item_name(item, desc, mimic_name_buff);
+    item_name(item, desc, mimic_name_buff, false);
 
     return (mimic_name_buff);
   }
@@ -1015,7 +1015,7 @@ const char *monam(int mons_num, int mons, bool vis, char desc, int mons_wpn) {
     else {
       item_def item = mitm[mons_wpn];
       unset_ident_flags(item, ISFLAG_KNOW_CURSE | ISFLAG_KNOW_PLUSES);
-      item_name(item, desc, gmo_n);
+      item_name(item, desc, gmo_n, false);
     }
     break;
 
@@ -1157,21 +1157,21 @@ bool mons_aligned(int m1, int m2) {
     fr1 = true;
   else {
     mon1 = &menv[m1];
-    fr1 = (mon1->attitude == ATT_FRIENDLY) || mons_has_ench(mon1, ENCH_CHARM);
+    fr1 = (mon1->attitude == ATT_FRIENDLY) || mons_has_ench(mon1, ENCH_CHARM, ENCH_NONE);
   }
 
   if (m2 == MHITYOU)
     fr2 = true;
   else {
     mon2 = &menv[m2];
-    fr2 = (mon2->attitude == ATT_FRIENDLY) || mons_has_ench(mon2, ENCH_CHARM);
+    fr2 = (mon2->attitude == ATT_FRIENDLY) || mons_has_ench(mon2, ENCH_CHARM, ENCH_NONE);
   }
 
   return (fr1 == fr2);
 }
 
 bool mons_friendly(struct monsters *m) {
-  return (m->attitude == ATT_FRIENDLY || mons_has_ench(m, ENCH_CHARM));
+  return (m->attitude == ATT_FRIENDLY || mons_has_ench(m, ENCH_CHARM, ENCH_NONE));
 }
 
 /* ******************************************************************
@@ -1307,7 +1307,7 @@ int mons_del_ench(struct monsters *mon, unsigned int ench, unsigned int ench2,
       simple_monster_message(mon, " seems to regain its courage.", MSGCH_PLAIN, 0);
 
     // reevaluate behaviour
-    behaviour_event(mon, ME_EVAL);
+    behaviour_event(mon, ME_EVAL, MHITNOT, 0, 0);
   }
 
   if (ench == ENCH_CONFUSION) {
@@ -1315,15 +1315,15 @@ int mons_del_ench(struct monsters *mon, unsigned int ench, unsigned int ench2,
       simple_monster_message(mon, " seems less confused.", MSGCH_PLAIN, 0);
 
     // reevaluate behaviour
-    behaviour_event(mon, ME_EVAL);
+    behaviour_event(mon, ME_EVAL, MHITNOT, 0, 0);
   }
 
   if (ench == ENCH_INVIS) {
     // invisible monsters stay invisible
     if (mons_flag(mon->type, M_INVIS)) {
       mon->enchantment[p] = ENCH_INVIS;
-    } else if (mons_near(mon) && !player_see_invis() &&
-               !mons_has_ench(mon, ENCH_SUBMERGED)) {
+    } else if (mons_near(mon, MHITYOU) && !player_see_invis() &&
+               !mons_has_ench(mon, ENCH_SUBMERGED, ENCH_NONE)) {
       if (!quiet) {
         strcpy(info, ptr_monam(mon, DESC_CAP_A));
         strcat(info, " appears!");
@@ -1337,7 +1337,7 @@ int mons_del_ench(struct monsters *mon, unsigned int ench, unsigned int ench2,
       simple_monster_message(mon, " is no longer charmed.", MSGCH_PLAIN, 0);
 
     // reevaluate behaviour
-    behaviour_event(mon, ME_EVAL);
+    behaviour_event(mon, ME_EVAL, MHITNOT, 0, 0);
   }
 
   if (ench == ENCH_BACKLIGHT_I) {
@@ -1608,12 +1608,12 @@ bool ms_waste_of_time(struct monsters *mon, int monspell) {
   // handled here as well. -- bwr
   switch (monspell) {
   case MS_HASTE:
-    if (mons_has_ench(mon, ENCH_HASTE))
+    if (mons_has_ench(mon, ENCH_HASTE, ENCH_NONE))
       ret = true;
     break;
 
   case MS_INVIS:
-    if (mons_has_ench(mon, ENCH_INVIS))
+    if (mons_has_ench(mon, ENCH_INVIS, ENCH_NONE))
       ret = true;
     break;
 

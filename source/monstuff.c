@@ -49,7 +49,7 @@
 #include "stuff.h"
 #include "view.h"
 
-static bool handle_special_ability(struct monsters *monster, bolt &beem);
+static bool handle_special_ability(struct monsters *monster, struct bolt beem);
 static bool handle_pickup(struct monsters *monster);
 static void handle_behaviour(struct monsters *monster);
 static void mons_in_cloud(struct monsters *monster);
@@ -255,9 +255,9 @@ static void monster_drop_ething(struct monsters *monster) {
 static void place_monster_corpse(struct monsters *monster) {
   int corpse_class = mons_charclass(monster->type);
 
-  if (mons_has_ench(monster, ENCH_SHAPESHIFTER))
+  if (mons_has_ench(monster, ENCH_SHAPESHIFTER, ENCH_NONE))
     corpse_class = MONS_SHAPESHIFTER;
-  else if (mons_has_ench(monster, ENCH_GLOWING_SHAPESHIFTER))
+  else if (mons_has_ench(monster, ENCH_GLOWING_SHAPESHIFTER, ENCH_NONE))
     corpse_class = MONS_GLOWING_SHAPESHIFTER;
 
   if (mons_weight(corpse_class) == 0 ||
@@ -289,7 +289,7 @@ static void place_monster_corpse(struct monsters *monster) {
 void monster_die(struct monsters *monster, char killer, int i) {
   int dmi; // dead monster's inventory
   int monster_killed = monster_index(monster);
-  bool death_message = mons_near(monster) && player_monster_visible(monster);
+  bool death_message = mons_near(monster, MHITYOU) && player_monster_visible(monster);
 
   // From time to time Trog gives you a little bonus
   if (killer == KILL_YOU && you.berserker) {
@@ -492,7 +492,7 @@ void monster_die(struct monsters *monster, char killer, int i) {
       /* Monster doesn't die, just goes back to wherever it came from
          This must only be called by monsters running out of time (or
          abjuration), because it uses the beam variables! Or does it??? */
-      simple_monster_message(monster, " disappears in a puff of smoke!");
+      simple_monster_message(monster, " disappears in a puff of smoke!", MSGCH_PLAIN, 0);
 
       place_cloud(CLOUD_GREY_SMOKE_MON + random2(3), monster->x, monster->y,
                   1 + random2(3));
@@ -542,7 +542,7 @@ void monster_die(struct monsters *monster, char killer, int i) {
               ? " says, \"This isn't the end, its only just beginning!\""
           : (tmp == 5) ? " says, \"Kill me?  I think not!\""
                        : " says, \"You cannot defeat me so easily!\"",
-          MSGCH_TALK);
+          MSGCH_TALK, 0);
     }
 
     // Now that Boris is dead, he's a valid target for monster
@@ -555,12 +555,12 @@ void monster_die(struct monsters *monster, char killer, int i) {
       if (mons_weight(mons_charclass(monster->type))) {
         if (monster->type == MONS_SIMULACRUM_SMALL ||
             monster->type == MONS_SIMULACRUM_LARGE) {
-          simple_monster_message(monster, " vaporizes!");
+          simple_monster_message(monster, " vaporizes!", MSGCH_PLAIN, 0);
 
           place_cloud(CLOUD_COLD_MON, monster->x, monster->y, 1 + random2(3));
         } else {
           simple_monster_message(monster,
-                                 "'s corpse disappears in a puff of smoke!");
+                                 "'s corpse disappears in a puff of smoke!", 0, 0);
 
           place_cloud(CLOUD_GREY_SMOKE_MON + random2(3), monster->x, monster->y,
                       1 + random2(3));
@@ -677,7 +677,7 @@ static bool jelly_divide(struct monsters *parent) {
 
   mgrd[child->x][child->y] = k;
 
-  if (!simple_monster_message(parent, " splits in two!")) {
+  if (!simple_monster_message(parent, " splits in two!", MSGCH_PLAIN, 0)) {
     if (!silenced(parent->x, parent->y) || !silenced(child->x, child->y))
       mpr("You hear a squelching noise.", 0, 0);
   }
@@ -698,8 +698,8 @@ void alert_nearby_monsters(void) {
     // event should wake up monsters and alert them, I'd suggest
     // calling noisy() before calling this function. -- bwr
     if (monster->type != -1 && monster->behaviour != BEH_SLEEP &&
-        mons_near(monster)) {
-      behaviour_event(monster, ME_ALERT, MHITYOU);
+        mons_near(monster, MHITYOU)) {
+      behaviour_event(monster, ME_ALERT, MHITYOU, 0, 0);
     }
   }
 } // end alert_nearby_monsters()
@@ -777,7 +777,7 @@ bool monster_polymorph(struct monsters *monster, int targetc, int power) {
         relax++;
 
       if (relax > 50)
-        return (simple_monster_message(monster, " shudders."));
+        return (simple_monster_message(monster, " shudders.", MSGCH_PLAIN, 0));
     } while (!valid_morph(monster, targetc) ||
              target_power < source_power - relax ||
              target_power > source_power + (relax * 3) / 2);
@@ -785,7 +785,7 @@ bool monster_polymorph(struct monsters *monster, int targetc, int power) {
 
   // messaging: {dlb}
   bool invis =
-      mons_flag(targetc, M_INVIS) || mons_has_ench(monster, ENCH_INVIS);
+      mons_flag(targetc, M_INVIS) || mons_has_ench(monster, ENCH_INVIS, ENCH_NONE);
 
   if (mons_has_ench(monster, ENCH_GLOWING_SHAPESHIFTER, ENCH_SHAPESHIFTER))
     strcat(str_polymon, " changes into ");
@@ -805,7 +805,7 @@ bool monster_polymorph(struct monsters *monster, int targetc, int power) {
     strcat(str_polymon, "!");
   }
 
-  player_messaged = simple_monster_message(monster, str_polymon);
+  player_messaged = simple_monster_message(monster, str_polymon, MSGCH_PLAIN, 0);
 
   // the actual polymorphing:
   int old_hp = monster->hit_points;
@@ -992,7 +992,7 @@ bool swap_places(struct monsters *monster) {
   } else {
     // Might not be ideal, but it's better that insta-killing
     // the monster... maybe try for a short blinki instead? -- bwr
-    simple_monster_message(monster, " resists.");
+    simple_monster_message(monster, " resists.", MSGCH_PLAIN, 0);
   }
 
   return (swap);
@@ -1135,8 +1135,8 @@ void behaviour_event(struct monsters *mon, int event, int src, int src_x,
 
   case ME_CORNERED:
     // just set behaviour.. foe doesn't change.
-    if (mon->behaviour != BEH_CORNERED && !mons_has_ench(mon, ENCH_FEAR))
-      simple_monster_message(mon, " turns to fight!");
+    if (mon->behaviour != BEH_CORNERED && !mons_has_ench(mon, ENCH_FEAR, ENCH_NONE))
+      simple_monster_message(mon, " turns to fight!", MSGCH_PLAIN, 0);
 
     mon->behaviour = BEH_CORNERED;
     break;
@@ -1159,7 +1159,7 @@ void behaviour_event(struct monsters *mon, int event, int src, int src_x,
 
   // now, break charms if appropriate
   if (breakCharm)
-    mons_del_ench(mon, ENCH_CHARM);
+    mons_del_ench(mon, ENCH_CHARM, ENCH_NONE, false);
 
   // do any resultant foe or state changes
   handle_behaviour(mon);
@@ -1176,12 +1176,12 @@ void behaviour_event(struct monsters *mon, int event, int src, int src_x,
 static void handle_behaviour(struct monsters *mon) {
   bool changed = true;
   bool isFriendly = mons_friendly(mon);
-  bool proxPlayer = mons_near(mon);
+  bool proxPlayer = mons_near(mon, MHITYOU);
   bool proxFoe;
   bool isHurt = (mon->hit_points <= mon->max_hit_points / 4 - 1);
   bool isHealthy = (mon->hit_points > mon->max_hit_points / 2);
   bool isSmart = (mons_intel(mon->type) > I_ANIMAL);
-  bool isScared = mons_has_ench(mon, ENCH_FEAR);
+  bool isScared = mons_has_ench(mon, ENCH_FEAR, ENCH_NONE);
 
   // immobility logic stolen from later on in handle_monster().. argh!  --gdl
   bool isMobile =
@@ -1189,7 +1189,7 @@ static void handle_behaviour(struct monsters *mon) {
         (mon->type >= MONS_CURSE_TOE && mon->type <= MONS_POTION_MIMIC));
 
   // check for confusion -- early out.
-  if (mons_has_ench(mon, ENCH_CONFUSION)) {
+  if (mons_has_ench(mon, ENCH_CONFUSION, ENCH_NONE)) {
     mon->target_x = 10 + random2(GXM - 10);
     mon->target_y = 10 + random2(GYM - 10);
     return;
@@ -1480,7 +1480,7 @@ bool simple_monster_message(struct monsters *monster, const char *event,
                             int channel, int param) {
   char buff[INFO_SIZE];
 
-  if (mons_near(monster) &&
+  if (mons_near(monster, MHITYOU) &&
       (channel == MSGCH_MONSTER_SPELL || player_monster_visible(monster))) {
     snprintf(buff, sizeof(buff), "%s%s", ptr_monam(monster, DESC_CAP_THE),
              event);
@@ -1539,24 +1539,24 @@ static bool handle_enchantment(struct monsters *monster) {
     switch (monster->enchantment[p]) {
     case ENCH_SLOW:
       if (random2(250) <= mod_speed(monster->hit_dice + 10, speed))
-        mons_del_ench(monster, ENCH_SLOW);
+        mons_del_ench(monster, ENCH_SLOW, ENCH_NONE, false);
       break;
 
     case ENCH_HASTE:
       if (random2(1000) < mod_speed(25, speed))
-        mons_del_ench(monster, ENCH_HASTE);
+        mons_del_ench(monster, ENCH_HASTE, ENCH_NONE, false);
       break;
 
     case ENCH_FEAR:
       if (random2(150) <= mod_speed(monster->hit_dice + 5, speed))
-        mons_del_ench(monster, ENCH_FEAR);
+        mons_del_ench(monster, ENCH_FEAR, ENCH_NONE, false);
       break;
 
     case ENCH_CONFUSION:
       if (random2(120) < mod_speed(monster->hit_dice + 5, speed)) {
         // don't delete perma-confusion
         if (!mons_flag(monster->type, M_CONFUSED))
-          mons_del_ench(monster, ENCH_CONFUSION);
+          mons_del_ench(monster, ENCH_CONFUSION, ENCH_NONE, false);
       }
       break;
 
@@ -1564,7 +1564,7 @@ static bool handle_enchantment(struct monsters *monster) {
       if (random2(1000) < mod_speed(25, speed)) {
         // don't delete perma-invis
         if (!mons_flag(monster->type, M_INVIS))
-          mons_del_ench(monster, ENCH_INVIS);
+          mons_del_ench(monster, ENCH_INVIS, ENCH_NONE, false);
       }
       break;
 
@@ -1579,7 +1579,7 @@ static bool handle_enchantment(struct monsters *monster) {
         heal_monster(monster, 1, one_chance_in(5));
 
         if (one_chance_in(5))
-          mons_del_ench(monster, ENCH_SUBMERGED);
+          mons_del_ench(monster, ENCH_SUBMERGED, ENCH_NONE, false);
 
         break;
       }
@@ -1591,17 +1591,17 @@ static bool handle_enchantment(struct monsters *monster) {
       // electrical eels and lava snakes have ranged attacks
       // and are more likely to surface.  -- bwr
       if (habitat == DNGN_FLOOR || habitat != grid)
-        mons_del_ench(monster, ENCH_SUBMERGED); // forced to surface
+        mons_del_ench(monster, ENCH_SUBMERGED, ENCH_NONE, false); // forced to surface
       else if (monster->hit_points <= monster->max_hit_points / 2)
         break;
       else if (((monster->type == MONS_ELECTRICAL_EEL ||
                  monster->type == MONS_LAVA_SNAKE) &&
                 (random2(1000) < mod_speed(20, speed) ||
-                 (mons_near(monster) &&
+                 (mons_near(monster, MHITYOU) &&
                   monster->hit_points == monster->max_hit_points &&
                   !one_chance_in(10)))) ||
                random2(5000) < mod_speed(10, speed)) {
-        mons_del_ench(monster, ENCH_SUBMERGED);
+        mons_del_ench(monster, ENCH_SUBMERGED, ENCH_NONE, false);
       }
       break;
 
@@ -1655,9 +1655,9 @@ static bool handle_enchantment(struct monsters *monster) {
       // chance to get over poison (1 in 8, modified for speed)
       if (random2(1000) < mod_speed(125, speed)) {
         if (monster->enchantment[p] == ENCH_POISON_I)
-          mons_del_ench(monster, ENCH_POISON_I);
+          mons_del_ench(monster, ENCH_POISON_I, ENCH_NONE, false);
         else if (monster->enchantment[p] == ENCH_YOUR_POISON_I)
-          mons_del_ench(monster, ENCH_YOUR_POISON_I);
+          mons_del_ench(monster, ENCH_YOUR_POISON_I, ENCH_NONE, false);
         else
           monster->enchantment[p]--;
       }
@@ -1665,7 +1665,7 @@ static bool handle_enchantment(struct monsters *monster) {
 
     case ENCH_YOUR_ROT_I:
       if (random2(1000) < mod_speed(250, speed))
-        mons_del_ench(monster, ENCH_YOUR_ROT_I);
+        mons_del_ench(monster, ENCH_YOUR_ROT_I, ENCH_NONE, false);
       else if (monster->hit_points > 1 &&
                random2(1000) < mod_speed(333, speed)) {
         hurt_monster(monster, 1);
@@ -1686,7 +1686,7 @@ static bool handle_enchantment(struct monsters *monster) {
 
     case ENCH_BACKLIGHT_I:
       if (random2(1000) < mod_speed(100, speed))
-        mons_del_ench(monster, ENCH_BACKLIGHT_I);
+        mons_del_ench(monster, ENCH_BACKLIGHT_I, ENCH_NONE, false);
       break;
 
     case ENCH_BACKLIGHT_II:
@@ -1718,7 +1718,7 @@ static bool handle_enchantment(struct monsters *monster) {
 
       if (dam > 0) {
         hurt_monster(monster, dam);
-        simple_monster_message(monster, " burns!");
+        simple_monster_message(monster, " burns!", MSGCH_PLAIN, 0);
 
 #if DEBUG_DIAGNOSTICS
         snprintf(info, INFO_SIZE, "sticky flame damage: %d", dam);
@@ -1738,9 +1738,9 @@ static bool handle_enchantment(struct monsters *monster) {
       // chance to get over sticky flame (1 in 5, modified for speed)
       if (random2(1000) < mod_speed(200, speed)) {
         if (monster->enchantment[p] == ENCH_STICKY_FLAME_I)
-          mons_del_ench(monster, ENCH_STICKY_FLAME_I);
+          mons_del_ench(monster, ENCH_STICKY_FLAME_I, ENCH_NONE, false);
         else if (monster->enchantment[p] == ENCH_YOUR_STICKY_FLAME_I)
-          mons_del_ench(monster, ENCH_YOUR_STICKY_FLAME_I);
+          mons_del_ench(monster, ENCH_YOUR_STICKY_FLAME_I, ENCH_NONE, false);
         else
           monster->enchantment[p]--;
       }
@@ -1779,7 +1779,7 @@ static bool handle_enchantment(struct monsters *monster) {
 
     case ENCH_CHARM:
       if (random2(500) <= mod_speed(monster->hit_dice + 10, speed))
-        mons_del_ench(monster, ENCH_CHARM);
+        mons_del_ench(monster, ENCH_CHARM, ENCH_NONE, false);
       break;
 
     case ENCH_GLOWING_SHAPESHIFTER: // this ench never runs out
@@ -1799,7 +1799,7 @@ static bool handle_enchantment(struct monsters *monster) {
       break;
 
     case ENCH_TP_I:
-      mons_del_ench(monster, ENCH_TP_I);
+      mons_del_ench(monster, ENCH_TP_I, ENCH_NONE, false);
       monster_teleport(monster, true);
       break;
 
@@ -1818,19 +1818,19 @@ static bool handle_enchantment(struct monsters *monster) {
           if (monster->enchantment[p] > ENCH_TP_I)
             monster->enchantment[p]--;
           else {
-            mons_del_ench(monster, ENCH_TP_I, ENCH_TP_IV);
+            mons_del_ench(monster, ENCH_TP_I, ENCH_TP_IV, false);
             monster_teleport(monster, true);
           }
         }
       } else {
-        mons_del_ench(monster, ENCH_TP_I, ENCH_TP_IV);
+        mons_del_ench(monster, ENCH_TP_I, ENCH_TP_IV, false);
         monster_teleport(monster, true);
       }
       break;
 
     case ENCH_SLEEP_WARY:
       if (random2(1000) < mod_speed(50, speed))
-        mons_del_ench(monster, ENCH_SLEEP_WARY);
+        mons_del_ench(monster, ENCH_SLEEP_WARY, ENCH_NONE, false);
       break;
     }
   }
@@ -1908,8 +1908,8 @@ static void handle_movement(struct monsters *monster) {
 //
 //---------------------------------------------------------------
 static void handle_nearby_ability(struct monsters *monster) {
-  if (!mons_near(monster) || monster->behaviour == BEH_SLEEP ||
-      mons_has_ench(monster, ENCH_SUBMERGED)) {
+  if (!mons_near(monster, MHITYOU) || monster->behaviour == BEH_SLEEP ||
+      mons_has_ench(monster, ENCH_SUBMERGED, ENCH_NONE)) {
     return;
   }
 
@@ -1928,7 +1928,7 @@ static void handle_nearby_ability(struct monsters *monster) {
   case MONS_GIANT_EYEBALL:
     if (coinflip() && !mons_friendly(monster) &&
         monster->behaviour != BEH_WANDER) {
-      simple_monster_message(monster, " stares at you.");
+      simple_monster_message(monster, " stares at you.", MSGCH_PLAIN, 0);
 
       if (you.paralysis < 10)
         you.paralysis += 2 + random2(3);
@@ -1938,7 +1938,7 @@ static void handle_nearby_ability(struct monsters *monster) {
   case MONS_EYE_OF_DRAINING:
     if (coinflip() && !mons_friendly(monster) &&
         monster->behaviour != BEH_WANDER) {
-      simple_monster_message(monster, " stares at you.");
+      simple_monster_message(monster, " stares at you.", MSGCH_PLAIN, 0);
 
       dec_mp(5 + random2avg(13, 3));
 
@@ -1959,7 +1959,7 @@ static void handle_nearby_ability(struct monsters *monster) {
     // XXX: We're being a bit player-centric here right now...
     // really we should replace the grid_distance() check
     // with one that checks for unaligned monsters as well. -- bwr
-    if (mons_has_ench(monster, ENCH_SUBMERGED)) {
+    if (mons_has_ench(monster, ENCH_SUBMERGED, ENCH_NONE)) {
       if (grd[monster->x][monster->y] == DNGN_SHALLOW_WATER ||
           grd[monster->x][monster->y] == DNGN_BLUE_FOUNTAIN ||
           (!mons_friendly(monster) &&
@@ -1967,7 +1967,7 @@ static void handle_nearby_ability(struct monsters *monster) {
            (monster->hit_points == monster->max_hit_points ||
             (monster->hit_points > monster->max_hit_points / 2 &&
              coinflip())))) {
-        mons_del_ench(monster, ENCH_SUBMERGED);
+        mons_del_ench(monster, ENCH_SUBMERGED, ENCH_NONE, false);
       }
     } else if (monster_habitat(monster->type) == grd[monster->x][monster->y] &&
                    (one_chance_in(5) ||
@@ -2210,7 +2210,7 @@ static bool handle_special_ability(struct monsters *monster, bolt &beem) {
 
     // the fewer spikes the manticore has left,  the less
     // likely it will use them.
-    if (random2(16) >= static_cast<int>(monster->number))
+    if (random2(16) >= (monster->number))
       break;
 
     // do the throwing right here,  since the beam is so
@@ -2354,7 +2354,7 @@ static bool handle_reaching(struct monsters *monster) {
   if (mons_aligned(monster_index(monster), monster->foe))
     return (false);
 
-  if (mons_has_ench(monster, ENCH_SUBMERGED))
+  if (mons_has_ench(monster, ENCH_SUBMERGED, ENCH_NONE))
     return (false);
 
   if (wpn != NON_ITEM && get_weapon_brand(mitm[wpn]) == SPWPN_REACHING) {
@@ -2396,9 +2396,9 @@ static bool handle_reaching(struct monsters *monster) {
 //---------------------------------------------------------------
 static bool handle_scroll(struct monsters *monster) {
   // yes, there is a logic to this ordering {dlb}:
-  if (mons_has_ench(monster, ENCH_CONFUSION) ||
+  if (mons_has_ench(monster, ENCH_CONFUSION, ENCH_NONE) ||
       monster->behaviour == BEH_SLEEP ||
-      mons_has_ench(monster, ENCH_SUBMERGED)) {
+      mons_has_ench(monster, ENCH_SUBMERGED, ENCH_NONE)) {
     return (false);
   } else if (monster->inv[MSLOT_SCROLL] == NON_ITEM)
     return (false);
@@ -2410,9 +2410,9 @@ static bool handle_scroll(struct monsters *monster) {
     // notice how few cases are actually accounted for here {dlb}:
     switch (mitm[monster->inv[MSLOT_SCROLL]].sub_type) {
     case SCR_TELEPORTATION:
-      if (!mons_has_ench(monster, ENCH_TP_I)) {
+      if (!mons_has_ench(monster, ENCH_TP_I, ENCH_NONE)) {
         if (monster->behaviour == BEH_FLEE) {
-          simple_monster_message(monster, " reads a scroll.");
+          simple_monster_message(monster, " reads a scroll.", MSGCH_PLAIN, 0);
           monster_teleport(monster, false);
           read = true;
         }
@@ -2421,9 +2421,9 @@ static bool handle_scroll(struct monsters *monster) {
 
     case SCR_BLINKING:
       if (monster->behaviour == BEH_FLEE) {
-        if (mons_near(monster)) {
-          simple_monster_message(monster, " reads a scroll.");
-          simple_monster_message(monster, " blinks!");
+        if (mons_near(monster, MHITYOU)) {
+          simple_monster_message(monster, " reads a scroll.", MSGCH_PLAIN, 0);
+          simple_monster_message(monster, " blinks!", MSGCH_PLAIN, 0);
           monster_blink(monster);
           read = true;
         }
@@ -2431,8 +2431,8 @@ static bool handle_scroll(struct monsters *monster) {
       break;
 
     case SCR_SUMMONING:
-      if (mons_near(monster)) {
-        simple_monster_message(monster, " reads a scroll.");
+      if (mons_near(monster, MHITYOU)) {
+        simple_monster_message(monster, " reads a scroll.", MSGCH_PLAIN, 0);
         create_monster(MONS_ABOMINATION_SMALL, ENCH_ABJ_II,
                        SAME_ATTITUDE(monster), monster->x, monster->y,
                        monster->foe, 250);
@@ -3004,7 +3004,7 @@ void handle_monsters(void) {
       // Handle enchantments and clouds on nonmoving monsters:
       if (monster->speed == 0) {
         if (env.cgrid[monster->x][monster->y] != EMPTY_CLOUD &&
-            !mons_has_ench(monster, ENCH_SUBMERGED)) {
+            !mons_has_ench(monster, ENCH_SUBMERGED, ENCH_NONE)) {
           mons_in_cloud(monster);
         }
 
@@ -3040,7 +3040,7 @@ void handle_monsters(void) {
         monster->speed_increment -= 10;
 
         if (env.cgrid[monster->x][monster->y] != EMPTY_CLOUD) {
-          if (mons_has_ench(monster, ENCH_SUBMERGED))
+          if (mons_has_ench(monster, ENCH_SUBMERGED, ENCH_NONE))
             break;
 
           if (monster->type == -1)
@@ -3111,9 +3111,9 @@ void handle_monsters(void) {
 
         brkk = false;
 
-        if (mons_has_ench(monster, ENCH_CONFUSION) ||
+        if (mons_has_ench(monster, ENCH_CONFUSION, ENCH_NONE) ||
             (monster->type == MONS_AIR_ELEMENTAL &&
-             mons_has_ench(monster, ENCH_SUBMERGED))) {
+             mons_has_ench(monster, ENCH_SUBMERGED, ENCH_NONE))) {
           mmov_x = random2(3) - 1;
           mmov_y = random2(3) - 1;
 
@@ -3153,7 +3153,7 @@ void handle_monsters(void) {
             monster->behaviour != BEH_WANDER) {
           // prevents unfriendlies from nuking you from offscreen.
           // How nice!
-          if (mons_friendly(monster) || mons_near(monster)) {
+          if (mons_friendly(monster) || mons_near(monster, MHITYOU)) {
             if (handle_special_ability(monster, beem))
               continue;
 
@@ -3292,10 +3292,10 @@ void handle_monsters(void) {
 static bool handle_pickup(struct monsters *monster) {
   // single calculation permissible {dlb}
   char str_pass[ITEMNAME_SIZE];
-  bool monsterNearby = mons_near(monster);
+  bool monsterNearby = mons_near(monster, MHITYOU);
   int item = NON_ITEM;
 
-  if (mons_has_ench(monster, ENCH_SUBMERGED))
+  if (mons_has_ench(monster, ENCH_SUBMERGED, ENCH_NONE))
     return (false);
 
   if (monster->type == MONS_JELLY || monster->type == MONS_BROWN_OOZE ||
@@ -3417,7 +3417,7 @@ static bool handle_pickup(struct monsters *monster) {
     if (monsterNearby) {
       strcpy(info, ptr_monam(monster, DESC_CAP_THE));
       strcat(info, " picks up ");
-      it_name(monster->inv[MSLOT_WEAPON], DESC_NOCAP_A, str_pass);
+      it_name(monster->inv[MSLOT_WEAPON], DESC_NOCAP_A, str_pass, false);
       strcat(info, str_pass);
       strcat(info, ".");
       mpr(info, 0, 0);
@@ -3436,7 +3436,7 @@ static bool handle_pickup(struct monsters *monster) {
       if (monsterNearby) {
         strcpy(info, ptr_monam(monster, DESC_CAP_THE));
         strcat(info, " picks up ");
-        it_name(item, DESC_NOCAP_A, str_pass);
+        it_name(item, DESC_NOCAP_A, str_pass, false);
         strcat(info, str_pass);
         strcat(info, ".");
         mpr(info, 0, 0);
@@ -3461,7 +3461,7 @@ static bool handle_pickup(struct monsters *monster) {
     if (monsterNearby) {
       strcpy(info, ptr_monam(monster, DESC_CAP_THE));
       strcat(info, " picks up ");
-      it_name(monster->inv[MSLOT_MISSILE], DESC_NOCAP_A, str_pass);
+      it_name(monster->inv[MSLOT_MISSILE], DESC_NOCAP_A, str_pass, false);
       strcat(info, str_pass);
       strcat(info, ".");
       mpr(info, 0, 0);
@@ -3477,7 +3477,7 @@ static bool handle_pickup(struct monsters *monster) {
     if (monsterNearby) {
       strcpy(info, ptr_monam(monster, DESC_CAP_THE));
       strcat(info, " picks up ");
-      it_name(monster->inv[MSLOT_WAND], DESC_NOCAP_A, str_pass);
+      it_name(monster->inv[MSLOT_WAND], DESC_NOCAP_A, str_pass, false);
       strcat(info, str_pass);
       strcat(info, ".");
       mpr(info, 0, 0);
@@ -3493,7 +3493,7 @@ static bool handle_pickup(struct monsters *monster) {
     if (monsterNearby) {
       strcpy(info, ptr_monam(monster, DESC_CAP_THE));
       strcat(info, " picks up ");
-      it_name(monster->inv[MSLOT_SCROLL], DESC_NOCAP_A, str_pass);
+      it_name(monster->inv[MSLOT_SCROLL], DESC_NOCAP_A, str_pass, false);
       strcat(info, str_pass);
       strcat(info, ".");
       mpr(info, 0, 0);
@@ -3509,7 +3509,7 @@ static bool handle_pickup(struct monsters *monster) {
     if (monsterNearby) {
       strcpy(info, ptr_monam(monster, DESC_CAP_THE));
       strcat(info, " picks up ");
-      it_name(monster->inv[MSLOT_POTION], DESC_NOCAP_A, str_pass);
+      it_name(monster->inv[MSLOT_POTION], DESC_NOCAP_A, str_pass, false);
       strcat(info, str_pass);
       strcat(info, ".");
       mpr(info, 0, 0);
@@ -3532,7 +3532,7 @@ static bool handle_pickup(struct monsters *monster) {
     if (monsterNearby) {
       strcpy(info, ptr_monam(monster, DESC_CAP_THE));
       strcat(info, " eats ");
-      it_name(item, DESC_NOCAP_THE, str_pass);
+      it_name(item, DESC_NOCAP_THE, str_pass, false);
       strcat(info, str_pass);
       strcat(info, ".");
       mpr(info, 0, 0);
@@ -3676,7 +3676,7 @@ static void monster_move(struct monsters *monster) {
           (targ_x != you.x_pos || targ_y != you.y_pos) &&
           target_grid != DNGN_DEEP_WATER &&
           grd[monster->x][monster->y] == DNGN_DEEP_WATER &&
-          (mons_has_ench(monster, ENCH_SUBMERGED) ||
+          (mons_has_ench(monster, ENCH_SUBMERGED, ENCH_NONE) ||
            monster->hit_points < (monster->max_hit_points * 3) / 4)) {
         good_move[count_x][count_y] = false;
         continue;
@@ -3806,7 +3806,7 @@ static void monster_move(struct monsters *monster) {
 
     if (!silenced(you.x_pos, you.y_pos) && !silenced(monster->x, monster->y)) {
       strcpy(info, "You hear a");
-      if (!mons_near(monster))
+      if (!mons_near(monster, MHITYOU))
         strcat(info, " distant");
       strcat(info, " slurping noise.");
       mpr(info, 0, 0);
@@ -3989,7 +3989,7 @@ forget_it:
     // fleeing monsters that can't move will panic and possibly
     // turn to face their attacker
     if (monster->behaviour == BEH_FLEE)
-      behaviour_event(monster, ME_CORNERED);
+      behaviour_event(monster, ME_CORNERED, MHITNOT, 0, 0);
   }
 
   /* need to put in something so that monster picks up multiple
@@ -4031,9 +4031,9 @@ static bool plant_spit(struct monsters *monster, struct bolt pbolt) {
       strcat(spit_string, " at you");
 
     strcat(spit_string, ".");
-    simple_monster_message(monster, spit_string);
+    simple_monster_message(monster, spit_string, MSGCH_PLAIN, 0);
 
-    fire_beam(pbolt);
+    fire_beam(pbolt, NULL);
     didSpit = true;
   }
 
@@ -4065,7 +4065,7 @@ static void mons_in_cloud(struct monsters *monster) {
       return;
     }
 
-    simple_monster_message(monster, " is engulfed in flame!");
+    simple_monster_message(monster, " is engulfed in flame!", MSGCH_PLAIN, 0);
 
     if (mons_res_fire(monster) > 0)
       return;
@@ -4081,7 +4081,7 @@ static void mons_in_cloud(struct monsters *monster) {
 
   case CLOUD_STINK:
   case CLOUD_STINK_MON:
-    simple_monster_message(monster, " is engulfed in noxious gasses!");
+    simple_monster_message(monster, " is engulfed in noxious gasses!", MSGCH_PLAIN, 0);
 
     if (mons_res_poison(monster) > 0)
       return;
@@ -4096,7 +4096,7 @@ static void mons_in_cloud(struct monsters *monster) {
 
   case CLOUD_COLD:
   case CLOUD_COLD_MON:
-    simple_monster_message(monster, " is engulfed in freezing vapours!");
+    simple_monster_message(monster, " is engulfed in freezing vapours!", MSGCH_PLAIN, 0);
 
     if (mons_res_cold(monster) > 0)
       return;
@@ -4113,12 +4113,12 @@ static void mons_in_cloud(struct monsters *monster) {
   // what of armour of poison resistance here? {dlb}
   case CLOUD_POISON:
   case CLOUD_POISON_MON:
-    simple_monster_message(monster, " is engulfed in a cloud of poison!");
+    simple_monster_message(monster, " is engulfed in a cloud of poison!", MSGCH_PLAIN, 0);
 
     if (mons_res_poison(monster) > 0)
       return;
 
-    poison_monster(monster, (env.cloud[wc].type == CLOUD_POISON));
+    poison_monster(monster, (env.cloud[wc].type == CLOUD_POISON), 1, false);
 
     hurted += (random2(8) * 10) / speed;
 
@@ -4134,7 +4134,7 @@ static void mons_in_cloud(struct monsters *monster) {
     if (monster->type == MONS_STEAM_DRAGON)
       return;
 
-    simple_monster_message(monster, " is engulfed in steam!");
+    simple_monster_message(monster, " is engulfed in steam!", MSGCH_PLAIN, 0);
 
     if (mons_res_fire(monster) > 0)
       return;
@@ -4149,12 +4149,12 @@ static void mons_in_cloud(struct monsters *monster) {
 
   case CLOUD_MIASMA:
   case CLOUD_MIASMA_MON:
-    simple_monster_message(monster, " is engulfed in a dark miasma!");
+    simple_monster_message(monster, " is engulfed in a dark miasma!", MSGCH_PLAIN, 0);
 
     if (mons_holiness(monster->type) != MH_NATURAL)
       return;
 
-    poison_monster(monster, (env.cloud[wc].type == CLOUD_MIASMA));
+    poison_monster(monster, (env.cloud[wc].type == CLOUD_MIASMA), 1, false);
 
     if (monster->max_hit_points > 4 && coinflip())
       monster->max_hit_points--;
@@ -4284,7 +4284,7 @@ bool message_current_target(void) {
   if (you.prev_targ != MHITNOT && you.prev_targ != MHITYOU) {
     struct monsters *montarget = &menv[you.prev_targ];
 
-    if (mons_near(montarget) && player_monster_visible(montarget)) {
+    if (mons_near(montarget, MHITYOU) && player_monster_visible(montarget)) {
       snprintf(info, INFO_SIZE,
                "You are currently targeting %s (use p/t to fire).",
                ptr_monam(montarget, DESC_NOCAP_THE));

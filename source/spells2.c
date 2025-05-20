@@ -667,7 +667,7 @@ void cast_toxic_radiance(void) {
   show_green = GREEN;
   viewwindow(1, false);
   more();
-  mesclr();
+  mesclr(false);
 
   // determine whether the player is hit by the radiance: {dlb}
   if (you.invis) {
@@ -714,7 +714,7 @@ void cast_refrigeration(int pow) {
   show_green = LIGHTCYAN;
   viewwindow(1, false);
   more();
-  mesclr();
+  mesclr(false);
 
   // Do the player:
   hurted = roll_dice(dam_dice);
@@ -778,7 +778,7 @@ void drain_life(int pow) {
   show_green = DARKGREY;
   viewwindow(1, false);
   more();
-  mesclr();
+  mesclr(false);
 
   for (int toxy = 0; toxy < MAX_MONSTERS; toxy++) {
     monster = &menv[toxy];

@@ -123,7 +123,7 @@ void pray(void) {
   } else if (grd[you.x_pos][you.y_pos] >= 180 &&
              grd[you.x_pos][you.y_pos] <= 199) {
     if (you.species == SP_DEMIGOD) {
-      mpr("Sorry, a being of your status cannot worship here.", 0);
+      mpr("Sorry, a being of your status cannot worship here.", 0, 0);
       return;
     }
     god_pitch(grd[you.x_pos][you.y_pos] - 179);
@@ -171,7 +171,7 @@ void pray(void) {
       9 + (random2(you.piety) / 20) + (random2(you.piety) / 20);
 
   if (player_under_penance())
-    simple_god_message(" demands penance!");
+    simple_god_message(" demands penance!", GOD_NO_GOD);
   else {
     strcpy(info, god_name(you.religion));
     strcat(info, " is ");
@@ -240,7 +240,7 @@ void pray(void) {
       if (thing_created != NON_ITEM) {
         move_item_to_grid(&thing_created, you.x_pos, you.y_pos);
 
-        simple_god_message(" grants you a gift!");
+        simple_god_message(" grants you a gift!", GOD_NO_GOD);
         more();
         canned_msg(MSG_SOMETHING_APPEARS);
 
@@ -261,7 +261,7 @@ void pray(void) {
       }
 
       if (success) {
-        simple_god_message(" has granted you a gift!");
+        simple_god_message(" has granted you a gift!", GOD_NO_GOD);
         more();
 
         inc_gift_timeout(30 + random2avg(19, 2));
@@ -291,7 +291,7 @@ void pray(void) {
 
       if (create_monster(thing_called, 0, BEH_FRIENDLY, you.x_pos, you.y_pos,
                          you.pet_target, 250) != -1) {
-        simple_god_message(" grants you an undead servant!");
+        simple_god_message(" grants you an undead servant!", GOD_NO_GOD);
         more();
         inc_gift_timeout(4 + random2avg(7, 2));
       }
@@ -355,7 +355,7 @@ void pray(void) {
         }
 
         if (success) {
-          simple_god_message(" has granted you a gift!");
+          simple_god_message(" has granted you a gift!", GOD_NO_GOD);
           more();
 
           inc_gift_timeout(40 + random2avg(19, 2));
@@ -812,7 +812,7 @@ okay_try_again:
       deflate_hp(you.hp_max / 2, true);
 
       if (coinflip() || !give_cosmetic_mutation())
-        give_good_mutation();
+        give_good_mutation(true);
 
       done_good = true;
     } else if (random2(sever) <= 2) {
@@ -835,7 +835,7 @@ okay_try_again:
       beam.ex_size = 2;
       beam.isTracer = false;
 
-      explosion(beam);
+      explosion(beam, false);
 
       if (you.attribute[ATTR_DIVINE_LIGHTNING_PROTECTION] == 1) {
         mpr("Your divine protection wanes.", 0, 0);
@@ -860,7 +860,7 @@ void done_good(char thing_done, int pgain) {
   case GOOD_KILLED_LIVING:
     switch (you.religion) {
     case GOD_ELYVILON:
-      simple_god_message(" did not appreciate that!");
+      simple_god_message(" did not appreciate that!", GOD_NO_GOD);
       naughty(NAUGHTY_KILLING, 10);
       break;
     case GOD_KIKUBAAQUDGHA:
@@ -869,7 +869,7 @@ void done_good(char thing_done, int pgain) {
     case GOD_OKAWARU:
     case GOD_MAKHLEB:
     case GOD_TROG:
-      simple_god_message(" accepts your kill.");
+      simple_god_message(" accepts your kill.", GOD_NO_GOD);
       if (random2(18 + pgain) > 5)
         gain_piety(1);
       break;
@@ -883,7 +883,7 @@ void done_good(char thing_done, int pgain) {
     case GOD_VEHUMET:
     case GOD_MAKHLEB:
     case GOD_OKAWARU:
-      simple_god_message(" accepts your kill.");
+      simple_god_message(" accepts your kill.", GOD_NO_GOD);
       if (random2(18 + pgain) > 4)
         gain_piety(1);
       break;
@@ -897,7 +897,7 @@ void done_good(char thing_done, int pgain) {
     case GOD_VEHUMET:
     case GOD_MAKHLEB:
     case GOD_OKAWARU:
-      simple_god_message(" accepts your kill.");
+      simple_god_message(" accepts your kill.", GOD_NO_GOD);
       if (random2(18 + pgain) > 3)
         gain_piety(1);
       break;
@@ -910,7 +910,7 @@ void done_good(char thing_done, int pgain) {
     case GOD_ZIN:
     case GOD_SHINING_ONE:
     case GOD_ELYVILON:
-      simple_god_message(" did not appreciate that!");
+      simple_god_message(" did not appreciate that!", GOD_NO_GOD);
       naughty(NAUGHTY_ATTACK_HOLY, (you.conf ? 3 : pgain * 3));
       break;
     }
@@ -920,7 +920,7 @@ void done_good(char thing_done, int pgain) {
     // hooking this up, but is it too good?
     // enjoy it while you can -- bwr
     if (you.religion == GOD_TROG) {
-      simple_god_message(" appreciates your killing of a magic user.");
+      simple_god_message(" appreciates your killing of a magic user.", GOD_NO_GOD);
 
       if (random2(5 + pgain) > 5)
         gain_piety(1);
@@ -933,7 +933,7 @@ void done_good(char thing_done, int pgain) {
     case GOD_OKAWARU:
     case GOD_MAKHLEB:
     case GOD_TROG:
-      simple_god_message(" accepts your offering.");
+      simple_god_message(" accepts your offering.", GOD_NO_GOD);
       if (random2(10 + pgain) > 5)
         gain_piety(1);
       break;
@@ -941,7 +941,7 @@ void done_good(char thing_done, int pgain) {
     // case GOD_ZIN:
     // case GOD_SHINING_ONE:
     case GOD_ELYVILON:
-      simple_god_message(" did not appreciate that!");
+      simple_god_message(" did not appreciate that!", GOD_NO_GOD);
 
       naughty(NAUGHTY_BUTCHER, 8);
       break;
@@ -949,7 +949,7 @@ void done_good(char thing_done, int pgain) {
     break;
 
   case GOOD_OFFER_STUFF:
-    simple_god_message(" is pleased with your offering.");
+    simple_god_message(" is pleased with your offering.", GOD_NO_GOD);
 
     gain_piety(1);
     break;
@@ -959,7 +959,7 @@ void done_good(char thing_done, int pgain) {
     case GOD_KIKUBAAQUDGHA:
     case GOD_YREDELEMNUL:
     case GOD_VEHUMET:
-      simple_god_message(" accepts your slave's kill.");
+      simple_god_message(" accepts your slave's kill.", GOD_NO_GOD);
 
       if (random2(pgain + 18) > 5)
         gain_piety(1);
@@ -971,7 +971,7 @@ void done_good(char thing_done, int pgain) {
     switch (you.religion) {
     case GOD_VEHUMET:
     case GOD_MAKHLEB:
-      simple_god_message(" accepts your collateral kill.");
+      simple_god_message(" accepts your collateral kill.", GOD_NO_GOD);
 
       if (random2(pgain + 18) > 5)
         gain_piety(1);
@@ -1058,7 +1058,7 @@ void gain_piety(char pgn) {
       break;
     case GOD_KIKUBAAQUDGHA:
       simple_god_message(
-          " is protecting you from some side-effects of death magic.");
+          " is protecting you from some side-effects of death magic.", GOD_NO_GOD);
       break;
 
     case GOD_VEHUMET:
@@ -1137,7 +1137,7 @@ void gain_piety(char pgn) {
       break;
     case GOD_SIF_MUNA:
       simple_god_message(
-          " is protecting you from some side-effects of spellcasting.");
+          " is protecting you from some side-effects of spellcasting.", GOD_NO_GOD);
       break;
 
     default:
@@ -1429,7 +1429,7 @@ void lose_piety(char pgn) {
       case GOD_TROG:
         break;
       case GOD_VEHUMET:
-        simple_god_message(" will longer shield you from summoned creatures.");
+        simple_god_message(" will longer shield you from summoned creatures.", GOD_NO_GOD);
         break;
       default:
         strcpy(info, "You can no longer ");
@@ -1460,10 +1460,10 @@ void lose_piety(char pgn) {
         break;
       case GOD_KIKUBAAQUDGHA:
         simple_god_message(
-            " is no longer shielding you from miscast death magic.");
+            " is no longer shielding you from miscast death magic.", GOD_NO_GOD);
         break;
       case GOD_VEHUMET:
-        simple_god_message(" will no longer aid your destructive magics.");
+        simple_god_message(" will no longer aid your destructive magics.", GOD_NO_GOD);
         break;
 
       default:
@@ -1589,7 +1589,7 @@ void divine_retribution(int god) {
           god_speaks(you.religion, info);
         } else {
           simple_god_message(" smites you!", god);
-          ouch(divine_hurt, 0, KILLED_BY_TSO_SMITING);
+          ouch(divine_hurt, 0, KILLED_BY_TSO_SMITING, 0);
           dec_penance(GOD_SHINING_ONE, 1);
         }
       }
@@ -1920,7 +1920,7 @@ void divine_retribution(int god) {
   // Sometimes divine experiences are overwelming...
   if (one_chance_in(5) && you.experience_level < random2(37)) {
     if (coinflip())
-      confuse_player(3 + random2(10));
+      confuse_player(3 + random2(10), true);
     else {
       if (you.slow < 90) {
         mpr("The divine experience leaves you feeling exhausted!", MSGCH_WARN, 0);
@@ -2033,7 +2033,7 @@ void altar_prayer(void) {
     case GOD_OKAWARU:
     case GOD_MAKHLEB:
     case GOD_NEMELEX_XOBEH:
-      it_name(i, DESC_CAP_THE, str_pass);
+      it_name(i, DESC_CAP_THE, str_pass, false);
       strcpy(info, str_pass);
       strcat(info, sacrifice[you.religion - 1]);
       mpr(info, 0, 0);
@@ -2047,7 +2047,7 @@ void altar_prayer(void) {
       break;
 
     case GOD_SIF_MUNA:
-      it_name(i, DESC_CAP_THE, str_pass);
+      it_name(i, DESC_CAP_THE, str_pass, false);
       strcpy(info, str_pass);
       strcat(info, sacrifice[you.religion - 1]);
       mpr(info, 0, 0);
@@ -2063,7 +2063,7 @@ void altar_prayer(void) {
       if (mitm[i].base_type != OBJ_CORPSES)
         break;
 
-      it_name(i, DESC_CAP_THE, str_pass);
+      it_name(i, DESC_CAP_THE, str_pass, false);
       strcpy(info, str_pass);
       strcat(info, sacrifice[you.religion - 1]);
       mpr(info, 0, 0);
@@ -2078,7 +2078,7 @@ void altar_prayer(void) {
         break;
       }
 
-      it_name(i, DESC_CAP_THE, str_pass);
+      it_name(i, DESC_CAP_THE, str_pass, false);
       strcpy(info, str_pass);
       strcat(info, sacrifice[you.religion - 1]);
       mpr(info, 0, 0);
@@ -2146,7 +2146,7 @@ void god_pitch(unsigned char which_god) {
   snprintf(info, INFO_SIZE, " welcomes you%s!",
            (you.worshipped[which_god]) ? " back" : "");
 
-  simple_god_message(info);
+  simple_god_message(info, GOD_NO_GOD);
   more();
 
   if (you.worshipped[you.religion] < 100)
@@ -2170,7 +2170,7 @@ void god_pitch(unsigned char which_god) {
 
 void offer_corpse(int corpse) {
   char str_pass[ITEMNAME_SIZE];
-  it_name(corpse, DESC_CAP_THE, str_pass);
+  it_name(corpse, DESC_CAP_THE, str_pass, false);
   strcpy(info, str_pass);
   strcat(info, sacrifice[you.religion - 1]);
   mpr(info, 0, 0);
