@@ -511,9 +511,7 @@ extern struct crawl_environment env;
 struct ghost_struct {
   char name[20];
   // FixedVector< short, NUM_GHOST_VALUES > values;
-  // short values[NUM_GHOST_VALUES];
   short values[NUM_GHOST_VALUES];
-
   struct ghost_struct *self;
 };
 

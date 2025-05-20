@@ -392,6 +392,8 @@ void load(unsigned char stair_taken, int load_mode, bool was_a_labyrinth,
 
   // clear out ghost/demon lord information:
   strcpy(ghost.name, "");
+  ghost.self = &ghost;
+
   for (ic = 0; ic < NUM_GHOST_VALUES; ++ic)
     ghost.values[ic] = 0;
 
@@ -405,6 +407,7 @@ void load(unsigned char stair_taken, int load_mode, bool was_a_labyrinth,
   // GENERATE new level when the file can't be opened:
   if (levelFile == NULL) {
     strcpy(ghost.name, "");
+    ghost.self = &ghost;
 
     for (imn = 0; imn < NUM_GHOST_VALUES; ++imn)
       ghost.values[imn] = 0;
@@ -1177,6 +1180,7 @@ static void restore_old_ghost(FILE *ghostFile) {
 
   // translate
   memcpy(ghost.name, buf, 20);
+  ghost.self = &ghost;
 
   for (int i = 0; i < 20; i++)
     ghost.values[i] = (buf[i + 20]);
@@ -1222,6 +1226,7 @@ void save_ghost(bool force) {
   }
 
   memcpy(ghost.name, you.your_name, 20);
+  ghost.self = &ghost;
 
   ghost.values[GVAL_MAX_HP] = ((you.hp_max >= 150) ? 150 : you.hp_max);
   ghost.values[GVAL_EV] = player_evasion();
@@ -1342,7 +1347,8 @@ void add_spells(struct ghost_struct gs) {
   for (i = GVAL_SPELL_1; i <= GVAL_SPELL_6; i++)
     gs.values[i] = translate_spell(gs.values[i]);
 
-  *gs.self = gs;
+  if (gs.self) *gs.self = gs;
+
 } // end add_spells()
 
 unsigned char search_first_list(unsigned char ignore_spell) {
