@@ -169,8 +169,8 @@ short *qoaconv_wav_read(const char *path, qoa_desc *desc) {
 	QOACONV_ASSERT(bits_per_sample == 16, "Bits per samples != 16");
 	QOACONV_ASSERT(data_size, "No data chunk");
 
-	unsigned char *wav_bytes = malloc(data_size);
-	QOACONV_ASSERT(wav_bytes, "Malloc for %d bytes failed", data_size);
+	unsigned char *wav_bytes = tx_malloc(data_size);
+	QOACONV_ASSERT(wav_bytes, "tx_malloc for %d bytes failed", data_size);
 	int read = fread(wav_bytes, data_size, 1, fh);
 	QOACONV_ASSERT(read, "Read error or unexpected end of file for %d bytes", data_size);
 	fclose(fh);
@@ -289,7 +289,7 @@ int main(int argc, char **argv) {
 	}
 
 	QOACONV_ASSERT(bytes_written, "Can't write/encode %s", argv[2]);
-	free(sample_data);
+	tx_free(sample_data);
 
 	printf(
 		"%s: size: %d kb (%d bytes) = %.2f kbit/s, psnr: %.2f db\n",

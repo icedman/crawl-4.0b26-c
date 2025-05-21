@@ -16,13 +16,13 @@ map_t *map_with_data(uint16_t tile_size, vec2i_t size, uint16_t *data) {
   error_if(engine_is_running(), "Cannot create map during gameplay");
 
   int dataSize = size.x * size.y * sizeof(uint16_t);
-  // TODO! free somewhere
-  map_t *map = malloc(sizeof(map_t));
+  // TODO! tx_free somewhere
+  map_t *map = tx_malloc(sizeof(map_t));
   memset(map, 0, sizeof(map_t));
   map->size = size;
   map->tile_size = tile_size;
   map->distance = 1;
-  map->data = malloc(dataSize);
+  map->data = tx_malloc(dataSize);
   if (data) {
     map->data = data;
   } else {
@@ -36,9 +36,9 @@ void dump_json_node(json_t *node, int level);
 map_t *map_from_json(json_t *def) {
   error_if(engine_is_running(), "Cannot create map during gameplay");
 
-  // TODO! free somewhere
-  // now freed at engine_maps_reset
-  map_t *map = malloc(sizeof(map_t));
+  // TODO! tx_free somewhere
+  // now tx_freed at engine_maps_reset
+  map_t *map = tx_malloc(sizeof(map_t));
   memset(map, 0, sizeof(map_t));
 
   map->size.x = json_number(json_value_for_key(def, "width"));
@@ -68,9 +68,9 @@ map_t *map_from_json(json_t *def) {
   error_if(data->len != map->size.y, "Map data height is %d expected %d",
            data->len, map->size.y);
 
-  // TODO! free somewhere
-  // freed at engine_maps_reset
-  map->data = malloc(sizeof(uint16_t) * map->size.x * map->size.y);
+  // TODO! tx_free somewhere
+  // tx_freed at engine_maps_reset
+  map->data = tx_malloc(sizeof(uint16_t) * map->size.x * map->size.y);
 
   int index = 0;
   for (int y = 0; y < data->len; y++) {
@@ -95,12 +95,12 @@ void map_set_anim_with_len(map_t *map, uint16_t tile, float frame_time,
 
   if (!map->anims) {
     int animSize = sizeof(anim_def_t *) * map->max_tile;
-    map->anims = malloc(animSize);
+    map->anims = tx_malloc(animSize);
     memset(map->anims, 0, animSize);
   }
 
   map_anim_def_t *def =
-      malloc(sizeof(map_anim_def_t) + sizeof(uint16_t) * sequence_len);
+      tx_malloc(sizeof(map_anim_def_t) + sizeof(uint16_t) * sequence_len);
   def->inv_frame_time = 1.0 / frame_time;
   def->sequence_len = sequence_len;
   memcpy(def->sequence, sequence, sequence_len * sizeof(uint16_t));

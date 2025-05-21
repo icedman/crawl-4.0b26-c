@@ -263,7 +263,7 @@ uint8_t *platform_load_asset(const char *name, uint32_t *bytes_read) {
   if (qop.index_len) {
     qop_file *f = qop_find(&qop, name);
     if (f) {
-      uint8_t *data = malloc(f->size);
+      uint8_t *data = tx_malloc(f->size);
       *bytes_read = qop_read(&qop, f, data);
       return data;
     }
@@ -332,10 +332,10 @@ sapp_desc sokol_main(int argc, char *argv[]) {
   if (exe_path && qop_open(exe_path, &qop)) {
     printf("Opened QOP archive from %s; %d bytes, %d files\n", exe_path,
            qop.files_offset, qop.index_len);
-    qop_read_index(&qop, malloc(qop.hashmap_size));
+    qop_read_index(&qop, tx_malloc(qop.hashmap_size));
   }
 
-  temp_path = malloc(max(strlen(path_assets), strlen(path_userdata)) +
+  temp_path = tx_malloc(max(strlen(path_assets), strlen(path_userdata)) +
                      PLATFORM_MAX_PATH);
 
   stm_setup();

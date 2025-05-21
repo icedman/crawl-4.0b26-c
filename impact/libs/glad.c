@@ -71,7 +71,7 @@ int open_gl(void) {
 static
 void close_gl(void) {
     if(libGL != NULL) {
-        FreeLibrary((HMODULE) libGL);
+        tx_freeLibrary((HMODULE) libGL);
         libGL = NULL;
     }
 }
@@ -181,7 +181,7 @@ static int get_exts(void) {
         num_exts_i = 0;
         glGetIntegerv(GL_NUM_EXTENSIONS, &num_exts_i);
         if (num_exts_i > 0) {
-            exts_i = (char **)malloc((size_t)num_exts_i * (sizeof *exts_i));
+            exts_i = (char **)tx_malloc((size_t)num_exts_i * (sizeof *exts_i));
         }
 
         if (exts_i == NULL) {
@@ -192,7 +192,7 @@ static int get_exts(void) {
             const char *gl_str_tmp = (const char*)glGetStringi(GL_EXTENSIONS, index);
             size_t len = strlen(gl_str_tmp);
 
-            char *local_str = (char*)malloc((len+1) * sizeof(char));
+            char *local_str = (char*)tx_malloc((len+1) * sizeof(char));
             if(local_str != NULL) {
                 memcpy(local_str, gl_str_tmp, (len+1) * sizeof(char));
             }
@@ -203,13 +203,13 @@ static int get_exts(void) {
     return 1;
 }
 
-static void free_exts(void) {
+static void tx_free_exts(void) {
     if (exts_i != NULL) {
         int index;
         for(index = 0; index < num_exts_i; index++) {
-            free((char *)exts_i[index]);
+            tx_free((char *)exts_i[index]);
         }
-        free((void *)exts_i);
+        tx_free((void *)exts_i);
         exts_i = NULL;
     }
 }
@@ -2034,7 +2034,7 @@ static void load_GL_VERSION_4_1(GLADloadproc load) {
 static int find_extensionsGL(void) {
     if (!get_exts()) return 0;
     (void)&has_ext;
-    free_exts();
+    tx_free_exts();
     return 1;
 }
 

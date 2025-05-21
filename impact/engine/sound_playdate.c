@@ -56,12 +56,12 @@ sound_source_t *sound_source(char *path) {
   }
   PlaydateAPI *pd = playdate;
 
-  source_paths[sources_len] = strdup(path);
+  source_paths[sources_len] = str_dup(path);
   sound_source_t *source = &sources[sources_len];
   memset(source, 0, sizeof(sound_source_t));
   source->index = sources_len;
 
-  char *tmp = strdup(path);
+  char *tmp = str_dup(path);
   strcpy(tmp + strlen(tmp) - 3, "pda");
 
   // source->audio_sample = pd->sound->sample->load(source_paths[sources_len]);
@@ -74,7 +74,7 @@ sound_source_t *sound_source(char *path) {
   source->file_player = pd->sound->fileplayer->newPlayer();
   pd->sound->fileplayer->loadIntoPlayer(source->file_player, tmp);
 
-  free(tmp);
+  tx_free(tmp);
   sources_len++;
   return source;
 }
@@ -145,10 +145,10 @@ sound_source_t *sound_source_synth_song(pl_synth_song_t *song) {
 // Return the duration of a sound source
 float sound_source_duration(sound_source_t *source) { return 0; }
 
-// Obtain a free node for the given source. This will "reserve" the source. It
+// Obtain a tx_free node for the given source. This will "reserve" the source. It
 // can not be re-used until it is disposed via sound_dispose(). The node will be
 // in a paused state and must be explicitly unpaused. Returns an invalid node
-// with id = 0 when no free node is available.
+// with id = 0 when no tx_free node is available.
 sound_t sound(sound_source_t *source) {
   sound_t s = {.index = source->index};
   return s;
@@ -273,3 +273,13 @@ void sound_init(int samplerate) {
 void sound_cleanup(void) {}
 
 void platform_set_audio_mix_cb(void (*cb)(float *buffer, uint32_t len)) {}
+
+void sounds_free() {
+  for (uint32_t i = 0; i < sources_len; i++) {
+    if (source_paths[i] != 0) {
+      tx_free(source_paths[i]);
+      source_paths[i] = 0;
+    }
+  }
+  sources_len = 0;
+}

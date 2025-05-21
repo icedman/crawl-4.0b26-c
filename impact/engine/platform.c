@@ -27,7 +27,7 @@ json_t *platform_load_asset_json(const char *name) {
     return NULL;
   }
   json_t *v = json_parse(data, len);
-  free(data);
+  tx_free(data);
   return v;
 }
 

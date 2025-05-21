@@ -1,10 +1,10 @@
-project('crawl', ['c'])
+project('crawl', ['c'], version : '0.1')
 
 pwd = meson.current_source_dir()
 cc = meson.get_compiler('c')
 
 m_dep = cc.find_library('m', required : true, disabler: true)
-gl_dep = dependency('opengl', required: true, disabler: true)
+# gl_dep = dependency('opengl', required: true, disabler: true)
 sdl2_dep = dependency('SDL2', required: true, disabler: true)
 sdl2_mixer_dep = dependency('SDL2_Mixer', required: true, disabler: true)
 sdl2_image_dep = dependency('SDL2_image', required: true, disabler: true)
@@ -95,6 +95,6 @@ executable('game',
     crawl_files,
     include_directories: [ includes ],
     c_args: ['-DLINUX', '-DIMPACT_ENGINE', '-Wno-int-to-pointer-cast', '-Wno-format', '-Wno-narrowing', '-Wno-overflow', '-Wno-format-truncation', '-Wno-unused-but-set-variable', '-Wno-parentheses', '-Wno-attributes', '-Wno-unused-parameter', '-Wno-unused-variable', '-Wno-char-subscripts'],
-    dependencies: [ m_dep, sdl2_dep, sdl2_mixer_dep, sdl2_image_dep, gl_dep ],
+    dependencies: [ m_dep, sdl2_dep, sdl2_mixer_dep, sdl2_image_dep ],
     link_with: libimpact
 )

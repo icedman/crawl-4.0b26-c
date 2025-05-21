@@ -22,5 +22,5 @@ libimpact = static_library('impact',
     	'-DRENDER_SOFTWARE', '-DPLATFORM_SDL', '-Wno-unused-parameter', '-Wno-unused-variable',
     ],
 	include_directories: include_directories(['.', './engine']),
-    dependencies: [ m_dep, sdl2_dep, sdl2_mixer_dep, sdl2_image_dep, gl_dep ]
+    dependencies: [ m_dep, sdl2_dep, sdl2_mixer_dep, sdl2_image_dep ]
 )

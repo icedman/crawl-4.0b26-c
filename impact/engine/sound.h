@@ -140,4 +140,6 @@ void sound_set_pitch(sound_t sound, float pitch);
 void sound_init(int samplerate);
 void sound_cleanup(void);
 
+void sounds_free();
+
 #endif

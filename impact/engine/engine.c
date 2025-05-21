@@ -142,10 +142,10 @@ void engine_maps_reset() {
   for (int i = 0; i < engine.background_maps_len; i++) {
     map_t *map = engine.background_maps[i];
     if (map->anims) {
-      free(map->anims);
+      tx_free(map->anims);
     }
-    free(map->data);
-    free(map);
+    tx_free(map->data);
+    tx_free(map);
   }
   engine.background_maps_len = 0;
   engine.collision_map = NULL;

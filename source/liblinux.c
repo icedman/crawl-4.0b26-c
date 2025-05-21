@@ -440,7 +440,7 @@ void lincurses_shutdown() {
 }
 
 /* Convert value to string */
-int itoa(int value, char *strptr, int radix) {
+int Itoa(int value, char *strptr, int radix) {
   unsigned int bitmask = 32768;
   int ctr = 0;
   int startflag = 0;

@@ -189,6 +189,7 @@ static void pick_random_species_and_class(void) {
 }
 
 static bool check_saved_game(void) {
+#if 0
   FILE *handle;
   char char_fil[kFileNameSize];
 
@@ -250,6 +251,7 @@ static bool check_saved_game(void) {
     fclose(handle);
     return true;
   }
+#endif
   return false;
 }
 
@@ -271,13 +273,15 @@ bool new_game(void) {
   // copy name into you.your_name if set from environment --
   // note that you.your_name could already be set from init.txt
   // this, clearly, will overwrite such information {dlb}
-  if (SysEnv.crawl_name) {
-    strncpy(you.your_name, SysEnv.crawl_name, kNameLen);
-    you.your_name[kNameLen - 1] = '\0';
-  }
+  // if (SysEnv.crawl_name) {
+  //   strncpy(you.your_name, SysEnv.crawl_name, kNameLen);
+  //   you.your_name[kNameLen - 1] = '\0';
+  // }
 
   openingScreen();
   enterPlayerName(true);
+
+  log("enterPlayerName %s\n", you.your_name);
 
   if (you.your_name[0] != '\0') {
     if (check_saved_game()) {
@@ -306,7 +310,8 @@ bool new_game(void) {
   strcpy(you.class_name, get_class_name(you.char_class));
 
   printf("%s\n", you.class_name);
-  
+  log("className %s\n", you.class_name);
+
   // new: pick name _after_ race and class choices
   if (you.your_name[0] == '\0') {
     clrscr();
@@ -331,7 +336,6 @@ bool new_game(void) {
         cprintf(you.your_name);
         cprintf("!");
         textcolor(LIGHTGREY);
-
         return (false);
       }
     }

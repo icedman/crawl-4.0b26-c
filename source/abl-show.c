@@ -22,6 +22,10 @@
 #include "abl-show.h"
 #include "AppHdr.h"
 
+#ifdef PLATFORM_PLAYDATE
+#include "platform.h"
+#endif
+
 #include <ctype.h>
 #include <stdio.h>
 #include <string.h>

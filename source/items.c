@@ -653,7 +653,7 @@ void item_check(char keyin) {
     }
 
     if (mitm[objl].base_type == OBJ_GOLD) {
-      itoa(mitm[objl].quantity, temp_quant, 10);
+      Itoa(mitm[objl].quantity, temp_quant, 10);
       strcpy(item_show[counter], temp_quant);
       strcat(item_show[counter], " gold piece");
       if (mitm[objl].quantity > 1)
@@ -778,7 +778,7 @@ void pickup(void) {
 
         if (mitm[o].base_type == OBJ_GOLD) {
           char st_prn[20];
-          itoa(mitm[o].quantity, st_prn, 10);
+          Itoa(mitm[o].quantity, st_prn, 10);
           strcat(info, st_prn);
           strcat(info, " gold piece");
 
@@ -1556,6 +1556,9 @@ void update_level(double elapsedTime) {
   mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
+  log("update corpses");
+  return;
+  
   update_corpses(elapsedTime);
 
   for (m = 0; m < MAX_MONSTERS; m++) {

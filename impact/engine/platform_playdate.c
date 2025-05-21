@@ -116,7 +116,7 @@ void platform_end_frame(void) {
   // pd->system->drawFPS(0, 0);
 }
 
-// Load a file into temp memory. Must be freed via temp_free()
+// Load a file into temp memory. Must be tx_freed via temp_tx_free()
 uint8_t *platform_load_asset(const char *name, uint32_t *bytes_read) {
   PlaydateAPI *pd = playdate;
   SDFile *fp = pd->file->open(name, kFileRead);
@@ -129,7 +129,7 @@ uint8_t *platform_load_asset(const char *name, uint32_t *bytes_read) {
   unsigned int size = pd->file->tell(fp);
   pd->file->seek(fp, 0, SEEK_SET);
 
-  uint8_t *data = malloc(size);
+  uint8_t *data = tx_malloc(size);
   *bytes_read = pd->file->read(fp, data, size);
   pd->file->close(fp);
   return data;
@@ -159,16 +159,6 @@ void _kill(void) {}
 #include "pd_api.h"
 extern PlaydateAPI *playdate;
 
-// #define FILE SDFile
-// #define fopen(name, mode)                                                      \
-//   (playdate->file->open(name, (mode[0] == 'w' ? kFileWrite : kFileReadData)))
-// #define fclose(File) playdate->file->close(File)
-// #define fread(buf, len, cz, File) playdate->file->read(File, buf, (len * cz))
-// #define fwrite(buf, len, cz, File) playdate->file->write(File, buf, (len * cz))
-// #define ftell(File) (playdate->file->tell(File))
-// #define fseek(File, pos, whence) playdate->file->seek(File, pos, whence)
-// #define fgets(buf, len, File) _readLineFileFunction(File, buf, len)
-
 char *_readLineFileFunction(void *fp, void *buf, unsigned int len) {
   PlaydateAPI *pd = playdate;
   if (!fp) {
@@ -195,4 +185,34 @@ char *_readLineFileFunction(void *fp, void *buf, unsigned int len) {
   buffer[idx] = 0;
   return buf;
 }
+
+void log_to_file(const char* format, ...) {
+    PlaydateAPI *pd = playdate;
+    if (!pd) return;
+
+    // Open file for appending
+    SDFile* file = pd->file->open("game.log", kFileAppend);
+    if (!file) {
+        pd->system->logToConsole("Failed to open log file");
+        return;
+    }
+
+    // Seek to end of file to append
+    pd->file->seek(file, 0, SEEK_END);
+
+    // Format message
+    char buffer[512];
+    va_list args;
+    va_start(args, format);
+    vsnprintf(buffer, sizeof(buffer), format, args);
+    va_end(args);
+
+    // Write message to file
+    pd->file->write(file, buffer, strlen(buffer));
+    pd->file->write(file, "\n", 1);  // Add newline
+
+    // Close file
+    pd->file->close(file);
+}
+
 #endif

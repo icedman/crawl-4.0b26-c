@@ -1,4 +1,5 @@
 #include "json.h"
+#include "utils.h"
 
 #include <stdio.h>
 
@@ -14,14 +15,14 @@ extern PlaydateAPI *playdate;
 // Function to create a new node
 json_node *create_json_node(const char *key, json_value_type type,
                             json_value value) {
-  json_node *node = (json_node *)malloc(sizeof(json_node));
+  json_node *node = (json_node *)tx_malloc(sizeof(json_node));
   if (!node)
     return NULL;
 
-  node->key = key ? strdup(key) : NULL; // Duplicate key if present
+  node->key = key ? str_dup(key) : NULL; // Duplicate key if present
   node->type = type;
 
-  node->string = (type == kJSONString) ? strdup(value.data.stringval) : NULL;
+  node->string = (type == kJSONString) ? str_dup(value.data.stringval) : NULL;
   node->number = (type == kJSONFloat) ? value.data.floatval : 0;
   node->number = (type == kJSONInteger) ? value.data.intval : node->number;
   node->number = (type == kJSONTrue) ? 1 : node->number;
@@ -35,29 +36,29 @@ json_node *create_json_node(const char *key, json_value_type type,
   return node;
 }
 
-void free_json_node(json_node *node) {
+void tx_free_json_node(json_node *node) {
   if (!node)
     return;
 
-  // Recursively free all children
+  // Recursively tx_free all children
   json_node *child = node->child;
   while (child) {
-    json_node *next = child->next; // Store next sibling before freeing
-    free_json_node(child);
+    json_node *next = child->next; // Store next sibling before tx_freeing
+    tx_free_json_node(child);
     child = next;
   }
 
-  // Free dynamically allocated key
+  // tx_free dynamically allocated key
   if (node->key)
-    free(node->key);
+    tx_free(node->key);
   if (node->string)
-    free(node->string);
+    tx_free(node->string);
 
-  // Finally, free the node itself
-  free(node);
+  // Finally, tx_free the node itself
+  tx_free(node);
 }
 
-void json_destroy(json_t *n) { free_json_node(n); }
+void json_destroy(json_t *n) { tx_free_json_node(n); }
 
 void dump_json_node(json_node *node, int level) {
   char tmp[32] = "    ";

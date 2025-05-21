@@ -106,8 +106,20 @@ extern PlaydateAPI *playdate;
 #define ftell(File) (playdate->file->tell(File))
 #define fseek(File, pos, whence) playdate->file->seek(File, pos, whence)
 #define fgets(buf, len, File) _readLineFileFunction(File, buf, len)
-
+// #define unlink(path) (playdate->file->unlink((path), 1))
+#define feof(File) 1 // TODO
 char *_readLineFileFunction(void *fp, void *buf, unsigned int len);
+
+#define malloc(Size) playdate->system->realloc(NULL, Size)
+#define free(Ptr) playdate->system->realloc(Ptr, 0)
+
+void log_to_file(const char* format, ...);
+#define log log_to_file
+
+#else
+
+#define log printf
+
 #endif
 
 #endif // PLATFORM_H

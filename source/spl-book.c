@@ -924,7 +924,7 @@ static unsigned char spellbook_contents(struct item_def book, int action) {
 
     char sval[3];
 
-    itoa(level_diff, sval, 10);
+    Itoa(level_diff, sval, 10);
     cprintf(sval);
     cprintf(EOL);
     spelcount++;

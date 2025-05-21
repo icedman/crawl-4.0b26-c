@@ -28,7 +28,7 @@ anim_def_t *anim_def_with_len(image_t *sheet, vec2i_t frame_size,
   }
 
   anim_def_t *def =
-      malloc(sizeof(anim_def_t) + sizeof(uint16_t) * sequence_len);
+      tx_malloc(sizeof(anim_def_t) + sizeof(uint16_t) * sequence_len);
   def->sheet = sheet;
   def->frame_time = frame_time;
   def->inv_total_time = 1.0 / (sequence_len * frame_time);

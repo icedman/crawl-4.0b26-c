@@ -114,6 +114,11 @@ static inline float round_to_precision(float v, float p) {
     die(__VA_ARGS__);                                                          \
   }
 
+void *tx_malloc(size_t size);
+void tx_free(void *ptr);
+
+char* str_dup(const char* str);
+
 // Whether string haystack starts with needle
 bool str_starts_with(const char *haystack, const char *needle);
 

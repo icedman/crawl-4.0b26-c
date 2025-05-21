@@ -16,6 +16,10 @@
 #include "chardump.h"
 #include "AppHdr.h"
 
+#ifdef PLATFORM_PLAYDATE
+#include "platform.h"
+#endif
+
 #include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -166,7 +170,7 @@ static void dump_stats() {
   APPEND_DESCRIPTION(EOL);
 
   APPEND_DESCRIPTION("(Level ");
-  itoa(you.experience_level, st_prn, 10);
+  Itoa(you.experience_level, st_prn, 10);
   APPEND_DESCRIPTION(st_prn);
   APPEND_DESCRIPTION(" ");
   APPEND_DESCRIPTION(you.class_name);
@@ -183,61 +187,61 @@ static void dump_stats() {
     APPEND_DESCRIPTION(buff);
 
     APPEND_DESCRIPTION("       Number of turns: ");
-    itoa(you.num_turns, st_prn, 10);
+    Itoa(you.num_turns, st_prn, 10);
     APPEND_DESCRIPTION(st_prn);
     APPEND_DESCRIPTION(EOL EOL);
   }
 
   APPEND_DESCRIPTION("Experience : ");
-  itoa(you.experience_level, st_prn, 10);
+  Itoa(you.experience_level, st_prn, 10);
   APPEND_DESCRIPTION(st_prn);
   APPEND_DESCRIPTION("/");
-  itoa(you.experience, st_prn, 10);
+  Itoa(you.experience, st_prn, 10);
   APPEND_DESCRIPTION(st_prn);
   APPEND_DESCRIPTION(EOL);
 
   APPEND_DESCRIPTION("Strength ");
-  itoa(you.strength, st_prn, 10);
+  Itoa(you.strength, st_prn, 10);
   APPEND_DESCRIPTION(st_prn);
   if (you.strength < you.max_strength) {
     APPEND_DESCRIPTION("/");
-    itoa(you.max_strength, st_prn, 10);
+    Itoa(you.max_strength, st_prn, 10);
     APPEND_DESCRIPTION(st_prn);
   }
 
   APPEND_DESCRIPTION("     Dexterity ");
-  itoa(you.dex, st_prn, 10);
+  Itoa(you.dex, st_prn, 10);
   APPEND_DESCRIPTION(st_prn);
   if (you.dex < you.max_dex) {
     APPEND_DESCRIPTION("/");
-    itoa(you.max_dex, st_prn, 10);
+    Itoa(you.max_dex, st_prn, 10);
     APPEND_DESCRIPTION(st_prn);
   }
 
   APPEND_DESCRIPTION("     Intelligence ");
-  itoa(you.intel, st_prn, 10);
+  Itoa(you.intel, st_prn, 10);
   APPEND_DESCRIPTION(st_prn);
   if (you.intel < you.max_intel) {
     APPEND_DESCRIPTION("/");
-    itoa(you.max_intel, st_prn, 10);
+    Itoa(you.max_intel, st_prn, 10);
     APPEND_DESCRIPTION(st_prn);
   }
   APPEND_DESCRIPTION(EOL);
 
   APPEND_DESCRIPTION("Hit Points : ");
-  itoa(you.hp, st_prn, 10);
+  Itoa(you.hp, st_prn, 10);
   APPEND_DESCRIPTION(st_prn);
 
   int max_max_hp = you.hp_max + player_rotted();
 
   if (you.hp < you.hp_max || max_max_hp != you.hp_max) {
     APPEND_DESCRIPTION("/");
-    itoa(you.hp_max, st_prn, 10);
+    Itoa(you.hp_max, st_prn, 10);
     APPEND_DESCRIPTION(st_prn);
 
     if (max_max_hp != you.hp_max) {
       APPEND_DESCRIPTION(" (");
-      itoa(max_max_hp, st_prn, 10);
+      Itoa(max_max_hp, st_prn, 10);
       APPEND_DESCRIPTION(st_prn);
       APPEND_DESCRIPTION(")");
     }
@@ -249,30 +253,30 @@ static void dump_stats() {
   }
 
   APPEND_DESCRIPTION("          Magic Points : ");
-  itoa(you.magic_points, st_prn, 10);
+  Itoa(you.magic_points, st_prn, 10);
   APPEND_DESCRIPTION(st_prn);
   if (you.magic_points < you.max_magic_points) {
     APPEND_DESCRIPTION("/");
-    itoa(you.max_magic_points, st_prn, 10);
+    Itoa(you.max_magic_points, st_prn, 10);
     APPEND_DESCRIPTION(st_prn);
   }
   APPEND_DESCRIPTION(EOL);
 
   APPEND_DESCRIPTION("AC : ");
-  itoa(player_AC(), st_prn, 10);
+  Itoa(player_AC(), st_prn, 10);
   APPEND_DESCRIPTION(st_prn);
 
   APPEND_DESCRIPTION("          Evasion : ");
-  itoa(player_evasion(), st_prn, 10);
+  Itoa(player_evasion(), st_prn, 10);
   APPEND_DESCRIPTION(st_prn);
 
   APPEND_DESCRIPTION("          Shield : ");
-  itoa(player_shield_class(), st_prn, 10);
+  Itoa(player_shield_class(), st_prn, 10);
   APPEND_DESCRIPTION(st_prn);
   APPEND_DESCRIPTION(EOL);
 
   APPEND_DESCRIPTION("GP : ");
-  itoa(you.gold, st_prn, 10);
+  Itoa(you.gold, st_prn, 10);
   APPEND_DESCRIPTION(st_prn);
   APPEND_DESCRIPTION(EOL);
   APPEND_DESCRIPTION(EOL);
@@ -340,7 +344,7 @@ static void dump_location() {
       APPEND_DESCRIPTION("on level ");
 
       char st_prn[20];
-      itoa(you.your_level + 1, st_prn, 10);
+      Itoa(you.your_level + 1, st_prn, 10);
       APPEND_DESCRIPTION(st_prn);
     }
   }
@@ -484,7 +488,7 @@ static void dump_inventory(bool show_prices) {
             if (show_prices) {
               APPEND_DESCRIPTION(" (");
 
-              itoa(item_value(you.inv[j], temp_id, true), tmp_quant, 10);
+              Itoa(item_value(you.inv[j], temp_id, true), tmp_quant, 10);
 
               APPEND_DESCRIPTION(tmp_quant);
               APPEND_DESCRIPTION(" gold)");
@@ -528,7 +532,7 @@ static void dump_skills() {
                                                    : " - ");
 
       APPEND_DESCRIPTION("Level ");
-      itoa(you.skills[i], tmp_quant, 10);
+      Itoa(you.skills[i], tmp_quant, 10);
       APPEND_DESCRIPTION(tmp_quant);
       APPEND_DESCRIPTION(" ");
       APPEND_DESCRIPTION(skill_name(i));
@@ -585,7 +589,7 @@ static void dump_spells() {
     APPEND_DESCRIPTION("You cannot memorise any spells.");
   else {
     APPEND_DESCRIPTION("You have ");
-    itoa(spell_levels, tmp_quant, 10);
+    Itoa(spell_levels, tmp_quant, 10);
     APPEND_DESCRIPTION(tmp_quant);
     APPEND_DESCRIPTION(" spell levels left.");
   }
@@ -658,7 +662,7 @@ static void dump_spells() {
         //   spell_line += ' ';
         APPEND_DESCRIPTION("$");
 
-        itoa((int)spell_difficulty(spell), tmp_quant, 10);
+        Itoa((int)spell_difficulty(spell), tmp_quant, 10);
         APPEND_DESCRIPTION(tmp_quant);
         APPEND_DESCRIPTION(EOL);
 
@@ -797,7 +801,7 @@ bool dump_char(const char fname[30], bool show_prices) // $$$ a try block?
   APPEND_DESCRIPTION(EOL);
   APPEND_DESCRIPTION(EOL);
   APPEND_DESCRIPTION(" You have ");
-  itoa(you.exp_available, tmp_quant, 10);
+  Itoa(you.exp_available, tmp_quant, 10);
   APPEND_DESCRIPTION(tmp_quant);
   APPEND_DESCRIPTION(" experience left.");
 
@@ -805,7 +809,7 @@ bool dump_char(const char fname[30], bool show_prices) // $$$ a try block?
   dump_spells();
   dump_mutations();
 
-  char file_name[kPathLen] = { '\0' };
+  char file_name[kPathLen] = "\0";
 
   if (SysEnv.crawl_dir)
     strncpy(file_name, SysEnv.crawl_dir, kPathLen);

@@ -177,7 +177,7 @@ char list_spells(void) {
 
       gotoxy(77, wherey());
 
-      itoa((int)spell_difficulty(spell), sval, 10);
+      Itoa((int)spell_difficulty(spell), sval, 10);
       cprintf(sval);
     }
   } // end of j loop

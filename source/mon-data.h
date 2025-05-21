@@ -1,7 +1,3 @@
-#ifndef MONDATA_H
-#define MONDATA_H
-
-#include "externs.h"
 
 /*
    This whole file was very generously condensed from its initial ugly form
@@ -7818,5 +7814,3 @@ not think it fits into Crawl ... {dlb}
      S_HISS,
      I_REPTILE,
      MONUSE_NOTHING},
-
-#endif

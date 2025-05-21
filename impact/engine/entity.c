@@ -212,7 +212,7 @@ void entities_draw(vec2_t viewport) {
   // FIXME: this copies the entity array - which is sorted by pos.x/y and
   // sorts it again by draw_order. It's using insertion sort, which is slow
   // for data that is not already mostly sorted.
-  // entity_t **draw_ents = malloc(sizeof(entity_t *) * entities_len);
+  // entity_t **draw_ents = tx_malloc(sizeof(entity_t *) * entities_len);
   memcpy(draw_ents, entities, entities_len * sizeof(entity_t *));
 
 #define SORT_DRAW_ORDER(a, b) (a->draw_order > b->draw_order)
@@ -290,8 +290,8 @@ entity_list_t entities_by_location(vec2_t pos, float radius, entity_type_t type,
       float yd =
           entity->pos.y + (entity->pos.y < pos.y ? entity->size.y : 0) - pos.y;
       if ((xd * xd) + (yd * yd) <= radius_squared) {
-        // TODO! free somewhere
-        // malloc(sizeof(entity_ref_t));
+        // TODO! tx_free somewhere
+        // tx_malloc(sizeof(entity_ref_t));
         list.entities[list.len++] = entity_ref(entity);
       }
     }
@@ -307,8 +307,8 @@ entity_list_t entities_get_all() {
   for (int i = 0; i < entities_len; i++) {
     entity_t *entity = entities[i];
     if (entity->is_alive) {
-      // TODO! free somewhere
-      // malloc(sizeof(entity_ref_t));
+      // TODO! tx_free somewhere
+      // tx_malloc(sizeof(entity_ref_t));
       list.entities[list.len++] = entity_ref(entity);
     }
   }
@@ -324,8 +324,8 @@ entity_list_t entities_by_type(entity_type_t type) {
   for (int i = 0; i < entities_len; i++) {
     entity_t *entity = entities[i];
     if (entity->type == type && entity->is_alive) {
-      // TODO! free somewhere
-      // malloc(sizeof(entity_ref_t));
+      // TODO! tx_free somewhere
+      // tx_malloc(sizeof(entity_ref_t));
       list.entities[list.len++] = entity_ref(entity);
     }
   }
@@ -345,8 +345,8 @@ entity_list_t entities_from_json_names(json_t *targets) {
     }
     entity_t *target = entity_by_name(target_name);
     if (target) {
-      // TODO! free somewhere
-      // malloc(sizeof(entity_ref_t));
+      // TODO! tx_free somewhere
+      // tx_malloc(sizeof(entity_ref_t));
       list.entities[list.len++] = entity_ref(target);
     }
   }
@@ -359,8 +359,8 @@ entity_list_t entities_from_json_names(json_t *targets) {
     }
     entity_t *target = entity_by_name(target_name);
     if (target) {
-      // TODO! free somewhere
-      // malloc(sizeof(entity_ref_t));
+      // TODO! tx_free somewhere
+      // tx_malloc(sizeof(entity_ref_t));
       list.entities[list.len++] = entity_ref(target);
     }
   }

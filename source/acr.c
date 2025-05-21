@@ -271,6 +271,8 @@ int rogue_main(int argc, char *argv[]) {
 
   bool game_start = initialise();
 
+  log("game_start %d\n", game_start);
+  
   if (game_start || Options.always_greet) {
     snprintf(info, INFO_SIZE, "Welcome, %s the %s %s.", you.your_name,
              species_name(you.species, you.experience_level, false, false, true), you.class_name);
@@ -339,10 +341,11 @@ int rogue_main(int argc, char *argv[]) {
     wield_warning(false);
   }
 
-  // while (true) {
-  //   input();
-  //   //      cprintf("x");
-  // }
+#if 0
+  while (true) {
+    input();
+    //      cprintf("x");
+  }
 
   // Should never reach this stage, right?
 
@@ -356,6 +359,7 @@ int rogue_main(int argc, char *argv[]) {
 
 #ifdef USE_EMX
   deinit_emx();
+#endif
 #endif
 
   return 0;
@@ -822,6 +826,7 @@ static void input(void) {
 
   you.shield_blocks = 0; // no blocks this round
 
+
   you.time_taken = player_speed();
 
 #ifdef LINUX
@@ -834,6 +839,9 @@ static void input(void) {
 
   set_redraw_status(REDRAW_LINE_2_MASK | REDRAW_LINE_3_MASK);
   print_stats();
+
+  // log("print_stats");
+  // return;
 
   if (you.paralysis) {
     keyin = '.'; // end of if you.paralysis == 0
@@ -2584,8 +2592,13 @@ static bool initialise(void) {
   bool newc = new_game();
   ret = newc; // newc will be mangled later so we'll take a copy --bwr
 
-  if (!newc)
-    restore_game();
+  log("new_game %d", newc);
+
+  if (!newc) {
+    log("restore?");
+    return false;
+    // restore_game();
+  }
 
   game_has_started = true;
 
@@ -2600,8 +2613,14 @@ static bool initialise(void) {
   you.wizard = true;
 #endif
 
+  log("init properties");
+
   init_properties();
+  
+  log("burden change");
   burden_change();
+
+  log("make hungry");
   make_hungry(0, true);
 
   you.redraw_strength = 1;
@@ -2615,7 +2634,11 @@ static bool initialise(void) {
 
   you.start_time = time(NULL); // start timer on session
 
+
+  log("draw_border");
   draw_border();
+
+  log("new_level");
   new_level();
 
   // set vision radius to player's current vision

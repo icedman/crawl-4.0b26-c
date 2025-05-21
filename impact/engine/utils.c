@@ -10,6 +10,18 @@
 extern PlaydateAPI *playdate;
 #endif
 
+static size_t tx_allocated = 0;
+void *tx_malloc(size_t size) {
+  tx_allocated++;
+  return malloc(size);
+}
+
+void tx_free(void *ptr) {
+  tx_allocated--;
+  // printf("tx_free: %d\n", tx_allocated);
+  free(ptr);
+}
+
 bool file_exists(const char *path) {
   struct stat s;
   return (stat(path, &s) == 0);
@@ -34,13 +46,13 @@ uint8_t *file_load(const char *path, uint32_t *bytes_read) {
     return NULL;
   }
 
-  uint8_t *bytes = malloc(size);
+  uint8_t *bytes = tx_malloc(size);
   *bytes_read = fread(bytes, 1, size, f);
   fclose(f);
 
   if (*bytes_read != size) {
     *bytes_read = 0;
-    free(bytes);
+    tx_free(bytes);
     return NULL;
   }
 
@@ -63,6 +75,13 @@ uint32_t file_store(const char *path, void *bytes, int32_t len) {
   return len;
 }
 
+char *str_dup(const char *str) {
+  int l = strlen(str);
+  char *s = tx_malloc(sizeof(char) * l + 1);
+  strcpy(s, str);
+  return s;
+}
+
 bool str_equals(const char *a, const char *b) { return (strcmp(a, b) == 0); }
 
 bool str_starts_with(const char *haystack, const char *needle) {
@@ -79,13 +98,13 @@ char *str_format(const char *format, ...) {
   int len = vsnprintf(NULL, 0, format, args) + 1;
   va_end(args);
   if (len <= 1) {
-    char *buf = malloc(1);
+    char *buf = tx_malloc(1);
     buf[0] = '\0';
     return buf;
   }
 
   va_start(args, format);
-  char *buf = malloc(len);
+  char *buf = tx_malloc(len);
   vsnprintf(buf, len, format, args);
   return buf;
 }
@@ -126,16 +145,16 @@ json_t *json_parse(uint8_t *data, uint32_t len) {
   uint32_t size_req = 0;
   uint32_t tokens_capacity = 1 + len / 2;
 
-  json_token_t *tokens = malloc(tokens_capacity * sizeof(json_token_t));
+  json_token_t *tokens = tx_malloc(tokens_capacity * sizeof(json_token_t));
   int32_t tokens_len = json_tokenize((char *)data, len, tokens, tokens_capacity,
                                      (void *)&size_req);
   if (tokens_len <= 0) {
     return NULL;
   }
 
-  json_t *v = malloc(size_req);
+  json_t *v = tx_malloc(size_req);
   json_parse_tokens((char *)data, tokens, tokens_len, v);
-  free(tokens);
+  tx_free(tokens);
   return v;
 #endif
 }

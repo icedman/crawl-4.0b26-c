@@ -64,7 +64,7 @@ static void append_value(int valu, bool plussed) {
 
   char value_str[80];
 
-  itoa(valu, value_str, 10);
+  Itoa(valu, value_str, 10);
 
   // description += value_str;
   APPEND_DESCRIPTION(value_str);
@@ -3033,7 +3033,7 @@ const char *get_item_description(const struct item_def item, char verbose,
     const int mass = mass_item(item);
 
     char item_mass[16];
-    itoa(mass / 10, item_mass, 10);
+    Itoa(mass / 10, item_mass, 10);
 
     for (int i = 0; i < 14; i++) {
       if (item_mass[i] == '\0') {

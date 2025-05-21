@@ -86,6 +86,6 @@ int main(int argc, char **argv) {
 		exit(1);
 	}
 
-	free(pixels);
+	tx_free(pixels);
 	return 0;
 }

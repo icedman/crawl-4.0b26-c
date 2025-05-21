@@ -376,7 +376,11 @@
 // Setting it to nothing or not setting it will cause all game files to
 // be dumped in the current directory.
 //
+#ifdef PLATFORM_PLAYDATE
+#define SAVE_DIR_PATH ""
+#else
 #define SAVE_DIR_PATH "/tmp/"
+#endif
 // #define SAVE_DIR_PATH       "/opt/crawl/lib/"
 
 // will make this little thing go away.  Define SAVE_PACKAGE_CMD

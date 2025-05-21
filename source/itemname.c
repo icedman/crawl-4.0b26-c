@@ -413,7 +413,7 @@ char item_name(const struct item_def item, char descrip, char buff[ITEMNAME_SIZE
       break;
     }
 
-    itoa(it_quant, tmp_quant, 10);
+    Itoa(it_quant, tmp_quant, 10);
     strncat(buff, tmp_quant, ITEMNAME_SIZE);
     strncat(buff, " ", ITEMNAME_SIZE);
   } else {
@@ -535,7 +535,7 @@ static char item_name_2(const struct item_def item, char buff[ITEMNAME_SIZE],
         if (it_plus >= 0)
           strncat(buff, "+", ITEMNAME_SIZE);
 
-        itoa(it_plus, tmp_quant, 10);
+        Itoa(it_plus, tmp_quant, 10);
         strncat(buff, tmp_quant, ITEMNAME_SIZE);
 
         if (it_plus != item_plus2 || !terse) {
@@ -544,7 +544,7 @@ static char item_name_2(const struct item_def item, char buff[ITEMNAME_SIZE],
           if (item_plus2 >= 0)
             strncat(buff, "+", ITEMNAME_SIZE);
 
-          itoa(item_plus2, tmp_quant, 10);
+          Itoa(item_plus2, tmp_quant, 10);
           strncat(buff, tmp_quant, ITEMNAME_SIZE);
         }
 
@@ -740,7 +740,7 @@ static char item_name_2(const struct item_def item, char buff[ITEMNAME_SIZE],
       if (it_plus >= 0)
         strncat(buff, "+", ITEMNAME_SIZE);
 
-      itoa(it_plus, tmp_quant, 10);
+      Itoa(it_plus, tmp_quant, 10);
 
       strncat(buff, tmp_quant, ITEMNAME_SIZE);
       strncat(buff, " ", ITEMNAME_SIZE);
@@ -798,7 +798,7 @@ static char item_name_2(const struct item_def item, char buff[ITEMNAME_SIZE],
       if (it_plus >= 0)
         strncat(buff, "+", ITEMNAME_SIZE);
 
-      itoa(it_plus, tmp_quant, 10);
+      Itoa(it_plus, tmp_quant, 10);
 
       strncat(buff, tmp_quant, ITEMNAME_SIZE);
       strncat(buff, " ", ITEMNAME_SIZE);
@@ -992,7 +992,7 @@ static char item_name_2(const struct item_def item, char buff[ITEMNAME_SIZE],
 
     if (item_ident(item, ISFLAG_KNOW_PLUSES)) {
       strncat(buff, " (", ITEMNAME_SIZE);
-      itoa(it_plus, tmp_quant, 10);
+      Itoa(it_plus, tmp_quant, 10);
       strncat(buff, tmp_quant, ITEMNAME_SIZE);
       strncat(buff, ")", ITEMNAME_SIZE);
     }
@@ -1257,7 +1257,7 @@ static char item_name_2(const struct item_def item, char buff[ITEMNAME_SIZE],
         if (gokh >= 0)
           strncat(buff, "+", ITEMNAME_SIZE);
 
-        itoa(gokh, tmp_quant, 10);
+        Itoa(gokh, tmp_quant, 10);
         strncat(buff, tmp_quant, ITEMNAME_SIZE);
 
         if (item_typ == RING_SLAYING) {
@@ -1266,7 +1266,7 @@ static char item_name_2(const struct item_def item, char buff[ITEMNAME_SIZE],
           if (item_plus2 >= 0)
             strncat(buff, "+", ITEMNAME_SIZE);
 
-          itoa(item_plus2, tmp_quant, 10);
+          Itoa(item_plus2, tmp_quant, 10);
           strncat(buff, tmp_quant, ITEMNAME_SIZE);
         }
 
@@ -1972,22 +1972,22 @@ static char item_name_2(const struct item_def item, char buff[ITEMNAME_SIZE],
     char ugug[20];
 
     strncat(buff, "bad item (cl:", ITEMNAME_SIZE);
-    itoa(item_clas, ugug, 10);
+    Itoa(item_clas, ugug, 10);
     strncat(buff, ugug, ITEMNAME_SIZE);
     strncat(buff, ",ty:", ITEMNAME_SIZE);
-    itoa(item_typ, ugug, 10);
+    Itoa(item_typ, ugug, 10);
     strncat(buff, ugug, ITEMNAME_SIZE);
     strncat(buff, ",pl:", ITEMNAME_SIZE);
-    itoa(it_plus, ugug, 10);
+    Itoa(it_plus, ugug, 10);
     strncat(buff, ugug, ITEMNAME_SIZE);
     strncat(buff, ",pl2:", ITEMNAME_SIZE);
-    itoa(item_plus2, ugug, 10);
+    Itoa(item_plus2, ugug, 10);
     strncat(buff, ugug, ITEMNAME_SIZE);
     strncat(buff, ",sp:", ITEMNAME_SIZE);
-    itoa(item.special, ugug, 10);
+    Itoa(item.special, ugug, 10);
     strncat(buff, ugug, ITEMNAME_SIZE);
     strncat(buff, ",qu:", ITEMNAME_SIZE);
-    itoa(it_quant, ugug, 10);
+    Itoa(it_quant, ugug, 10);
     strncat(buff, ugug, ITEMNAME_SIZE);
     strncat(buff, ")", ITEMNAME_SIZE);
   }

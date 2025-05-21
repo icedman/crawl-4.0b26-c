@@ -258,7 +258,7 @@ unsigned char invent(int item_class_inv, bool show_price) {
             if (show_price) {
               cprintf(" (");
 
-              itoa(item_value(you.inv[j], temp_id, true), tmp_quant, 10);
+              Itoa(item_value(you.inv[j], temp_id, true), tmp_quant, 10);
 
               cprintf(tmp_quant);
               cprintf(" gold)");

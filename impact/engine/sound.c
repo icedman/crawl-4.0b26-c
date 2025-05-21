@@ -222,7 +222,7 @@ sound_source_t *sound_source(char *path) {
   // Is this source short enough to completely uncompress it on load?
   if (total_samples <= SOUND_MAX_UNCOMPRESSED_SAMPLES) {
     source->type = SOUND_TYPE_PCM;
-    source->pcm_samples = malloc(total_samples * sizeof(int16_t));
+    source->pcm_samples = tx_malloc(total_samples * sizeof(int16_t));
 
     uint32_t sample_index = 0;
     uint32_t frame_len;
@@ -238,7 +238,7 @@ sound_source_t *sound_source(char *path) {
       sample_index += frame_len;
     } while (frame_size && sample_index < desc.samples);
 
-    free(data);
+    tx_free(data);
   }
 
   // Longer sources will be decompressed on demand; we just decode the first
@@ -247,18 +247,18 @@ sound_source_t *sound_source(char *path) {
     uint32_t qoa_data_size = file_size - read_pos;
 
     // Transfer data to bump mem
-    uint8_t *bump_data = data + read_pos; // malloc(qoa_data_size);
+    uint8_t *bump_data = data + read_pos; // tx_malloc(qoa_data_size);
     // memcpy(bump_data, data + read_pos, qoa_data_size);
     // bump_from_temp(data, read_pos, qoa_data_size);
 
     source->type = SOUND_TYPE_QOA;
-    source->qoa = malloc(sizeof(sound_source_qoa_t));
+    source->qoa = tx_malloc(sizeof(sound_source_qoa_t));
     source->qoa->desc = desc;
     source->qoa->data = bump_data;
     source->qoa->data_len = qoa_data_size;
     source->qoa->pcm_buffer_start = 0;
     source->qoa->pcm_buffer =
-        malloc(desc.channels * QOA_FRAME_LEN * sizeof(int16_t));
+        tx_malloc(desc.channels * QOA_FRAME_LEN * sizeof(int16_t));
 
     uint32_t frame_len;
     uint32_t frame_size =
@@ -267,7 +267,7 @@ sound_source_t *sound_source(char *path) {
     error_if(frame_size == 0, "QOA decode error for file %s", path);
   }
 
-  source_paths[sources_len] = malloc(strlen(path) + 1);
+  source_paths[sources_len] = tx_malloc(strlen(path) + 1);
   strcpy(source_paths[sources_len], path);
 
   sources_len++;
@@ -495,5 +495,7 @@ void sound_set_pitch(sound_t sound, float pitch) {
 
   node->pitch = pitch;
 }
+
+void sounds_free() {}
 
 #endif

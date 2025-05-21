@@ -14,6 +14,10 @@
 #ifndef EXTERNS_H
 #define EXTERNS_H
 
+#ifdef PLATFORM_PLAYDATE
+#include "platform.h"
+#endif
+
 #include <time.h>
 #include <stdbool.h>
 #include <string.h>

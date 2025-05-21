@@ -14,8 +14,8 @@ extern PlaydateAPI *playdate;
 
 #define QOI_IMPLEMENTATION
 #define QOI_NO_STDIO
-#define QOI_MALLOC malloc
-#define QOI_FREE free
+#define QOI_tx_malloc tx_malloc
+#define QOI_tx_free tx_free
 #include "../libs/qoi.h"
 
 #endif
@@ -61,11 +61,11 @@ image_t *image(char *path) {
            IMAGE_MAX_SOURCES);
   // error_if(engine_is_running(), "Cannot load image during gameplay");
 
-  image_paths[images_len] = strdup(path);
+  image_paths[images_len] = str_dup(path);
 
 #ifdef RENDER_PLAYDATE
 
-  char *tmp = strdup(path);
+  char *tmp = str_dup(path);
   strcpy(tmp + (strlen(tmp) - 4), ".pdi");
 
   PlaydateAPI *pd = playdate;
@@ -85,7 +85,7 @@ image_t *image(char *path) {
     img->texture = texture_create(img->size, (void *)bitmap);
   }
 
-  free(tmp);
+  tx_free(tmp);
   return img;
 #else
   uint32_t file_size;
@@ -95,7 +95,7 @@ image_t *image(char *path) {
   qoi_desc desc;
   rgba_t *pixels = qoi_decode(data, file_size, &desc, 4);
   error_if(pixels == NULL, "Failed to decode image: %s", path);
-  free(data);
+  tx_free(data);
 
   vec2i_t size = vec2i(desc.width, desc.height);
   image_t *img = &images[images_len];
@@ -106,7 +106,7 @@ image_t *image(char *path) {
 
   images_len++;
 
-  free(pixels);
+  tx_free(pixels);
   return img;
 #endif
 }
@@ -145,4 +145,14 @@ void image_draw_tile_ex(image_t *img, uint32_t tile, vec2i_t tile_size,
     src_size.y = -tile_size.y;
   }
   render_draw(dst_pos, dst_size, img->texture, src_pos, src_size, color);
+}
+
+void images_free() {
+  for (uint32_t i = 0; i < images_len; i++) {
+    if (image_paths[i] != 0) {
+      tx_free(image_paths[i]);
+      image_paths[i] = 0;
+    }
+  }
+  images_len = 0;
 }

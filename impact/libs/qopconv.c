@@ -58,11 +58,11 @@ typedef struct {
 		char find_str[MAX_PATH_LEN];
 		snprintf(find_str, MAX_PATH_LEN, "%s/*", path);
 
-		pi_dir *d = malloc(sizeof(pi_dir));
+		pi_dir *d = tx_malloc(sizeof(pi_dir));
 		d->is_first = 1;
 		d->dir = FindFirstFile(find_str, &d->data);
 		if (d->dir == INVALID_HANDLE_VALUE) {
-			free(d);
+			tx_free(d);
 			return NULL;
 		}
 		return d;
@@ -83,7 +83,7 @@ typedef struct {
 
 	void pi_dir_close(pi_dir *d) {
 		FindClose(d->dir);
-		free(d);
+		tx_free(d);
 	}
 
 	int pi_mkdir(char *path, int mode) {
@@ -104,7 +104,7 @@ typedef struct {
 		if (!dir) {
 			return NULL;
 		}
-		pi_dir *d = malloc(sizeof(pi_dir));
+		pi_dir *d = tx_malloc(sizeof(pi_dir));
 		d->dir = dir;
 		return d;
 	}
@@ -122,7 +122,7 @@ typedef struct {
 
 	void pi_dir_close(pi_dir *d) {
 		closedir(d->dir);
-		free(d);
+		tx_free(d);
 	}
 
 	int pi_mkdir(char *path, int mode) {
@@ -221,7 +221,7 @@ void unpack(const char *archive_path, int list_only) {
 	error_if(archive_size == 0, "Could not open archive %s", archive_path);
 
 	// Read the archive index
-	int index_len = qop_read_index(&qop, malloc(qop.hashmap_size));
+	int index_len = qop_read_index(&qop, tx_malloc(qop.hashmap_size));
 	error_if(index_len == 0, "Could not read index from archive %s", archive_path);
 	
 	// Extract all files
@@ -245,7 +245,7 @@ void unpack(const char *archive_path, int list_only) {
 		}
 	}
 
-	free(qop.hashmap);
+	tx_free(qop.hashmap);
 	qop_close(&qop);
 }
 
@@ -371,7 +371,7 @@ void pack(const char *read_dir, char **sources, int sources_len, const char *arc
 	error_if(!dest, "Could not open file %s for writing", archive_path);
 
 	pack_state state = {
-		.files = malloc(sizeof(qop_file) * 1024),
+		.files = tx_malloc(sizeof(qop_file) * 1024),
 		.len = 0,
 		.capacity = 1024,
 		.size = 0
@@ -411,7 +411,7 @@ void pack(const char *read_dir, char **sources, int sources_len, const char *arc
 	write_32(total_size, dest);
 	write_32(QOP_MAGIC, dest);
 
-	free(state.files);
+	tx_free(state.files);
 	fclose(dest);
 
 	printf("files: %d, size: %d bytes\n", state.len, total_size);

@@ -10,8 +10,8 @@
 int rogue_main( int argc, char *argv[]);
 void rogue_input();
 
-#define DCOLS 80
-#define DROWS 48
+#define DCOLS 90 // 80
+#define DROWS 68 // 48
 
 static int wx = 0;
 static int wy = 0;
@@ -59,12 +59,14 @@ int clrscr(void) {
 }
 
 int gotoxy(int x, int y) {
+    if (x >= DCOLS) x = DCOLS - 1;
+    if (y >= DROWS) y = DROWS - 1;
 	wx = x;
 	wy = y;
 	return 0;
 }
 
-int itoa(int value, char *strptr, int radix)
+int Itoa(int value, char *strptr, int radix)
 {
     unsigned int bitmask = 32768;
     int ctr = 0;
@@ -107,9 +109,9 @@ int kbhit(void) { return inputIdx > 0; }
 int key_to_command(int k) { return k; }
 
 int putch(unsigned char chr) {
-	if (wx >= DCOLS || wy >= DROWS) {
-		return chr;
-	}
+    if (wx >= DCOLS || wy >= DROWS) {
+        return chr;
+    }
 	displayBuffer[wy][wx++] = chr;
 	return chr;
 }
@@ -226,6 +228,11 @@ void on_init() {
     };
     rogue_main(1, argv);
 }
+
+#ifdef PLATFORM_PLAYDATE
+int getuid() { return 0; }
+void chmod(char *charFile, int mod) {}
+#endif
 
 #ifndef PLATFORM_PLAYDATE
 int impact_main(int argc, char *argv[]);

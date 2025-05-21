@@ -895,7 +895,7 @@ void you_attack(int monster_attacked, bool unarmed_attacks) {
 #if DEBUG_DIAGNOSTICS
     strcat(info, " for ");
     /* note: doesn't take account of special weapons etc */
-    itoa(damage_done, st_prn, 10);
+    Itoa(damage_done, st_prn, 10);
     strcat(info, st_prn);
 #endif
     if (damage_done < HIT_WEAK)
@@ -1608,7 +1608,7 @@ mons_dies:
 
 #if DEBUG_DIAGNOSTICS
           strcat(info, " for ");
-          itoa(damage_done, st_prn, 10);
+          Itoa(damage_done, st_prn, 10);
           strcat(info, st_prn);
 #endif
 
@@ -1940,7 +1940,7 @@ void monster_attack(int monster_attacking) {
 #if DEBUG_DIAGNOSTICS
       strcat(info, " for ");
       // note: doesn't take account of special weapons etc
-      itoa(damage_taken, st_prn, 10);
+      Itoa(damage_taken, st_prn, 10);
       strcat(info, st_prn);
 #endif
 
@@ -2802,7 +2802,7 @@ bool monsters_fight(int monster_attacking, int monster_attacked) {
 #if DEBUG_DIAGNOSTICS
         strcat(info, " for ");
         // note: doesn't take account of special weapons etc
-        itoa(damage_taken, st_prn, 10);
+        Itoa(damage_taken, st_prn, 10);
         strcat(info, st_prn);
 #endif
         strcat(info, "."); // but doesn't do any you.damage.");

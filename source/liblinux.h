@@ -15,7 +15,7 @@ char getche(void);
 int clrscr(void);
 int cprintf(const char *format, ...);
 int gotoxy(int x, int y);
-int itoa(int value, char *strptr, int radix);
+int Itoa(int value, char *strptr, int radix);
 int kbhit(void);
 int key_to_command(int);
 int putch(unsigned char chr);

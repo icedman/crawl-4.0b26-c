@@ -34,6 +34,9 @@ static void update(void) {
 
 static void draw(void) {
   render_clear(0);
+
+  if (!g.font) return;
+  
   if (!cb.on_draw) {
     font_draw(g.font, vec2(200, 120), "callbacks not set", FONT_ALIGN_CENTER);
     return;
@@ -88,4 +91,7 @@ void main_init(void) {
   engine_set_scene(&scene_game);
 }
 
-void main_cleanup(void) {}
+void main_cleanup(void) {
+  printf("cleanup\n");
+  images_free();
+}

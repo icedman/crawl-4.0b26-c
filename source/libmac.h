@@ -37,7 +37,7 @@ const int _NOCURSOR = 0;
 // non-ANSI functions
 int stricmp(const char *lhs, const char *rhs);
 char *strlwr(char *str);
-void itoa(int n, char *buffer, int radix);
+void Itoa(int n, char *buffer, int radix);
 
 #if !OSX
 inline int random() { return rand(); }

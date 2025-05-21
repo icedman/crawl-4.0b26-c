@@ -9,11 +9,18 @@ extern PlaydateAPI *playdate;
 void dump_json_node(json_node *node, int level);
 #endif
 
+#define MAX_FONTS 4
+int font_index = 0;
+font_t fonts[MAX_FONTS];
+
 static int font_draw_line(font_t *font, vec2_t pos, char *c,
                           font_align_t align);
 
 font_t *font(char *path, char *definition_path) {
-  font_t *font = malloc(sizeof(font_t));
+  if (font_index == MAX_FONTS) {
+    font_index = 0;
+  }
+  font_t *font = &fonts[font_index++];
   font->image = image(path);
   font->letter_spacing = 0;
   font->color = rgba_white();
@@ -35,7 +42,7 @@ font_t *font(char *path, char *definition_path) {
            "Font metrics has incorrect length (expected %d have %d)",
            expected_chars, metrics->len / 7);
 
-  font->glyphs = malloc(expected_chars * sizeof(font_glyph_t));
+  font->glyphs = tx_malloc(expected_chars * sizeof(font_glyph_t));
   for (int i = 0, a = 0; i < expected_chars; i++, a += 7) {
 
     vec2_t pos = vec2(json_number(json_value_at(metrics, (a + 0))),

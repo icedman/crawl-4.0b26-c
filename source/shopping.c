@@ -132,7 +132,7 @@ print_stock:
       gp_value = 1;
 
     gotoxy(60, i);
-    // cdl - itoa(gp_value, st_pass, 10);
+    // cdl - Itoa(gp_value, st_pass, 10);
     snprintf(st_pass, sizeof(st_pass), "%5d", gp_value);
     cprintf(st_pass);
     cprintf(" gold");
