@@ -30,7 +30,8 @@ bool forget_spell(void);
  * called from: fight - it_use2 - it_use3 - items - religion - spells -
  *              spells2 - spells4
  * *********************************************************************** */
-bool lose_stat(unsigned char which_stat, unsigned char stat_loss, bool force /* = false */);
+bool lose_stat(unsigned char which_stat, unsigned char stat_loss,
+               bool force /* = false */);
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************

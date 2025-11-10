@@ -70,7 +70,7 @@ static void cprintf_aux(const char *s) {
 
 void cprintf(const char *format, ...) {
   va_list argp;
-  char buffer[4096]; // one could hope it's enough
+  // char buffer[4096]; // one could hope it's enough
 
   va_start(argp, format);
 

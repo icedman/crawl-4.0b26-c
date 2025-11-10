@@ -26,7 +26,8 @@ bool is_dumpable_artifact(const struct item_def item, char verbose);
 /* ***********************************************************************
  * called from: chardump - describe
  * *********************************************************************** */
-const char *get_item_description(const struct item_def item, char verbose, bool dump /* = false */);
+const char *get_item_description(const struct item_def item, char verbose,
+                                 bool dump /* = false */);
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************

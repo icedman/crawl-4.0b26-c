@@ -22,6 +22,8 @@ static int displayBuffer[DROWS][DCOLS];
 static int inputBuffer[MAX_INPUT_CHARS] = { 0 };
 static int inputIdx = 0;
 
+static char buffer[2048];
+
 int character_set = 1;
 
 int getstr(char *) {
@@ -118,7 +120,7 @@ int putch(unsigned char chr) {
 
 int cprintf(const char *format,...) {
         int i;
-    char buffer[2048];          // One full screen if no control seq...
+    // char buffer[2048];          // One full screen if no control seq...
 
     va_list argp;
 

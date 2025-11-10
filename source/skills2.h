@@ -27,8 +27,10 @@ const char *skill_name(unsigned char which_skill);
 /* ***********************************************************************
  * called from: describe
  * *********************************************************************** */
-const char *skill_title(unsigned char best_skill, unsigned char skill_lev, int species /* = -1*/, int str /* = -1*/, int dex /* = -1*/, int god /* = -1*/);
-                        // these used for ghosts and hiscores:
+const char *skill_title(unsigned char best_skill, unsigned char skill_lev,
+                        int species /* = -1*/, int str /* = -1*/,
+                        int dex /* = -1*/, int god /* = -1*/);
+// these used for ghosts and hiscores:
 
 // last_updated Sept 20 -- bwr
 /* ***********************************************************************

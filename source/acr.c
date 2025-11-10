@@ -271,7 +271,7 @@ int rogue_main(int argc, char *argv[]) {
 
   bool game_start = initialise();
 
-  log("game_start %d\n", game_start);
+  //log("game_start %d\n", game_start);
   
   if (game_start || Options.always_greet) {
     snprintf(info, INFO_SIZE, "Welcome, %s the %s %s.", you.your_name,
@@ -2592,10 +2592,10 @@ static bool initialise(void) {
   bool newc = new_game();
   ret = newc; // newc will be mangled later so we'll take a copy --bwr
 
-  log("new_game %d", newc);
+  //log("new_game %d", newc);
 
   if (!newc) {
-    log("restore?");
+    //log("restore?");
     return false;
     // restore_game();
   }
@@ -2613,14 +2613,14 @@ static bool initialise(void) {
   you.wizard = true;
 #endif
 
-  log("init properties");
+  //log("init properties");
 
   init_properties();
   
-  log("burden change");
+  //log("burden change");
   burden_change();
 
-  log("make hungry");
+  //log("make hungry");
   make_hungry(0, true);
 
   you.redraw_strength = 1;
@@ -2635,10 +2635,10 @@ static bool initialise(void) {
   you.start_time = time(NULL); // start timer on session
 
 
-  log("draw_border");
+  //log("draw_border");
   draw_border();
 
-  log("new_level");
+  //log("new_level");
   new_level();
 
   // set vision radius to player's current vision

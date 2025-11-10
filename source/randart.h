@@ -61,21 +61,24 @@ char does_unrandart_exist(int whun);
 /* ***********************************************************************
  * called from: dungeon
  * *********************************************************************** */
-int find_okay_unrandart(unsigned char aclass, unsigned char atype /* = OBJ_RANDOM */);
+int find_okay_unrandart(unsigned char aclass,
+                        unsigned char atype /* = OBJ_RANDOM */);
 
 /* ***********************************************************************
  * called from: describe - fight - it_use2 - item_use - player
  * *********************************************************************** */
 // void randart_wpn_properties( const struct item_def item,
 //                              FixedVector< char, RA_PROPERTIES > &proprt );
-void randart_wpn_properties(const struct item_def item, char proprt[RA_PROPERTIES]);
+void randart_wpn_properties(const struct item_def item,
+                            char proprt[RA_PROPERTIES]);
 
 int randart_wpn_property(const struct item_def item, char prop);
 
 /* ***********************************************************************
  * called from: dungeon
  * *********************************************************************** */
-bool make_item_fixed_artefact(struct item_def item, bool in_abyss, int which /* = 0 */);
+bool make_item_fixed_artefact(struct item_def item, bool in_abyss,
+                              int which /* = 0 */);
 
 bool make_item_randart(struct item_def item);
 bool make_item_unrandart(struct item_def item, int unrand_index);
@@ -88,7 +91,8 @@ void set_unrandart_exist(int whun, char is_exist);
 /* ***********************************************************************
  * called from: itemname
  * *********************************************************************** */
-void standard_name_armour(const struct item_def item, char glorg[ITEMNAME_SIZE]);
+void standard_name_armour(const struct item_def item,
+                          char glorg[ITEMNAME_SIZE]);
 
 /* ***********************************************************************
  * called from: itemname

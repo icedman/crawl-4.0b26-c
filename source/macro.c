@@ -56,6 +56,8 @@ static macromap Macros;
 
 static keybuf Buffer;
 
+static char buf[4096];
+
 /*
  * Returns the name of the file that contains macros.
  */
@@ -439,7 +441,7 @@ void macro_add_query(void) {
   // keyseq act = getch_mul();
 
   keyseq act;
-  char buff[4096];
+  // char buff[4096];
 
   get_input_line(buff, sizeof(buff));
 

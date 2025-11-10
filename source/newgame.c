@@ -281,7 +281,7 @@ bool new_game(void) {
   openingScreen();
   enterPlayerName(true);
 
-  log("enterPlayerName %s\n", you.your_name);
+  //log("enterPlayerName %s\n", you.your_name);
 
   if (you.your_name[0] != '\0') {
     if (check_saved_game()) {
@@ -310,7 +310,7 @@ bool new_game(void) {
   strcpy(you.class_name, get_class_name(you.char_class));
 
   printf("%s\n", you.class_name);
-  log("className %s\n", you.class_name);
+  //log("className %s\n", you.class_name);
 
   // new: pick name _after_ race and class choices
   if (you.your_name[0] == '\0') {

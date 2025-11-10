@@ -819,7 +819,7 @@ bool dump_char(const char fname[30], bool show_prices) // $$$ a try block?
   if (strcmp(fname, "morgue.txt") != 0)
     strncat(file_name, ".txt", kPathLen);
 
-  FILE *handle = fopen(file_name, "wb");
+  FILE *handle = NULL; //fopen(file_name, "wb");
 
 #if DEBUG_DIAGNOSTICS
   strcpy(info, "File name: ");

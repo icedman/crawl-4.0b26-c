@@ -337,6 +337,8 @@ void read_init_file(void) {
 
   you.your_name[0] = '\0';
 
+  return;
+
   if (SysEnv.crawl_rc) {
     f = fopen(SysEnv.crawl_rc, "r");
   } else if (SysEnv.crawl_dir) {

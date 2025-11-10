@@ -55,7 +55,8 @@ bool give_cosmetic_mutation(void);
 /* ***********************************************************************
  * called from: items - spells
  * *********************************************************************** */
-bool give_bad_mutation(bool forceMutation /* = false */, bool failMsg /* = true */);
+bool give_bad_mutation(bool forceMutation /* = false */,
+                       bool failMsg /* = true */);
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************

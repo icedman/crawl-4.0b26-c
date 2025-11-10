@@ -18,9 +18,9 @@
 #include "platform.h"
 #endif
 
-#include <time.h>
 #include <stdbool.h>
 #include <string.h>
+#include <time.h>
 
 #include "FixAry.h"
 #include "defines.h"
@@ -45,9 +45,9 @@
 
 #define APPEND_DESCRIPTION(str)                                                \
   do {                                                                         \
-    size_t _slen = strlen(((char*)str));                                                \
+    size_t _slen = strlen(((char *)str));                                      \
     if ((describe_len) + _slen < MAX_DESCRIBE_TEXT_LEN) {                      \
-      memcpy((describe_text) + (describe_len), ((char*)str), _slen);                  \
+      memcpy((describe_text) + (describe_len), ((char *)str), _slen);          \
       (describe_len) += _slen;                                                 \
       (describe_text)[(describe_len)] = '\0';                                  \
     }                                                                          \
@@ -94,7 +94,7 @@ struct coord_def {
   // coord_def( int x_in = 0, int y_in = 0 ) : x(x_in), y(y_in) {};
 };
 
-#define make_coord_def (x_in, y_in) { x_in, y_in };
+#define make_coord_def (x_in, y_in){x_in, y_in};
 
 struct dice_def {
   int num;
@@ -102,7 +102,11 @@ struct dice_def {
   // dice_def(n, s) : num(n), size(s) {};
 };
 
-#define make_dice_def(d, n, s) { d.num = n; d.size = s; }
+#define make_dice_def(d, n, s)                                                 \
+  {                                                                            \
+    d.num = n;                                                                 \
+    d.size = s;                                                                \
+  }
 
 // output from direction() function:
 struct dist {

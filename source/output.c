@@ -86,7 +86,7 @@ void print_stats(void) {
     you.redraw_hit_points = 0;
   }
 
-  printf("redraw_magic_points");
+  // printf("redraw_magic_points\n");
 
   if (you.redraw_magic_points) {
     gotoxy(47, 4);
@@ -102,8 +102,8 @@ void print_stats(void) {
     you.redraw_magic_points = 0;
   }
 
-  printf("redraw_strength %d", you.strength);
-  return;
+  // printf("redraw_strength %d\n", you.strength);
+  // return;
 
   if (you.redraw_strength) {
     if (you.strength < 0)
@@ -137,7 +137,7 @@ void print_stats(void) {
     burden_change();
   }
 
-  printf("redraw_intelligence");
+  // printf("redraw_intelligence\n");
 
   if (you.redraw_intelligence) {
     if (you.intel < 0)
@@ -167,7 +167,7 @@ void print_stats(void) {
       ouch(-9999, 0, KILLED_BY_STUPIDITY, 0);
   }
 
-  printf("redraw_dexterity");
+  // printf("redraw_dexterity\n");
 
   if (you.redraw_dexterity) {
     if (you.dex < 0)

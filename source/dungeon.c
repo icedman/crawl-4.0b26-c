@@ -169,7 +169,7 @@ void builder(int level_number, char level_type) {
   int i;    // generic loop variable
   int x, y; // generic map loop variables
 
-  log("cells init");
+  //log("cells init");
   cells_init();
 
   srandom(time(NULL));
@@ -185,7 +185,7 @@ void builder(int level_number, char level_type) {
   for (i = 0; i < MAX_ITEMS; i++)
     init_item(i);
 
-  log("init_item");
+  //log("init_item");
 
   // reset all monsters
   for (i = 0; i < MAX_MONSTERS; i++)
@@ -206,7 +206,7 @@ void builder(int level_number, char level_type) {
 
   int skip_build;
 
-  log("builder_by_type %d %d", level_number, level_type);
+  //log("builder_by_type %d %d", level_number, level_type);
 
   skip_build = builder_by_type(level_number, level_type);
   if (skip_build < 0)
@@ -263,11 +263,11 @@ void builder(int level_number, char level_type) {
       mon_wanted = 60;
   }
 
-  log("place_branch_entrances");
+  //log("place_branch_entrances");
 
   place_branch_entrances(level_number, level_type);
 
-  log("check_doors");
+  //log("check_doors");
 
   check_doors();
 
@@ -287,12 +287,12 @@ void builder(int level_number, char level_type) {
                DNGN_ROCK_WALL);
   replace_area(0, 0, GXM - 1, GYM - 1, DNGN_BUILDER_SPECIAL_FLOOR, DNGN_FLOOR);
 
-  log("builder_items");
+  //log("builder_items");
 
   // place items
   builder_items(level_number, level_type, items_wanted);
 
-  log("builder_monsters");
+  //log("builder_monsters");
 
   // place monsters
   builder_monsters(level_number, level_type, mon_wanted);
@@ -393,14 +393,14 @@ void builder(int level_number, char level_type) {
     }
   }
 
-  log("link items");
+  //log("link items");
 
   link_items();
 
   if (!player_in_branch(BRANCH_COCYTUS) && !player_in_branch(BRANCH_SWAMP))
     prepare_water(level_number);
 
-  log("end builder");
+  //log("end builder");
 } // end builder()
 
 // Returns item slot or NON_ITEM if it fails

@@ -282,7 +282,7 @@ void load(unsigned char stair_taken, int load_mode, bool was_a_labyrinth,
                 you.level_type != LEVEL_DUNGEON, false);
 
   printf("%s\n", cha_fil);
-  log("make_filename %s\n", cha_fil);
+  //log("make_filename %s\n", cha_fil);
 
   if (you.level_type == LEVEL_DUNGEON) {
     if (tmp_file_pairs[you.your_level][you.where_are_you] == false) {
@@ -311,7 +311,7 @@ void load(unsigned char stair_taken, int load_mode, bool was_a_labyrinth,
     ASSERT(env.cloud_no == 0);
   }
 
-  log("load_mode %d\n", load_mode);
+  //log("load_mode %d\n", load_mode);
 
   // This block is to grab followers and save the old level to disk.
   if (load_mode == LOAD_ENTER_LEVEL) {
@@ -416,7 +416,7 @@ void load(unsigned char stair_taken, int load_mode, bool was_a_labyrinth,
   FILE *levelFile = NULL;
   #endif
 
-  log("GENERATE");
+  //log("GENERATE");
 
   // GENERATE new level when the file can't be opened:
   if (levelFile == NULL) {
@@ -426,7 +426,7 @@ void load(unsigned char stair_taken, int load_mode, bool was_a_labyrinth,
     for (imn = 0; imn < NUM_GHOST_VALUES; ++imn)
       ghost.values[imn] = 0;
 
-    log("builder begin");
+    //log("builder begin");
 
     builder(you.your_level, you.level_type);
 
@@ -435,14 +435,14 @@ void load(unsigned char stair_taken, int load_mode, bool was_a_labyrinth,
     if (you.level_type == LEVEL_PANDEMONIUM)
       generate_random_demon();
 
-    log("load_ghost");
+    //log("load_ghost");
     if (you.your_level > 1 && one_chance_in(3))
       load_ghost();
 
   } else {
     // BEGIN -- must load the old level : pre-load tasks
 
-    log("old level?");
+    //log("old level?");
     return;
 
     // LOAD various tags
@@ -471,7 +471,7 @@ void load(unsigned char stair_taken, int load_mode, bool was_a_labyrinth,
     redraw_all();
   }
 
-  log("close all gates");
+  //log("close all gates");
 
   // closes all the gates if you're on the way out
   for (i = 0; i < GXM; i++) {
@@ -492,7 +492,7 @@ void load(unsigned char stair_taken, int load_mode, bool was_a_labyrinth,
     }
   }
 
-  log("look for stairs to place player");
+  //log("look for stairs to place player");
 
   // This next block is for cases where we want to look for a stairs
   // to place the player.
@@ -618,7 +618,7 @@ void load(unsigned char stair_taken, int load_mode, bool was_a_labyrinth,
     you.y_pos = 35;
   }
 
-  log("monster_teleport");
+  //log("monster_teleport");
 
   // This should fix the "monster occuring under the player" bug?
   if (mgrd[you.x_pos][you.y_pos] != NON_MONSTER)
@@ -630,7 +630,7 @@ void load(unsigned char stair_taken, int load_mode, bool was_a_labyrinth,
   following = 0;
   fmenv = -1;
 
-  log("move followers");
+  //log("move followers");
 
   // actually "move" the followers if applicable
   if ((you.level_type == LEVEL_DUNGEON ||
@@ -764,7 +764,7 @@ out_of_foll:
     if (env.elapsed_time != 0.0)
       update_level(you.elapsed_time - env.elapsed_time);
 
-    log("update_level");
+    //log("update_level");
     return;
 
     // Centaurs have difficulty with stairs
@@ -783,19 +783,19 @@ out_of_foll:
 
     if (val > 0) {
       you.time_taken = val;
-      log("handle_monsters");
+      //log("handle_monsters");
       return;
       handle_monsters();
     }
   }
 
-  log("save_level");
+  //log("save_level");
 
   // Save the created/updated level out to disk:
   save_level(you.your_level, (you.level_type != LEVEL_DUNGEON),
              you.where_are_you);
 
-  log("end load");
+  //log("end load");
 } // end load()
 
 void save_level(int level_saved, bool was_a_labyrinth, char where_were_you) {
@@ -847,6 +847,8 @@ void save_level(int level_saved, bool was_a_labyrinth, char where_were_you) {
 } // end save_level()
 
 void save_game(bool leave_game) {
+  return;
+  
   char charFile[kFileNameSize];
 
 #ifdef SAVE_PACKAGE_CMD
@@ -1023,6 +1025,8 @@ static void load_ghost(void) {
 }
 
 void restore_game(void) {
+  return;
+  
   char char_f[kFileNameSize];
 
 #ifdef SAVE_DIR_PATH
@@ -1257,6 +1261,8 @@ static void restore_ghost_version(FILE *ghostFile, char majorVersion,
 }
 
 void save_ghost(bool force) {
+  return;
+  
   char cha_fil[kFileNameSize];
   const int wpn = you.equip[EQ_WEAPON];
 

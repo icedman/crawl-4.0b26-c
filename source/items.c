@@ -1556,7 +1556,7 @@ void update_level(double elapsedTime) {
   mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
-  log("update corpses");
+  //log("update corpses");
   return;
   
   update_corpses(elapsedTime);

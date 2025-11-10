@@ -37,7 +37,8 @@ void explosion(struct bolt pbolt, bool hole_in_the_middle /* = false */);
 /* ***********************************************************************
  * called from: effects - spells2 - spells4
  * *********************************************************************** */
-int mons_adjust_flavoured(struct monsters *monster, struct bolt pbolt, int hurted, bool doFlavouredEffects /* = true */);
+int mons_adjust_flavoured(struct monsters *monster, struct bolt pbolt,
+                          int hurted, bool doFlavouredEffects /* = true */);
 
 /* ***********************************************************************
  * called from: ability - item_use - spell
@@ -53,7 +54,8 @@ int mons_ench_f2(struct monsters *monster, struct bolt pbolt);
 /* ***********************************************************************
  * called from: fight - monstuff - spells2
  * *********************************************************************** */
-void poison_monster(struct monsters *monster, bool fromPlayer, int levels /* = 1 */, bool force /* = false */);
+void poison_monster(struct monsters *monster, bool fromPlayer,
+                    int levels /* = 1 */, bool force /* = false */);
 
 /* ***********************************************************************
  * called from: fight - monstuff - spells - spells1 - spells2

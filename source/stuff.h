@@ -112,7 +112,8 @@ void canned_msg(unsigned char which_message);
  * called from: ability - acr - command - it_use3 - item_use - items -
  *              misc - ouch - religion - spl-book - spells4
  * *********************************************************************** */
-bool yesno(const char *str, bool safe /* = true */, bool clear_after /* = true */);
+bool yesno(const char *str, bool safe /* = true */,
+           bool clear_after /* = true */);
 
 // last updated 21may2000 {dlb}
 /* ***********************************************************************
