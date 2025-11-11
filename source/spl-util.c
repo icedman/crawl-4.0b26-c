@@ -417,7 +417,8 @@ int apply_random_around_square(int (*func)(int, int, int, int), int targ_x,
 
 // apply func to one square of player's choice beside the player
 int apply_one_neighbouring_square(int (*func)(int, int, int, int), int power) {
-  struct dist bmove; bmove.self = &bmove;
+  struct dist bmove;
+  bmove.self = &bmove;
 
   mpr("Which direction? [ESC to cancel]", MSGCH_PROMPT, 0);
   direction(bmove, DIR_DIR, TARG_ENEMY);

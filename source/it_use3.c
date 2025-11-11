@@ -232,7 +232,8 @@ void special_wielded(void) {
 } // end special_wielded()
 
 static void reaching_weapon_attack(void) {
-  struct dist beam; beam.self = &beam;
+  struct dist beam;
+  beam.self = &beam;
   int x_distance, y_distance;
   int x_middle, y_middle;
   int skill;
@@ -593,7 +594,8 @@ bool evoke_wielded(void) {
     case MISC_PORTABLE_ALTAR_OF_NEMELEX:
       if (player_in_branch(BRANCH_ECUMENICAL_TEMPLE)) {
         mpr("Don't you think this level already has more than "
-            "enough altars?", 0, 0);
+            "enough altars?",
+            0, 0);
       } else if (grd[you.x_pos][you.y_pos] != DNGN_FLOOR)
         mpr("You need a clear area to place this item.", 0, 0);
       else {
@@ -636,7 +638,8 @@ static bool efreet_flask(void) {
     mpr("...and a huge efreet comes out.", 0, 0);
 
     mpr((behaviour == BEH_FRIENDLY) ? "\"Thank you for releasing me!\""
-                                    : "It howls insanely!", MSGCH_PLAIN, 0);
+                                    : "It howls insanely!",
+        MSGCH_PLAIN, 0);
   } else
     canned_msg(MSG_NOTHING_HAPPENS);
 
@@ -716,8 +719,8 @@ static bool disc_of_storms(void) {
 void tome_of_power(char sc_read_2) {
   int temp_rand = 0; // probability determination {dlb}
 
-  int powc =
-      5 + you.skills[SK_EVOCATIONS] + roll_dice_num_size(5, you.skills[SK_EVOCATIONS]);
+  int powc = 5 + you.skills[SK_EVOCATIONS] +
+             roll_dice_num_size(5, you.skills[SK_EVOCATIONS]);
 
   int spell_casted = 0;
   struct bolt beam;

@@ -42,11 +42,13 @@ void quit_game(void) {
 } // end quit_game()
 
 void version(void) {
-  mpr("This is Dungeon Crawl " VERSION " (Last build " BUILD_DATE ").", MSGCH_PLAIN, 0);
+  mpr("This is Dungeon Crawl " VERSION " (Last build " BUILD_DATE ").",
+      MSGCH_PLAIN, 0);
 } // end version()
 
 void adjust(void) {
-  mpr("Adjust (i, MSGCH_PLAIN, 0)tems, (s)pells, or (a)bilities?", MSGCH_PROMPT, 0);
+  mpr("Adjust (i, MSGCH_PLAIN, 0)tems, (s)pells, or (a)bilities?", MSGCH_PROMPT,
+      0);
 
   unsigned char keyin = tolower(get_ch());
 
@@ -71,7 +73,8 @@ static void adjust_item(void) {
     return;
   }
 
-  from_slot = prompt_invent_item("Adjust which item?", -1, true, true, true, '\0', NULL);
+  from_slot = prompt_invent_item("Adjust which item?", -1, true, true, true,
+                                 '\0', NULL);
   if (from_slot == PROMPT_ABORT) {
     canned_msg(MSG_OK);
     return;
@@ -80,7 +83,8 @@ static void adjust_item(void) {
   in_name(from_slot, DESC_INVENTORY_EQUIP, str_pass, false);
   mpr(str_pass, 0, 0);
 
-  to_slot = prompt_invent_item("Adjust to which letter?", -1, false, false, true, '\0', NULL);
+  to_slot = prompt_invent_item("Adjust to which letter?", -1, false, false,
+                               true, '\0', NULL);
   if (to_slot == PROMPT_ABORT) {
     canned_msg(MSG_OK);
     return;
@@ -370,7 +374,7 @@ void list_armour(void) {
     strcat(info, " : ");
 
     if (armour_id != -1) {
-      char str_pass[ITEMNAME_SIZE];
+      static char str_pass[ITEMNAME_SIZE];
       in_name(armour_id, DESC_INVENTORY, str_pass, false);
       strcat(info, str_pass);
     } else {
@@ -393,7 +397,7 @@ void list_jewellery(void) {
     strcat(info, " : ");
 
     if (jewellery_id != -1) {
-      char str_pass[ITEMNAME_SIZE];
+      static char str_pass[ITEMNAME_SIZE];
       in_name(jewellery_id, DESC_INVENTORY, str_pass, false);
       strcat(info, str_pass);
     } else {
@@ -414,7 +418,7 @@ void list_weapons(void) {
   strcpy(info, "Current   : ");
 
   if (weapon_id != -1) {
-    char str_pass[ITEMNAME_SIZE];
+    static char str_pass[ITEMNAME_SIZE];
     in_name(weapon_id, DESC_INVENTORY_EQUIP, str_pass, false);
     strcat(info, str_pass);
   } else {
@@ -436,7 +440,7 @@ void list_weapons(void) {
     strcpy(info, (i == 0) ? "Primary   : " : "Secondary : ");
 
     if (is_valid_item(you.inv[i])) {
-      char str_pass[ITEMNAME_SIZE];
+      static char str_pass[ITEMNAME_SIZE];
       in_name(i, DESC_INVENTORY_EQUIP, str_pass, false);
       strcat(info, str_pass);
     } else
@@ -453,7 +457,7 @@ void list_weapons(void) {
   if (item == ENDOFPACK)
     strcat(info, "    nothing");
   else {
-    char str_pass[ITEMNAME_SIZE];
+    static char str_pass[ITEMNAME_SIZE];
     in_name(item, DESC_INVENTORY_EQUIP, str_pass, false);
     strcat(info, str_pass);
   }

@@ -1342,7 +1342,8 @@ static char *describe_armour(const struct item_def item, char verbose) {
       case ARM_LARGE_SHIELD:
         APPEND_DESCRIPTION("Like a normal shield, only larger. ");
         if (you.species == SP_TROLL || you.species == SP_OGRE ||
-            you.species == SP_OGRE_MAGE || player_genus(GENPC_DRACONIAN, SP_UNKNOWN)) {
+            you.species == SP_OGRE_MAGE ||
+            player_genus(GENPC_DRACONIAN, SP_UNKNOWN)) {
           APPEND_DESCRIPTION("It looks like it would fit you well. ");
         } else {
           APPEND_DESCRIPTION("It is very cumbersome to wear, and "
@@ -5661,26 +5662,26 @@ void describe_monsters(int class_described, unsigned char which_mons) {
       break;
     }
 
-    snprintf(
-        tmp_buff, sizeof(tmp_buff), "The apparition of %s the %s, a%s %s %s.$",
-        ghost.name,
+    snprintf(tmp_buff, sizeof(tmp_buff),
+             "The apparition of %s the %s, a%s %s %s.$", ghost.name,
 
-        skill_title(ghost.values[GVAL_BEST_SKILL],
-                    ghost.values[GVAL_SKILL_LEVEL], ghost.values[GVAL_SPECIES],
-                    str, dex, GOD_NO_GOD),
+             skill_title(ghost.values[GVAL_BEST_SKILL],
+                         ghost.values[GVAL_SKILL_LEVEL],
+                         ghost.values[GVAL_SPECIES], str, dex, GOD_NO_GOD),
 
-        (ghost.values[GVAL_EXP_LEVEL] < 4)    ? " weakling"
-        : (ghost.values[GVAL_EXP_LEVEL] < 7)  ? "n average"
-        : (ghost.values[GVAL_EXP_LEVEL] < 11) ? "n experienced"
-        : (ghost.values[GVAL_EXP_LEVEL] < 16) ? " powerful"
-        : (ghost.values[GVAL_EXP_LEVEL] < 22) ? " mighty"
-        : (ghost.values[GVAL_EXP_LEVEL] < 26) ? " great"
-        : (ghost.values[GVAL_EXP_LEVEL] < 27) ? "n awesomely powerful"
-                                              : " legendary",
+             (ghost.values[GVAL_EXP_LEVEL] < 4)    ? " weakling"
+             : (ghost.values[GVAL_EXP_LEVEL] < 7)  ? "n average"
+             : (ghost.values[GVAL_EXP_LEVEL] < 11) ? "n experienced"
+             : (ghost.values[GVAL_EXP_LEVEL] < 16) ? " powerful"
+             : (ghost.values[GVAL_EXP_LEVEL] < 22) ? " mighty"
+             : (ghost.values[GVAL_EXP_LEVEL] < 26) ? " great"
+             : (ghost.values[GVAL_EXP_LEVEL] < 27) ? "n awesomely powerful"
+                                                   : " legendary",
 
-        species_name(ghost.values[GVAL_SPECIES], ghost.values[GVAL_EXP_LEVEL], false, false, true),
+             species_name(ghost.values[GVAL_SPECIES],
+                          ghost.values[GVAL_EXP_LEVEL], false, false, true),
 
-        get_class_name(ghost.values[GVAL_CLASS]));
+             get_class_name(ghost.values[GVAL_CLASS]));
 
     APPEND_DESCRIPTION(tmp_buff);
   } break;
@@ -5976,7 +5977,7 @@ void describe_monsters(int class_described, unsigned char which_mons) {
         has_item = true;
       }
 
-      char buff[ITEMNAME_SIZE];
+      static char buff[ITEMNAME_SIZE];
 
       struct item_def item = mitm[menv[which_mons].inv[i]];
       item.self = NULL;

@@ -53,11 +53,11 @@ static void dur_colour(int colour, bool running_out) {
     }
   }
 }
-
+#include <stdio.h>
 void print_stats(void) {
   textcolor(LIGHTGREY);
 
-  if (you.redraw_hit_points) {
+  if (you.redraw_hit_points || 1) {
     const int max_max_hp = you.hp_max + player_rotted();
     const int hp_warn = MAXIMUM(25, Options.hp_warning);
     const int hp_attent = MAXIMUM(10, Options.hp_attention);

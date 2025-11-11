@@ -809,6 +809,7 @@ void end_game(struct scorefile_entry se) {
     }
   }
 
+#if 0
   // temp level, if any
   make_filename(info, you.your_name, 0, 0, true, false);
   unlink(info);
@@ -833,10 +834,12 @@ void end_game(struct scorefile_entry se) {
   strcat(del_file, ".sav");
   unlink(del_file);
 
+#endif
+
   // death message
   if (dead) {
-    mpr("You die...", 0, 0);    // insert player name here? {dlb}
-    viewwindow(1, false); // don't do this for leaving/winning characters
+    mpr("You die...", 0, 0); // insert player name here? {dlb}
+    viewwindow(1, false);    // don't do this for leaving/winning characters
   }
   more();
 
@@ -845,7 +848,8 @@ void end_game(struct scorefile_entry se) {
 
   for (i = 0; i < ENDOFPACK; i++) {
     if (you.inv[i].base_type != 0) {
-      set_ident_type(you.inv[i].base_type, you.inv[i].sub_type, ID_KNOWN_TYPE, false);
+      set_ident_type(you.inv[i].base_type, you.inv[i].sub_type, ID_KNOWN_TYPE,
+                     false);
     }
   }
 

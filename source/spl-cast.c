@@ -619,7 +619,8 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
   int dem_hor = 0;
   int dem_hor2 = 0;
   int total_skill = 0;
-  struct dist spd; spd.self = &spd;
+  struct dist spd;
+  spd.self = &spd;
   struct bolt beam;
 
   alert_nearby_monsters();
@@ -1500,7 +1501,8 @@ bool your_spells(int spc2, int powc, bool allow_fail) {
   case SPELL_ALTER_SELF:
     if (!enough_hp(you.hp_max / 2, true)) {
       mpr("Your body is in too poor a condition "
-          "for this spell to function.", 0, 0);
+          "for this spell to function.",
+          0, 0);
 
       return (false);
     }
@@ -2252,7 +2254,8 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
       switch (random2(4)) {
       case 0:
         mpr("You are caught in an extremely strong localised spatial "
-            "distortion!", 0, 0);
+            "distortion!",
+            0, 0);
         ouch(15 + random2avg(29, 2), 0, KILLED_BY_WILD_MAGIC, cause);
         break;
       case 1:
@@ -2454,7 +2457,8 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
         break;
       case 7:
         mpr("You seem to have forgotten something, but you can't remember what "
-            "it was!", 0, 0);
+            "it was!",
+            0, 0);
         break;
       case 8:
         canned_msg(MSG_NOTHING_HAPPENS);
@@ -2500,7 +2504,8 @@ bool miscast_effect(unsigned int sp_type, int mag_pow, int mag_fail,
       switch (random2(3)) {
       case 0:
         mpr(forget_spell() ? "You have forgotten a spell!"
-                           : "You get a splitting headache.", 0, 0);
+                           : "You get a splitting headache.",
+            0, 0);
         break;
       case 1:
         mpr("You feel completely lost.", 0, 0);

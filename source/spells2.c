@@ -391,7 +391,8 @@ void cast_twisted(int power, int corps_beh, int corps_hit) {
   if (mon == -1)
     mpr("The corpses collapse into a pulpy mess.", 0, 0);
   else {
-    mpr("The heap of corpses melds into an agglomeration of writhing flesh!", 0, 0);
+    mpr("The heap of corpses melds into an agglomeration of writhing flesh!", 0,
+        0);
     if (type_resurr == MONS_ABOMINATION_LARGE) {
       menv[mon].hit_dice = 8 + total_mass / ((colour == LIGHTRED) ? 500
                                              : (colour == RED)    ? 1000
@@ -827,7 +828,8 @@ int vampiric_drain(int pow) {
   int inflicted = 0;
   int mgr = 0;
   struct monsters *monster = 0; // NULL
-  struct dist vmove; vmove.self = &vmove;
+  struct dist vmove;
+  vmove.self = &vmove;
 
 dirc:
   mpr("Which direction?", MSGCH_PROMPT, 0);
@@ -900,7 +902,8 @@ dirc:
 char burn_freeze(int pow, char flavour) {
   int mgr = NON_MONSTER;
   struct monsters *monster = 0; // NULL {dlb}
-  struct dist bmove; bmove.self = &bmove;
+  struct dist bmove;
+  bmove.self = &bmove;
 
   if (pow > 25)
     pow = 25;
@@ -983,7 +986,8 @@ int summon_elemental(int pow, unsigned char restricted_type,
                      unsigned char unfriendly) {
   int type_summoned = MONS_PROGRAM_BUG; // error trapping {dlb}
   char summ_success = 0;
-  struct dist smove; smove.self = &smove;
+  struct dist smove;
+  smove.self = &smove;
 
   int dir_x;
   int dir_y;

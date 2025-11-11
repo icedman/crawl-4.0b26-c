@@ -145,7 +145,8 @@ bool potion_effect(char pot_eff, int pow) {
       mpr(info, 0, 0);
 
       poison_player(((pot_eff == POT_POISON, false) ? 1 + random2avg(5, 2)
-                                             : 3 + random2avg(13, 2)), false);
+                                                    : 3 + random2avg(13, 2)),
+                    false);
     }
     break;
 
@@ -174,7 +175,8 @@ bool potion_effect(char pot_eff, int pow) {
 
   case POT_INVISIBILITY:
     mpr((!you.invis) ? "You fade into invisibility!"
-                     : "You feel safely hidden away.", MSGCH_PLAIN, 0);
+                     : "You feel safely hidden away.",
+        MSGCH_PLAIN, 0);
 
     // now multiple invisiblity casts aren't as good -- bwr
     if (!you.invis)

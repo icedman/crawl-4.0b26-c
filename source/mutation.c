@@ -2134,13 +2134,15 @@ bool give_cosmetic_mutation() {
       how_much = 1;
     }
 
-    if (!(you.species == SP_NAGA || player_genus(GENPC_DRACONIAN, SP_UNKNOWN)) &&
+    if (!(you.species == SP_NAGA ||
+          player_genus(GENPC_DRACONIAN, SP_UNKNOWN)) &&
         one_chance_in(7)) {
       mutation = MUT_SPIT_POISON;
       how_much = 1;
     }
 
-    if (!(you.species == SP_NAGA || player_genus(GENPC_DRACONIAN, SP_UNKNOWN)) &&
+    if (!(you.species == SP_NAGA ||
+          player_genus(GENPC_DRACONIAN, SP_UNKNOWN)) &&
         one_chance_in(8)) {
       mutation = MUT_BREATHE_FLAMES;
       how_much = 1 + random2(3);

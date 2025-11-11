@@ -43,7 +43,8 @@
 #include "wpn-misc.h"
 
 void blink(void) {
-  struct dist beam; beam.self = &beam;
+  struct dist beam;
+  beam.self = &beam;
 
   // yes, there is a logic to this ordering {dlb}:
   if (scan_randarts(RAP_PREVENT_TELEPORTATION))
@@ -169,7 +170,8 @@ void fireball(int power) {
 
 void cast_fire_storm(int powc) {
   struct bolt beam;
-  struct dist targ; targ.self = &targ;
+  struct dist targ;
+  targ.self = &targ;
 
   mpr("Where?", 0, 0);
 
@@ -214,8 +216,8 @@ void identify(int power) {
     id_used += (coinflip() ? 1 : 2);
 
   do {
-    item_slot =
-        prompt_invent_item("Identify which item?", -1, true, false, false, '\0', NULL);
+    item_slot = prompt_invent_item("Identify which item?", -1, true, false,
+                                   false, '\0', NULL);
     if (item_slot == PROMPT_ABORT) {
       canned_msg(MSG_OK);
       return;
@@ -238,7 +240,8 @@ void identify(int power) {
 } // end identify()
 
 void conjure_flame(int pow) {
-  struct dist spelld; spelld.self = &spelld;
+  struct dist spelld;
+  spelld.self = &spelld;
 
   bool done_first_message = false;
 
@@ -281,7 +284,8 @@ void conjure_flame(int pow) {
 } // end cast_conjure_flame()
 
 void stinking_cloud(int pow) {
-  struct dist spelld; spelld.self = &spelld;
+  struct dist spelld;
+  spelld.self = &spelld;
   struct bolt beem;
 
   mpr(STD_DIRECTION_PROMPT, MSGCH_PROMPT, 0);
@@ -340,7 +344,8 @@ void big_cloud(char clouds, char cl_x, char cl_y, int pow, int size) {
 static char healing_spell(int healed) {
   int mgr = 0;
   struct monsters *monster = 0; // NULL {dlb}
-  struct dist bmove; bmove.self = &bmove;
+  struct dist bmove;
+  bmove.self = &bmove;
 
   mpr("Which direction?", MSGCH_PROMPT, 0);
   direction(bmove, DIR_DIR, TARG_FRIEND);

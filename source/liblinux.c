@@ -67,7 +67,7 @@ static struct ltchars game_term;
 #include <signal.h>
 #endif
 
-int rogue_main( int argc, char *argv[]);
+int rogue_main(int argc, char *argv[]);
 void rogue_input();
 
 // Its best if curses comes at the end (name conflicts with Solaris). -- bwr
@@ -685,11 +685,10 @@ int kbhit() {
 }
 
 int main(int argc, char *argv[]) {
-    rogue_main(argc, argv);
-    while(true) {
-      rogue_input();
-    }
+  rogue_main(argc, argv);
+  while (true) {
+    rogue_input();
+  }
 }
-
 
 #endif

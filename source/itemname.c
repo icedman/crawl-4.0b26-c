@@ -55,7 +55,9 @@ bool is_vowel(const char chr) {
 // Some convenient functions to hide the bit operations and create
 // an interface layer between the code and the data in case this
 // gets changed again. -- bwr
-bool item_cursed(const struct item_def item) { return (item.flags & ISFLAG_CURSED); }
+bool item_cursed(const struct item_def item) {
+  return (item.flags & ISFLAG_CURSED);
+}
 
 bool item_uncursed(const struct item_def item) {
   return !(item.flags & ISFLAG_CURSED);
@@ -85,9 +87,15 @@ bool item_not_ident(const struct item_def item, unsigned long flags) {
   return (!(item.flags & flags));
 }
 
-void do_curse_item(struct item_def item) { if (item.self) item.self->flags |= ISFLAG_CURSED; }
+void do_curse_item(struct item_def item) {
+  if (item.self)
+    item.self->flags |= ISFLAG_CURSED;
+}
 
-void do_uncurse_item(struct item_def item) { if (item.self) item.self->flags &= (~ISFLAG_CURSED); }
+void do_uncurse_item(struct item_def item) {
+  if (item.self)
+    item.self->flags &= (~ISFLAG_CURSED);
+}
 
 void set_ident_flags(struct item_def item, unsigned long flags) {
   item.flags |= flags;
@@ -333,14 +341,15 @@ void in_name(int inn, char des, char buff[ITEMNAME_SIZE], bool terse) {
 void quant_name(const struct item_def item, int quant, char des,
                 char buff[ITEMNAME_SIZE], bool terse) {
   // item_name now requires a "real" item, so we'll mangle a tmp
-  struct item_def tmp = item; tmp.self = &tmp;
+  struct item_def tmp = item;
+  tmp.self = &tmp;
   tmp.quantity = quant;
 
   item_name(tmp, des, buff, terse);
 } // end quant_name()
 
-char item_name(const struct item_def item, char descrip, char buff[ITEMNAME_SIZE],
-               bool terse) {
+char item_name(const struct item_def item, char descrip,
+               char buff[ITEMNAME_SIZE], bool terse) {
   const int item_clas = item.base_type;
   const int item_typ = item.sub_type;
   const int it_quant = item.quantity;

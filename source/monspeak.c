@@ -664,7 +664,8 @@ bool mons_speaks(struct monsters *monster) {
         break;
 
       case 8:
-        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL, 0);
+        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL,
+                               0);
 
         strcat(info, " becomes transparent for a moment.");
         msg_type = MSGCH_MONSTER_ENCHANT;
@@ -676,7 +677,8 @@ bool mons_speaks(struct monsters *monster) {
         break;
 
       case 10:
-        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL, 0);
+        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL,
+                               0);
 
         strcat(info, " glows brightly for a moment.");
         msg_type = MSGCH_MONSTER_ENCHANT;
@@ -797,7 +799,8 @@ bool mons_speaks(struct monsters *monster) {
         break;
 
       case 9:
-        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL, 0);
+        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL,
+                               0);
 
         strcat(info, "'s eyes starts to glow with a red light. ");
         msg_type = MSGCH_MONSTER_ENCHANT;
@@ -811,7 +814,8 @@ bool mons_speaks(struct monsters *monster) {
         break;
 
       case 12:
-        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL, 0);
+        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL,
+                               0);
 
         strcat(info, " is suddenly surrounded by pale blue light.");
         msg_type = MSGCH_MONSTER_ENCHANT;
@@ -822,7 +826,8 @@ bool mons_speaks(struct monsters *monster) {
         break;
 
       case 14:
-        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL, 0);
+        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL,
+                               0);
 
         strcat(info, " is suddenly surrounded by pale green light.");
         msg_type = MSGCH_MONSTER_ENCHANT;
@@ -1501,7 +1506,8 @@ bool mons_speaks(struct monsters *monster) {
         break;
 
       case 5:
-        simple_monster_message(monster, " casts a spell", MSGCH_MONSTER_SPELL, 0);
+        simple_monster_message(monster, " casts a spell", MSGCH_MONSTER_SPELL,
+                               0);
 
         strcat(info, "'s hands started to glow with soft light.");
         msg_type = MSGCH_MONSTER_ENCHANT;
@@ -1676,7 +1682,8 @@ bool mons_speaks(struct monsters *monster) {
         break;
 
       case 4:
-        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL, 0);
+        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL,
+                               0);
 
         strcat(info, " is surrounded with aura of power.");
         msg_type = MSGCH_MONSTER_ENCHANT;
@@ -1702,7 +1709,8 @@ bool mons_speaks(struct monsters *monster) {
         break;
 
       case 11:
-        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL, 0);
+        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL,
+                               0);
 
         strcat(info, " becomes transparent for a moment.");
         msg_type = MSGCH_MONSTER_ENCHANT;
@@ -1714,7 +1722,8 @@ bool mons_speaks(struct monsters *monster) {
         break;
 
       case 13:
-        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL, 0);
+        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL,
+                               0);
 
         strcat(info, "'s hands start to glow.");
         msg_type = MSGCH_MONSTER_ENCHANT;
@@ -2104,7 +2113,8 @@ bool mons_speaks(struct monsters *monster) {
       case 15:
         strcat(info, " casts a spell.");
         mpr(info, MSGCH_MONSTER_SPELL, 0);
-        mpr("Suddenly you are surrounded with pale green light.", MSGCH_WARN, 0);
+        mpr("Suddenly you are surrounded with pale green light.", MSGCH_WARN,
+            0);
         return (true);
 
       case 16:
@@ -2132,7 +2142,8 @@ bool mons_speaks(struct monsters *monster) {
         strcat(info, " says, \"You can never win.\"");
         break;
       case 23:
-        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL, 0);
+        simple_monster_message(monster, " casts a spell.", MSGCH_MONSTER_SPELL,
+                               0);
 
         strcat(info, " speeds up.");
         msg_type = MSGCH_MONSTER_ENCHANT;

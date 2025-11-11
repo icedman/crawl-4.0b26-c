@@ -671,7 +671,8 @@ static long calc_seed(const struct item_def item) {
 
 // void randart_wpn_properties( const struct item_def item,
 //                              FixedVector< char, RA_PROPERTIES > &proprt )
-void randart_wpn_properties(const struct item_def item, char proprt[RA_PROPERTIES])
+void randart_wpn_properties(const struct item_def item,
+                            char proprt[RA_PROPERTIES])
 
 {
   ASSERT(is_random_artefact(item));
@@ -1619,7 +1620,8 @@ bool make_item_fixed_artefact(struct item_def item, bool in_abyss, int which) {
   // shifted to "lost in abyss", and will only be found there. -- bwr
   set_unique_item_status(OBJ_WEAPONS, which, UNIQ_EXISTS);
 
-  if (item.self) *item.self = item;
+  if (item.self)
+    *item.self = item;
   return (true);
 }
 
@@ -1631,7 +1633,8 @@ bool make_item_randart(struct item_def item) {
 
   item.flags |= ISFLAG_RANDART;
   item.special = (random() & RANDART_SEED_MASK);
-  if (item.self) *item.self = item;
+  if (item.self)
+    *item.self = item;
   return (true);
 }
 
@@ -1650,8 +1653,9 @@ bool make_item_unrandart(struct item_def item, int unrand_index) {
     do_curse_item(item);
 
   set_unrandart_exist(unrand_index, 1);
-  
-  if (item.self) *item.self = item;
+
+  if (item.self)
+    *item.self = item;
   return (true);
 } // end make_item_unrandart()
 
@@ -1723,7 +1727,8 @@ void standard_name_weap(unsigned char item_typ, char glorg[ITEMNAME_SIZE]) {
                     : "unknown weapon");
 } // end standard_name_weap()
 
-void standard_name_armour(const struct item_def item, char glorg[ITEMNAME_SIZE]) {
+void standard_name_armour(const struct item_def item,
+                          char glorg[ITEMNAME_SIZE]) {
   short helm_type;
 
   glorg[0] = '\0';

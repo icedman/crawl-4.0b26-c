@@ -75,7 +75,8 @@ static void sticky_flame_monster(int mn, bool source, int hurt_final);
 static bool affectsWalls(struct bolt beam);
 static int affect(struct bolt beam, int x, int y);
 static bool isBouncy(struct bolt beam);
-static void beam_drop_object(struct bolt beam, struct item_def *item, int x, int y);
+static void beam_drop_object(struct bolt beam, struct item_def *item, int x,
+                             int y);
 static bool beam_term_on_target(struct bolt beam);
 static void beam_explodes(struct bolt beam, int x, int y);
 static int bounce(int *step1, int *step2, int w1, int w2, int *n1, int *n2,
@@ -112,10 +113,10 @@ void zapping(char ztype, int power, struct bolt pbolt) {
   // all of the following might be changed by zappy():
   pbolt.range = 8 + random2(5); // default for "0" beams (I think)
   pbolt.rangeMax = 0;
-  pbolt.hit = 0;                 // default for "0" beams (I think)
+  pbolt.hit = 0;                     // default for "0" beams (I think)
   make_dice_def(pbolt.damage, 1, 0); // default for "0" beams (I think)
-  pbolt.type = 0;                // default for "0" beams
-  pbolt.flavour = BEAM_MAGIC;    // default for "0" beams
+  pbolt.type = 0;                    // default for "0" beams
+  pbolt.flavour = BEAM_MAGIC;        // default for "0" beams
   pbolt.ench_power = power;
   pbolt.obviousEffect = false;
   pbolt.isBeam = false;             // default for all beams.
@@ -140,7 +141,7 @@ void zapping(char ztype, int power, struct bolt pbolt) {
 
 struct dice_def calc_dice(int num_dice, int max_damage) {
   struct dice_def ret;
-   make_dice_def(ret, num_dice, 0);
+  make_dice_def(ret, num_dice, 0);
 
   if (num_dice <= 1) {
     ret.num = 1;
@@ -422,7 +423,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     pbolt.colour = BLACK;
     pbolt.range = 8 + random2(5);
     make_dice_def(pbolt.damage, 1, 5); // dam: 5
-    pbolt.hit = 8 + power / 10;    // 25: 10
+    pbolt.hit = 8 + power / 10;        // 25: 10
     pbolt.type = SYM_SPACE;
     pbolt.flavour = BEAM_MMISSILE; // unresistable
     pbolt.obviousEffect = true;
@@ -433,7 +434,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     pbolt.colour = LIGHTMAGENTA;
     pbolt.range = random2(5) + 8;
     make_dice_def(pbolt.damage, 1, 3 + power / 5); // 25: 1d8
-    pbolt.hit = 1500;                          // hits always
+    pbolt.hit = 1500;                              // hits always
     pbolt.type = SYM_ZAP;
     pbolt.flavour = BEAM_MMISSILE; // unresistable
     pbolt.obviousEffect = true;
@@ -444,7 +445,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     pbolt.colour = GREEN;
     pbolt.range = 8 + random2(5);
     make_dice_def(pbolt.damage, 1, 3 + power / 5); // 25: 1d8
-    pbolt.hit = 8 + power / 5;                 // 25: 13
+    pbolt.hit = 8 + power / 5;                     // 25: 13
     pbolt.type = SYM_ZAP;
     pbolt.flavour = BEAM_POISON; // extra damage
 
@@ -454,9 +455,9 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
   case ZAP_ELECTRICITY: // cap 20
     strcpy(pbolt.beam_name, "zap");
     pbolt.colour = LIGHTCYAN;
-    pbolt.range = 6 + random2(8);                       // extended in beam
+    pbolt.range = 6 + random2(8);                           // extended in beam
     make_dice_def(pbolt.damage, 1, 3 + random2(power) / 2); // 25: 1d11
-    pbolt.hit = 8 + power / 7;                          // 25: 11
+    pbolt.hit = 8 + power / 7;                              // 25: 11
     pbolt.type = SYM_ZAP;
     pbolt.flavour = BEAM_ELECTRICITY; // beams & reflects
 
@@ -490,7 +491,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
       pbolt.range = 4;
 
     make_dice_def(pbolt.damage, 1, 8 + power / 4); // 25: 1d14
-    pbolt.hit = 7 + power / 6;                 // 25: 11
+    pbolt.hit = 7 + power / 6;                     // 25: 11
     pbolt.type = SYM_BOLT;
     pbolt.flavour = BEAM_FIRE;
 
@@ -510,7 +511,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     pbolt.colour = BROWN;
     pbolt.range = (random2(power) > random2(30)) ? 2 : 1;
     make_dice_def(pbolt.damage, 1, 8 + power / 4); // 25: 1d14
-    pbolt.hit = 8 + power / 5;                 // 25: 13
+    pbolt.hit = 8 + power / 5;                     // 25: 13
     pbolt.type = SYM_BOLT;
     pbolt.flavour = BEAM_FRAG; // extra AC resist
 
@@ -526,7 +527,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
       pbolt.range = 4;
 
     make_dice_def(pbolt.damage, 2, 4 + power / 3); // 25: 2d12
-    pbolt.hit = 13 + power / 10;               // 25: 15
+    pbolt.hit = 13 + power / 10;                   // 25: 15
     pbolt.type = SYM_BOLT;
     pbolt.flavour = BEAM_FRAG; // extra AC resist
 
@@ -556,7 +557,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     pbolt.colour = RED;
     pbolt.range = 8 + random2(5);
     make_dice_def(pbolt.damage, 2, 4 + power / 10); // 25: 2d6  50: 2d9
-    pbolt.hit = 8 + power / 10;                 // 25: 10   50: 13
+    pbolt.hit = 8 + power / 10;                     // 25: 10   50: 13
     pbolt.type = SYM_ZAP;
     pbolt.flavour = BEAM_FIRE;
 
@@ -568,7 +569,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     pbolt.colour = WHITE;
     pbolt.range = 8 + random2(5);
     make_dice_def(pbolt.damage, 2, 4 + power / 10); // 25: 2d6  50: 2d9
-    pbolt.hit = 8 + power / 10;                 // 50: 10   50: 13
+    pbolt.hit = 8 + power / 10;                     // 50: 10   50: 13
     pbolt.type = SYM_ZAP;
     pbolt.flavour = BEAM_COLD;
 
@@ -580,7 +581,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     pbolt.colour = LIGHTGREY;
     pbolt.range = 8 + random2(5);
     make_dice_def(pbolt.damage, 2, 4 + power / 8); // 25: 2d7  50: 2d10
-    pbolt.hit = 5 + power / 10;                // 25: 6    50: 7
+    pbolt.hit = 5 + power / 10;                    // 25: 6    50: 7
     pbolt.type = SYM_MISSILE;
     pbolt.flavour = BEAM_MMISSILE; // unresistable
 
@@ -592,7 +593,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     pbolt.colour = RED;
     pbolt.range = 8 + random2(5);
     make_dice_def(pbolt.damage, 2, 3 + power / 12); // 50: 2d7  100: 2d11
-    pbolt.hit = 11 + power / 10;                // 50: 16   100: 21
+    pbolt.hit = 11 + power / 10;                    // 50: 16   100: 21
     pbolt.type = SYM_ZAP;
     pbolt.flavour = BEAM_FIRE;
 
@@ -845,7 +846,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
       pbolt.range = 9;
 
     make_dice_def(pbolt.damage, 1, 4 + power / 2); // max dam: 25
-    pbolt.hit = 5 + random2(1 + power / 3);    // max hit: 19
+    pbolt.hit = 5 + random2(1 + power / 3);        // max hit: 19
     pbolt.type = SYM_ZAP;
     pbolt.flavour = BEAM_POISON;
     pbolt.obviousEffect = true;
@@ -861,7 +862,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
       pbolt.range = 9;
 
     make_dice_def(pbolt.damage, 3, 4 + power / 3); // max dam: 60
-    pbolt.hit = 8 + random2(1 + power / 3);    // max hit: 25
+    pbolt.hit = 8 + random2(1 + power / 3);        // max hit: 25
     pbolt.type = SYM_ZAP;
     pbolt.flavour = BEAM_FIRE;
 
@@ -1090,7 +1091,7 @@ static void zappy(char z_type, int power, struct bolt pbolt) {
     pbolt.colour = random_colour();
     pbolt.range = 7 + random2(10);
     make_dice_def(pbolt.damage, 1500, 1); // dam: 1500
-    pbolt.hit = 1500;                 // hit: 1500
+    pbolt.hit = 1500;                     // hit: 1500
     pbolt.type = SYM_DEBUG;
     pbolt.flavour = BEAM_MMISSILE; // unresistable
 
@@ -1282,8 +1283,8 @@ void fire_beam(struct bolt pbolt, struct item_def *item) {
                 topBlocked = true;
             }
 
-            rangeRemaining -= bounce(&stepx, &stepy, wx, wy, &nx, &ny, lx, ly, &tx,
-                                     &ty, topBlocked, sideBlocked);
+            rangeRemaining -= bounce(&stepx, &stepy, wx, wy, &nx, &ny, lx, ly,
+                                     &tx, &ty, topBlocked, sideBlocked);
           } else {
             if (grd[lx][ly + stepy / 100] < MINMOVE)
               sideBlocked = true;
@@ -1293,8 +1294,8 @@ void fire_beam(struct bolt pbolt, struct item_def *item) {
                 topBlocked = true;
             }
 
-            rangeRemaining -= bounce(&stepy, &stepx, wy, wx, &ny, &nx, ly, lx, &ty,
-                                     &tx, topBlocked, sideBlocked);
+            rangeRemaining -= bounce(&stepy, &stepx, wy, wx, &ny, &nx, ly, lx,
+                                     &ty, &tx, topBlocked, sideBlocked);
           }
           // END bounce case - range check
           if (rangeRemaining < 1) {
@@ -1460,7 +1461,8 @@ int mons_adjust_flavoured(struct monsters *monster, struct bolt pbolt,
           simple_monster_message(monster, " melts!", MSGCH_PLAIN, 0);
       } else {
         if (doFlavouredEffects)
-          simple_monster_message(monster, " is burned terribly!", MSGCH_PLAIN, 0);
+          simple_monster_message(monster, " is burned terribly!", MSGCH_PLAIN,
+                                 0);
       }
 
       hurted *= 15;
@@ -1601,7 +1603,8 @@ int mons_adjust_flavoured(struct monsters *monster, struct bolt pbolt,
           simple_monster_message(monster, " melts!", MSGCH_PLAIN, 0);
       } else {
         if (doFlavouredEffects)
-          simple_monster_message(monster, " is burned terribly!", MSGCH_PLAIN, 0);
+          simple_monster_message(monster, " is burned terribly!", MSGCH_PLAIN,
+                                 0);
       }
 
       hurted *= 12;
@@ -1627,7 +1630,8 @@ int mons_adjust_flavoured(struct monsters *monster, struct bolt pbolt,
           simple_monster_message(monster, " melts!", MSGCH_PLAIN, 0);
       } else {
         if (doFlavouredEffects)
-          simple_monster_message(monster, " is burned terribly!", MSGCH_PLAIN, 0);
+          simple_monster_message(monster, " is burned terribly!", MSGCH_PLAIN,
+                                 0);
       }
 
       hurted *= 12; /* hellfire */
@@ -1690,10 +1694,12 @@ bool mass_enchantment(int wh_enchant, int pow, int origin) {
           simple_monster_message(monster, " looks frightened!", MSGCH_PLAIN, 0);
           break;
         case ENCH_CONFUSION:
-          simple_monster_message(monster, " looks rather confused.", MSGCH_PLAIN, 0);
+          simple_monster_message(monster, " looks rather confused.",
+                                 MSGCH_PLAIN, 0);
           break;
         case ENCH_CHARM:
-          simple_monster_message(monster, " submits to your will.", MSGCH_PLAIN, 0);
+          simple_monster_message(monster, " submits to your will.", MSGCH_PLAIN,
+                                 0);
           break;
         default:
           // oops, I guess not!
@@ -1721,15 +1727,17 @@ bool mass_enchantment(int wh_enchant, int pow, int origin) {
    returns MON_AFFECTED in all other cases (already enchanted, etc)
  */
 int mons_ench_f2(struct monsters *monster, struct bolt pbolt) {
-  bool is_near = mons_near(monster, MHITYOU); // single caluclation permissible {dlb}
-  char buff[ITEMNAME_SIZE];
+  bool is_near =
+      mons_near(monster, MHITYOU); // single caluclation permissible {dlb}
+  static char buff[ITEMNAME_SIZE];
 
   switch (pbolt.flavour) /* put in magic resistance */
   {
   case BEAM_SLOW: /* 0 = slow monster */
     // try to remove haste,  if monster is hasted
     if (mons_del_ench(monster, ENCH_HASTE, ENCH_NONE, false)) {
-      if (simple_monster_message(monster, " is no longer moving quickly.", MSGCH_PLAIN, 0))
+      if (simple_monster_message(monster, " is no longer moving quickly.",
+                                 MSGCH_PLAIN, 0))
         pbolt.obviousEffect = true;
 
       return (MON_AFFECTED);
@@ -1739,14 +1747,16 @@ int mons_ench_f2(struct monsters *monster, struct bolt pbolt) {
     if (mons_add_ench(monster, ENCH_SLOW)) {
       // put in an exception for fungi, plants and other things you won't
       // notice slow down.
-      if (simple_monster_message(monster, " seems to slow down.", MSGCH_PLAIN, 0))
+      if (simple_monster_message(monster, " seems to slow down.", MSGCH_PLAIN,
+                                 0))
         pbolt.obviousEffect = true;
     }
     return (MON_AFFECTED);
 
   case BEAM_HASTE: // 1 = haste
     if (mons_del_ench(monster, ENCH_SLOW, ENCH_NONE, false)) {
-      if (simple_monster_message(monster, " is no longer moving slowly.", MSGCH_PLAIN, 0))
+      if (simple_monster_message(monster, " is no longer moving slowly.",
+                                 MSGCH_PLAIN, 0))
         pbolt.obviousEffect = true;
 
       return (MON_AFFECTED);
@@ -1756,7 +1766,8 @@ int mons_ench_f2(struct monsters *monster, struct bolt pbolt) {
     if (mons_add_ench(monster, ENCH_HASTE)) {
       // put in an exception for fungi, plants and other things you won't
       // notice speed up.
-      if (simple_monster_message(monster, " seems to speed up.", MSGCH_PLAIN, 0))
+      if (simple_monster_message(monster, " seems to speed up.", MSGCH_PLAIN,
+                                 0))
         pbolt.obviousEffect = true;
     }
     return (MON_AFFECTED);
@@ -1764,10 +1775,12 @@ int mons_ench_f2(struct monsters *monster, struct bolt pbolt) {
   case BEAM_HEALING: /* 2 = healing */
     if (heal_monster(monster, 5 + roll_dice(pbolt.damage), false)) {
       if (monster->hit_points == monster->max_hit_points) {
-        if (simple_monster_message(monster, "'s wounds heal themselves!", MSGCH_PLAIN, 0))
+        if (simple_monster_message(monster, "'s wounds heal themselves!",
+                                   MSGCH_PLAIN, 0))
           pbolt.obviousEffect = true;
       } else {
-        if (simple_monster_message(monster, " is healed somewhat.", MSGCH_PLAIN, 0))
+        if (simple_monster_message(monster, " is healed somewhat.", MSGCH_PLAIN,
+                                   0))
           pbolt.obviousEffect = true;
       }
     }
@@ -1776,7 +1789,8 @@ int mons_ench_f2(struct monsters *monster, struct bolt pbolt) {
   case BEAM_PARALYSIS: /* 3 = paralysis */
     monster->speed_increment = 0;
 
-    if (simple_monster_message(monster, " suddenly stops moving!", MSGCH_PLAIN, 0))
+    if (simple_monster_message(monster, " suddenly stops moving!", MSGCH_PLAIN,
+                               0))
       pbolt.obviousEffect = true;
 
     if (grd[monster->x][monster->y] == DNGN_LAVA_X ||
@@ -1896,7 +1910,8 @@ void poison_monster(struct monsters *monster, bool fromPlayer, int levels,
   // note: order important here
   if (mons_add_ench(monster, ench) && new_strength > old_strength) {
     simple_monster_message(
-        monster, (old_strength == 0) ? " looks ill." : " looks even sicker.", MSGCH_PLAIN, 0);
+        monster, (old_strength == 0) ? " looks ill." : " looks even sicker.",
+        MSGCH_PLAIN, 0);
   }
 
   // finally, take care of deity preferences
@@ -1959,7 +1974,8 @@ void sticky_flame_monster(int mn, bool fromPlayer, int levels) {
 
   // actually do flame
   if (mons_add_ench(monster, currentStrength))
-    simple_monster_message(monster, " is covered in liquid fire!", MSGCH_PLAIN, 0);
+    simple_monster_message(monster, " is covered in liquid fire!", MSGCH_PLAIN,
+                           0);
 
 } // end sticky_flame_monster
 
@@ -2142,7 +2158,8 @@ static bool beam_term_on_target(struct bolt beam) {
   return (false);
 }
 
-static void beam_drop_object(struct bolt beam, struct item_def *item, int x, int y) {
+static void beam_drop_object(struct bolt beam, struct item_def *item, int x,
+                             int y) {
   ASSERT(item != NULL);
 
   // conditions: beam is missile and not tracer.
@@ -2377,7 +2394,8 @@ static int affect(struct bolt beam, int x, int y) {
   // if there is a monster at this location,  affect it
   // submerged monsters aren't really there -- bwr
   int mid = mgrd[x][y];
-  if (mid != NON_MONSTER && !mons_has_ench(&menv[mid], ENCH_SUBMERGED, ENCH_NONE)) {
+  if (mid != NON_MONSTER &&
+      !mons_has_ench(&menv[mid], ENCH_SUBMERGED, ENCH_NONE)) {
     if (beam_term_on_target(beam) && !beam.isExplosion)
       return (BEAM_STOP);
 
@@ -2463,7 +2481,8 @@ static int affect_wall(struct bolt beam, int x, int y) {
           mpr("The statue screams as its substance crumbles away!", 0, 0);
       } else {
         if (see_grid(x, y))
-          mpr("The statue twists and shakes as its substance crumbles away!", 0, 0);
+          mpr("The statue twists and shakes as its substance crumbles away!", 0,
+              0);
       }
 
       if (targ_grid == DNGN_SILVER_STATUE)
@@ -2669,7 +2688,8 @@ static void affect_place_explosion_clouds(struct bolt beam, int x, int y) {
 
     if (grd[x][y] == DNGN_FLOOR && mgrd[x][y] == NON_MONSTER &&
         one_chance_in(4)) {
-      mons_place(MONS_FIRE_VORTEX, BEH_HOSTILE, MHITNOT, true, x, y, LEVEL_DUNGEON, PROX_ANYWHERE, 250);
+      mons_place(MONS_FIRE_VORTEX, BEH_HOSTILE, MHITNOT, true, x, y,
+                 LEVEL_DUNGEON, PROX_ANYWHERE, 250);
     }
   }
 }
@@ -3088,10 +3108,12 @@ static int affect_monster(struct bolt beam, struct monsters *mon) {
         naughty(NAUGHTY_ATTACK_FRIEND, 5);
 
       behaviour_event(mon, ME_ANNOY,
-                      MON_KILL(beam.thrower) ? beam.beam_source : MHITYOU, 0, 0);
+                      MON_KILL(beam.thrower) ? beam.beam_source : MHITYOU, 0,
+                      0);
     } else {
       behaviour_event(mon, ME_ALERT,
-                      MON_KILL(beam.thrower) ? beam.beam_source : MHITYOU, 0, 0);
+                      MON_KILL(beam.thrower) ? beam.beam_source : MHITYOU, 0,
+                      0);
     }
 
     // !@#*( affect_monster_enchantment() has side-effects on
@@ -3202,7 +3224,8 @@ static int affect_monster(struct bolt beam, struct monsters *mon) {
       }
     } else {
       behaviour_event(mon, ME_ANNOY,
-                      MON_KILL(beam.thrower) ? beam.beam_source : MHITYOU, 0, 0);
+                      MON_KILL(beam.thrower) ? beam.beam_source : MHITYOU, 0,
+                      0);
     }
   }
 
@@ -3296,7 +3319,8 @@ static int affect_monster_enchantment(struct bolt beam, struct monsters *mon) {
       return (MON_RESIST);
     }
 
-    if (simple_monster_message(mon, " looks slightly unstable.", MSGCH_PLAIN, 0))
+    if (simple_monster_message(mon, " looks slightly unstable.", MSGCH_PLAIN,
+                               0))
       beam.obviousEffect = true;
 
     monster_teleport(mon, false);

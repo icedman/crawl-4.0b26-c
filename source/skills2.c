@@ -2066,7 +2066,8 @@ const char *skill_title(unsigned char best_skill, unsigned char skill_lev,
     // need species name
     snprintf(title_buff, sizeof(title_buff), tempstr,
              species_name(species, 0, true,
-                          (ptr == tempstr && best_skill != SK_NECROMANCY), true));
+                          (ptr == tempstr && best_skill != SK_NECROMANCY),
+                          true));
     // The above code only capitalises start-of-string racenames
     tempstr = title_buff;
   }

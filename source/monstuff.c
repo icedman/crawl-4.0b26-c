@@ -161,7 +161,8 @@ int get_mimic_colour(struct monsters *mimic) {
   else if (mimic->type == MONS_GOLD_MIMIC)
     return (YELLOW);
 
-  struct item_def item; item.self = &item;
+  struct item_def item;
+  item.self = &item;
   get_mimic_item(mimic, item);
 
   return (item.colour);
@@ -289,7 +290,8 @@ static void place_monster_corpse(struct monsters *monster) {
 void monster_die(struct monsters *monster, char killer, int i) {
   int dmi; // dead monster's inventory
   int monster_killed = monster_index(monster);
-  bool death_message = mons_near(monster, MHITYOU) && player_monster_visible(monster);
+  bool death_message =
+      mons_near(monster, MHITYOU) && player_monster_visible(monster);
 
   // From time to time Trog gives you a little bonus
   if (killer == KILL_YOU && you.berserker) {
@@ -492,7 +494,8 @@ void monster_die(struct monsters *monster, char killer, int i) {
       /* Monster doesn't die, just goes back to wherever it came from
          This must only be called by monsters running out of time (or
          abjuration), because it uses the beam variables! Or does it??? */
-      simple_monster_message(monster, " disappears in a puff of smoke!", MSGCH_PLAIN, 0);
+      simple_monster_message(monster, " disappears in a puff of smoke!",
+                             MSGCH_PLAIN, 0);
 
       place_cloud(CLOUD_GREY_SMOKE_MON + random2(3), monster->x, monster->y,
                   1 + random2(3));
@@ -559,8 +562,8 @@ void monster_die(struct monsters *monster, char killer, int i) {
 
           place_cloud(CLOUD_COLD_MON, monster->x, monster->y, 1 + random2(3));
         } else {
-          simple_monster_message(monster,
-                                 "'s corpse disappears in a puff of smoke!", 0, 0);
+          simple_monster_message(
+              monster, "'s corpse disappears in a puff of smoke!", 0, 0);
 
           place_cloud(CLOUD_GREY_SMOKE_MON + random2(3), monster->x, monster->y,
                       1 + random2(3));
@@ -751,7 +754,7 @@ static bool valid_morph(struct monsters *monster, int new_mclass) {
 // may be worthy of consideration of later implementation, though,
 // so I'll still let the parameter exist for the time being {dlb}
 bool monster_polymorph(struct monsters *monster, int targetc, int power) {
-  char str_polymon[INFO_SIZE] = ""; // cannot use info[] here {dlb}
+  static char str_polymon[INFO_SIZE] = ""; // cannot use info[] here {dlb}
   bool player_messaged = false;
   int source_power, target_power, relax;
 
@@ -784,8 +787,8 @@ bool monster_polymorph(struct monsters *monster, int targetc, int power) {
   }
 
   // messaging: {dlb}
-  bool invis =
-      mons_flag(targetc, M_INVIS) || mons_has_ench(monster, ENCH_INVIS, ENCH_NONE);
+  bool invis = mons_flag(targetc, M_INVIS) ||
+               mons_has_ench(monster, ENCH_INVIS, ENCH_NONE);
 
   if (mons_has_ench(monster, ENCH_GLOWING_SHAPESHIFTER, ENCH_SHAPESHIFTER))
     strcat(str_polymon, " changes into ");
@@ -805,7 +808,8 @@ bool monster_polymorph(struct monsters *monster, int targetc, int power) {
     strcat(str_polymon, "!");
   }
 
-  player_messaged = simple_monster_message(monster, str_polymon, MSGCH_PLAIN, 0);
+  player_messaged =
+      simple_monster_message(monster, str_polymon, MSGCH_PLAIN, 0);
 
   // the actual polymorphing:
   int old_hp = monster->hit_points;
@@ -1000,7 +1004,7 @@ bool swap_places(struct monsters *monster) {
 
 void print_wounds(struct monsters *monster) {
   // prevents segfault -- cannot use info[] here {dlb}
-  char str_wound[INFO_SIZE];
+  static char str_wound[INFO_SIZE];
   int dam_level;
 
   if (monster->type == -1)
@@ -1135,7 +1139,8 @@ void behaviour_event(struct monsters *mon, int event, int src, int src_x,
 
   case ME_CORNERED:
     // just set behaviour.. foe doesn't change.
-    if (mon->behaviour != BEH_CORNERED && !mons_has_ench(mon, ENCH_FEAR, ENCH_NONE))
+    if (mon->behaviour != BEH_CORNERED &&
+        !mons_has_ench(mon, ENCH_FEAR, ENCH_NONE))
       simple_monster_message(mon, " turns to fight!", MSGCH_PLAIN, 0);
 
     mon->behaviour = BEH_CORNERED;
@@ -1478,7 +1483,7 @@ static void handle_behaviour(struct monsters *mon) {
 // INtentionally avoids info and str_pass now. -- bwr
 bool simple_monster_message(struct monsters *monster, const char *event,
                             int channel, int param) {
-  char buff[INFO_SIZE];
+  static char buff[INFO_SIZE];
 
   if (mons_near(monster, MHITYOU) &&
       (channel == MSGCH_MONSTER_SPELL || player_monster_visible(monster))) {
@@ -1591,7 +1596,8 @@ static bool handle_enchantment(struct monsters *monster) {
       // electrical eels and lava snakes have ranged attacks
       // and are more likely to surface.  -- bwr
       if (habitat == DNGN_FLOOR || habitat != grid)
-        mons_del_ench(monster, ENCH_SUBMERGED, ENCH_NONE, false); // forced to surface
+        mons_del_ench(monster, ENCH_SUBMERGED, ENCH_NONE,
+                      false); // forced to surface
       else if (monster->hit_points <= monster->max_hit_points / 2)
         break;
       else if (((monster->type == MONS_ELECTRICAL_EEL ||
@@ -2120,7 +2126,8 @@ static bool handle_special_ability(struct monsters *monster, struct bolt beem) {
 
     // good idea?
     if (mons_should_fire(beem)) {
-      simple_monster_message(monster, " shoots out a bolt of electricity!", 0, 0);
+      simple_monster_message(monster, " shoots out a bolt of electricity!", 0,
+                             0);
       fire_beam(beem, NULL);
       used = true;
     }
@@ -2555,7 +2562,8 @@ static bool handle_wand(struct monsters *monster, struct bolt beem) {
 
     case WAND_TELEPORTATION:
       if (monster->hit_points <= monster->max_hit_points / 2) {
-        if (!mons_has_ench(monster, ENCH_TP_I, ENCH_NONE) && !one_chance_in(20)) {
+        if (!mons_has_ench(monster, ENCH_TP_I, ENCH_NONE) &&
+            !one_chance_in(20)) {
           beem.target_x = monster->x;
           beem.target_y = monster->y;
 
@@ -2787,7 +2795,8 @@ static bool handle_spell(struct monsters *monster, struct bolt beem) {
           if (mons_flag(monster->type, M_PRIEST)) {
             switch (random2(3)) {
             case 0:
-              simple_monster_message(monster, " prays.", MSGCH_MONSTER_SPELL, 0);
+              simple_monster_message(monster, " prays.", MSGCH_MONSTER_SPELL,
+                                     0);
               break;
             case 1:
               simple_monster_message(monster, " mumbles some strange prayers.",
@@ -2866,8 +2875,8 @@ static bool handle_spell(struct monsters *monster, struct bolt beem) {
 
         case MONS_NAGA:
         case MONS_NAGA_WARRIOR:
-          simple_monster_message(monster, " spits poison.",
-                                 MSGCH_MONSTER_SPELL, 0);
+          simple_monster_message(monster, " spits poison.", MSGCH_MONSTER_SPELL,
+                                 0);
           break;
         }
       }
@@ -3544,8 +3553,9 @@ static bool handle_pickup(struct monsters *monster) {
   case OBJ_GOLD: // mv - monsters now pick up gold (19 May 2001)
     if (monsterNearby) {
 
-      strcpy(info, monam(monster->number, monster->type,
-                         player_monster_visible(monster), DESC_CAP_THE, NON_ITEM));
+      strcpy(info,
+             monam(monster->number, monster->type,
+                   player_monster_visible(monster), DESC_CAP_THE, NON_ITEM));
 
       strcat(info, " picks up some gold.");
       mpr(info, 0, 0);
@@ -4007,7 +4017,7 @@ forget_it:
 static bool plant_spit(struct monsters *monster, struct bolt pbolt) {
   bool didSpit = false;
 
-  char spit_string[INFO_SIZE];
+  static char spit_string[INFO_SIZE];
 
   // setup plant spit
   strcpy(pbolt.beam_name, "acid");
@@ -4081,7 +4091,8 @@ static void mons_in_cloud(struct monsters *monster) {
 
   case CLOUD_STINK:
   case CLOUD_STINK_MON:
-    simple_monster_message(monster, " is engulfed in noxious gasses!", MSGCH_PLAIN, 0);
+    simple_monster_message(monster, " is engulfed in noxious gasses!",
+                           MSGCH_PLAIN, 0);
 
     if (mons_res_poison(monster) > 0)
       return;
@@ -4096,7 +4107,8 @@ static void mons_in_cloud(struct monsters *monster) {
 
   case CLOUD_COLD:
   case CLOUD_COLD_MON:
-    simple_monster_message(monster, " is engulfed in freezing vapours!", MSGCH_PLAIN, 0);
+    simple_monster_message(monster, " is engulfed in freezing vapours!",
+                           MSGCH_PLAIN, 0);
 
     if (mons_res_cold(monster) > 0)
       return;
@@ -4113,7 +4125,8 @@ static void mons_in_cloud(struct monsters *monster) {
   // what of armour of poison resistance here? {dlb}
   case CLOUD_POISON:
   case CLOUD_POISON_MON:
-    simple_monster_message(monster, " is engulfed in a cloud of poison!", MSGCH_PLAIN, 0);
+    simple_monster_message(monster, " is engulfed in a cloud of poison!",
+                           MSGCH_PLAIN, 0);
 
     if (mons_res_poison(monster) > 0)
       return;
@@ -4149,7 +4162,8 @@ static void mons_in_cloud(struct monsters *monster) {
 
   case CLOUD_MIASMA:
   case CLOUD_MIASMA_MON:
-    simple_monster_message(monster, " is engulfed in a dark miasma!", MSGCH_PLAIN, 0);
+    simple_monster_message(monster, " is engulfed in a dark miasma!",
+                           MSGCH_PLAIN, 0);
 
     if (mons_holiness(monster->type) != MH_NATURAL)
       return;

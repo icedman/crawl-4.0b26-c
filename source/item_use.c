@@ -297,7 +297,8 @@ void wield_effects(int item_wield_2, bool showMsgs) {
         case SPWPN_ORC_SLAYING:
           mpr((you.species == SP_HILL_ORC)
                   ? "You feel a sudden desire to commit suicide."
-                  : "You feel a sudden desire to kill orcs!", MSGCH_PLAIN, 0);
+                  : "You feel a sudden desire to kill orcs!",
+              MSGCH_PLAIN, 0);
           break;
 
         case SPWPN_VENOM:
@@ -378,7 +379,8 @@ void wield_effects(int item_wield_2, bool showMsgs) {
         case SPWPN_VAMPIRES_TOOTH:
           // mummies cannot smell, and do not hunger {dlb}
           if (!you.is_undead)
-            mpr("You feel a strange hunger, and smell blood on the air...", 0, 0);
+            mpr("You feel a strange hunger, and smell blood on the air...", 0,
+                0);
           else
             mpr("You feel strangely empty.", 0, 0);
           break;
@@ -842,7 +844,8 @@ void throw_anything(void) {
     return;
   }
 
-  throw_slot = prompt_invent_item("Throw which item?", OBJ_MISSILES, true, true, true, '\0', NULL);
+  throw_slot = prompt_invent_item("Throw which item?", OBJ_MISSILES, true, true,
+                                  true, '\0', NULL);
   if (throw_slot == PROMPT_ABORT) {
     canned_msg(MSG_OK);
     return;
@@ -985,7 +988,8 @@ void shoot_thing(void) {
 // throw_it - currently handles player throwing only.  Monster
 // throwing is handled in mstuff2:mons_throw()
 static void throw_it(struct bolt pbolt, int throw_2) {
-  struct dist thr; thr.self = &thr;
+  struct dist thr;
+  thr.self = &thr;
   char shoot_skill = 0;
 
   char wepClass, wepType;   // ammo class and type
@@ -1383,7 +1387,8 @@ static void throw_it(struct bolt pbolt, int throw_2) {
     if (wepClass == OBJ_WEAPONS ||
         (wepClass == OBJ_MISSILES && wepType == MI_STONE)) {
       // elves with elven weapons
-      if (cmp_equip_race(item, ISFLAG_ELVEN) && player_genus(GENPC_ELVEN, SP_UNKNOWN))
+      if (cmp_equip_race(item, ISFLAG_ELVEN) &&
+          player_genus(GENPC_ELVEN, SP_UNKNOWN))
         baseHit += 1;
 
       // give an appropriate 'tohit' -
@@ -1554,8 +1559,8 @@ void puton_ring(void) {
     return;
   }
 
-  item_slot =
-      prompt_invent_item("Put on which piece of jewellery?", OBJ_JEWELLERY, true, true, true, '\0', NULL);
+  item_slot = prompt_invent_item("Put on which piece of jewellery?",
+                                 OBJ_JEWELLERY, true, true, true, '\0', NULL);
 
   if (item_slot == PROMPT_ABORT) {
     canned_msg(MSG_OK);
@@ -1782,7 +1787,8 @@ void remove_ring(void) {
 
   if (hand_used == 10) {
     int equipn =
-        prompt_invent_item("Remove which piece of jewellery?", OBJ_JEWELLERY, true, true, true, '\0', NULL);
+        prompt_invent_item("Remove which piece of jewellery?", OBJ_JEWELLERY,
+                           true, true, true, '\0', NULL);
 
     if (equipn == PROMPT_ABORT) {
       canned_msg(MSG_OK);
@@ -1907,7 +1913,8 @@ void remove_ring(void) {
 
 void zap_wand(void) {
   struct bolt beam;
-  struct dist zap_wand; zap_wand.self = &zap_wand;
+  struct dist zap_wand;
+  zap_wand.self = &zap_wand;
   int item_slot;
   char str_pass[ITEMNAME_SIZE];
 
@@ -1927,7 +1934,8 @@ void zap_wand(void) {
     return;
   }
 
-  item_slot = prompt_invent_item("Zap which item?", OBJ_WANDS, true, true, true, '\0', NULL);
+  item_slot = prompt_invent_item("Zap which item?", OBJ_WANDS, true, true, true,
+                                 '\0', NULL);
   if (item_slot == PROMPT_ABORT) {
     canned_msg(MSG_OK);
     return;
@@ -1993,7 +2001,8 @@ void zap_wand(void) {
   beam.target_x = zap_wand.tx;
   beam.target_y = zap_wand.ty;
 
-  zapping(type_zapped, 30 + roll_dice_num_size(2, you.skills[SK_EVOCATIONS]), beam);
+  zapping(type_zapped, 30 + roll_dice_num_size(2, you.skills[SK_EVOCATIONS]),
+          beam);
 
   if (beam.obviousEffect == 1 || you.inv[item_slot].sub_type == WAND_FIREBALL) {
     if (get_ident_type(you.inv[item_slot].base_type,
@@ -2021,7 +2030,8 @@ void zap_wand(void) {
        you.skills[SK_EVOCATIONS] > 5 + random2(15))) {
     if (item_not_ident(you.inv[item_slot], ISFLAG_KNOW_PLUSES)) {
       mpr("Your skill with magical items lets you calculate the power of this "
-          "device...", 0, 0);
+          "device...",
+          0, 0);
     }
 
     snprintf(info, INFO_SIZE, "This wand has %d charge%s left.",
@@ -2062,7 +2072,8 @@ void drink(void) {
     return;
   }
 
-  item_slot = prompt_invent_item("Drink which item?", OBJ_POTIONS, true, true, true, '\0', NULL);
+  item_slot = prompt_invent_item("Drink which item?", OBJ_POTIONS, true, true,
+                                 true, '\0', NULL);
   if (item_slot == PROMPT_ABORT) {
     canned_msg(MSG_OK);
     return;
@@ -2501,7 +2512,8 @@ void read_scroll(void) {
     return;
   }
 
-  int item_slot = prompt_invent_item("Read which item?", OBJ_SCROLLS, true, true, true, '\0', NULL);
+  int item_slot = prompt_invent_item("Read which item?", OBJ_SCROLLS, true,
+                                     true, true, '\0', NULL);
   if (item_slot == PROMPT_ABORT) {
     canned_msg(MSG_OK);
     return;
@@ -2532,7 +2544,8 @@ void read_scroll(void) {
       random2(5) < you.mutation[MUT_BLURRY_VISION]) {
     mpr((you.mutation[MUT_BLURRY_VISION] == 3 && one_chance_in(3))
             ? "This scroll appears to be blank."
-            : "The writing blurs in front of your eyes.", MSGCH_PLAIN, 0);
+            : "The writing blurs in front of your eyes.",
+        MSGCH_PLAIN, 0);
     return;
   }
 
@@ -2801,7 +2814,8 @@ void read_scroll(void) {
 } // end read_scroll()
 
 void original_name(void) {
-  int item_slot = prompt_invent_item("Examine which item?", -1, true, true, true, '\0', NULL);
+  int item_slot = prompt_invent_item("Examine which item?", -1, true, true,
+                                     true, '\0', NULL);
   if (item_slot == PROMPT_ABORT) {
     canned_msg(MSG_OK);
     return;

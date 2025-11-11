@@ -775,8 +775,8 @@ void cast_conjure_ball_lightning(int pow) {
       ty = you.y_pos;
     }
 
-    int mon =
-        mons_place(MONS_BALL_LIGHTNING, BEH_FRIENDLY, MHITNOT, true, tx, ty, LEVEL_DUNGEON, PROX_ANYWHERE, 250);
+    int mon = mons_place(MONS_BALL_LIGHTNING, BEH_FRIENDLY, MHITNOT, true, tx,
+                         ty, LEVEL_DUNGEON, PROX_ANYWHERE, 250);
 
     // int mon = create_monster( MONS_BALL_LIGHTNING, 0, BEH_FRIENDLY,
     //                           tx, ty, MHITNOT, 250 );
@@ -906,7 +906,8 @@ static int ignite_poison_objects(int x, int y, int pow, int garbage) {
   }
 
   if (strength > 0)
-    place_cloud(CLOUD_FIRE, x, y, strength + roll_dice_num_size(3, strength / 4));
+    place_cloud(CLOUD_FIRE, x, y,
+                strength + roll_dice_num_size(3, strength / 4));
 
   return (strength);
 } // end ignite_poison_objects()
@@ -1731,10 +1732,12 @@ bool backlight_monsters(int x, int y, int pow, int garbage) {
 void cast_evaporate(int pow) {
   // experimenting with allowing the potion to be thrown... we're
   // still making it have to be "in hands" at this point. -- bwr
-  struct dist spelld; spelld.self = &spelld;
+  struct dist spelld;
+  spelld.self = &spelld;
   struct bolt beem;
 
-  const int potion = prompt_invent_item("Throw which potion?", OBJ_POTIONS, true, true, true, '\0', NULL);
+  const int potion = prompt_invent_item("Throw which potion?", OBJ_POTIONS,
+                                        true, true, true, '\0', NULL);
 
   if (potion == -1) {
     snprintf(info, INFO_SIZE, "Wisps of steam play over your %s!",
@@ -1776,9 +1779,10 @@ void cast_evaporate(int pow) {
   beem.isBeam = false;
   beem.isTracer = false;
 
-  beem.hit = you.dex / 2 + roll_dice_num_size(2, you.skills[SK_THROWING] / 2 + 1);
+  beem.hit =
+      you.dex / 2 + roll_dice_num_size(2, you.skills[SK_THROWING] / 2 + 1);
   make_dice_def(beem.damage, 1, 0); // no damage, just producing clouds
-  beem.ench_power = pow;        // used for duration only?
+  beem.ench_power = pow;            // used for duration only?
 
   beem.flavour = BEAM_POTION_STINKING_CLOUD;
 
@@ -2197,7 +2201,8 @@ void cast_snake_charm(int pow) {
 
 void cast_fragmentation(int pow) // jmf: ripped idea from airstrike
 {
-  struct dist beam; beam.self = &beam;
+  struct dist beam;
+  beam.self = &beam;
   struct bolt blast;
   int debris = 0;
   int trap;
@@ -2516,7 +2521,8 @@ all_done:
 } // end cast_fragmentation()
 
 void cast_twist(int pow) {
-  struct dist targ; targ.self = &targ;
+  struct dist targ;
+  targ.self = &targ;
   struct bolt tmp; // used, but ignored
 
   // level one power cap -- bwr
@@ -2569,7 +2575,8 @@ void cast_twist(int pow) {
 //
 
 void cast_far_strike(int pow) {
-  struct dist targ; targ.self = &targ;
+  struct dist targ;
+  targ.self = &targ;
   struct bolt tmp; // used, but ignored
 
   // Get target,  using DIR_TARGET for targetting only,
@@ -2679,7 +2686,8 @@ void cast_far_strike(int pow) {
 } // end cast_far_strike()
 
 void cast_apportation(int pow) {
-  struct dist beam; beam.self = &beam;
+  struct dist beam;
+  beam.self = &beam;
 
   mpr("Pull items from where?", 0, 0);
 
@@ -2772,7 +2780,8 @@ void cast_apportation(int pow) {
 
 void cast_sandblast(int pow) {
   bool big = true;
-  struct dist spd; spd.self = &spd;
+  struct dist spd;
+  spd.self = &spd;
   struct bolt beam;
 
   // this type of power manipulation should be done with the others,
@@ -2816,7 +2825,8 @@ static bool mons_can_host_shuggoth(int type) // jmf: simplified
 }
 
 void cast_shuggoth_seed(int powc) {
-  struct dist beam; beam.self = &beam;
+  struct dist beam;
+  beam.self = &beam;
   int i;
 
   mpr("Sow seed in whom?", MSGCH_PROMPT, 0);
@@ -2865,7 +2875,8 @@ void cast_condensation_shield(int pow) {
       mpr("A crackling disc of dense vapour forms in the air!", 0, 0);
       you.redraw_armour_class = 1;
 
-      you.duration[DUR_CONDENSATION_SHIELD] = 10 + roll_dice_num_size(2, pow / 5);
+      you.duration[DUR_CONDENSATION_SHIELD] =
+          10 + roll_dice_num_size(2, pow / 5);
     }
 
     if (you.duration[DUR_CONDENSATION_SHIELD] > 30)

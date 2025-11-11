@@ -41,8 +41,8 @@ static int place_monster_aux(int mon_type, char behaviour, int target, int px,
                              int py, int power, int extra,
                              bool first_band_member);
 
-bool place_monster(int *_id, int mon_type, int power, char behaviour, int target,
-                   bool summoned, int px, int py, bool allow_bands,
+bool place_monster(int *_id, int mon_type, int power, char behaviour,
+                   int target, bool summoned, int px, int py, bool allow_bands,
                    int proximity, int extra) {
   int band_size = 0;
   int band_monsters[BIG_BAND]; // band monster types
@@ -296,7 +296,7 @@ bool place_monster(int *_id, int mon_type, int power, char behaviour, int target
   // with them
   *_id = id;
 
-  if (proximity == PROX_NEAR_STAIRS) 
+  if (proximity == PROX_NEAR_STAIRS)
     return (true);
 
   // (5) for each band monster, loop call to place_monster_aux().

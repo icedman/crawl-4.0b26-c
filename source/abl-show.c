@@ -251,7 +251,7 @@ const char *make_cost_description(const struct ability_def abil)
 /***********************************************************************/
 {
   static char tmp_buff[80]; // avoiding string steams for portability
-  static char ret[1024] = { 0 };
+  static char ret[1024] = {0};
   int ret_len = 0;
 
   if (abil.mp_cost) {
@@ -366,9 +366,11 @@ bool activate_ability(void)
   unsigned char spc, spc2;
 
   int power;
-  struct dist abild; abild.self = &abild;
+  struct dist abild;
+  abild.self = &abild;
   struct bolt beam;
-  struct dist spd; spd.self = &spd;
+  struct dist spd;
+  spd.self = &spd;
 
   unsigned char abil_used;
 
@@ -1151,7 +1153,8 @@ bool activate_ability(void)
     break;
 
   case ABIL_RENOUNCE_RELIGION:
-    if (yesno("Really renounce your faith, foregoing its fabulous benefits?", true, true) &&
+    if (yesno("Really renounce your faith, foregoing its fabulous benefits?",
+              true, true) &&
         yesno("Are you sure you won't change your mind later?", true, true)) {
       excommunication();
     } else {
@@ -1288,7 +1291,7 @@ char show_abilities(void)
         const char *cost_str = make_cost_description(abil);
 
         if (strlen(cost_str) > 24) {
-          char *trunc = (char*)cost_str;
+          char *trunc = (char *)cost_str;
           trunc[23] = 0;
         }
         // if (cost_str.length() > 24)
@@ -1416,7 +1419,8 @@ bool generate_abilities(void)
     // jmf: "upgrade" for draconians -- expensive flight
     if (you.species == SP_KENKU && you.experience_level >= 5)
       insert_ability(ABIL_FLY);
-    else if (player_genus(GENPC_DRACONIAN, SP_UNKNOWN) && you.mutation[MUT_BIG_WINGS])
+    else if (player_genus(GENPC_DRACONIAN, SP_UNKNOWN) &&
+             you.mutation[MUT_BIG_WINGS])
       insert_ability(ABIL_FLY_II);
   }
 
@@ -1962,8 +1966,8 @@ static bool insert_ability(int which_ability)
 
     if (you.species == SP_TROLL)
       failure -= 30;
-    else if (player_genus(GENPC_DWARVEN, SP_UNKNOWN) || you.species == SP_HILL_ORC ||
-             you.species == SP_OGRE) {
+    else if (player_genus(GENPC_DWARVEN, SP_UNKNOWN) ||
+             you.species == SP_HILL_ORC || you.species == SP_OGRE) {
       failure -= 10;
     }
     break;

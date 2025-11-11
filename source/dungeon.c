@@ -59,7 +59,8 @@ typedef struct spec_t spec_room;
 // DUNGEON BUILDERS
 static bool find_in_area(int sx, int sy, int ex, int ey, unsigned char feature);
 static bool make_box(int room_x1, int room_y1, int room_x2, int room_y2,
-                     unsigned char floor /* = 0 */, unsigned char wall /* = 0 */,
+                     unsigned char floor /* = 0 */,
+                     unsigned char wall /* = 0 */,
                      unsigned char avoid /* = 0 */);
 static void replace_area(int sx, int sy, int ex, int ey, unsigned char replace,
                          unsigned char feature);
@@ -169,7 +170,7 @@ void builder(int level_number, char level_type) {
   int i;    // generic loop variable
   int x, y; // generic map loop variables
 
-  //log("cells init");
+  // log("cells init");
   cells_init();
 
   srandom(time(NULL));
@@ -185,7 +186,7 @@ void builder(int level_number, char level_type) {
   for (i = 0; i < MAX_ITEMS; i++)
     init_item(i);
 
-  //log("init_item");
+  // log("init_item");
 
   // reset all monsters
   for (i = 0; i < MAX_MONSTERS; i++)
@@ -206,7 +207,7 @@ void builder(int level_number, char level_type) {
 
   int skip_build;
 
-  //log("builder_by_type %d %d", level_number, level_type);
+  // log("builder_by_type %d %d", level_number, level_type);
 
   skip_build = builder_by_type(level_number, level_type);
   if (skip_build < 0)
@@ -263,11 +264,11 @@ void builder(int level_number, char level_type) {
       mon_wanted = 60;
   }
 
-  //log("place_branch_entrances");
+  // log("place_branch_entrances");
 
   place_branch_entrances(level_number, level_type);
 
-  //log("check_doors");
+  // log("check_doors");
 
   check_doors();
 
@@ -287,12 +288,12 @@ void builder(int level_number, char level_type) {
                DNGN_ROCK_WALL);
   replace_area(0, 0, GXM - 1, GYM - 1, DNGN_BUILDER_SPECIAL_FLOOR, DNGN_FLOOR);
 
-  //log("builder_items");
+  // log("builder_items");
 
   // place items
   builder_items(level_number, level_type, items_wanted);
 
-  //log("builder_monsters");
+  // log("builder_monsters");
 
   // place monsters
   builder_monsters(level_number, level_type, mon_wanted);
@@ -372,10 +373,12 @@ void builder(int level_number, char level_type) {
 
   if (player_in_branch(BRANCH_CRYPT)) {
     if (one_chance_in(3))
-      mons_place(MONS_CURSE_SKULL, BEH_SLEEP, MHITNOT, false, 0, 0, LEVEL_DUNGEON, PROX_ANYWHERE, 250);
+      mons_place(MONS_CURSE_SKULL, BEH_SLEEP, MHITNOT, false, 0, 0,
+                 LEVEL_DUNGEON, PROX_ANYWHERE, 250);
 
     if (one_chance_in(7))
-      mons_place(MONS_CURSE_SKULL, BEH_SLEEP, MHITNOT, false, 0, 0, LEVEL_DUNGEON, PROX_ANYWHERE, 250);
+      mons_place(MONS_CURSE_SKULL, BEH_SLEEP, MHITNOT, false, 0, 0,
+                 LEVEL_DUNGEON, PROX_ANYWHERE, 250);
   }
 
   if (player_in_branch(BRANCH_ORCISH_MINES) && one_chance_in(5))
@@ -393,14 +396,14 @@ void builder(int level_number, char level_type) {
     }
   }
 
-  //log("link items");
+  // log("link items");
 
   link_items();
 
   if (!player_in_branch(BRANCH_COCYTUS) && !player_in_branch(BRANCH_SWAMP))
     prepare_water(level_number);
 
-  //log("end builder");
+  // log("end builder");
 } // end builder()
 
 // Returns item slot or NON_ITEM if it fails
@@ -4216,7 +4219,8 @@ static void builder_monsters(int level_number, char level_type,
 
     for (i = 0; i < aq_creatures; i++) {
       if (place_monster(&not_used, swimming_things[random2(4)], level_number,
-                        BEH_SLEEP, MHITNOT, false, 1, 1, true, PROX_ANYWHERE, 250)) {
+                        BEH_SLEEP, MHITNOT, false, 1, 1, true, PROX_ANYWHERE,
+                        250)) {
         totalplaced++;
       }
 
@@ -4248,7 +4252,8 @@ static void builder_monsters(int level_number, char level_type,
 
     for (i = 0; i < aq_creatures; i++) {
       if (place_monster(&not_used, swimming_things[random2(4)], level_number,
-                        BEH_SLEEP, MHITNOT, false, 1, 1, true, PROX_ANYWHERE, 250)) {
+                        BEH_SLEEP, MHITNOT, false, 1, 1, true, PROX_ANYWHERE,
+                        250)) {
         totalplaced++;
       }
 
@@ -4500,7 +4505,8 @@ static void special_room(int level_number, spec_room sr) {
         if (one_chance_in(4))
           continue;
 
-        mons_place(mons_alloc[random2(10)], BEH_SLEEP, MHITNOT, true, x, y, LEVEL_DUNGEON, PROX_ANYWHERE, 250);
+        mons_place(mons_alloc[random2(10)], BEH_SLEEP, MHITNOT, true, x, y,
+                   LEVEL_DUNGEON, PROX_ANYWHERE, 250);
       }
     }
     break;
@@ -4536,12 +4542,14 @@ static void special_room(int level_number, spec_room sr) {
         if (x == lordx && y == lordy)
           continue;
 
-        mons_place(mons_alloc[random2(10)], BEH_SLEEP, MHITNOT, true, x, y, LEVEL_DUNGEON, PROX_ANYWHERE, 250);
+        mons_place(mons_alloc[random2(10)], BEH_SLEEP, MHITNOT, true, x, y,
+                   LEVEL_DUNGEON, PROX_ANYWHERE, 250);
       }
     }
 
     // put the boss monster down
-    mons_place(MONS_BIG_KOBOLD, BEH_SLEEP, MHITNOT, true, lordx, lordy, LEVEL_DUNGEON, PROX_ANYWHERE, 250);
+    mons_place(MONS_BIG_KOBOLD, BEH_SLEEP, MHITNOT, true, lordx, lordy,
+               LEVEL_DUNGEON, PROX_ANYWHERE, 250);
 
     break;
 
@@ -4581,7 +4589,8 @@ static void special_room(int level_number, spec_room sr) {
 
     // place guardian {dlb}:
     mons_place(MONS_GUARDIAN_NAGA, BEH_SLEEP, MHITNOT, true,
-               sr.x1 + random2(sr.x2 - sr.x1), sr.y1 + random2(sr.y2 - sr.y1), LEVEL_DUNGEON, PROX_ANYWHERE, 250);
+               sr.x1 + random2(sr.x2 - sr.x1), sr.y1 + random2(sr.y2 - sr.y1),
+               LEVEL_DUNGEON, PROX_ANYWHERE, 250);
 
     break;
 
@@ -4633,11 +4642,13 @@ finished_food:
       // the hive is chock full of bees!
 
       mons_place(one_chance_in(7) ? MONS_KILLER_BEE_LARVA : MONS_KILLER_BEE,
-                 BEH_SLEEP, MHITNOT, true, x, y, LEVEL_DUNGEON, PROX_ANYWHERE, 250);
+                 BEH_SLEEP, MHITNOT, true, x, y, LEVEL_DUNGEON, PROX_ANYWHERE,
+                 250);
     }
   }
 
-  mons_place(MONS_QUEEN_BEE, BEH_SLEEP, MHITNOT, true, queenx, queeny, LEVEL_DUNGEON, PROX_ANYWHERE, 250);
+  mons_place(MONS_QUEEN_BEE, BEH_SLEEP, MHITNOT, true, queenx, queeny,
+             LEVEL_DUNGEON, PROX_ANYWHERE, 250);
 } // end beehive()
 
 static void build_minivaults(int level_number, int force_vault) {
@@ -6666,8 +6677,7 @@ static char plan_6(int level_number) {
   return 0;
 } // end plan_6()
 
-static bool octa_room(spec_room sr, int oblique_max,
-                      unsigned char type_floor) {
+static bool octa_room(spec_room sr, int oblique_max, unsigned char type_floor) {
   int x, y;
 
   // hack - avoid lava in the crypt {gdl}
@@ -6864,7 +6874,8 @@ finishing:
     }
   }
 
-  mons_place(MONS_MINOTAUR, BEH_SLEEP, MHITNOT, true, lx, ly, LEVEL_DUNGEON, PROX_ANYWHERE, 250);
+  mons_place(MONS_MINOTAUR, BEH_SLEEP, MHITNOT, true, lx, ly, LEVEL_DUNGEON,
+             PROX_ANYWHERE, 250);
 
   grd[lx][ly] = DNGN_ROCK_STAIRS_UP;
 
@@ -7478,7 +7489,8 @@ static void morgue(spec_room sr) {
                         (temp_rand > 0) ? MONS_WRAITH    // 12.5%
                                         : MONS_VAMPIRE); //  4.2%
 
-        mons_place(mon_type, BEH_SLEEP, MHITNOT, true, x, y, LEVEL_DUNGEON, PROX_ANYWHERE, 250);
+        mons_place(mon_type, BEH_SLEEP, MHITNOT, true, x, y, LEVEL_DUNGEON,
+                   PROX_ANYWHERE, 250);
       }
     }
   }

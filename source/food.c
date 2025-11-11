@@ -472,7 +472,8 @@ void eat_food(void) {
     return;
   }
 
-  which_inventory_slot = prompt_invent_item("Eat which item?", OBJ_FOOD, true, true, true, '\0', NULL);
+  which_inventory_slot = prompt_invent_item("Eat which item?", OBJ_FOOD, true,
+                                            true, true, '\0', NULL);
   if (which_inventory_slot == PROMPT_ABORT) {
     canned_msg(MSG_OK);
     return;

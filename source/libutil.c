@@ -9,9 +9,9 @@
  */
 
 #include "AppHdr.h"
-#include <string.h>
 #include <ctype.h>
 #include <stdio.h>
+#include <string.h>
 
 void get_input_line(char *const buff, int len) {
   buff[0] = '\0'; // just in case

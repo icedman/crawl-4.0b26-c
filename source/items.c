@@ -500,7 +500,8 @@ void item_check(char keyin) {
         break;
       case DNGN_ENTER_ABYSS:
         mpr("There is a one-way gate to the infinite horrors of the Abyss "
-            "here.", 0, 0);
+            "here.",
+            0, 0);
         break;
       case DNGN_STONE_ARCH:
         mpr("There is an empty stone archway here.", 0, 0);
@@ -515,7 +516,8 @@ void item_check(char keyin) {
         mpr("There is a gate leading out of Pandemonium here.", 0, 0);
         break;
       case DNGN_TRANSIT_PANDEMONIUM:
-        mpr("There is a gate leading to another region of Pandemonium here.", 0, 0);
+        mpr("There is a gate leading to another region of Pandemonium here.", 0,
+            0);
         break;
       case DNGN_ENTER_ORCISH_MINES:
         mpr("There is a staircase to the Orcish Mines here.", 0, 0);
@@ -721,7 +723,8 @@ void pickup(void) {
   if (grd[you.x_pos][you.y_pos] == DNGN_ALTAR_NEMELEX_XOBEH &&
       !player_in_branch(BRANCH_ECUMENICAL_TEMPLE)) {
     if (inv_count() >= ENDOFPACK) {
-      mpr("There is a portable altar here, but you can't carry anything else.", 0, 0);
+      mpr("There is a portable altar here, but you can't carry anything else.",
+          0, 0);
       return;
     }
 
@@ -1556,9 +1559,9 @@ void update_level(double elapsedTime) {
   mpr(info, MSGCH_DIAGNOSTICS, 0);
 #endif
 
-  //log("update corpses");
+  // log("update corpses");
   return;
-  
+
   update_corpses(elapsedTime);
 
   for (m = 0; m < MAX_MONSTERS; m++) {
@@ -1909,7 +1912,8 @@ void handle_time(long time_delta) {
   if (coinflip()) {
     if (you.magic_contamination >= 5
         /* && random2(150) <= you.magic_contamination */) {
-      mpr("Your body shudders with the violent release of wild energies!", MSGCH_WARN, 0);
+      mpr("Your body shudders with the violent release of wild energies!",
+          MSGCH_WARN, 0);
 
       // for particularly violent releases,  make a little boom
       if (you.magic_contamination > 25 && one_chance_in(3)) {

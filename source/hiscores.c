@@ -25,10 +25,10 @@
  *
  */
 
-#include <string.h>
 #include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "AppHdr.h"
 #include "externs.h"
@@ -1700,11 +1700,11 @@ static void hs_search_where(char *inbuf, struct scorefile_entry se) {
     se.branch = BRANCH_SWAMP;
 }
 
-
 #else
 
 void hiscores_new_entry(struct scorefile_entry se) {}
-void hiscores_print_list(int display_count /* = -1 */, int format /*= SCORE_TERSE*/) {}
+void hiscores_print_list(int display_count /* = -1 */,
+                         int format /*= SCORE_TERSE*/) {}
 void hiscores_format_single(char *buffer, struct scorefile_entry se) {}
 int hiscores_format_single_long(char *buffer, struct scorefile_entry se,
                                 bool verbose /*= false*/) {}

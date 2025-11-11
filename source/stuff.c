@@ -242,7 +242,7 @@ void end(int end_arg) {
   deinit_libw32c();
 #endif
 
-  exit(end_arg);
+  // exit(end_arg);
 }
 
 void redraw_screen(void) {

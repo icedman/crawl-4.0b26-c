@@ -1285,7 +1285,8 @@ bool cell_reachedLower(struct Cell cell) {
   // integer math: a 'step' has a value of 10
   // see if we're within a half step of the max.  VERY important
   // to use 'half step' or else things look really stupid.
-  if (cell.low_max != 0 && cell.low_count + 5 >= cell.low_max && cell.low_count - 5 < cell.low_max)
+  if (cell.low_max != 0 && cell.low_count + 5 >= cell.low_max &&
+      cell.low_count - 5 < cell.low_max)
     return true;
 
   return false;
@@ -1294,7 +1295,8 @@ bool cell_reachedLower(struct Cell cell) {
 bool cell_reachedUpper(struct Cell cell) {
   // see if we're within a half step of the max.  VERY important
   // to use 'half step' or else things look really stupid.
-  if (cell.up_max != 0 && cell.up_count + 5 >= cell.up_max && cell.up_count - 5 < cell.up_max)
+  if (cell.up_max != 0 && cell.up_count + 5 >= cell.up_max &&
+      cell.up_count - 5 < cell.up_max)
     return true;
 
   return false;
@@ -1310,11 +1312,10 @@ static struct Cell cells[MAX_LIGHT_RADIUS + 1];
 static int circle[MAX_LIGHT_RADIUS + 1];
 
 void cells_init() {
-  for(int i=0; i<MAX_LIGHT_RADIUS + 1; i++) {
+  for (int i = 0; i < MAX_LIGHT_RADIUS + 1; i++) {
     cell_init(&cells[i]);
   }
 }
-
 
 // current light radius
 static int LR = 0;
@@ -1564,7 +1565,8 @@ void draw_border(void) {
   redraw_skill(you.your_name, player_title());
 
   gotoxy(40, 2);
-  cprintf("%s %s", species_name(you.species, you.experience_level, false, false, true),
+  cprintf("%s %s",
+          species_name(you.species, you.experience_level, false, false, true),
           (you.wizard ? "*WIZARD*" : ""));
 
   gotoxy(40, 3);

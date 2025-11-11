@@ -45,7 +45,7 @@ void render_clear(int pattern) {
 void render_backend_init(void) {
   printf("render_backend_init\n");
   PlaydateAPI *pd = playdate;
-  pd->display->setScale(2.0);
+  // pd->display->setScale(2.0);
 }
 
 void render_backend_cleanup(void) {}

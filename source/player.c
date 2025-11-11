@@ -1059,10 +1059,10 @@ int player_AC(void) {
 
   // get the armour race value that corresponds to the character's race:
   const unsigned long racial_type =
-      ((player_genus(GENPC_DWARVEN, SP_UNKNOWN))  ? ISFLAG_DWARVEN
-       : (player_genus(GENPC_ELVEN, SP_UNKNOWN))  ? ISFLAG_ELVEN
-       : (you.species == SP_HILL_ORC) ? ISFLAG_ORCISH
-                                      : 0);
+      ((player_genus(GENPC_DWARVEN, SP_UNKNOWN)) ? ISFLAG_DWARVEN
+       : (player_genus(GENPC_ELVEN, SP_UNKNOWN)) ? ISFLAG_ELVEN
+       : (you.species == SP_HILL_ORC)            ? ISFLAG_ORCISH
+                                                 : 0);
 
   for (i = EQ_CLOAK; i <= EQ_BODY_ARMOUR; i++) {
     const int item = you.equip[i];
@@ -1826,13 +1826,15 @@ void level_change(void) {
 
       case SP_MUMMY:
         if (you.experience_level == 13 || you.experience_level == 26) {
-          mpr("You feel more in touch with the powers of death.", MSGCH_INTRINSIC_GAIN, 0);
+          mpr("You feel more in touch with the powers of death.",
+              MSGCH_INTRINSIC_GAIN, 0);
         }
 
         if (you.experience_level == 13) // level 13 for now -- bwr
         {
           mpr("You can now infuse your body with magic to restore "
-              "decomposition.", MSGCH_INTRINSIC_GAIN, 0);
+              "decomposition.",
+              MSGCH_INTRINSIC_GAIN, 0);
         }
         break;
 
@@ -1911,30 +1913,37 @@ void level_change(void) {
         if (you.experience_level == 7) {
           switch (you.species) {
           case SP_RED_DRACONIAN:
-            mpr("Your scales start taking on a fiery red colour.", MSGCH_INTRINSIC_GAIN, 0);
+            mpr("Your scales start taking on a fiery red colour.",
+                MSGCH_INTRINSIC_GAIN, 0);
             break;
           case SP_WHITE_DRACONIAN:
-            mpr("Your scales start taking on an icy white colour.", MSGCH_INTRINSIC_GAIN, 0);
+            mpr("Your scales start taking on an icy white colour.",
+                MSGCH_INTRINSIC_GAIN, 0);
             break;
           case SP_GREEN_DRACONIAN:
-            mpr("Your scales start taking on a green colour.", MSGCH_INTRINSIC_GAIN, 0);
+            mpr("Your scales start taking on a green colour.",
+                MSGCH_INTRINSIC_GAIN, 0);
             mpr("You feel resistant to poison.", MSGCH_INTRINSIC_GAIN, 0);
             break;
 
           case SP_GOLDEN_DRACONIAN:
-            mpr("Your scales start taking on a golden yellow colour.", MSGCH_INTRINSIC_GAIN, 0);
+            mpr("Your scales start taking on a golden yellow colour.",
+                MSGCH_INTRINSIC_GAIN, 0);
             break;
           case SP_BLACK_DRACONIAN:
             mpr("Your scales start turning black.", MSGCH_INTRINSIC_GAIN, 0);
             break;
           case SP_PURPLE_DRACONIAN:
-            mpr("Your scales start taking on a rich purple colour.", MSGCH_INTRINSIC_GAIN, 0);
+            mpr("Your scales start taking on a rich purple colour.",
+                MSGCH_INTRINSIC_GAIN, 0);
             break;
           case SP_MOTTLED_DRACONIAN:
-            mpr("Your scales start taking on a weird mottled pattern.", MSGCH_INTRINSIC_GAIN, 0);
+            mpr("Your scales start taking on a weird mottled pattern.",
+                MSGCH_INTRINSIC_GAIN, 0);
             break;
           case SP_PALE_DRACONIAN:
-            mpr("Your scales start fading to a pale grey colour.", MSGCH_INTRINSIC_GAIN, 0);
+            mpr("Your scales start fading to a pale grey colour.",
+                MSGCH_INTRINSIC_GAIN, 0);
             break;
           case SP_UNK0_DRACONIAN:
           case SP_UNK1_DRACONIAN:
@@ -1955,7 +1964,8 @@ void level_change(void) {
             mpr("You feel resistant to cold.", MSGCH_INTRINSIC_GAIN, 0);
             break;
           case SP_BLACK_DRACONIAN:
-            mpr("You feel resistant to electrical energy.", MSGCH_INTRINSIC_GAIN, 0);
+            mpr("You feel resistant to electrical energy.",
+                MSGCH_INTRINSIC_GAIN, 0);
             break;
           }
         }
@@ -2259,7 +2269,8 @@ int check_stealth(void) {
 void ability_increase(void) {
   unsigned char keyin;
 
-  mpr("Your experience leads to an increase in your attributes!", MSGCH_INTRINSIC_GAIN, 0);
+  mpr("Your experience leads to an increase in your attributes!",
+      MSGCH_INTRINSIC_GAIN, 0);
 
   more();
   mesclr(false);
@@ -2672,7 +2683,8 @@ char *species_name(int speci, int level, bool genus, bool adj, bool cap)
 
 bool wearing_amulet(char amulet) {
   if (amulet == AMU_CONTROLLED_FLIGHT &&
-      (you.duration[DUR_CONTROLLED_FLIGHT] || player_genus(GENPC_DRACONIAN, SP_UNKNOWN) ||
+      (you.duration[DUR_CONTROLLED_FLIGHT] ||
+       player_genus(GENPC_DRACONIAN, SP_UNKNOWN) ||
        you.attribute[ATTR_TRANSFORMATION] == TRAN_DRAGON)) {
     return true;
   }

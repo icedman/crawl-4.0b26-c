@@ -99,7 +99,8 @@ void direction(struct dist moves, int restricts, int mode) {
   moves.dx = moves.dy = 0;
   moves.tx = moves.ty = 0;
 
-  if (moves.self) *moves.self = moves;
+  if (moves.self)
+    *moves.self = moves;
 
   // XXX.  this is ALWAYS in relation to the player. But a bit of a hack
   // nonetheless!  --GDL
@@ -163,7 +164,8 @@ void direction(struct dist moves, int restricts, int mode) {
 
       case ESCAPE:
         moves.isCancel = true;
-        if (moves.self) *moves.self = moves;
+        if (moves.self)
+          *moves.self = moves;
         return;
 
       default:
@@ -189,7 +191,8 @@ void direction(struct dist moves, int restricts, int mode) {
     if (dir < 2) {
       mpr(aim_prompt, 0, 0);
       moves.prev_target = dir;
-      if (moves.self) *moves.self = moves;
+      if (moves.self)
+        *moves.self = moves;
       look_around(moves, false, -1, mode);
       if (moves.prev_target != -1) // -1 means they pressed 'p'
         return;
@@ -212,7 +215,8 @@ void direction(struct dist moves, int restricts, int mode) {
       moves.isTarget = true;
       moves.tx = montarget->x;
       moves.ty = montarget->y;
-      if (moves.self) *moves.self = moves;
+      if (moves.self)
+        *moves.self = moves;
     }
     return;
   }
@@ -225,7 +229,8 @@ void direction(struct dist moves, int restricts, int mode) {
   if (xcomp[dir] == 0 && ycomp[dir] == 0)
     moves.isMe = true;
 
-  if (moves.self) *moves.self = moves;
+  if (moves.self)
+    *moves.self = moves;
 
   // now the tricky bit - extend the target x,y out to map edge.
   int mx, my;
@@ -249,7 +254,8 @@ void direction(struct dist moves, int restricts, int mode) {
   }
   moves.tx = you.x_pos + moves.dx * mx;
   moves.ty = you.y_pos + moves.dy * my;
-  if (moves.self) *moves.self = moves;
+  if (moves.self)
+    *moves.self = moves;
 }
 
 //---------------------------------------------------------------

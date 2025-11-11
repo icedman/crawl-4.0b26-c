@@ -5,7 +5,11 @@
 
 global_t g;
 
+static Callbacks cb_stack[32];
+static int cb_stack_index = 0;
+
 static Callbacks cb;
+
 void register_callbacks(Callbacks _cb) {
 	memcpy(&cb, &_cb, sizeof(Callbacks));
 }
@@ -33,15 +37,19 @@ static void update(void) {
 }
 
 static void draw(void) {
-  render_clear(0);
+  // render_clear(0);
 
   if (!g.font) return;
-  
+
   if (!cb.on_draw) {
     font_draw(g.font, vec2(200, 120), "callbacks not set", FONT_ALIGN_CENTER);
     return;
   }
   DisplayBuffer db;
+
+  render_push();  
+  render_scale(vec2(2.0, 2.0));
+
   cb.on_draw(0, &db);
 
   for(int y=0; y<db.height; y++) {
@@ -55,6 +63,8 @@ static void draw(void) {
       font_draw(g.font, vec2(CW * x, CH * y), tmp, FONT_ALIGN_CENTER);
     }
   }
+
+  render_pop();
 }
 
 scene_t scene_game = {.update = update, .draw = draw };
@@ -83,8 +93,8 @@ void main_init(void) {
   input_bind(INPUT_KEY_RIGHT, A_RIGHT);
   input_bind(INPUT_KEY_UP, A_UP);
   input_bind(INPUT_KEY_DOWN, A_DOWN);
-  input_bind(INPUT_KEY_X, A_SHOOT);
-  input_bind(INPUT_KEY_C, A_JUMP);
+  input_bind(INPUT_KEY_A, A_SHOOT);
+  input_bind(INPUT_KEY_S, A_JUMP);
 
   g.font = font("assets/font_04b03.qoi", "assets/font_04b03.json");
 

@@ -368,9 +368,11 @@ void up_stairs(void) {
       (stair_find >= DNGN_STONE_STAIRS_UP_I &&
        stair_find <= DNGN_ROCK_STAIRS_UP) &&
       random2(100) > you.dex) {
-    mpr("In your confused state, you trip and fall back down the stairs.", 0, 0);
+    mpr("In your confused state, you trip and fall back down the stairs.", 0,
+        0);
 
-    ouch(roll_dice_num_size(3 + you.burden_state, 5), 0, KILLED_BY_FALLING_DOWN_STAIRS, 0);
+    ouch(roll_dice_num_size(3 + you.burden_state, 5), 0,
+         KILLED_BY_FALLING_DOWN_STAIRS, 0);
 
     you.turn_is_over = 1;
     return;
@@ -715,7 +717,8 @@ void down_stairs(bool remove_stairs, int old_level) {
   if (stair_find == DNGN_EXIT_ABYSS || stair_find == DNGN_EXIT_PANDEMONIUM) {
     leave_abyss_pan = true;
     mpr("You pass through the gate, and find yourself at the top of a "
-        "staircase.", 0, 0);
+        "staircase.",
+        0, 0);
     more();
   }
 
@@ -727,7 +730,8 @@ void down_stairs(bool remove_stairs, int old_level) {
 
     // Nastier than when climbing stairs, but you'll aways get to
     // your destination, -- bwr
-    ouch(roll_dice_num_size(6 + you.burden_state, 10), 0, KILLED_BY_FALLING_DOWN_STAIRS, 0);
+    ouch(roll_dice_num_size(6 + you.burden_state, 10), 0,
+         KILLED_BY_FALLING_DOWN_STAIRS, 0);
   }
 
   if (you.level_type == LEVEL_DUNGEON)
@@ -1192,7 +1196,8 @@ void handle_traps(char trt, int i, bool trap_known) {
   case TRAP_ZOT:
   default:
     mpr((trap_known) ? "You enter the Zot trap."
-                     : "Oh no! You have blundered into a Zot trap!", MSGCH_PLAIN, 0);
+                     : "Oh no! You have blundered into a Zot trap!",
+        MSGCH_PLAIN, 0);
     miscast_effect(SPTYP_RANDOM, random2(30) + you.your_level,
                    75 + random2(100), 3, "a Zot trap");
     break;
@@ -1538,7 +1543,8 @@ bool go_berserk(bool intentional) {
 } // end go_berserk()
 
 bool trap_item(char base_type, char sub_type, char beam_x, char beam_y) {
-  struct item_def item; item.self = &item;
+  struct item_def item;
+  item.self = &item;
 
   item.base_type = base_type;
   item.sub_type = sub_type;

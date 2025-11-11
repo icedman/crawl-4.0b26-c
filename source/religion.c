@@ -916,7 +916,8 @@ void done_good(char thing_done, int pgain) {
     // hooking this up, but is it too good?
     // enjoy it while you can -- bwr
     if (you.religion == GOD_TROG) {
-      simple_god_message(" appreciates your killing of a magic user.", GOD_NO_GOD);
+      simple_god_message(" appreciates your killing of a magic user.",
+                         GOD_NO_GOD);
 
       if (random2(5 + pgain) > 5)
         gain_piety(1);
@@ -1054,7 +1055,8 @@ void gain_piety(char pgn) {
       break;
     case GOD_KIKUBAAQUDGHA:
       simple_god_message(
-          " is protecting you from some side-effects of death magic.", GOD_NO_GOD);
+          " is protecting you from some side-effects of death magic.",
+          GOD_NO_GOD);
       break;
 
     case GOD_VEHUMET:
@@ -1133,7 +1135,8 @@ void gain_piety(char pgn) {
       break;
     case GOD_SIF_MUNA:
       simple_god_message(
-          " is protecting you from some side-effects of spellcasting.", GOD_NO_GOD);
+          " is protecting you from some side-effects of spellcasting.",
+          GOD_NO_GOD);
       break;
 
     default:
@@ -1425,7 +1428,8 @@ void lose_piety(char pgn) {
       case GOD_TROG:
         break;
       case GOD_VEHUMET:
-        simple_god_message(" will longer shield you from summoned creatures.", GOD_NO_GOD);
+        simple_god_message(" will longer shield you from summoned creatures.",
+                           GOD_NO_GOD);
         break;
       default:
         strcpy(info, "You can no longer ");
@@ -1456,10 +1460,12 @@ void lose_piety(char pgn) {
         break;
       case GOD_KIKUBAAQUDGHA:
         simple_god_message(
-            " is no longer shielding you from miscast death magic.", GOD_NO_GOD);
+            " is no longer shielding you from miscast death magic.",
+            GOD_NO_GOD);
         break;
       case GOD_VEHUMET:
-        simple_god_message(" will no longer aid your destructive magics.", GOD_NO_GOD);
+        simple_god_message(" will no longer aid your destructive magics.",
+                           GOD_NO_GOD);
         break;
 
       default:
@@ -1919,7 +1925,8 @@ void divine_retribution(int god) {
       confuse_player(3 + random2(10), true);
     else {
       if (you.slow < 90) {
-        mpr("The divine experience leaves you feeling exhausted!", MSGCH_WARN, 0);
+        mpr("The divine experience leaves you feeling exhausted!", MSGCH_WARN,
+            0);
 
         slow_player(random2(20));
       }
@@ -2285,7 +2292,7 @@ void handle_god_time(void) {
 
 // yet another wrapper for mpr() {dlb}:
 void simple_god_message(const char *event, int which_deity) {
-  char buff[INFO_SIZE];
+  static char buff[INFO_SIZE];
 
   if (which_deity == GOD_NO_GOD)
     which_deity = you.religion;

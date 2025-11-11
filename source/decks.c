@@ -575,7 +575,8 @@ static void cards(unsigned char which_card) {
 
   case CARD_LICH:
     mpr("On the card is a picture of a very irritated-looking "
-        "skeletal thing.", 0, 0);
+        "skeletal thing.",
+        0, 0);
 
     if (create_monster(MONS_LICH, 0, BEH_HOSTILE, you.x_pos, you.y_pos, MHITYOU,
                        250) != -1) {

@@ -885,7 +885,8 @@ void you_attack(int monster_attacked, bool unarmed_attacks) {
   }
 
   if (hit && damage_done > 0 ||
-      (hit && damage_done < 1 && mons_has_ench(defender, ENCH_INVIS, ENCH_NONE))) {
+      (hit && damage_done < 1 &&
+       mons_has_ench(defender, ENCH_INVIS, ENCH_NONE))) {
     strcpy(info, "You ");
     strcat(info, damage_noise);
     strcat(info, " ");
@@ -969,7 +970,8 @@ void you_attack(int monster_attacked, bool unarmed_attacks) {
           if (wpn_brand == SPWPN_FLAMING)
             mpr("The flame cauterises the wound!", 0, 0);
           else if (defender->number < 19) {
-            simple_monster_message(defender, " grows two more!", MSGCH_PLAIN, 0);
+            simple_monster_message(defender, " grows two more!", MSGCH_PLAIN,
+                                   0);
             defender->number += 2;
             heal_monster(defender, 8 + random2(8), true);
           }
@@ -994,7 +996,8 @@ void you_attack(int monster_attacked, bool unarmed_attacks) {
     // This is similar to the previous, in both value and distribution, except
     // that instead of just SKILL, its now averaged with Evocations. -- bwr
 #define STAFF_DAMAGE(SKILL)                                                    \
-  (roll_dice_num_size(3, 1 + (you.skills[(SKILL)] + you.skills[SK_EVOCATIONS]) / 12))
+  (roll_dice_num_size(                                                         \
+      3, 1 + (you.skills[(SKILL)] + you.skills[SK_EVOCATIONS]) / 12))
 
 #define STAFF_COST 2
 
@@ -1104,7 +1107,8 @@ void you_attack(int monster_attacked, bool unarmed_attacks) {
           break;
 
         default:
-          mpr("You're wielding some staff I've never heard of! (fight.cc)", 0, 0);
+          mpr("You're wielding some staff I've never heard of! (fight.cc)", 0,
+              0);
           break;
         } // end switch
       }
@@ -1297,7 +1301,8 @@ void you_attack(int monster_attacked, bool unarmed_attacks) {
         specdam = 0;
         if (mons_res_negative_energy(defender) <= 0 &&
             random2(8) <= you.skills[SK_NECROMANCY]) {
-          simple_monster_message(defender, " convulses in agony.", MSGCH_PLAIN, 0);
+          simple_monster_message(defender, " convulses in agony.", MSGCH_PLAIN,
+                                 0);
           specdam += random2(1 + you.skills[SK_NECROMANCY]);
         }
         naughty(NAUGHTY_NECROMANCY, 4);
@@ -1309,8 +1314,8 @@ void you_attack(int monster_attacked, bool unarmed_attacks) {
         //  jellies do {dlb}
         if (defender->type == MONS_BLINK_FROG) {
           if (one_chance_in(5)) {
-            simple_monster_message(defender,
-                                   " basks in the translocular energy.", MSGCH_PLAIN, 0);
+            simple_monster_message(
+                defender, " basks in the translocular energy.", MSGCH_PLAIN, 0);
             heal_monster(defender, 1 + random2avg(7, 2), true); // heh heh
           }
           break;
@@ -1732,7 +1737,8 @@ void monster_attack(int monster_attacking) {
       mons_holiness(attacker->type) == MH_UNDEAD &&
       !check_mons_resist_magic(attacker, you.piety)) {
     simple_monster_message(
-        attacker, " tries to attack you, but is repelled by your holy aura.", MSGCH_PLAIN, 0);
+        attacker, " tries to attack you, but is repelled by your holy aura.",
+        MSGCH_PLAIN, 0);
     return;
   }
 
@@ -1743,7 +1749,8 @@ void monster_attack(int monster_attacking) {
       // should be scaled {dlb}
       if (coinflip()) {
         simple_monster_message(attacker,
-                               " tries to attack you, but flinches away.", MSGCH_PLAIN, 0);
+                               " tries to attack you, but flinches away.",
+                               MSGCH_PLAIN, 0);
         return;
       }
     }
@@ -1752,15 +1759,16 @@ void monster_attack(int monster_attacking) {
   if (grd[attacker->x][attacker->y] == DNGN_SHALLOW_WATER &&
       !mons_flies(attacker) && !mons_flag(attacker->type, M_AMPHIBIOUS) &&
       monster_habitat(attacker->type) == DNGN_FLOOR && one_chance_in(4)) {
-    simple_monster_message(attacker, " splashes around in the water.", MSGCH_PLAIN, 0);
+    simple_monster_message(attacker, " splashes around in the water.",
+                           MSGCH_PLAIN, 0);
     return;
   }
 
   if (player_in_water() && !player_is_swimming() &&
       monster_habitat(attacker->type) == DNGN_DEEP_WATER) {
     water_attack = true;
-    simple_monster_message(attacker,
-                           " uses the watery terrain to its advantage.", MSGCH_PLAIN, 0);
+    simple_monster_message(
+        attacker, " uses the watery terrain to its advantage.", MSGCH_PLAIN, 0);
   }
 
   char runthru;
@@ -1926,7 +1934,8 @@ void monster_attack(int monster_attacking) {
     }
 
     if (damage_taken < 1 && hit && !blocked) {
-      simple_monster_message(attacker, " hits you but doesn't do any damage.", MSGCH_PLAIN, 0);
+      simple_monster_message(attacker, " hits you but doesn't do any damage.",
+                             MSGCH_PLAIN, 0);
     }
 
     if (damage_taken > 0) {
@@ -2005,7 +2014,8 @@ void monster_attack(int monster_attacking) {
           break;
 
         if (one_chance_in(20) || (damage_taken > 3 && one_chance_in(4))) {
-          simple_monster_message(attacker, "'s bite was poisonous!", MSGCH_PLAIN, 0);
+          simple_monster_message(attacker, "'s bite was poisonous!",
+                                 MSGCH_PLAIN, 0);
 
           if (attacker->type == MONS_REDBACK)
             poison_player(random2avg(9, 2) + 3, false);
@@ -2276,8 +2286,8 @@ void monster_attack(int monster_attacking) {
         // heh heh {dlb}
         // oh, this is mean!  {gdl}
         if (heal_monster(attacker, random2(damage_taken), true))
-          simple_monster_message(attacker,
-                                 " draws strength from your injuries!", MSGCH_PLAIN, 0);
+          simple_monster_message(
+              attacker, " draws strength from your injuries!", MSGCH_PLAIN, 0);
 
         break;
 
@@ -2511,7 +2521,8 @@ void monster_attack(int monster_attacking) {
           simple_monster_message(attacker,
                                  (attacker->type == MONS_DANCING_WEAPON)
                                      ? " is poisoned!"
-                                     : "'s weapon is poisoned!", MSGCH_PLAIN, 0);
+                                     : "'s weapon is poisoned!",
+                                 MSGCH_PLAIN, 0);
 
           poison_player(2, false);
         }
@@ -2545,8 +2556,8 @@ void monster_attack(int monster_attacking) {
 
         // heh heh {dlb}
         if (heal_monster(attacker, 1 + random2(damage_taken), true))
-          simple_monster_message(attacker,
-                                 " draws strength from your injuries!", MSGCH_PLAIN, 0);
+          simple_monster_message(
+              attacker, " draws strength from your injuries!", MSGCH_PLAIN, 0);
         break;
 
       case SPWPN_DISRUPTION:
@@ -2660,8 +2671,8 @@ bool monsters_fight(int monster_attacking, int monster_attacked) {
     return false;
   }
 
-  if (mons_has_ench(attacker, ENCH_SUBMERGED, ENCH_NONE) && habitat != DNGN_FLOOR &&
-      habitat != monster_habitat(defender->type)) {
+  if (mons_has_ench(attacker, ENCH_SUBMERGED, ENCH_NONE) &&
+      habitat != DNGN_FLOOR && habitat != monster_habitat(defender->type)) {
     return false;
   }
 
@@ -2901,7 +2912,8 @@ bool monsters_fight(int monster_attacking, int monster_attacked) {
           specdam = 20 + random2(25);
 
         if (specdam)
-          simple_monster_message(defender, " is engulfed in flame!", MSGCH_PLAIN, 0);
+          simple_monster_message(defender, " is engulfed in flame!",
+                                 MSGCH_PLAIN, 0);
 
         damage_taken += specdam;
         break;
@@ -3241,7 +3253,8 @@ bool monsters_fight(int monster_attacking, int monster_attacked) {
 
         case SPWPN_DISTORTION:
           if (one_chance_in(3)) {
-            if (mons_near(defender, MHITYOU) && player_monster_visible(defender)) {
+            if (mons_near(defender, MHITYOU) &&
+                player_monster_visible(defender)) {
               strcpy(info, "Space bends around ");
               strcat(info, ptr_monam(defender, DESC_NOCAP_THE));
               strcat(info, ".");
@@ -3252,7 +3265,8 @@ bool monsters_fight(int monster_attacking, int monster_attacked) {
             break;
           }
           if (one_chance_in(3)) {
-            if (mons_near(defender, MHITYOU) && player_monster_visible(defender)) {
+            if (mons_near(defender, MHITYOU) &&
+                player_monster_visible(defender)) {
               strcpy(info, "Space warps horribly around ");
               strcat(info, ptr_monam(defender, DESC_NOCAP_THE));
               strcat(info, "!");

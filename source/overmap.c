@@ -333,7 +333,7 @@ static void print_level_name(int branch, int depth, bool *_printed_branch,
         YELLOW);
   }
 
-  bool printed_level = * _printed_level;
+  bool printed_level = *_printed_level;
   if (!printed_level) {
     printed_level = true;
 
@@ -346,8 +346,7 @@ static void print_level_name(int branch, int depth, bool *_printed_branch,
     }
 
     // we need our own buffer in here (info is used):
-    char buff[INFO_SIZE] = "\0";
-    ;
+    static char buff[INFO_SIZE] = "\0";
 
     if (branch == BRANCH_MAIN_DUNGEON)
       depth += 1;

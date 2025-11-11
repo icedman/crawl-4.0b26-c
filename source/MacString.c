@@ -137,7 +137,7 @@ MacString::MacString(const MacString &str) {
 // MacString::operator= (MacString)
 //
 //---------------------------------------------------------------
-MacString &MacString::operator=(const MacString &rhs) {
+MacString &MacString::operator = (const MacString &rhs) {
   if (this != &rhs) {
     CFRelease(mString);
 

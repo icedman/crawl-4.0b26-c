@@ -1083,7 +1083,8 @@ static bool which_spellbook(int *_book, int *_spell) {
 
   mpr(info, 0, 0);
 
-  int book = prompt_invent_item("Memorise from which spellbook?", OBJ_BOOKS, true, true, true, '\0', NULL);
+  int book = prompt_invent_item("Memorise from which spellbook?", OBJ_BOOKS,
+                                true, true, true, '\0', NULL);
   *_book = book;
   if (book == PROMPT_ABORT) {
     canned_msg(MSG_OK);
@@ -1240,7 +1241,8 @@ bool learn_spell(void) {
   }
 
   if (j == 0) {
-    mpr("You can't use spell magic! I'm afraid it's scrolls only for now.", 0, 0);
+    mpr("You can't use spell magic! I'm afraid it's scrolls only for now.", 0,
+        0);
     return (false);
   }
 
@@ -1378,17 +1380,20 @@ bool learn_spell(void) {
     you.turn_is_over = 1;
 
     if (you.inv[book].sub_type == BOOK_NECRONOMICON) {
-      mpr("The pages of the Necronomicon glow with a dark malevolence...", 0, 0);
+      mpr("The pages of the Necronomicon glow with a dark malevolence...", 0,
+          0);
       miscast_effect(SPTYP_NECROMANCY, 8, random2avg(88, 3), 100,
                      "reading the Necronomicon");
     } else if (you.inv[book].sub_type == BOOK_DEMONOLOGY) {
       mpr("This book does not appreciate being disturbed by one of your "
-          "ineptitude!", 0, 0);
+          "ineptitude!",
+          0, 0);
       miscast_effect(SPTYP_SUMMONING, 7, random2avg(88, 3), 100,
                      "reading the book of Demonology");
     } else if (you.inv[book].sub_type == BOOK_ANNIHILATIONS) {
       mpr("This book does not appreciate being disturbed by one of your "
-          "ineptitude!", 0, 0);
+          "ineptitude!",
+          0, 0);
       miscast_effect(SPTYP_CONJURATION, 8, random2avg(88, 3), 100,
                      "reading the book of Annihilations");
     }
@@ -1425,8 +1430,8 @@ int staff_spell(int staff) {
 
   // Spell staves are mostly for the benefit of non-spellcasters, so we're
   // not going to involve INT or Spellcasting skills for power. -- bwr
-  const int powc =
-      5 + you.skills[SK_EVOCATIONS] + roll_dice_num_size(2, you.skills[SK_EVOCATIONS]);
+  const int powc = 5 + you.skills[SK_EVOCATIONS] +
+                   roll_dice_num_size(2, you.skills[SK_EVOCATIONS]);
 
   if (you.inv[staff].sub_type < STAFF_SMITING ||
       you.inv[staff].sub_type >= STAFF_AIR) {

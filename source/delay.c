@@ -138,7 +138,7 @@ void handle_delay(void)
 /***********************/
 {
   int ego;
-  char str_pass[ITEMNAME_SIZE];
+  static char str_pass[ITEMNAME_SIZE];
 
   if (you_are_delayed()) {
     // delay_queue_item &delay = delay_queue_front(&you.delay_queue);
@@ -428,7 +428,8 @@ void handle_delay(void)
               !player_is_levitating()) {
             if (you.species == SP_MERFOLK && grid == DNGN_DEEP_WATER) {
               mpr("You fall into the water and return "
-                  "to your normal form.", 0, 0);
+                  "to your normal form.",
+                  0, 0);
               merfolk_start_swimming();
             } else {
               fall_into_a_pool(true, grid);
@@ -476,7 +477,8 @@ void handle_delay(void)
                                delay.parm2)) {
           mpr("Too many items on this level, not dropping the item.", 0, 0);
         } else {
-          quant_name(you.inv[delay.parm1], delay.parm2, DESC_NOCAP_A, str_pass, false);
+          quant_name(you.inv[delay.parm1], delay.parm2, DESC_NOCAP_A, str_pass,
+                     false);
 
           snprintf(info, INFO_SIZE, "You drop %s.", str_pass);
           mpr(info, 0, 0);

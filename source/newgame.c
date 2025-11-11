@@ -46,6 +46,8 @@
  */
 
 #include "newgame.h"
+#include "impact.h"
+
 #include "AppHdr.h"
 
 #include <ctype.h>
@@ -255,8 +257,11 @@ static bool check_saved_game(void) {
   return false;
 }
 
-bool new_game(void) {
-  int i, j; // loop variables {dlb}
+void new_game_choose_race(void *);
+void new_game_stat_init(void *);
+
+void new_game(void *) {
+  pop_prompt();
 
   // jmf: NEW ASSERTS: we ought to do a *lot* of these
   ASSERT(NUM_SPELLS < SPELL_NO_SPELL);
@@ -281,7 +286,7 @@ bool new_game(void) {
   openingScreen();
   enterPlayerName(true);
 
-  //log("enterPlayerName %s\n", you.your_name);
+  // log("enterPlayerName %s\n", you.your_name);
 
   if (you.your_name[0] != '\0') {
     if (check_saved_game()) {
@@ -291,10 +296,16 @@ bool new_game(void) {
       cprintf(you.your_name);
       cprintf("!");
       textcolor(LIGHTGREY);
-      return (false);
+      return;
+      // return (false);
     }
   }
 
+  new_game_choose_race(NULL);
+  // return true;
+}
+
+void new_game_choose_race(void *) {
   if (Options.random_pick || true) {
     pick_random_species_and_class();
   } else {
@@ -310,14 +321,22 @@ bool new_game(void) {
   strcpy(you.class_name, get_class_name(you.char_class));
 
   printf("%s\n", you.class_name);
-  //log("className %s\n", you.class_name);
+  // log("className %s\n", you.class_name);
+
+  new_game_stat_init(NULL);
+}
+
+void new_game_stat_init(void *) {
+  int i, j; // loop variables {dlb}
 
   // new: pick name _after_ race and class choices
   if (you.your_name[0] == '\0') {
     clrscr();
 
     char spec_buff[80];
-    strncpy(spec_buff, species_name(you.species, you.experience_level, false, false, true), 80);
+    strncpy(spec_buff,
+            species_name(you.species, you.experience_level, false, false, true),
+            80);
 
     snprintf(info, INFO_SIZE, "You are a%s %s %s." EOL,
              (is_vowel(spec_buff[0])) ? "n" : "", spec_buff, you.class_name);
@@ -326,19 +345,19 @@ bool new_game(void) {
 
     enterPlayerName(false);
 
-    if (check_saved_game()) {
-      cprintf(EOL "Do you really want to overwrite your old game?");
-      char c = getch();
-      if (!(c == 'Y' || c == 'y')) {
-        textcolor(BROWN);
-        cprintf(EOL EOL "Welcome back, ");
-        textcolor(YELLOW);
-        cprintf(you.your_name);
-        cprintf("!");
-        textcolor(LIGHTGREY);
-        return (false);
-      }
-    }
+    // if (check_saved_game()) {
+    //   cprintf(EOL "Do you really want to overwrite your old game?");
+    //   char c = getch();
+    //   if (!(c == 'Y' || c == 'y')) {
+    //     textcolor(BROWN);
+    //     cprintf(EOL EOL "Welcome back, ");
+    //     textcolor(YELLOW);
+    //     cprintf(you.your_name);
+    //     cprintf("!");
+    //     textcolor(LIGHTGREY);
+    //     return (false);
+    //   }
+    // }
   }
 
   // ************ round-out character statistics and such ************
@@ -410,7 +429,8 @@ bool new_game(void) {
   give_items_skills();
 
   // then: adjust hp_max by species {dlb}
-  if (player_genus(GENPC_DRACONIAN, SP_UNKNOWN) || player_genus(GENPC_DWARVEN, SP_UNKNOWN))
+  if (player_genus(GENPC_DRACONIAN, SP_UNKNOWN) ||
+      player_genus(GENPC_DWARVEN, SP_UNKNOWN))
     inc_max_hp(1);
   else {
     switch (you.species) {
@@ -623,7 +643,8 @@ bool new_game(void) {
 
   for (i = 0; i < ENDOFPACK; i++) {
     if (you.inv[i].base_type != OBJ_WEAPONS) {
-      set_ident_type(you.inv[i].base_type, you.inv[i].sub_type, ID_KNOWN_TYPE, false);
+      set_ident_type(you.inv[i].base_type, you.inv[i].sub_type, ID_KNOWN_TYPE,
+                     false);
     }
 
     if (you.inv[i].base_type == OBJ_POTIONS ||
@@ -690,7 +711,7 @@ bool new_game(void) {
 
   you.branch_stairs[STAIRS_HALL_OF_ZOT] = 26; // always 26
 
-  return (true);
+  // return (true);
 } // end of new_game()
 
 static bool species_is_undead(unsigned char speci) {
@@ -2725,7 +2746,7 @@ spec_query:
   if (Options.race != 0) {
     keyn = Options.race;
   } else {
-    keyn = getch();
+    keyn = '?'; // getch();
     if (keyn == 0) {
       getch();
       goto spec_query;
@@ -2859,7 +2880,8 @@ job_query:
       cprintf(you.your_name);
       cprintf(" the ");
     }
-    cprintf(species_name(you.species, you.experience_level, false, false, true));
+    cprintf(
+        species_name(you.species, you.experience_level, false, false, true));
     cprintf("." EOL EOL);
 
     textcolor(CYAN);
@@ -2900,7 +2922,7 @@ job_query:
   if (Options.cls != 0) {
     keyn = Options.cls;
   } else {
-    keyn = getch();
+    keyn = '?'; // getch();
     if (keyn == 0) {
       getch();
       goto job_query;
@@ -3266,7 +3288,7 @@ void give_items_skills() {
       cprintf("b - Yredelemnul (for priests of death)" EOL);
 
     getkey:
-      keyn = get_ch();
+      keyn = 'a'; // get_ch();
 
       switch (keyn) {
       case 'a':
@@ -4155,7 +4177,7 @@ void give_items_skills() {
       cprintf("b - the god Yredelemnul" EOL);
 
     getkey1:
-      keyn = get_ch();
+      keyn = 'a'; // get_ch();
 
       switch (keyn) {
       case 'a':
@@ -4245,7 +4267,7 @@ void give_items_skills() {
 
     getkey2:
 
-      keyn = get_ch();
+      keyn = 'a'; // get_ch();
 
       switch (keyn) {
       case 'a':

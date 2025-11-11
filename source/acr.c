@@ -184,14 +184,13 @@ extern unsigned char your_colour;
 // Functions in main module
 static void close_door(char move_x, char move_y);
 static void do_berserk_no_combat_penalty(void);
-static bool initialise(void);
+static void initialise(void *);
 static void input(void);
-static void move_player(char move_x, char move_y);
+static void move_player(int move_x, int move_y);
 static void open_door(char move_x, char move_y);
 
-void rogue_input() {
-    input();
-}
+void rogue_input() { input(); }
+void rogue_main_welcome(void *);
 
 /*
    It all starts here. Some initialisations are run first, then straight to
@@ -269,13 +268,23 @@ int rogue_main(int argc, char *argv[]) {
   init_overmap(); // in overmap.cc (duh?)
   clear_ids();    // in itemname.cc
 
-  bool game_start = initialise();
+  // will be run after initialise (also pushes a prompt)
+  push_prompt("welcome", rogue_main_welcome);
+  push_prompt("initialise", initialise);
+}
 
-  //log("game_start %d\n", game_start);
-  
+void rogue_main_welcome(void *) {
+  pop_prompt_on_key();
+
+  bool game_start = true;
+
+  // log("game_start %d\n", game_start);
+
   if (game_start || Options.always_greet) {
-    snprintf(info, INFO_SIZE, "Welcome, %s the %s %s.", you.your_name,
-             species_name(you.species, you.experience_level, false, false, true), you.class_name);
+    snprintf(
+        info, INFO_SIZE, "Welcome, %s the %s %s.", you.your_name,
+        species_name(you.species, you.experience_level, false, false, true),
+        you.class_name);
 
     mpr(info, 0, 0);
 
@@ -362,7 +371,7 @@ int rogue_main(int argc, char *argv[]) {
 #endif
 #endif
 
-  return 0;
+  // return 0;
 } // end main()
 
 #ifdef WIZARD
@@ -431,7 +440,8 @@ static void handle_wizard_command(void) {
 
   case 'v':
     // this command isn't very exciting... feel free to replace
-    i = prompt_invent_item("Value of which item?", -1, true, true, true, '\0', NULL);
+    i = prompt_invent_item("Value of which item?", -1, true, true, true, '\0',
+                           NULL);
     if (i == PROMPT_ABORT || !is_random_artefact(you.inv[i])) {
       canned_msg(MSG_OK);
       break;
@@ -442,7 +452,8 @@ static void handle_wizard_command(void) {
     break;
 
   case '+':
-    i = prompt_invent_item("Make an artefact out of which item?", -1, true, true, true, '\0', NULL);
+    i = prompt_invent_item("Make an artefact out of which item?", -1, true,
+                           true, true, '\0', NULL);
     if (i == PROMPT_ABORT) {
       canned_msg(MSG_OK);
       break;
@@ -813,8 +824,8 @@ static void input(void) {
   bool its_quiet; // jmf: for silence messages
   // FixedVector < int, 2 > plox;
   int plox[2];
-  char move_x = 0;
-  char move_y = 0;
+  int move_x = 0;
+  int move_y = 0;
 
   int keyin = 0;
 
@@ -825,7 +836,6 @@ static void input(void) {
 #endif
 
   you.shield_blocks = 0; // no blocks this round
-
 
   you.time_taken = player_speed();
 
@@ -1006,6 +1016,9 @@ static void input(void) {
 #ifndef LINUX
 get_keyin_again:
 #endif // jmf: just stops an annoying gcc warning
+
+  // gotoxy(1,1);
+  // cprintf("%c\n", keyin);
 
   switch (keyin) {
   case CONTROL('Y'):
@@ -1405,7 +1418,8 @@ get_keyin_again:
     mpr("Move the cursor around to observe a square.", MSGCH_PROMPT, 0);
     mpr("Press '?' for a monster description.", MSGCH_PROMPT, 0);
 
-    struct dist lmove; lmove.self = &lmove;
+    struct dist lmove;
+    lmove.self = &lmove;
     look_around(lmove, true, -1, TARG_ANY);
     break;
 
@@ -1498,8 +1512,10 @@ get_keyin_again:
 
   case 'C':
   case CMD_EXPERIENCE_CHECK:
-    snprintf(info, INFO_SIZE, "You are a level %d %s %s.", you.experience_level,
-             species_name(you.species, you.experience_level, false, false, true), you.class_name);
+    snprintf(
+        info, INFO_SIZE, "You are a level %d %s %s.", you.experience_level,
+        species_name(you.species, you.experience_level, false, false, true),
+        you.class_name);
     mpr(info, 0, 0);
 
     if (you.experience_level < 27) {
@@ -1513,7 +1529,8 @@ get_keyin_again:
       mpr(info, 0, 0);
     } else {
       mpr("I'm sorry, level 27 is as high as you can go.", 0, 0);
-      mpr("With the way you've been playing, I'm surprised you got this far.", 0, 0);
+      mpr("With the way you've been playing, I'm surprised you got this far.",
+          0, 0);
     }
 
     if (you.real_time != -1) {
@@ -1643,6 +1660,9 @@ get_keyin_again:
   }
 #endif
 
+  // gotoxy(1,0);
+  // cprintf("%c %d %d\n", keyin, move_x, move_y);
+
   if (move_x != 0 || move_y != 0)
     move_player(move_x, move_y);
   else if (you.turn_is_over) // we did something other than move/attack
@@ -1714,13 +1734,13 @@ get_keyin_again:
     }
 
     if (res_fire <= 0) {
-      ouch(((random2avg(9, 2) + 1) * you.time_taken) / 10, 0,
-           KILLED_BY_BURNING, 0);
+      ouch(((random2avg(9, 2) + 1) * you.time_taken) / 10, 0, KILLED_BY_BURNING,
+           0);
     }
 
     if (res_fire < 0) {
-      ouch(((random2avg(9, 2) + 1) * you.time_taken) / 10, 0,
-           KILLED_BY_BURNING, 0);
+      ouch(((random2avg(9, 2) + 1) * you.time_taken) / 10, 0, KILLED_BY_BURNING,
+           0);
     }
 
     if (you.duration[DUR_CONDENSATION_SHIELD] > 0) {
@@ -1754,7 +1774,8 @@ get_keyin_again:
   if (you.duration[DUR_DEFLECT_MISSILES] > 1) {
     you.duration[DUR_DEFLECT_MISSILES]--;
     if (you.duration[DUR_DEFLECT_MISSILES] == 6) {
-      mpr("Your deflect missiles spell is about to expire...", MSGCH_DURATION, 0);
+      mpr("Your deflect missiles spell is about to expire...", MSGCH_DURATION,
+          0);
       if (coinflip())
         you.duration[DUR_DEFLECT_MISSILES]--;
     }
@@ -1792,7 +1813,7 @@ get_keyin_again:
 
     you.duration[DUR_WEAPON_BRAND] = 0;
 
-    char str_pass[ITEMNAME_SIZE];
+    static char str_pass[ITEMNAME_SIZE];
 
     set_item_ego_type(you.inv[wpn], OBJ_WEAPONS, SPWPN_NORMAL);
     in_name(wpn, DESC_CAP_YOUR, str_pass, false);
@@ -1882,7 +1903,8 @@ get_keyin_again:
   if (you.duration[DUR_STONEMAIL] > 1) {
     you.duration[DUR_STONEMAIL]--;
     if (you.duration[DUR_STONEMAIL] == 6) {
-      mpr("Your scaley stone armour is starting to flake away.", MSGCH_DURATION, 0);
+      mpr("Your scaley stone armour is starting to flake away.", MSGCH_DURATION,
+          0);
       you.redraw_armour_class = 1;
       if (coinflip())
         you.duration[DUR_STONEMAIL]--;
@@ -1986,7 +2008,8 @@ get_keyin_again:
         you.duration[DUR_DEATH_CHANNEL]--;
     }
   } else if (you.duration[DUR_DEATH_CHANNEL] == 1) {
-    mpr("Your unholy channel expires.", MSGCH_DURATION, 0); // Death channel wore off
+    mpr("Your unholy channel expires.", MSGCH_DURATION,
+        0); // Death channel wore off
     you.duration[DUR_DEATH_CHANNEL] = 0;
   }
 
@@ -2388,7 +2411,8 @@ get_keyin_again:
    to be opened (eg if you type ctrl - dir).
  */
 static void open_door(char move_x, char move_y) {
-  struct dist door_move; door_move.self = &door_move;
+  struct dist door_move;
+  door_move.self = &door_move;
   door_move.self = &door_move;
   int dx, dy; // door x, door y
 
@@ -2402,7 +2426,8 @@ static void open_door(char move_x, char move_y) {
 
     const int mon = mgrd[dx][dy];
 
-    if (mon != NON_MONSTER && !mons_has_ench(&menv[mon], ENCH_SUBMERGED, ENCH_NONE)) {
+    if (mon != NON_MONSTER &&
+        !mons_has_ench(&menv[mon], ENCH_SUBMERGED, ENCH_NONE)) {
       you_attack(mgrd[dx][dy], true);
       you.turn_is_over = 1;
 
@@ -2442,7 +2467,8 @@ static void open_door(char move_x, char move_y) {
       noisy(10, you.x_pos, you.y_pos);
     } else {
       mpr(player_is_levitating() ? "You reach down and open the door."
-                                 : "You open the door.", 0, 0);
+                                 : "You open the door.",
+          0, 0);
     }
 
     grd[dx][dy] = DNGN_OPEN_DOOR;
@@ -2458,7 +2484,8 @@ static void open_door(char move_x, char move_y) {
    Similar to open_door. Can you spot the difference?
  */
 static void close_door(char door_x, char door_y) {
-  struct dist door_move; door_move.self = &door_move;
+  struct dist door_move;
+  door_move.self = &door_move;
   int dx, dy; // door x, door y
 
   door_move.dx = door_x;
@@ -2504,7 +2531,8 @@ static void close_door(char door_x, char door_y) {
       noisy(10, you.x_pos, you.y_pos);
     } else {
       mpr(player_is_levitating() ? "You reach down and close the door."
-                                 : "You close the door.", MSGCH_PLAIN, 0);
+                                 : "You close the door.",
+          MSGCH_PLAIN, 0);
     }
 
     grd[dx][dy] = DNGN_CLOSED_DOOR;
@@ -2514,9 +2542,16 @@ static void close_door(char door_x, char door_y) {
   }
 } // end open_door()
 
+void initialise_new_game(void *);
+void initialise_run(void *);
+
 // initialise whole lot of stuff...
 // returns true if a new character
-static bool initialise(void) {
+static void initialise(void *) {
+  pop_prompt();
+  push_prompt("initialise_run", initialise_run);
+  push_prompt("initialise_new_game", initialise_new_game);
+
   bool ret;
 
   int i = 0, j = 0; // counter variables {dlb}
@@ -2537,6 +2572,11 @@ static bool initialise(void) {
 
   srandom(time(NULL));
   srand(time(NULL));
+
+  int seed = 320;
+  srandom(seed);
+  srand(seed);
+
   cf_setseed(); // required for stuff::coinflip()
 
   mons_init(mcolour);  // this needs to be way up top {dlb}
@@ -2587,19 +2627,29 @@ static bool initialise(void) {
 
   // initialize tag system before we try loading anything!
   tag_init(50000);
+}
+
+void initialise_new_game(void *p) {
+  pop_prompt();
+  push_prompt("new_game", new_game);
 
   // sets up a new game:
-  bool newc = new_game();
-  ret = newc; // newc will be mangled later so we'll take a copy --bwr
+  // bool newc = new_game();
+  // bool ret = newc; // newc will be mangled later so we'll take a copy --bwr
 
-  //log("new_game %d", newc);
+  // log("new_game %d", newc);
 
-  if (!newc) {
-    //log("restore?");
-    return false;
-    // restore_game();
-  }
+  // if (!newc) {
+  //   // log("restore?");
+  //   return false;
+  //   // restore_game();
+  // }
+}
 
+void initialise_run(void *) {
+  pop_prompt();
+
+  bool newc = true;
   game_has_started = true;
 
   calc_hp();
@@ -2613,14 +2663,14 @@ static bool initialise(void) {
   you.wizard = true;
 #endif
 
-  //log("init properties");
+  // log("init properties");
 
   init_properties();
-  
-  //log("burden change");
+
+  // log("burden change");
   burden_change();
 
-  //log("make hungry");
+  // log("make hungry");
   make_hungry(0, true);
 
   you.redraw_strength = 1;
@@ -2634,11 +2684,10 @@ static bool initialise(void) {
 
   you.start_time = time(NULL); // start timer on session
 
-
-  //log("draw_border");
+  // log("draw_border");
   draw_border();
 
-  //log("new_level");
+  // log("new_level");
   new_level();
 
   // set vision radius to player's current vision
@@ -2646,7 +2695,7 @@ static bool initialise(void) {
   viewwindow(1, false); // This just puts the view up for the first turn.
   item();
 
-  return (ret);
+  // return (ret);
 }
 
 // An attempt to tone down berserk a little bit. -- bwross
@@ -2702,7 +2751,7 @@ static void do_berserk_no_combat_penalty(void) {
 
 // Called when the player moves by walking/running. Also calls
 // attack function and trap function etc when necessary.
-static void move_player(char move_x, char move_y) {
+static void move_player(int move_x, int move_y) {
   bool attacking = false;
   bool moving = true; // used to prevent eventual movement (swap)
 
@@ -2854,7 +2903,8 @@ break_out:
 
         if (old_grid != DNGN_SHALLOW_WATER) {
           mpr("You enter the shallow water. "
-              "Moving in this stuff is going to be slow.", 0, 0);
+              "Moving in this stuff is going to be slow.",
+              0, 0);
 
           if (you.invis)
             mpr("And don't expect to remain undetected.", 0, 0);

@@ -67,7 +67,8 @@ void mons_trap(struct monsters *monster) {
   if (mons_flies(monster)) {
     if (trap_category(env.trap[which_trap].type) == DNGN_TRAP_MECHANICAL) {
       if (trapKnown)
-        simple_monster_message(monster, " flies safely over a trap.", MSGCH_PLAIN, 0);
+        simple_monster_message(monster, " flies safely over a trap.",
+                               MSGCH_PLAIN, 0);
 
       return; // early return {dlb}
     }
@@ -133,7 +134,8 @@ void mons_trap(struct monsters *monster) {
   // to the player - also, *never* revealed: {dlb}
   case TRAP_AMNESIA:
     if (mons_intel(monster->type) > I_ANIMAL)
-      simple_monster_message(monster, " seems momentarily disoriented.", MSGCH_PLAIN, 0); 
+      simple_monster_message(monster, " seems momentarily disoriented.",
+                             MSGCH_PLAIN, 0);
     break;
   // blade traps sometimes fail to trigger altogether,
   // resulting in an "early return" from this f(x) for
@@ -141,12 +143,14 @@ void mons_trap(struct monsters *monster) {
   case TRAP_BLADE:
     if (one_chance_in(5)) {
       if (trapKnown) {
-        simple_monster_message(monster, " fails to trigger a blade trap.", MSGCH_PLAIN, 0); 
+        simple_monster_message(monster, " fails to trigger a blade trap.",
+                               MSGCH_PLAIN, 0);
       }
       return; // early return {dlb}
     } else if (random2(monster->evasion) > 8) {
       if (monsterNearby &&
-          !simple_monster_message(monster, " avoids a huge, swinging blade.", MSGCH_PLAIN, 0)) { 
+          !simple_monster_message(monster, " avoids a huge, swinging blade.",
+                                  MSGCH_PLAIN, 0)) {
         mpr("A huge blade swings out!", 0, 0);
       }
 
@@ -458,7 +462,8 @@ void mons_cast(struct monsters *monster, struct bolt pbolt, int spell_cast) {
     if (!monsterNearby || mons_friendly(monster))
       return;
 
-    simple_monster_message(monster, " calls on the powers of Hell!", MSGCH_PLAIN, 0); 
+    simple_monster_message(monster, " calls on the powers of Hell!",
+                           MSGCH_PLAIN, 0);
 
     torment(monster->x, monster->y);
     return;
@@ -491,7 +496,7 @@ void mons_cast(struct monsters *monster, struct bolt pbolt, int spell_cast) {
     // XXX: Needs expansion, and perhaps different priest/mage flavours.
     switch (random2(7)) {
     case 0:
-      simple_monster_message(monster, " glows brightly for a moment.", 
+      simple_monster_message(monster, " glows brightly for a moment.",
                              MSGCH_MONSTER_ENCHANT, 0);
       break;
     case 1:
@@ -501,8 +506,8 @@ void mons_cast(struct monsters *monster, struct bolt pbolt, int spell_cast) {
       mpr("You feel a wave of unholy energy pass over you.", 0, 0);
       break;
     case 3:
-      simple_monster_message(monster, " looks stronger.",
-                             MSGCH_MONSTER_ENCHANT, 0);
+      simple_monster_message(monster, " looks stronger.", MSGCH_MONSTER_ENCHANT,
+                             0);
       break;
     case 4:
       simple_monster_message(monster, " becomes somewhat translucent.",
@@ -963,7 +968,8 @@ bool mons_throw(struct monsters *monster, struct bolt pbolt, int hand_used) {
 
   // add everything up.
   pbolt.hit = baseHit + random2avg(exHitBonus, 2) + ammoHitBonus;
-  make_dice_def(pbolt.damage, 1, baseDam + random2avg(exDamBonus, 2) + ammoDamBonus);
+  make_dice_def(pbolt.damage, 1,
+                baseDam + random2avg(exDamBonus, 2) + ammoDamBonus);
 
   if (launched) {
     pbolt.damage.size += lnchDamBonus;

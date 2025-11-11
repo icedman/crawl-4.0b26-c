@@ -261,7 +261,8 @@ void mons_direct_effect(struct bolt pbolt, int i) {
 
   switch (pbolt.type) {
   case DMNBM_HELLFIRE:
-    simple_monster_message(monster, " is engulfed in hellfire.", MSGCH_PLAIN, 0);
+    simple_monster_message(monster, " is engulfed in hellfire.", MSGCH_PLAIN,
+                           0);
     strcpy(pbolt.beam_name, "hellfire");
     pbolt.flavour = BEAM_LAVA;
 
@@ -1090,9 +1091,9 @@ bool acquirement(unsigned char force_class) {
         if ((cmp_helmet_type(mitm[thing_created], THELM_HELM) ||
              cmp_helmet_type(mitm[thing_created], THELM_HELMET)) &&
             ((you.species >= SP_OGRE && you.species <= SP_OGRE_MAGE) ||
-             player_genus(GENPC_DRACONIAN, SP_UNKNOWN) || you.species == SP_MINOTAUR ||
-             you.species == SP_KENKU || you.species == SP_SPRIGGAN ||
-             you.mutation[MUT_HORNS])) {
+             player_genus(GENPC_DRACONIAN, SP_UNKNOWN) ||
+             you.species == SP_MINOTAUR || you.species == SP_KENKU ||
+             you.species == SP_SPRIGGAN || you.mutation[MUT_HORNS])) {
           // turn it into a cap or wizard hat
           set_helmet_type(mitm[thing_created],
                           coinflip() ? THELM_CAP : THELM_WIZARD_HAT);
@@ -1184,7 +1185,8 @@ bool recharge_wand(void) {
 void yell(void) {
   bool targ_prev = false;
   int mons_targd = MHITNOT;
-  struct dist targ; targ.self = &targ;
+  struct dist targ;
+  targ.self = &targ;
 
   if (silenced(you.x_pos, you.y_pos)) {
     mpr("You are unable to make a sound!", 0, 0);

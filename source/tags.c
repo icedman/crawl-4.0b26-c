@@ -207,7 +207,7 @@ long unmarshallLong(struct tagHeader th) {
 void marshallFloat(struct tagHeader th, float data) {
   // long intBits = *((long *)(&data));
   long intBits;
-  memcpy(&intBits, &data, sizeof(float));  // safely bit-copies 4 bytes
+  memcpy(&intBits, &data, sizeof(float)); // safely bit-copies 4 bytes
   marshallLong(th, intBits);
 }
 
@@ -215,7 +215,7 @@ void marshallFloat(struct tagHeader th, float data) {
 float unmarshallFloat(struct tagHeader th) {
   // long intBits = unmarshallLong(th);
   // return *((float *)(&intBits));
-  long intBits = (long)unmarshallLong(th);  // truncate to 32 bits
+  long intBits = (long)unmarshallLong(th); // truncate to 32 bits
   float result;
   memcpy(&result, &intBits, sizeof(float));
   return result;

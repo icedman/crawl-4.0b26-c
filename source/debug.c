@@ -366,11 +366,12 @@ void TRACE(const char *format, ...) {
 //---------------------------------------------------------------
 #ifdef WIZARD
 static int debug_prompt_for_monster(void) {
-  char specs[80];
-  char obj_name[ITEMNAME_SIZE];
+  static char specs[80];
+  static char obj_name[ITEMNAME_SIZE];
   char *ptr;
 
-  mpr("(Hint: 'generated' names, eg 'orc zombie', won't work)", MSGCH_PROMPT, 0);
+  mpr("(Hint: 'generated' names, eg 'orc zombie', won't work)", MSGCH_PROMPT,
+      0);
   mpr("Which monster by name? ", MSGCH_PROMPT, 0);
   get_input_line(specs, sizeof(specs));
 
@@ -458,7 +459,8 @@ void debug_change_species(void) {
 
   for (int i = SP_HUMAN; i < NUM_SPECIES; i++) {
     char sp_name[80];
-    strncpy(sp_name, species_name(i, you.experience_level, false, false, true), sizeof(sp_name));
+    strncpy(sp_name, species_name(i, you.experience_level, false, false, true),
+            sizeof(sp_name));
 
     char *ptr = strstr(strlwr(sp_name), strlwr(specs));
     if (ptr != NULL) {
@@ -558,7 +560,8 @@ void cast_spec_spell_name(void) {
   }
 
   mpr((one_chance_in(20)) ? "Maybe you should go back to WIZARD school."
-                          : "I couldn't find that spell.", MSGCH_PLAIN, 0);
+                          : "I couldn't find that spell.",
+      MSGCH_PLAIN, 0);
 }
 #endif
 
@@ -651,8 +654,8 @@ void create_spec_object(void) {
       0, // "gemstones"  -- no items of type
   };
 
-  char specs[80];
-  char obj_name[ITEMNAME_SIZE];
+  static char specs[80];
+  static char obj_name[ITEMNAME_SIZE];
   char keyin;
 
   char *ptr;
@@ -669,8 +672,10 @@ void create_spec_object(void) {
   for (;;) {
     mpr(") - weapons     ( - missiles  [ - armour  / - wands    ?  - scrolls",
         MSGCH_PROMPT, 0);
-    mpr("= - jewellery   ! - potions   : - books   | - staves   0  - The Orb", MSGCH_PROMPT, 0);
-    mpr("} - miscellany  X - corpses   %% - food    $ - gold    ESC - exit", MSGCH_PROMPT, 0);
+    mpr("= - jewellery   ! - potions   : - books   | - staves   0  - The Orb",
+        MSGCH_PROMPT, 0);
+    mpr("} - miscellany  X - corpses   %% - food    $ - gold    ESC - exit",
+        MSGCH_PROMPT, 0);
 
     mpr("What class of item? ", MSGCH_PROMPT, 0);
 
@@ -901,7 +906,8 @@ void tweak_object(void) {
   char specs[50];
   char keyin;
 
-  int item = prompt_invent_item("Tweak which item? ", -1, true, true, true, '\0', NULL);
+  int item = prompt_invent_item("Tweak which item? ", -1, true, true, true,
+                                '\0', NULL);
   if (item == PROMPT_ABORT) {
     canned_msg(MSG_OK);
     return;
@@ -917,7 +923,8 @@ void tweak_object(void) {
       item_name(you.inv[item], DESC_INVENTORY_EQUIP, info, false);
       mpr(info, 0, 0);
 
-      mpr("a - plus  b - plus2  c - special  d - quantity  ESC - exit", MSGCH_PROMPT, 0);
+      mpr("a - plus  b - plus2  c - special  d - quantity  ESC - exit",
+          MSGCH_PROMPT, 0);
       mpr("Which field? ", MSGCH_PROMPT, 0);
 
       keyin = tolower(get_ch());
@@ -941,10 +948,10 @@ void tweak_object(void) {
     }
 
     if (keyin != 'c') {
-      const short *const ptr = (void*)(field_ptr);
+      const short *const ptr = (void *)(field_ptr);
       snprintf(info, INFO_SIZE, "Old value: %d (0x%04x)", *ptr, *ptr);
     } else {
-      const long *const ptr = (void*)(field_ptr);
+      const long *const ptr = (void *)(field_ptr);
       snprintf(info, INFO_SIZE, "Old value: %ld (0x%08lx)", *ptr, *ptr);
     }
 
@@ -963,10 +970,10 @@ void tweak_object(void) {
       return;
 
     if (keyin != 'c') {
-      short *ptr = (void*)(field_ptr);
+      short *ptr = (void *)(field_ptr);
       *ptr = new_value;
     } else {
-      long *ptr = (void*)(field_ptr);
+      long *ptr = (void *)(field_ptr);
       *ptr = new_value;
     }
   }
@@ -1009,7 +1016,8 @@ static const char *enchant_names[] = {
     "*BUG-too big*"};
 
 void stethoscope(int mwh) {
-  struct dist stth; stth.self = &stth;
+  struct dist stth;
+  stth.self = &stth;
   int steth_x, steth_y;
   int i, j;
 

@@ -92,7 +92,8 @@ void cast_selective_amnesia(bool force) {
         if (ep_gain > 0) {
           inc_mp(ep_gain, false);
           mpr("The spell releases its latent energy back to you as "
-              "it unravels.", 0, 0);
+              "it unravels.",
+              0, 0);
         }
       }
     }
@@ -165,7 +166,8 @@ bool detect_curse(bool suppress_msg) {
 
 bool cast_smiting(int power) {
   bool success = false;
-  struct dist beam; beam.self = &beam;
+  struct dist beam;
+  beam.self = &beam;
   struct monsters *monster = 0; // NULL {dlb}
 
   mpr("Smite whom?", MSGCH_PROMPT, 0);
@@ -197,7 +199,8 @@ bool cast_smiting(int power) {
 
 bool airstrike(int power) {
   bool success = false;
-  struct dist beam; beam.self = &beam;
+  struct dist beam;
+  beam.self = &beam;
   struct monsters *monster = 0; // NULL {dlb}
   int hurted = 0;
 
@@ -238,7 +241,8 @@ bool airstrike(int power) {
 bool cast_bone_shards(int power) {
   bool success = false;
   struct bolt beam;
-  struct dist spelld; spelld.self = &spelld;
+  struct dist spelld;
+  spelld.self = &spelld;
 
   if (you.equip[EQ_WEAPON] == -1 ||
       you.inv[you.equip[EQ_WEAPON]].base_type != OBJ_CORPSES) {
@@ -270,7 +274,8 @@ void sublimation(int power) {
       you.inv[you.equip[EQ_WEAPON]].sub_type != FOOD_CHUNK) {
     if (you.deaths_door) {
       mpr("A conflicting enchantment prevents the spell from "
-          "coming into effect.", 0, 0);
+          "coming into effect.",
+          0, 0);
     } else if (!enough_hp(2, true)) {
       mpr("Your attempt to draw power from your own body fails.", 0, 0);
     } else {
@@ -354,7 +359,8 @@ void simulacrum(int power) {
       mpr("You feel cold for a second.", 0, 0);
   } else {
     mpr("You need to wield a piece of raw flesh for this spell "
-        "to be effective!", 0, 0);
+        "to be effective!",
+        0, 0);
   }
 } // end sublimation()
 
@@ -513,7 +519,8 @@ void you_teleport(void) {
 
     if (you.level_type == LEVEL_ABYSS && !one_chance_in(5)) {
       mpr("You have a feeling this translocation may take a while to kick "
-          "in...", 0, 0);
+          "in...",
+          0, 0);
       you.duration[DUR_TELEPORT] += 5 + random2(10);
     }
   }
@@ -554,7 +561,8 @@ void you_teleport2(bool allow_control, bool new_abyss_area) {
   plox[1] = 0;
 
   if (is_controlled) {
-    mpr("You may choose your destination (press '.' or delete to select).", 0, 0);
+    mpr("You may choose your destination (press '.' or delete to select).", 0,
+        0);
     mpr("Expect minor deviation.", 0, 0);
     more();
 
@@ -920,7 +928,8 @@ void portal(void) {
     }
 
     mpr("You fall through a mystic portal, and materialise at the "
-        "foot of a staircase.", 0, 0);
+        "foot of a staircase.",
+        0, 0);
     more();
 
     you.your_level = target_level - 1;

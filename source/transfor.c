@@ -77,7 +77,8 @@ static bool check_for_cursed_equipment(char remove_stuff[8]) {
 
     if (item_cursed(you.inv[you.equip[i]])) {
       mpr("Your cursed equipment won't allow you to complete the "
-          "transformation.", 0, 0);
+          "transformation.",
+          0, 0);
 
       return (true);
     }
@@ -257,7 +258,8 @@ bool transform(int pow, char which_trans) {
     // spec_death +1, and drain attack (if empty-handed)
     if (you.deaths_door) {
       mpr("The transformation conflicts with an enchantment "
-          "already in effect.", 0, 0);
+          "already in effect.",
+          0, 0);
 
       return (false);
     }

@@ -938,7 +938,8 @@ const char *ptr_monam(struct monsters *mon, char desc) {
   if (mons_is_mimic(mon->type) && mon->type != MONS_GOLD_MIMIC) {
     static char mimic_name_buff[ITEMNAME_SIZE];
 
-    struct item_def item; item.self = &item;
+    struct item_def item;
+    item.self = &item;
     get_mimic_item(mon, item);
     item_name(item, desc, mimic_name_buff, false);
 
@@ -1157,21 +1158,24 @@ bool mons_aligned(int m1, int m2) {
     fr1 = true;
   else {
     mon1 = &menv[m1];
-    fr1 = (mon1->attitude == ATT_FRIENDLY) || mons_has_ench(mon1, ENCH_CHARM, ENCH_NONE);
+    fr1 = (mon1->attitude == ATT_FRIENDLY) ||
+          mons_has_ench(mon1, ENCH_CHARM, ENCH_NONE);
   }
 
   if (m2 == MHITYOU)
     fr2 = true;
   else {
     mon2 = &menv[m2];
-    fr2 = (mon2->attitude == ATT_FRIENDLY) || mons_has_ench(mon2, ENCH_CHARM, ENCH_NONE);
+    fr2 = (mon2->attitude == ATT_FRIENDLY) ||
+          mons_has_ench(mon2, ENCH_CHARM, ENCH_NONE);
   }
 
   return (fr1 == fr2);
 }
 
 bool mons_friendly(struct monsters *m) {
-  return (m->attitude == ATT_FRIENDLY || mons_has_ench(m, ENCH_CHARM, ENCH_NONE));
+  return (m->attitude == ATT_FRIENDLY ||
+          mons_has_ench(m, ENCH_CHARM, ENCH_NONE));
 }
 
 /* ******************************************************************
@@ -1304,7 +1308,8 @@ int mons_del_ench(struct monsters *mon, unsigned int ench, unsigned int ench2,
 
   if (ench == ENCH_FEAR) {
     if (!quiet)
-      simple_monster_message(mon, " seems to regain its courage.", MSGCH_PLAIN, 0);
+      simple_monster_message(mon, " seems to regain its courage.", MSGCH_PLAIN,
+                             0);
 
     // reevaluate behaviour
     behaviour_event(mon, ME_EVAL, MHITNOT, 0, 0);
@@ -1412,9 +1417,7 @@ bool mons_add_ench(struct monsters *mon, unsigned int ench) {
 // its target!
 
 bool ms_requires_tracer(int monspell) {
-  bool
-    requires
-  = false;
+  bool requires = false;
 
   switch (monspell) {
   case MS_BANISHMENT:
@@ -1447,8 +1450,7 @@ bool ms_requires_tracer(int monspell) {
   case MS_STONE_ARROW:
   case MS_TELEPORT_OTHER:
   case MS_VENOM_BOLT:
-    requires
-    = true;
+    requires = true;
     break;
 
   // self-niceties and direct effects

@@ -27,12 +27,54 @@
 #include "stuff.h"
 #include "view.h"
 
+#include <stdio.h>
+
 // circular buffer for keeping past messages
 bool Messages_inited = false;
-struct message_item Store_Message[NUM_STORED_MESSAGES]; // buffer of old messages
-int Next_Message = 0;                            // end of messages
+struct message_item
+    Store_Message[NUM_STORED_MESSAGES]; // buffer of old messages
+int Next_Message = 0;                   // end of messages
 
 char Message_Line = 0; // line of next (previous?) message
+
+struct prompt_item Stored_Prompts[NUM_STORED_MESSAGES];
+int Next_Prompt = 0;
+
+struct prompt_item *push_prompt(const char *name, prompt_callback_t cb) {
+  struct prompt_item prompt;
+  prompt.name = name;
+  prompt.on_input = cb;
+  memcpy(&Stored_Prompts[Next_Prompt++], &prompt, sizeof(struct prompt_item));
+  return get_prompt();
+}
+
+void pop_prompt() {
+  if (Next_Prompt > 0) {
+    Next_Prompt--;
+    getch();
+  }
+}
+
+void wait_for_key(void *p) {
+  if (getch() > 0) {
+    pop_prompt();
+  }
+}
+
+void pop_prompt_on_key() {
+  struct prompt_item *it = get_prompt();
+  if (it) {
+    it->name = "waiting for key";
+    it->on_input = wait_for_key;
+  }
+}
+
+struct prompt_item *get_prompt() {
+  if (Next_Prompt == 0)
+    return NULL;
+  struct prompt_item *res = &Stored_Prompts[Next_Prompt - 1];
+  return res;
+}
 
 static char god_message_altar_colour(char god) {
   int rnd;
@@ -198,6 +240,7 @@ static char channel_to_colour(int channel, int param) { return (LIGHTGREY); }
 #endif
 
 void mpr(const char *inf, int channel, int param) {
+  printf("%s\n", inf);
   if (!Messages_inited) {
     for (int i = 0; i < NUM_STORED_MESSAGES; i++) {
       Store_Message[i].text = 0;
@@ -221,8 +264,9 @@ void mpr(const char *inf, int channel, int param) {
 
   const int num_lines = get_number_of_lines();
 
-  if (Message_Line == num_lines - 18) // ( Message_Line == 8 )
-    more();
+  // TODO
+  // if (Message_Line == num_lines - 18) // ( Message_Line == 8 )
+  //   more();
 
   gotoxy((Options.delay_message_clear) ? 2 : 1, Message_Line + 18);
   strncpy(info2, inf, 78);
@@ -236,10 +280,11 @@ void mpr(const char *inf, int channel, int param) {
 
   Message_Line++;
 
-  if (Options.delay_message_clear && channel != MSGCH_PROMPT &&
-      Message_Line == num_lines - 18) {
-    more();
-  }
+  // TODO
+  // if (Options.delay_message_clear && channel != MSGCH_PROMPT &&
+  //     Message_Line == num_lines - 18) {
+  // more();
+  // }
 
   // equipment lists just waste space in the message recall
   if (channel != MSGCH_EQUIPMENT) {
@@ -328,7 +373,7 @@ void more(void) {
   cprintf("--more--");
 
   do {
-    keypress = getch();
+    keypress = ' '; // getch();
   } while (keypress != ' ' && keypress != '\r' && keypress != '\n');
 
   mesclr((Message_Line >= get_number_of_lines() - 18));
