@@ -18,7 +18,7 @@
  * called from: acr
  * *********************************************************************** */
 // bool new_game();
-void new_game(void *);
+void new_game(int, void *);
 
 int give_first_conjuration_book();
 

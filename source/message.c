@@ -37,44 +37,50 @@ int Next_Message = 0;                   // end of messages
 
 char Message_Line = 0; // line of next (previous?) message
 
-struct prompt_item Stored_Prompts[NUM_STORED_MESSAGES];
-int Next_Prompt = 0;
+// struct prompt_item Stored_Prompts[NUM_STORED_MESSAGES];
+// int Next_Prompt = 0;
+//
+// struct prompt_item *push_prompt(const char *name, prompt_callback_t
+// cb_update, prompt_callback_t cb_input) {
+//   struct prompt_item prompt;
+//   prompt.name = name;
+//   prompt.on_update = cb_update;
+//   prompt.on_input = cb_input;
+//   memcpy(&Stored_Prompts[Next_Prompt++], &prompt, sizeof(struct
+//   prompt_item)); return get_prompt();
+// }
+//
+// void pop_prompt() {
+//   if (Next_Prompt > 0) {
+//     int result = Stored_Prompts[Next_Prompt - 1].result;
+//     Next_Prompt--;
+//     if (Next_Prompt > 0) {
+//       Stored_Prompts[Next_Prompt - 1].result = result;
+//     }
+// 		getch();
+//   }
+// }
 
-struct prompt_item *push_prompt(const char *name, prompt_callback_t cb) {
-  struct prompt_item prompt;
-  prompt.name = name;
-  prompt.on_input = cb;
-  memcpy(&Stored_Prompts[Next_Prompt++], &prompt, sizeof(struct prompt_item));
-  return get_prompt();
-}
-
-void pop_prompt() {
-  if (Next_Prompt > 0) {
-    Next_Prompt--;
-    getch();
-  }
-}
-
-void wait_for_key(void *p) {
-  if (getch() > 0) {
-    pop_prompt();
-  }
-}
-
-void pop_prompt_on_key() {
-  struct prompt_item *it = get_prompt();
-  if (it) {
-    it->name = "waiting for key";
-    it->on_input = wait_for_key;
-  }
-}
-
-struct prompt_item *get_prompt() {
-  if (Next_Prompt == 0)
-    return NULL;
-  struct prompt_item *res = &Stored_Prompts[Next_Prompt - 1];
-  return res;
-}
+// void wait_for_key(void *p) {
+//   if (getch() > 0) {
+//     pop_prompt();
+//   }
+// }
+//
+// void pop_prompt_on_key() {
+//   struct prompt_item *it = get_prompt();
+//   if (it) {
+//     it->name = "waiting for key";
+//     it->on_input = wait_for_key;
+//   }
+// }
+//
+// struct prompt_item *get_prompt() {
+//   if (Next_Prompt == 0)
+//     return NULL;
+//   struct prompt_item *res = &Stored_Prompts[Next_Prompt - 1];
+//   return res;
+// }
 
 static char god_message_altar_colour(char god) {
   int rnd;

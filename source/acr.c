@@ -43,6 +43,8 @@
 #include <limits.h>
 #endif
 
+#include "impact.h"
+
 #if DEBUG
 // this contains the DBL_MAX constant
 #include <float.h>
@@ -184,13 +186,13 @@ extern unsigned char your_colour;
 // Functions in main module
 static void close_door(char move_x, char move_y);
 static void do_berserk_no_combat_penalty(void);
-static void initialise(void *);
+static void initialise(int, void *);
 static void input(void);
 static void move_player(int move_x, int move_y);
 static void open_door(char move_x, char move_y);
 
 void rogue_input() { input(); }
-void rogue_main_welcome(void *);
+void rogue_main_welcome(int, void *);
 
 /*
    It all starts here. Some initialisations are run first, then straight to
@@ -269,13 +271,15 @@ int rogue_main(int argc, char *argv[]) {
   clear_ids();    // in itemname.cc
 
   // will be run after initialise (also pushes a prompt)
-  push_prompt("welcome", rogue_main_welcome);
-  push_prompt("initialise", initialise);
+  // push_prompt("welcome", NULL, rogue_main_welcome);
+  // push_prompt("initialise", initialise, NULL);
+
+  push_callback_fn("welcome", NULL, rogue_main_welcome, NULL);
+  push_callback_fn("initialise", NULL, initialise, NULL);
 }
 
-void rogue_main_welcome(void *) {
-  pop_prompt_on_key();
-
+void rogue_main_welcome(int, void *) {
+  pop_callback();
   bool game_start = true;
 
   // log("game_start %d\n", game_start);
@@ -2542,15 +2546,15 @@ static void close_door(char door_x, char door_y) {
   }
 } // end open_door()
 
-void initialise_new_game(void *);
-void initialise_run(void *);
+void initialise_new_game(int, void *);
+void initialise_run(int, void *);
 
 // initialise whole lot of stuff...
 // returns true if a new character
-static void initialise(void *) {
-  pop_prompt();
-  push_prompt("initialise_run", initialise_run);
-  push_prompt("initialise_new_game", initialise_new_game);
+static void initialise(int, void *) {
+  pop_callback();
+  push_callback_fn("initialise_run", NULL, initialise_run, NULL);
+  push_callback_fn("initialise_new_game", NULL, initialise_new_game, NULL);
 
   bool ret;
 
@@ -2629,9 +2633,9 @@ static void initialise(void *) {
   tag_init(50000);
 }
 
-void initialise_new_game(void *p) {
-  pop_prompt();
-  push_prompt("new_game", new_game);
+void initialise_new_game(int, void *p) {
+  pop_callback();
+  push_callback_fn("new_game", NULL, new_game, NULL);
 
   // sets up a new game:
   // bool newc = new_game();
@@ -2646,8 +2650,8 @@ void initialise_new_game(void *p) {
   // }
 }
 
-void initialise_run(void *) {
-  pop_prompt();
+void initialise_run(int, void *) {
+  pop_callback();
 
   bool newc = true;
   game_has_started = true;

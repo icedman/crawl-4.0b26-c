@@ -35,6 +35,7 @@ typedef void (*callback_t)(int, void*);
 
 // Accept a struct of callbacks
 typedef struct {
+		const char *name;
     callback_t on_input;
     callback_t on_update;
     callback_t on_draw;
@@ -47,5 +48,11 @@ typedef struct {
 } DisplayBuffer;
 
 void register_callbacks(Callbacks cb);
+
+void push_callback_fn(const char *name, callback_t input, callback_t update, callback_t draw);
+void push_callback(Callbacks cb);
+void pop_callback();
+void pop_callback_on_key();
+void push_wait_callback();
 
 #endif

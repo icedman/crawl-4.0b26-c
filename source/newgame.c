@@ -257,11 +257,11 @@ static bool check_saved_game(void) {
   return false;
 }
 
-void new_game_choose_race(void *);
-void new_game_stat_init(void *);
+void new_game_choose_race(int, void *);
+void new_game_stat_init(int, void *);
 
-void new_game(void *) {
-  pop_prompt();
+void new_game(int, void *) {
+  pop_callback();
 
   // jmf: NEW ASSERTS: we ought to do a *lot* of these
   ASSERT(NUM_SPELLS < SPELL_NO_SPELL);
@@ -284,7 +284,7 @@ void new_game(void *) {
   // }
 
   openingScreen();
-  enterPlayerName(true);
+  // enterPlayerName(true);
 
   // log("enterPlayerName %s\n", you.your_name);
 
@@ -301,32 +301,42 @@ void new_game(void *) {
     }
   }
 
-  new_game_choose_race(NULL);
+  // new_game_choose_race(NULL);
   // return true;
+
+  push_callback_fn("new_game_stat_init", NULL, new_game_stat_init, NULL);
+  push_callback_fn("new_game_choose_race", NULL, new_game_choose_race, NULL);
+  push_wait_callback();
 }
 
-void new_game_choose_race(void *) {
-  if (Options.random_pick || true) {
-    pick_random_species_and_class();
-  } else {
-    bool keep_going = true;
-    while (keep_going) {
-      if (choose_race())
-        keep_going = !choose_class();
-      else
-        keep_going = false;
-    }
-  }
-
-  strcpy(you.class_name, get_class_name(you.char_class));
-
-  printf("%s\n", you.class_name);
+void new_game_choose_race(int, void *) {
+  pop_callback();
+  // pop_prompt_on_key();
+  //
+  //  if (Options.random_pick || true) {
+  //    pick_random_species_and_class();
+  //  } else {
+  //    bool keep_going = true;
+  //    while (keep_going) {
+  //      if (choose_race())
+  //        keep_going = !choose_class();
+  //      else
+  //        keep_going = false;
+  //    }
+  //  }
+  //
+  //  strcpy(you.class_name, get_class_name(you.char_class));
+  //
+  //  printf("%s\n", you.class_name);
   // log("className %s\n", you.class_name);
 
-  new_game_stat_init(NULL);
+  choose_race();
 }
 
-void new_game_stat_init(void *) {
+void new_game_stat_init(int, void *) {
+  pop_callback();
+  // pop_prompt();
+
   int i, j; // loop variables {dlb}
 
   // new: pick name _after_ race and class choices
@@ -2700,14 +2710,25 @@ static void create_wanderer(void) {
 // This is done because of the '*' option which will pick a random
 // character, obviating the necessity of choosing a class.
 
+void choose_race_prompt(int, void *p);
+void choose_race_result(int, void *p);
+
 bool choose_race() {
-  char keyn;
+  choose_class(); // push further prompts
+  push_callback_fn("choose_race_result", NULL, choose_race_result, NULL);
+  push_callback_fn("choose_race_prompt", NULL, choose_race_prompt, NULL);
+  return true;
+}
+
+void choose_race_prompt(int, void *p) {
+  pop_callback_on_key();
+  // char keyn;
 
   bool printed = false;
-  if (Options.race != 0)
-    printed = true;
+  // if (Options.race != 0)
+  //   printed = true;
 
-spec_query:
+  // spec_query:
   if (!printed) {
     clrscr();
 
@@ -2742,23 +2763,29 @@ spec_query:
 
     printed = true;
   }
+}
 
-  if (Options.race != 0) {
-    keyn = Options.race;
-  } else {
-    keyn = '?'; // getch();
-    if (keyn == 0) {
-      getch();
-      goto spec_query;
-    }
-  }
+void choose_race_result(int, void *p) {
+  pop_callback();
+  // if (Options.race != 0) {
+  //   keyn = Options.race;
+  // } else {
+  //   keyn = '?'; // getch();
+  //   if (keyn == 0) {
+  //     getch();
+  //     goto spec_query;
+  //   }
+  // }
+
+  char keyn = '?';
 
   if (keyn == '?')
     keyn = 'a' + random2(26);
   else if (keyn == '*') {
     pick_random_species_and_class();
     Options.random_pick = true; // used to give random weapon/god as well
-    return false;
+    // return false;
+    return;
   }
 
   switch (keyn) {
@@ -2847,28 +2874,41 @@ spec_query:
   default:
     if (Options.race != 0) {
       Options.race = 0;
-      printed = false;
+      // printed = false;
     }
-    goto spec_query;
+    //
+    // goto spec_query;
   }
 
   // set to 0 in case we come back from choose_class()
   Options.race = 0;
-
-  return true;
+  // return true;
 }
 
 // returns true if a class was chosen,  false if we should go back to
 // race selection.
 
-bool choose_class(void) {
+void choose_class_prompt(int, void *p);
+void choose_class_result(int, void *p);
+
+bool choose_class() {
+  push_callback_fn("choose_class_result", NULL, choose_class_result, NULL);
+  push_callback_fn("choose_class_prompt", NULL, choose_class_prompt, NULL);
+  return true;
+}
+
+void choose_class_prompt(int, void *p) {
+  pop_callback_on_key();
+
   char keyn;
   int i, j;
 
   bool printed = false;
-  if (Options.cls != 0)
-    printed = true;
-job_query:
+  // if (Options.cls != 0)
+  // printed = true;
+  // job_query:
+  //
+
   if (!printed) {
     clrscr();
 
@@ -2918,16 +2958,21 @@ job_query:
 
     printed = true;
   }
+}
 
-  if (Options.cls != 0) {
-    keyn = Options.cls;
-  } else {
-    keyn = '?'; // getch();
-    if (keyn == 0) {
-      getch();
-      goto job_query;
-    }
-  }
+void choose_class_result(int, void *p) {
+  pop_callback();
+  // if (Options.cls != 0) {
+  //   keyn = Options.cls;
+  // } else {
+  //   keyn = '?'; // getch();
+  //   if (keyn == 0) {
+  //     getch();
+  //     goto job_query;
+  //   }
+  // }
+
+  char keyn = '?';
 
   if (keyn == 'a')
     you.char_class = JOB_FIGHTER;
@@ -3002,27 +3047,27 @@ job_query:
     ASSERT(job != -1); // at least one class should have been allowed
     you.char_class = job;
   } else if (keyn == 'x' || keyn == ESCAPE) {
-    return false;
+    // return false;
   } else if (keyn == 'X') {
     cprintf(EOL "Goodbye!");
     end(0);
   } else {
     if (Options.cls != 0) {
       Options.cls = 0;
-      printed = false;
+      // printed = false;
     }
-    goto job_query;
+    // goto job_query;
   }
 
   if (!class_allowed(you.species, you.char_class)) {
     if (Options.cls != 0) {
       Options.cls = 0;
-      printed = false;
+      // printed = false;
     }
-    goto job_query;
+    // goto job_query;
   }
 
-  return true;
+  // return true;
 }
 
 void give_items_skills() {

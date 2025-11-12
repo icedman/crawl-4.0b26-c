@@ -21,20 +21,21 @@ struct message_item {
   char *text;
 };
 
-typedef void (*prompt_callback_t)(void *);
-
-struct prompt_item {
-  const char *name;
-  void *data;
-  int result;
-  prompt_callback_t on_input;
-};
-
-struct prompt_item *push_prompt(const char *name, prompt_callback_t cb);
-void pop_prompt();
-void pop_prompt_on_key();
-
-struct prompt_item *get_prompt();
+// typedef void (*prompt_callback_t)(void *);
+//
+// struct prompt_item {
+//   const char *name;
+//   void *data;
+//   int result;
+//   prompt_callback_t on_update;
+//   prompt_callback_t on_input;
+// };
+//
+// struct prompt_item *push_prompt(const char *name, prompt_callback_t
+// on_update, prompt_callback_t on_input); void pop_prompt(); void
+// pop_prompt_on_key();
+//
+// struct prompt_item *get_prompt();
 
 // last updated 12may2000 {dlb}
 /* ***********************************************************************

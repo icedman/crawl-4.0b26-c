@@ -11,33 +11,92 @@ static int cb_stack_index = 0;
 static Callbacks cb;
 
 void register_callbacks(Callbacks _cb) {
+	_cb.name = "";
 	memcpy(&cb, &_cb, sizeof(Callbacks));
 }
 
+void push_callback_fn(const char *name, callback_t input, callback_t update, callback_t draw) {
+	Callbacks cb;
+	cb.name = name;
+	cb.on_input = input;
+	cb.on_update = update;
+	cb.on_draw = draw;
+	push_callback(cb);
+}
+
+void push_callback(Callbacks _cb) {
+	memcpy(&cb_stack[cb_stack_index++], &_cb, sizeof(Callbacks));
+}
+
+void pop_callback() {
+	cb_stack_index--;
+}
+
+void wait_for_key(int k, void*) {
+	if (k > 0) {
+		pop_callback();
+	}
+}
+
+void pop_callback_on_key() {
+	if (cb_stack_index > 0) {
+		Callbacks *cb = &cb_stack[cb_stack_index-1];
+		cb->on_input = wait_for_key;
+	}
+}
+
+void push_wait_callback() {
+	Callbacks cb;
+	cb.name = "wait";
+	cb.on_input = wait_for_key;
+	cb.on_update = NULL;
+	cb.on_draw = NULL;
+	push_callback(cb);
+}
+
 static void update(void) {
-  if (!cb.on_input) return;
+	callback_t on_input = NULL;
+	callback_t on_update = NULL;
+	if (cb_stack_index > 0) {
+		on_input = cb_stack[cb_stack_index-1].on_input;
+		on_update = cb_stack[cb_stack_index-1].on_update;
+		printf("%s\n", cb_stack[cb_stack_index-1].name);
+	}
+	if (!on_input) {
+		on_input = cb.on_input;
+	}
+	if (!on_update) {
+		on_update = cb.on_update;
+	}
+	
+	if (on_update) {
+		on_update(0, NULL);
+	}
+
+	if (on_input) { 
 	if (input_pressed(A_LEFT)) {
-		cb.on_input(A_LEFT, NULL);
+		return on_input(A_LEFT, NULL);
 	}
 	if (input_pressed(A_RIGHT)) {
-		cb.on_input(A_RIGHT, NULL);
+		return on_input(A_RIGHT, NULL);
 	}
   if (input_pressed(A_UP)) {
-    cb.on_input(A_UP, NULL);
+    return on_input(A_UP, NULL);
   }
   if (input_pressed(A_DOWN)) {
-    cb.on_input(A_DOWN, NULL);
+    return on_input(A_DOWN, NULL);
   }
   if (input_pressed(A_JUMP)) {
-    cb.on_input(A_JUMP, NULL);
+    return on_input(A_JUMP, NULL);
   }
   if (input_pressed(A_SHOOT)) {
-    cb.on_input(A_SHOOT, NULL);
+    return on_input(A_SHOOT, NULL);
   }
+	}
 }
 
 static void draw(void) {
-  // render_clear(0);
+  render_clear(0);
 
   if (!g.font) return;
 
@@ -48,7 +107,7 @@ static void draw(void) {
   DisplayBuffer db;
 
   render_push();  
-  render_scale(vec2(2.0, 2.0));
+  // render_scale(vec2(2.0, 2.0));
 
   cb.on_draw(0, &db);
 
@@ -60,7 +119,7 @@ static void draw(void) {
       if (c == 0) continue;
       char tmp[2];
       sprintf(tmp, "%c", c);
-      font_draw(g.font, vec2(CW * x, CH * y), tmp, FONT_ALIGN_CENTER);
+      font_draw(g.font, vec2(4 + CW * x, 4 + CH * y), tmp, FONT_ALIGN_CENTER);
     }
   }
 

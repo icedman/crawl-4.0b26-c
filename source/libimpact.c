@@ -58,6 +58,7 @@ char getche(void) {
 int clrscr(void) {
   memset(displayBuffer, 0, sizeof(int) * DROWS * DCOLS);
   // printf("\033[2J\033[H");
+  gotoxy(0, 0);
   return 0;
 }
 
@@ -127,6 +128,10 @@ int cprintf(const char *format, ...) {
 
   int l = strlen(buffer);
   for (int i = 0; i < l; i++) {
+    if (buffer[i] == '\n') {
+      gotoxy(0, wy + 1);
+      continue;
+    }
     putch(buffer[i]);
   }
 
@@ -205,12 +210,6 @@ void on_input(int i, void *data) {
     break;
   default:
     break;
-  }
-  struct prompt_item *p = get_prompt();
-  if (p) {
-    printf("prompt: %s\n", p->name);
-    p->on_input(p);
-    return;
   }
   rogue_input();
 }
