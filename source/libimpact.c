@@ -20,6 +20,10 @@ static int wx = 0;
 static int wy = 0;
 
 static int displayBuffer[DROWS][DCOLS];
+static int colorBuffer[DROWS][DCOLS];
+static int bgBuffer[DROWS][DCOLS];
+static int current_color = 0;
+static int current_bg = 0;
 
 #define MAX_INPUT_CHARS 32
 static int inputBuffer[MAX_INPUT_CHARS] = {0};
@@ -57,6 +61,8 @@ char getche(void) {
 
 int clrscr(void) {
   memset(displayBuffer, 0, sizeof(int) * DROWS * DCOLS);
+  memset(colorBuffer, 0, sizeof(int) * DROWS * DCOLS);
+  memset(bgBuffer, 0, sizeof(int) * DROWS * DCOLS);
   // printf("\033[2J\033[H");
   return 0;
 }
@@ -111,6 +117,8 @@ int putch(unsigned char chr) {
   if (wx >= DCOLS || wy >= DROWS) {
     return chr;
   }
+  colorBuffer[wy][wx] = current_color;
+  bgBuffer[wy][wx] = current_bg;
   displayBuffer[wy][wx++] = chr;
   return chr;
 }
@@ -169,8 +177,12 @@ void delay(unsigned long time) {}
 void init_key_to_command() {}
 void lincurses_shutdown(void) {}
 void lincurses_startup(void) {}
-void textbackground(int bg) {}
-void textcolor(int col) {}
+void textbackground(int bg) {
+  current_bg = bg;
+}
+void textcolor(int col) {
+  current_color = col;
+}
 
 static int push_ch(int c) {
   if (inputIdx + 1 < MAX_INPUT_CHARS) {
@@ -220,6 +232,8 @@ void on_draw(int i, void *data) {
   db->width = DCOLS;
   db->height = DROWS;
   db->data = (int *)displayBuffer;
+  db->colors = (int *)colorBuffer;
+  db->backgrounds = (int *)bgBuffer;
 }
 
 void on_init() {

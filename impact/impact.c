@@ -3,6 +3,9 @@
 #define CW 5
 #define CH 6
 
+#define TW 20 
+#define TH 20
+
 global_t g;
 
 static Callbacks cb_stack[32];
@@ -48,7 +51,7 @@ static void draw(void) {
   DisplayBuffer db;
 
   render_push();  
-  render_scale(vec2(2.0, 2.0));
+  // render_scale(vec2(2.0, 2.0));
 
   cb.on_draw(0, &db);
 
@@ -61,6 +64,19 @@ static void draw(void) {
       char tmp[2];
       sprintf(tmp, "%c", c);
       font_draw(g.font, vec2(CW * x, CH * y), tmp, FONT_ALIGN_CENTER);
+    }
+  }
+
+  vec2i_t tile_size = { .x = TW, .y = TH };
+  for(int y=0; y<40; y++) {
+    int *p = db.data;
+    p += (y * db.width);
+    for(int x=0; x<40; x++) {
+      int c = *p++;
+      // if (c == 0) continue;
+      int tile = 80 + x;
+      vec2_t pos = { .x = x * TW - 20 * TW, .y = y * TH - 8 * TH };
+      image_draw_tile(g.tileset, tile, tile_size, pos);
     }
   }
 
@@ -97,6 +113,7 @@ void main_init(void) {
   input_bind(INPUT_KEY_S, A_JUMP);
 
   g.font = font("assets/font_04b03.qoi", "assets/font_04b03.json");
+  g.tileset = image("assets/Scroll-o-Sprites.qoi");
 
   engine_set_scene(&scene_game);
 }
