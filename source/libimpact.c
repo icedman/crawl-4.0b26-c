@@ -182,12 +182,8 @@ void delay(unsigned long time) {}
 void init_key_to_command() {}
 void lincurses_shutdown(void) {}
 void lincurses_startup(void) {}
-void textbackground(int bg) {
-  current_bg = bg;
-}
-void textcolor(int col) {
-  current_color = col;
-}
+void textbackground(int bg) { current_bg = bg; }
+void textcolor(int col) { current_color = col; }
 
 static int push_ch(int c) {
   if (inputIdx + 1 < MAX_INPUT_CHARS) {

@@ -1,8 +1,7 @@
 #ifndef ENTITY_CUSTOM_H
 #define ENTITY_CUSTOM_H
 
-#define ENTITY_TYPES(TYPE) \
-  TYPE(ENTITY_TYPE_OTHER, other)
+#define ENTITY_TYPES(TYPE) TYPE(ENTITY_TYPE_OTHER, other)
 
 // All entity types share the same struct. Calling ENTITY_DEFINE() defines that
 // struct with the fields required by high_impact and the additional fields

@@ -2,16 +2,23 @@
 
 from PIL import Image, ImageDraw
 
-img = Image.open("assets/Scroll-o-Sprites.png").convert("RGBA")
+img = Image.open("assets/Scroll-o-Sprites-full.png").convert("RGBA")
+
+OX = 32 + 2  
+OY = 96 + 11 
+TW = 18 
+TH = 18
+
+cropped = img.crop([OX, OY, OX + TW * 16, OY + (TH * 70)])
+cropped.save("out.png")
 
 draw = ImageDraw.Draw(img)
-
-OX = 38 
-OY = 198
-TW = 16 
-TH = 16
-for y in range(0, TH):
-    for x in range(0, TW):
+for y in range(0, 70):
+    draw.text([20, y * TH + OY], f"{y}", fill="white")
+    for x in range(0, 16):
+        if (y == 0):
+            draw.text([x * TW + OX, y * TH + OY - 20], f"{x}", fill="white")
         draw.rectangle([(x * TW + OX, y * TH + OY), (x * TW + TW + OX, y * TH + TH + OY)], outline="red")
 
-img.save("out.png")
+
+img.save("out2.png")

@@ -20,6 +20,7 @@
 #include "view.h"
 #include "AppHdr.h"
 
+#include <stdio.h>
 #include <string.h>
 
 #ifdef DOS
