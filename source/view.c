@@ -553,15 +553,15 @@ static void get_ibm_symbol(unsigned int object, unsigned short *ch,
 //
 //---------------------------------------------------------------
 void viewwindow2(char draw_it, bool do_updates) {
-  const long BUFFER_SIZE = 1550;
+  // const long BUFFER_SIZE = 1550;
 #ifdef DOS_TERM
   // DOS functions like gettext() and puttext() can only
   // work with arrays of characters, not shorts.
   // FixedVector < unsigned char, BUFFER_SIZE > buffy;   //[800]; //392];
-  unsigned char buffy[BUFFER_SIZE]; //[800]; //392];
+  static unsigned char buffy[1550]; //[800]; //392];
 #else
-  // FixedVector < unsigned short, BUFFER_SIZE > buffy;   //[800]; //392];
-  unsigned short buffy[BUFFER_SIZE]; //[800]; //392];
+  // FixedVector < unsigned short, 1550 > buffy;   //[800]; //392];
+  static unsigned short buffy[1550]; //[800]; //392];
 #endif
 
   unsigned short ch, color;
@@ -2813,7 +2813,7 @@ static void get_non_ibm_symbol(unsigned int object, unsigned short *ch,
 void viewwindow3(char draw_it, bool do_updates) {
   int bufcount = 0;
   // FixedVector < unsigned short, 1500 > buffy;  //[800]; //392];
-  unsigned short buffy[1500];
+  static unsigned short buffy[1500];
 
   unsigned short ch, color;
 

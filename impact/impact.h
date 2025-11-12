@@ -21,6 +21,7 @@ typedef enum { A_UP, A_DOWN, A_LEFT, A_RIGHT, A_JUMP, A_SHOOT, A_ENTER } action_
 
 typedef struct {
   font_t *font;
+  image_t *tileset;
 } global_t;
 
 extern global_t g;
@@ -45,6 +46,8 @@ typedef struct {
     int width;
     int height;
     int *data;
+    int *colors;
+    int *backgrounds;
 } DisplayBuffer;
 
 void register_callbacks(Callbacks cb);
